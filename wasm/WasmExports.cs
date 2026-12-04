@@ -14,7 +14,9 @@ static unsafe partial class Program
     private const uint FormatResultChange = 1;
     private const uint FormatResultError = 2;
 
-    private static readonly UTF8Encoding _pluginUtf8 = new UTF8Encoding(false);
+    // throws for bytes that aren't UTF-8 instead of replacing them, so a file that isn't UTF-8 is an error
+    // rather than written back with its characters replaced
+    private static readonly UTF8Encoding _pluginUtf8 = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
     private static byte* _sharedBytes;
     private static int _sharedBytesLength;
     private static string _filePath;
