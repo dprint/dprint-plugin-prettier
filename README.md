@@ -14,7 +14,7 @@ The plugin has Prettier 3.10.1, with the versions of the packages that Prettier 
 
 ## Configuration
 
-See Prettier's configuration [here](https://prettier.io/docs/en/options.html). Specify using the "API Override" column.
+See Prettier's configuration [here](https://prettier.io/docs/options). Specify using the "API Override" column.
 
 ```jsonc
 {
