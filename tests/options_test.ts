@@ -131,13 +131,13 @@ Deno.test("every option of prettier has values to check", () => {
   assertEquals(unchecked, ["jsdocTagsOrder"]);
 });
 
-Deno.test("the schema of the configuration has every option of prettier with its values and default", async () => {
+Deno.test("the schema of the configuration has every option of prettier and its plugins with its values and default", () => {
   const schema = rootDir.join("deployment/schema.json").readJsonSync<{
     properties: Record<string, { type: string; default?: unknown; oneOf?: { const: unknown }[] }>;
     "x-sections": { properties: string[] }[];
   }>();
   const inSections = new Set(schema["x-sections"].flatMap(section => section.properties));
-  for (const option of (await prettier.getSupportInfo()).options as (SupportOption & { default?: unknown })[]) {
+  for (const option of supportOptions as (SupportOption & { default?: unknown })[]) {
     if (optionsLeftOut.has(option.name) || option.name === "parser") {
       continue;
     }
