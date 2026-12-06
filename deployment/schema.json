@@ -80,6 +80,43 @@
         "requirePragma",
         "checkIgnorePragma"
       ]
+    },
+    {
+      "title": "Svelte",
+      "description": "The options of prettier-plugin-svelte, which formats Svelte files.",
+      "properties": [
+        "svelteSortOrder",
+        "svelteAllowShorthand",
+        "svelteIndentScriptAndStyle"
+      ]
+    },
+    {
+      "title": "JSDoc",
+      "description": "The options of prettier-plugin-jsdoc, which formats JSDoc comments when `plugin.jsDoc` is `true`.",
+      "properties": [
+        "plugin.jsDoc",
+        "jsdocSpaces",
+        "jsdocDescriptionWithDot",
+        "jsdocDescriptionTag",
+        "jsdocVerticalAlignment",
+        "jsdocKeepUnParseAbleExampleIndent",
+        "jsdocCommentLineStrategy",
+        "jsdocSeparateReturnsFromParam",
+        "jsdocSeparateTagGroups",
+        "jsdocCapitalizeDescription",
+        "tsdoc",
+        "jsdocPrintWidth",
+        "jsdocAddDefaultToDescription",
+        "jsdocPreferCodeFences",
+        "jsdocLineWrappingStyle",
+        "jsdocTagsOrder",
+        "jsdocMergeImports",
+        "jsdocNamedImportPadding",
+        "jsdocNamedImportLineSplitting",
+        "jsdocFormatImports",
+        "jsdocEmptyCommentStrategy",
+        "jsdocBracketSpacing"
+      ]
     }
   ],
   "properties": {
@@ -465,10 +502,271 @@
           "const value   =   5"
         ]
       }
+    },
+    "svelteSortOrder": {
+      "description": "The order of the options (`<svelte:options>`), scripts, markup and styles of Svelte files.",
+      "type": "string",
+      "oneOf": [
+        {
+          "const": "options-scripts-markup-styles",
+          "description": "Puts them in the order options, scripts, markup, styles."
+        },
+        {
+          "const": "options-scripts-styles-markup",
+          "description": "Puts them in the order options, scripts, styles, markup."
+        },
+        {
+          "const": "options-markup-styles-scripts",
+          "description": "Puts them in the order options, markup, styles, scripts."
+        },
+        {
+          "const": "options-markup-scripts-styles",
+          "description": "Puts them in the order options, markup, scripts, styles."
+        },
+        {
+          "const": "options-styles-markup-scripts",
+          "description": "Puts them in the order options, styles, markup, scripts."
+        },
+        {
+          "const": "options-styles-scripts-markup",
+          "description": "Puts them in the order options, styles, scripts, markup."
+        },
+        {
+          "const": "scripts-options-markup-styles",
+          "description": "Puts them in the order scripts, options, markup, styles."
+        },
+        {
+          "const": "scripts-options-styles-markup",
+          "description": "Puts them in the order scripts, options, styles, markup."
+        },
+        {
+          "const": "markup-options-styles-scripts",
+          "description": "Puts them in the order markup, options, styles, scripts."
+        },
+        {
+          "const": "markup-options-scripts-styles",
+          "description": "Puts them in the order markup, options, scripts, styles."
+        },
+        {
+          "const": "styles-options-markup-scripts",
+          "description": "Puts them in the order styles, options, markup, scripts."
+        },
+        {
+          "const": "styles-options-scripts-markup",
+          "description": "Puts them in the order styles, options, scripts, markup."
+        },
+        {
+          "const": "scripts-markup-options-styles",
+          "description": "Puts them in the order scripts, markup, options, styles."
+        },
+        {
+          "const": "scripts-styles-options-markup",
+          "description": "Puts them in the order scripts, styles, options, markup."
+        },
+        {
+          "const": "markup-styles-options-scripts",
+          "description": "Puts them in the order markup, styles, options, scripts."
+        },
+        {
+          "const": "markup-scripts-options-styles",
+          "description": "Puts them in the order markup, scripts, options, styles."
+        },
+        {
+          "const": "styles-markup-options-scripts",
+          "description": "Puts them in the order styles, markup, options, scripts."
+        },
+        {
+          "const": "styles-scripts-options-markup",
+          "description": "Puts them in the order styles, scripts, options, markup."
+        },
+        {
+          "const": "scripts-markup-styles-options",
+          "description": "Puts them in the order scripts, markup, styles, options."
+        },
+        {
+          "const": "scripts-styles-markup-options",
+          "description": "Puts them in the order scripts, styles, markup, options."
+        },
+        {
+          "const": "markup-styles-scripts-options",
+          "description": "Puts them in the order markup, styles, scripts, options."
+        },
+        {
+          "const": "markup-scripts-styles-options",
+          "description": "Puts them in the order markup, scripts, styles, options."
+        },
+        {
+          "const": "styles-markup-scripts-options",
+          "description": "Puts them in the order styles, markup, scripts, options."
+        },
+        {
+          "const": "styles-scripts-markup-options",
+          "description": "Puts them in the order styles, scripts, markup, options."
+        },
+        {
+          "const": "none",
+          "description": "Keeps them in the order they are written."
+        }
+      ],
+      "default": "options-scripts-markup-styles"
+    },
+    "svelteAllowShorthand": {
+      "description": "Whether to write an attribute whose value is a variable of the same name as the shorthand `{name}` in Svelte files.",
+      "type": "boolean",
+      "default": true
+    },
+    "svelteIndentScriptAndStyle": {
+      "description": "Whether to indent the code inside the `<script>` and `<style>` tags of Svelte files.",
+      "type": "boolean",
+      "default": true
+    },
+    "plugin.jsDoc": {
+      "description": "Whether to format JSDoc comments with prettier-plugin-jsdoc.",
+      "type": "boolean",
+      "default": false
+    },
+    "jsdocSpaces": {
+      "description": "The number of spaces between the parts of a tag. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "integer",
+      "minimum": 0,
+      "default": 1
+    },
+    "jsdocDescriptionWithDot": {
+      "description": "Whether to end descriptions with a period. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "boolean",
+      "default": false
+    },
+    "jsdocDescriptionTag": {
+      "description": "Whether to put the description in a `@description` tag. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "boolean",
+      "default": false
+    },
+    "jsdocVerticalAlignment": {
+      "description": "Whether to align the tags, types, names and descriptions of a comment in columns. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "boolean",
+      "default": false
+    },
+    "jsdocKeepUnParseAbleExampleIndent": {
+      "description": "Whether to keep the indentation of `@example` code that isn't JavaScript. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "boolean",
+      "default": false
+    },
+    "jsdocCommentLineStrategy": {
+      "description": "Whether a comment is on one line or several. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "string",
+      "oneOf": [
+        {
+          "const": "singleLine",
+          "description": "Puts a comment on one line when it fits."
+        },
+        {
+          "const": "multiline",
+          "description": "Puts every comment on several lines."
+        },
+        {
+          "const": "keep",
+          "description": "Keeps the lines a comment is written on."
+        }
+      ],
+      "default": "singleLine"
+    },
+    "jsdocSeparateReturnsFromParam": {
+      "description": "Whether to put a blank line between the last `@param` and `@returns`. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "boolean",
+      "default": false
+    },
+    "jsdocSeparateTagGroups": {
+      "description": "Whether to put a blank line between groups of tags. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "boolean",
+      "default": false
+    },
+    "jsdocCapitalizeDescription": {
+      "description": "Whether to capitalize the first letter of descriptions. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "boolean",
+      "default": true
+    },
+    "tsdoc": {
+      "description": "Whether to format comments as TSDoc. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "boolean",
+      "default": false
+    },
+    "jsdocPrintWidth": {
+      "description": "The line width that comments wrap at. Defaults to `printWidth`. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "jsdocAddDefaultToDescription": {
+      "description": "Whether to add the default value of a parameter to the end of its description. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "boolean",
+      "default": true
+    },
+    "jsdocPreferCodeFences": {
+      "description": "Whether to write code blocks with fences (```) instead of an indentation of four spaces. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "boolean",
+      "default": false
+    },
+    "jsdocLineWrappingStyle": {
+      "description": "How the lines of descriptions are wrapped. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "string",
+      "oneOf": [
+        {
+          "const": "greedy",
+          "description": "Wraps a line as soon as it reaches the print width."
+        },
+        {
+          "const": "balance",
+          "description": "Keeps the line breaks of lines that are shorter than the print width, and wraps the others greedily."
+        }
+      ],
+      "default": "greedy"
+    },
+    "jsdocTagsOrder": {
+      "description": "The order of the tags, as a JSON object of tag names and their weights, such as `{\"param\": 1, \"returns\": 2}`. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "string"
+    },
+    "jsdocMergeImports": {
+      "description": "Whether to merge the `@import` tags of a comment that import from the same module. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "boolean",
+      "default": true
+    },
+    "jsdocNamedImportPadding": {
+      "description": "Whether to put spaces inside the braces of a single line `@import` of names. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "boolean",
+      "default": false
+    },
+    "jsdocNamedImportLineSplitting": {
+      "description": "Whether to put each name of an `@import` of several names on its own line. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "boolean",
+      "default": true
+    },
+    "jsdocFormatImports": {
+      "description": "Whether to format `@import` tags. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "boolean",
+      "default": true
+    },
+    "jsdocEmptyCommentStrategy": {
+      "description": "What happens to JSDoc comments that are empty. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "string",
+      "oneOf": [
+        {
+          "const": "remove",
+          "description": "Removes them."
+        },
+        {
+          "const": "keep",
+          "description": "Keeps them."
+        }
+      ],
+      "default": "remove"
+    },
+    "jsdocBracketSpacing": {
+      "description": "Whether to put spaces inside the braces of types. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "boolean",
+      "default": false
     }
   },
   "patternProperties": {
-    "^[A-Za-z0-9]+.[A-Za-z]+$": {}
+    "^[A-Za-z0-9]+\\.[A-Za-z]+$": {}
   },
   "additionalProperties": false
 }
