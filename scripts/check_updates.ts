@@ -1,7 +1,7 @@
 #!/usr/bin/env -S deno run -A
 /**
  * Fails when npm has a newer Prettier or Prettier plugin than the plugin is
- * compiled from, so that the scheduled workflow that runs this sends an email.
+ * compiled from. The daily maintenance automation runs this locally.
  *
  * Upgrading is done by hand, following docs/upgrading.md, because Prettier's
  * new source needs to be merged with the types that make the compiled code fast.
