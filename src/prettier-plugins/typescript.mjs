@@ -5,37 +5,37 @@
 /** @typedef {{ column: number, line: number }} TsPosition */
 /** @typedef {{ end: TsPosition, start: TsPosition }} TsLocation */
 /** @typedef {{ onEnter?: (node: any) => any, onLeave?: (node: any) => any }} EstreeVisitor */
-var gy = Object.defineProperty;
-var Ed = (e, t) => {
-  for (var a in t) gy(e, a, { get: t[a], enumerable: !0 });
+var by = Object.defineProperty;
+var Ad = (e, t) => {
+  for (var a in t) by(e, a, { get: t[a], enumerable: !0 });
 };
-var X0 = {};
-Ed(X0, { parsers: () => vd });
-var vd = {};
-Ed(vd, { typescript: () => g3 });
-var by = () => () => {},
-  La = by;
-var Cm = "6.0";
-var Tt = [],
-  vy = new Map();
-function s_(e) {
+var $0 = {};
+Ad($0, { parsers: () => xd });
+var xd = {};
+Ad(xd, { typescript: () => bx });
+var vy = () => () => {},
+  La = vy;
+var Dm = "6.0";
+var St = [],
+  xy = new Map();
+function so(e) {
   return e !== void 0 ? e.length : 0;
 }
-/** @returns {InstanceType<typeof ed> | undefined} */ function qn(e, t) {
+/** @returns {InstanceType<typeof ed> | undefined} */ function Fn(e, t) {
   if (e !== void 0)
     for (let a = 0; a < e.length; a++) {
       let s = t(e[a], a);
       if (s) return s;
     }
 }
-function xy(e, t) {
+function Ty(e, t) {
   if (e !== void 0)
     for (let a = 0; a < e.length; a++) {
       let s = t(e[a], a);
       if (s !== void 0) return s;
     }
 }
-function Ad(e, t, a) {
+function Cd(e, t, a) {
   let s = [];
   q.assertEqual(e.length, t.length);
   for (let f = 0; f < e.length; f++) s.push(a(e[f], t[f], f));
@@ -47,25 +47,25 @@ function Zp(e, t) {
   }
   return !0;
 }
-function Dm(e, t, a) {
+function Pm(e, t, a) {
   if (e !== void 0)
     for (let s = a ?? 0; s < e.length; s++) {
       let f = e[s];
       if (t(f, s)) return f;
     }
 }
-function kp(e, t, a) {
+function Ep(e, t, a) {
   if (e === void 0) return -1;
   for (let s = a ?? 0; s < e.length; s++) if (t(e[s], s)) return s;
   return -1;
 }
-function Ty(e, t, a = nf) {
+function Sy(e, t, a = nf) {
   if (e !== void 0) {
     for (let s = 0; s < e.length; s++) if (a(e[s], t)) return !0;
   }
   return !1;
 }
-function Qr(e, t) {
+function Kr(e, t) {
   if (e !== void 0) {
     let a = e.length,
       s = 0;
@@ -81,7 +81,7 @@ function Qr(e, t) {
   }
   return e;
 }
-function Jp(e, t) {
+function Rp(e, t) {
   let a;
   if (e !== void 0) {
     a = [];
@@ -89,34 +89,34 @@ function Jp(e, t) {
   }
   return a;
 }
-function Pm(e) {
+function Nm(e) {
   let t = [];
   for (let a = 0; a < e.length; a++) {
     let s = e[a];
-    s && (Zr(s) ? Dn(t, s) : t.push(s));
+    s && (ei(s) ? Pn(t, s) : t.push(s));
   }
   return t;
 }
-function Nm(e, t) {
+function Im(e, t) {
   let a;
   if (e !== void 0)
     for (let s = 0; s < e.length; s++) {
       let f = t(e[s], s);
-      f && (Zr(f) ? (a = Dn(a, f)) : (a = An(a, f)));
+      f && (ei(f) ? (a = Pn(a, f)) : (a = Cn(a, f)));
     }
-  return a ?? Tt;
+  return a ?? St;
 }
-function Sy(e, t) {
+function wy(e, t) {
   let a;
   if (e !== void 0)
     for (let s = 0; s < e.length; s++) {
       let f = e[s],
         h = t(f, s);
-      (a || f !== h || Zr(h)) && (a || (a = e.slice(0, s)), Zr(h) ? Dn(a, h) : a.push(h));
+      (a || f !== h || ei(h)) && (a || (a = e.slice(0, s)), ei(h) ? Pn(a, h) : a.push(h));
     }
   return a ?? e;
 }
-function wy(e, t) {
+function Ey(e, t) {
   let a = [];
   if (e !== void 0)
     for (let s = 0; s < e.length; s++) {
@@ -125,7 +125,7 @@ function wy(e, t) {
     }
   return a;
 }
-/** @returns {boolean} */ function nn(e, t) {
+/** @returns {boolean} */ function rn(e, t) {
   if (e !== void 0)
     if (t !== void 0) {
       for (let a = 0; a < e.length; a++) if (t(e[a])) return !0;
@@ -141,128 +141,128 @@ function ky(e, t, a = nf) {
   for (let s = 0; s < e.length; s++) if (!a(e[s], t[s], s)) return !1;
   return !0;
 }
-function An(e, /** @type {Sh | ed | object} */ t) {
+function Cn(e, /** @type {wh | ed | object} */ t) {
   return t === void 0 ? e : e === void 0 ? [t] : (e.push(t), e);
 }
-function Rp(e, t) {
+function Jp(e, t) {
   return t < 0 ? e.length + t : t;
 }
-function Dn(e, t, a, s) {
+function Pn(e, t, a, s) {
   if (t === void 0 || t.length === 0) return e;
   if (e === void 0) return t.slice(a, s);
-  ((a = a === void 0 ? 0 : Rp(t, a)), (s = s === void 0 ? t.length : Rp(t, s)));
+  ((a = a === void 0 ? 0 : Jp(t, a)), (s = s === void 0 ? t.length : Jp(t, s)));
   for (let f = a; f < s && f < t.length; f++) t[f] !== void 0 && e.push(t[f]);
   return e;
 }
-function Ey(e, t, a) {
-  return Ty(e, t, a) ? !1 : (e.push(t), !0);
-}
 function Ay(e, t, a) {
-  return e !== void 0 ? (Ey(e, t, a), e) : [t];
+  return Sy(e, t, a) ? !1 : (e.push(t), !0);
 }
-function Cy(e, t) {
-  return e.length === 0 ? Tt : e.slice().sort(t);
+function Cy(e, t, a) {
+  return e !== void 0 ? (Ay(e, t, a), e) : [t];
 }
-var x3 = Array.prototype.at
+function Dy(e, t) {
+  return e.length === 0 ? St : e.slice().sort(t);
+}
+var Tx = Array.prototype.at
   ? (e, t) => e?.at(t)
   : (e, t) => {
-      if (e !== void 0 && ((t = Rp(e, t)), t < e.length)) return e[t];
+      if (e !== void 0 && ((t = Jp(e, t)), t < e.length)) return e[t];
     };
-/** @returns {ed | wh | Sh | kh | undefined} */ function tf(e) {
+/** @returns {ed | Eh | wh | kh | undefined} */ function tf(e) {
   return e === void 0 || e.length === 0 ? void 0 : e[0];
 }
-/** @returns {ed | wh | object | Sh | undefined} */ function za(e) {
+/** @returns {ed | Eh | object | wh | undefined} */ function za(e) {
   return e === void 0 || e.length === 0 ? void 0 : e[e.length - 1];
 }
-function Dy(e) {
+function Py(e) {
   return (q.assert(e.length !== 0), e[e.length - 1]);
 }
-function Py(e) {
+function Ny(e) {
   return e !== void 0 && e.length === 1 ? e[0] : void 0;
 }
-/** @returns {int} */ function Ny(/** @type {number[]} */ e, /** @type {number} */ t, /** @type {(value: number, index: number) => number} */ a, /** @type {(a: number, b: number) => number} */ s, /** @type {number | undefined} */ f) {
-  return Iy(e, a(t), a, s, f);
-}
 /** @returns {int} */ function Iy(/** @type {number[]} */ e, /** @type {number} */ t, /** @type {(value: number, index: number) => number} */ a, /** @type {(a: number, b: number) => number} */ s, /** @type {number | undefined} */ f) {
-  if (!nn(e)) return -1;
+  return Oy(e, a(t), a, s, f);
+}
+/** @returns {int} */ function Oy(/** @type {number[]} */ e, /** @type {number} */ t, /** @type {(value: number, index: number) => number} */ a, /** @type {(a: number, b: number) => number} */ s, /** @type {number | undefined} */ f) {
+  if (!rn(e)) return -1;
   let h = f ?? 0,
-    b = e.length - 1;
-  for (; h <= b;) {
-    let v = h + ((b - h) >> 1),
-      l = a(e[v], v);
+    v = e.length - 1;
+  for (; h <= v;) {
+    let b = h + ((v - h) >> 1),
+      l = a(e[b], b);
     switch (Math.sign(s(l, t))) {
       case -1:
-        h = v + 1;
+        h = b + 1;
         break;
       case 0:
-        return v;
+        return b;
       case 1:
-        b = v - 1;
+        v = b - 1;
         break;
     }
   }
   return ~h;
 }
-function Oy(e, t, a, s, f) {
+function My(e, t, a, s, f) {
   if (e && e.length > 0) {
     let h = e.length;
     if (h > 0) {
-      let b = s === void 0 || s < 0 ? 0 : s,
-        v = f === void 0 || b + f > h - 1 ? h - 1 : b + f,
+      let v = s === void 0 || s < 0 ? 0 : s,
+        b = f === void 0 || v + f > h - 1 ? h - 1 : v + f,
         l;
-      for (arguments.length <= 2 ? ((l = e[b]), b++) : (l = a); b <= v;) ((l = t(l, e[b], b)), b++);
+      for (arguments.length <= 2 ? ((l = e[v]), v++) : (l = a); v <= b;) ((l = t(l, e[v], v)), v++);
       return l;
     }
   }
   return a;
 }
-var Im = Object.prototype.hasOwnProperty;
-/** @returns {boolean} */ function Or(e, /** @type {string} */ t) {
-  return Im.call(e, t);
+var Om = Object.prototype.hasOwnProperty;
+/** @returns {boolean} */ function Mr(e, /** @type {string} */ t) {
+  return Om.call(e, t);
 }
-function My(e) {
+function Ly(e) {
   let t = [];
-  for (let a in e) Im.call(e, a) && t.push(a);
+  for (let a in e) Om.call(e, a) && t.push(a);
   return t;
 }
-function Ly() {
+function jy() {
   let e = new Map();
-  return ((e.add = jy), (e.remove = Jy), e);
+  return ((e.add = Ry), (e.remove = Jy), e);
 }
-function jy(e, t) {
+function Ry(e, t) {
   let a = this.get(e);
   return (a !== void 0 ? a.push(t) : this.set(e, (a = [t])), a);
 }
 function Jy(e, t) {
   let a = this.get(e);
-  a !== void 0 && (Gy(a, t), a.length || this.delete(e));
+  a !== void 0 && (Yy(a, t), a.length || this.delete(e));
 }
-/** @returns {boolean} */ function Zr(e) {
+/** @returns {boolean} */ function ei(e) {
   return Array.isArray(e);
 }
-function Ep(e) {
-  return Zr(e) ? e : [e];
+function kp(e) {
+  return ei(e) ? e : [e];
 }
-/** @returns {number | undefined} */ function Ry(/** @type {number} */ e, t) {
+/** @returns {number | undefined} */ function Uy(/** @type {number} */ e, t) {
   return e !== void 0 && t(e) ? e : void 0;
 }
-function Pr(e, t) {
+function Nr(e, t) {
   return e !== void 0 && t(e)
     ? e
     : q.fail(`Invalid cast. The supplied value ${e} did not pass the test '${q.getFunctionName(t)}'.`);
 }
 function Ya(e) {}
-function Uy() {
+function By() {
   return !0;
 }
-function xt(e) {
+function Tt(e) {
   return e;
 }
-function Cd(e) {
+function Dd(e) {
   let t;
   return () => (e && ((t = e()), (e = void 0)), t);
 }
-function tr(e) {
+function nr(e) {
   let t = new Map();
   return (/** @type {number} */ a) => {
     let s = `${typeof a}:${a}`,
@@ -276,71 +276,71 @@ function tr(e) {
 function rf(e, t) {
   return e === t || (e !== void 0 && t !== void 0 && e.toUpperCase() === t.toUpperCase());
 }
-/** @returns {boolean} */ function By(/** @type {string} */ e, /** @type {string} */ t) {
+/** @returns {boolean} */ function qy(/** @type {string} */ e, /** @type {string} */ t) {
   return nf(e, t);
 }
-/** @returns {int} */ function qy(/** @type {number} */ e, /** @type {number} */ t) {
+/** @returns {int} */ function Fy(/** @type {number} */ e, /** @type {number} */ t) {
   return e === t ? 0 : e === void 0 ? -1 : t === void 0 ? 1 : e < t ? -1 : 1;
 }
-/** @returns {int} */ function Om(/** @type {number} */ e, /** @type {number} */ t) {
-  return qy(e, t);
+/** @returns {int} */ function Mm(/** @type {number} */ e, /** @type {number} */ t) {
+  return Fy(e, t);
 }
-function Fy(e, t, a) {
+function zy(e, t, a) {
   for (let s = 0; s < e.length; s++) t = Math.max(t, a(e[s]));
   return t;
 }
-/** @returns {string | undefined} */ function __(/** @type {string} */ e, t, a) {
+/** @returns {string | undefined} */ function oo(/** @type {string} */ e, t, a) {
   let s = Math.max(2, Math.floor(e.length * 0.34)),
     f = Math.floor(e.length * 0.4) + 1,
     h;
-  for (let b of t) {
-    let v = a(b);
-    if (v !== void 0 && Math.abs(v.length - e.length) <= s) {
-      if (v === e || (v.length < 3 && v.toLowerCase() !== e.toLowerCase())) continue;
-      let l = zy(e, v, f - 0.1);
+  for (let v of t) {
+    let b = a(v);
+    if (b !== void 0 && Math.abs(b.length - e.length) <= s) {
+      if (b === e || (b.length < 3 && b.toLowerCase() !== e.toLowerCase())) continue;
+      let l = Vy(e, b, f - 0.1);
       if (l === void 0) continue;
-      (q.assert(l < f), (f = l), (h = b));
+      (q.assert(l < f), (f = l), (h = v));
     }
   }
   return h;
 }
-/** @returns {number | undefined} */ function zy(/** @type {string} */ e, /** @type {string} */ t, /** @type {number} */ a) {
+/** @returns {number | undefined} */ function Vy(/** @type {string} */ e, /** @type {string} */ t, /** @type {number} */ a) {
   let s = new Array(t.length + 1),
     f = new Array(t.length + 1),
     h = a + 0.01;
-  for (let v = 0; v <= t.length; v++) s[v] = v;
-  for (let v = 1; v <= e.length; v++) {
-    let l = e.charCodeAt(v - 1),
-      W = Math.ceil(v > a ? v - a : 1),
-      y = Math.floor(t.length > a + v ? a + v : t.length);
-    f[0] = v;
-    let G = v;
+  for (let b = 0; b <= t.length; b++) s[b] = b;
+  for (let b = 1; b <= e.length; b++) {
+    let l = e.charCodeAt(b - 1),
+      W = Math.ceil(b > a ? b - a : 1),
+      y = Math.floor(t.length > a + b ? a + b : t.length);
+    f[0] = b;
+    let G = b;
     for (let A = 1; A < W; A++) f[A] = h;
     for (let A = W; A <= y; A++) {
-      let R = e[v - 1].toLowerCase() === t[A - 1].toLowerCase() ? s[A - 1] + 0.1 : s[A - 1] + 2,
-        pe = l === t.charCodeAt(A - 1) ? s[A - 1] : Math.min(s[A] + 1, f[A - 1] + 1, R);
+      let J = e[b - 1].toLowerCase() === t[A - 1].toLowerCase() ? s[A - 1] + 0.1 : s[A - 1] + 2,
+        pe = l === t.charCodeAt(A - 1) ? s[A - 1] : Math.min(s[A] + 1, f[A - 1] + 1, J);
       ((f[A] = pe), (G = Math.min(G, pe)));
     }
     for (let A = y + 1; A <= t.length; A++) f[A] = h;
     if (G > a) return;
-    let k = s;
-    ((s = f), (f = k));
+    let E = s;
+    ((s = f), (f = E));
   }
-  let b = s[t.length];
-  return b > a ? void 0 : b;
+  let v = s[t.length];
+  return v > a ? void 0 : v;
 }
-/** @returns {boolean} */ function Vy(/** @type {string} */ e, /** @type {string} */ t, a) {
+/** @returns {boolean} */ function Wy(/** @type {string} */ e, /** @type {string} */ t, a) {
   let s = e.length - t.length;
   return s >= 0 && (a ? rf(e.slice(s), t) : e.indexOf(t, s) === s);
 }
-function Wy(e, t) {
+function Gy(e, t) {
   ((e[t] = e[e.length - 1]), e.pop());
 }
-function Gy(e, t) {
-  return Yy(e, (a) => a === t);
-}
 function Yy(e, t) {
-  for (let a = 0; a < e.length; a++) if (t(e[a])) return (Wy(e, a), !0);
+  return Hy(e, (a) => a === t);
+}
+function Hy(e, t) {
+  for (let a = 0; a < e.length; a++) if (t(e[a])) return (Gy(e, a), !0);
   return !1;
 }
 /** @returns {boolean} */ function xl(/** @type {string} */ e, /** @type {string} */ t, a) {
@@ -365,37 +365,37 @@ var q;
   }
   ((e.log = f),
     ((L) => {
-      function se(Ze) {
-        s(1, Ze);
+      function se(et) {
+        s(1, et);
       }
       L.error = se;
-      function de(Ze) {
-        s(2, Ze);
+      function de(et) {
+        s(2, et);
       }
       L.warn = de;
-      function Se(Ze) {
-        s(3, Ze);
+      function Se(et) {
+        s(3, et);
       }
       L.log = Se;
-      function $e(Ze) {
-        s(4, Ze);
+      function Qe(et) {
+        s(4, et);
       }
-      L.trace = $e;
+      L.trace = Qe;
     })((f = e.log || (e.log = {}))));
   let h = {};
-  function b() {
+  function v() {
     return t;
   }
-  e.getAssertionLevel = b;
-  function v(L) {
+  e.getAssertionLevel = v;
+  function b(L) {
     let se = t;
     if (((t = L), L > se))
-      for (let de of My(h)) {
+      for (let de of Ly(h)) {
         let Se = h[de];
         Se !== void 0 && e[de] !== Se.assertion && L >= Se.level && ((e[de] = Se), (h[de] = void 0));
       }
   }
-  e.setAssertionLevel = v;
+  e.setAssertionLevel = b;
   function l(L) {
     return t >= L;
   }
@@ -412,32 +412,32 @@ var q;
   function G(L, se, de) {
     return y(
       `${se || "Unexpected node."}\r
-Node ${jt(L.kind)} was unexpected.`,
+Node ${Rt(L.kind)} was unexpected.`,
       de || G,
     );
   }
   e.failBadSyntaxKind = G;
-  function k(L, /** @type {string | undefined} */ se, de, Se) {
+  function E(L, /** @type {string | undefined} */ se, de, Se) {
     L ||
       ((se = se ? `False expression: ${se}` : "False expression."),
       de &&
         (se +=
           `\r
 Verbose Debug Information: ` + (typeof de == "string" ? de : de())),
-      y(se, Se || k));
+      y(se, Se || E));
   }
-  e.assert = k;
-  function A(L, se, de, Se, $e) {
+  e.assert = E;
+  function A(L, se, de, Se, Qe) {
     if (L !== se) {
-      let Ze = de ? (Se ? `${de} ${Se}` : de) : "";
-      y(`Expected ${L} === ${se}. ${Ze}`, $e || A);
+      let et = de ? (Se ? `${de} ${Se}` : de) : "";
+      y(`Expected ${L} === ${se}. ${et}`, Qe || A);
     }
   }
   e.assertEqual = A;
-  function R(L, se, de, Se) {
-    L >= se && y(`Expected ${L} < ${se}. ${de || ""}`, Se || R);
+  function J(L, se, de, Se) {
+    L >= se && y(`Expected ${L} < ${se}. ${de || ""}`, Se || J);
   }
-  e.assertLessThan = R;
+  e.assertLessThan = J;
   function pe(/** @type {number} */ L, se, de) {
     L > se && y(`Expected ${L} <= ${se}`, de || pe);
   }
@@ -463,179 +463,179 @@ Verbose Debug Information: ` + (typeof de == "string" ? de : de())),
   }
   e.checkEachDefined = ae;
   function Le(L, se = "Illegal value:", de) {
-    let Se = typeof L == "object" && Or(L, "kind") && Or(L, "pos") ? "SyntaxKind: " + jt(L.kind) : JSON.stringify(L);
+    let Se = typeof L == "object" && Mr(L, "kind") && Mr(L, "pos") ? "SyntaxKind: " + Rt(L.kind) : JSON.stringify(L);
     return y(`${se} ${Se}`, de || Le);
   }
   e.assertNever = Le;
   function V(L, se, de, Se) {
     W(1, "assertEachNode") &&
-      k(
+      E(
         se === void 0 || Zp(L, se),
         de || "Unexpected node.",
-        () => `Node array did not pass test '${bn(se)}'.`,
+        () => `Node array did not pass test '${vn(se)}'.`,
         Se || V,
       );
   }
   e.assertEachNode = V;
-  function oe(L, se, de, Se) {
+  function _e(L, se, de, Se) {
     W(1, "assertNode") &&
-      k(
+      E(
         L !== void 0 && (se === void 0 || se(L)),
         de || "Unexpected node.",
-        () => `Node ${jt(L?.kind)} did not pass test '${bn(se)}'.`,
-        Se || oe,
+        () => `Node ${Rt(L?.kind)} did not pass test '${vn(se)}'.`,
+        Se || _e,
       );
   }
-  e.assertNode = oe;
+  e.assertNode = _e;
   function Y(L, se, de, Se) {
     W(1, "assertNotNode") &&
-      k(
+      E(
         L === void 0 || se === void 0 || !se(L),
         de || "Unexpected node.",
-        () => `Node ${jt(L.kind)} should not have passed test '${bn(se)}'.`,
+        () => `Node ${Rt(L.kind)} should not have passed test '${vn(se)}'.`,
         Se || Y,
       );
   }
   e.assertNotNode = Y;
-  function mt(L, se, de, Se) {
+  function ht(L, se, de, Se) {
     W(1, "assertOptionalNode") &&
-      k(
+      E(
         se === void 0 || L === void 0 || se(L),
         de || "Unexpected node.",
-        () => `Node ${jt(L?.kind)} did not pass test '${bn(se)}'.`,
-        Se || mt,
+        () => `Node ${Rt(L?.kind)} did not pass test '${vn(se)}'.`,
+        Se || ht,
       );
   }
-  e.assertOptionalNode = mt;
-  function ar(L, se, de, Se) {
+  e.assertOptionalNode = ht;
+  function sr(L, se, de, Se) {
     W(1, "assertOptionalToken") &&
-      k(
+      E(
         se === void 0 || L === void 0 || L.kind === se,
         de || "Unexpected node.",
-        () => `Node ${jt(L?.kind)} was not a '${jt(se)}' token.`,
-        Se || ar,
+        () => `Node ${Rt(L?.kind)} was not a '${Rt(se)}' token.`,
+        Se || sr,
       );
   }
-  e.assertOptionalToken = ar;
-  function gn(L, se, de) {
+  e.assertOptionalToken = sr;
+  function bn(L, se, de) {
     W(1, "assertMissingNode") &&
-      k(L === void 0, se || "Unexpected node.", () => `Node ${jt(L.kind)} was unexpected'.`, de || gn);
+      E(L === void 0, se || "Unexpected node.", () => `Node ${Rt(L.kind)} was unexpected'.`, de || bn);
   }
-  e.assertMissingNode = gn;
-  function sr(L) {}
-  e.type = sr;
-  function bn(L) {
+  e.assertMissingNode = bn;
+  function or(L) {}
+  e.type = or;
+  function vn(L) {
     if (typeof L != "function") return "";
-    if (Or(L, "name")) return L.name;
+    if (Mr(L, "name")) return L.name;
     {
       let se = Function.prototype.toString.call(L),
         de = /^function\s+([\w$]+)\s*\(/.exec(se);
       return de ? de[1] : "";
     }
   }
-  e.getFunctionName = bn;
-  function On(L) {
-    return `{ name: ${h_(L.escapedName)}; flags: ${ct(L.flags)}; declarations: ${Jp(L.declarations, (se) => jt(se.kind))} }`;
+  e.getFunctionName = vn;
+  function Mn(L) {
+    return `{ name: ${yo(L.escapedName)}; flags: ${lt(L.flags)}; declarations: ${Rp(L.declarations, (se) => Rt(se.kind))} }`;
   }
-  e.formatSymbol = On;
-  function He(L = 0, se, de) {
+  e.formatSymbol = Mn;
+  function Xe(L = 0, se, de) {
     let Se = Jr(se);
     if (L === 0) return Se.length > 0 && Se[0][0] === 0 ? Se[0][1] : "0";
     if (de) {
-      let $e = [],
-        Ze = L;
-      for (let [_t, Pt] of Se) {
+      let Qe = [],
+        et = L;
+      for (let [_t, Nt] of Se) {
         if (_t > L) break;
-        _t !== 0 && _t & L && ($e.push(Pt), (Ze &= ~_t));
+        _t !== 0 && _t & L && (Qe.push(Nt), (et &= ~_t));
       }
-      if (Ze === 0) return $e.join("|");
-    } else for (let [$e, Ze] of Se) if ($e === L) return Ze;
+      if (et === 0) return Qe.join("|");
+    } else for (let [Qe, et] of Se) if (Qe === L) return et;
     return L.toString();
   }
-  e.formatEnum = He;
+  e.formatEnum = Xe;
   let _r = new Map();
   function Jr(L) {
     let se = _r.get(L);
     if (se) return se;
     let de = [];
-    for (let $e in L) {
-      let Ze = L[$e];
-      typeof Ze == "number" && de.push([Ze, $e]);
+    for (let Qe in L) {
+      let et = L[Qe];
+      typeof et == "number" && de.push([et, Qe]);
     }
-    let Se = Cy(de, ($e, Ze) => Om($e[0], Ze[0]));
+    let Se = Dy(de, (Qe, et) => Mm(Qe[0], et[0]));
     return (_r.set(L, Se), Se);
   }
-  function jt(L) {
-    return He(L, Ae, !1);
+  function Rt(L) {
+    return Xe(L, Ae, !1);
   }
-  e.formatSyntaxKind = jt;
-  function zn(L) {
-    return He(L, Rm, !1);
+  e.formatSyntaxKind = Rt;
+  function Vn(L) {
+    return Xe(L, Um, !1);
   }
-  e.formatSnippetKind = zn;
-  function Mn(L) {
-    return He(L, Mr, !1);
+  e.formatSnippetKind = Vn;
+  function Ln(L) {
+    return Xe(L, Lr, !1);
   }
-  e.formatScriptKind = Mn;
+  e.formatScriptKind = Ln;
   function Jt(L) {
-    return He(L, rn, !0);
+    return Xe(L, an, !0);
   }
   e.formatNodeFlags = Jt;
-  function gt(L) {
-    return He(L, Lm, !0);
-  }
-  e.formatNodeCheckFlags = gt;
-  function Ke(L) {
-    return He(L, af, !0);
-  }
-  e.formatModifierFlags = Ke;
-  function Vn(L) {
-    return He(L, Jm, !0);
-  }
-  e.formatTransformFlags = Vn;
-  function Zt(L) {
-    return He(L, Um, !0);
-  }
-  e.formatEmitFlags = Zt;
-  function ct(L) {
-    return He(L, sf, !0);
-  }
-  e.formatSymbolFlags = ct;
-  function st(L) {
-    return He(L, an, !0);
-  }
-  e.formatTypeFlags = st;
-  function qt(L) {
-    return He(L, jm, !0);
-  }
-  e.formatSignatureFlags = qt;
-  function Rt(L) {
-    return He(L, _f, !0);
-  }
-  e.formatObjectFlags = Rt;
-  function lt(L) {
-    return He(L, Bp, !0);
-  }
-  e.formatFlowFlags = lt;
-  function or(L) {
-    return He(L, Mm, !0);
-  }
-  e.formatRelationComparisonResult = or;
-  function ht(L) {
-    return He(L, CheckMode, !0);
-  }
-  e.formatCheckMode = ht;
-  function vn(L) {
-    return He(L, SignatureCheckMode, !0);
-  }
-  e.formatSignatureCheckMode = vn;
   function bt(L) {
-    return He(L, TypeFacts, !0);
+    return Xe(L, jm, !0);
   }
-  e.formatTypeFacts = bt;
-  let ln = !1,
-    it;
+  e.formatNodeCheckFlags = bt;
+  function Ze(L) {
+    return Xe(L, af, !0);
+  }
+  e.formatModifierFlags = Ze;
+  function Wn(L) {
+    return Xe(L, Jm, !0);
+  }
+  e.formatTransformFlags = Wn;
+  function en(L) {
+    return Xe(L, Bm, !0);
+  }
+  e.formatEmitFlags = en;
+  function lt(L) {
+    return Xe(L, sf, !0);
+  }
+  e.formatSymbolFlags = lt;
+  function ot(L) {
+    return Xe(L, sn, !0);
+  }
+  e.formatTypeFlags = ot;
   function Ft(L) {
+    return Xe(L, Rm, !0);
+  }
+  e.formatSignatureFlags = Ft;
+  function Ut(L) {
+    return Xe(L, of, !0);
+  }
+  e.formatObjectFlags = Ut;
+  function ut(L) {
+    return Xe(L, Bp, !0);
+  }
+  e.formatFlowFlags = ut;
+  function cr(L) {
+    return Xe(L, Lm, !0);
+  }
+  e.formatRelationComparisonResult = cr;
+  function yt(L) {
+    return Xe(L, CheckMode, !0);
+  }
+  e.formatCheckMode = yt;
+  function xn(L) {
+    return Xe(L, SignatureCheckMode, !0);
+  }
+  e.formatSignatureCheckMode = xn;
+  function vt(L) {
+    return Xe(L, TypeFacts, !0);
+  }
+  e.formatTypeFacts = vt;
+  let un = !1,
+    at;
+  function zt(L) {
     "__debugFlowFlags" in L ||
       Object.defineProperties(L, {
         __tsDebuggerDisplay: {
@@ -665,33 +665,33 @@ Verbose Debug Information: ` + (typeof de == "string" ? de : de())),
                                       ? "FlowUnreachable"
                                       : "UnknownFlow",
               de = this.flags & -2048;
-            return `${se}${de ? ` (${lt(de)})` : ""}`;
+            return `${se}${de ? ` (${ut(de)})` : ""}`;
           },
         },
         __debugFlowFlags: {
           get() {
-            return He(this.flags, Bp, !0);
+            return Xe(this.flags, Bp, !0);
           },
         },
         __debugToString: {
           value() {
-            return xr(this);
+            return Tr(this);
           },
         },
       });
   }
-  function sn(L) {
+  function on(L) {
     return (
-      ln &&
+      un &&
         (typeof Object.setPrototypeOf == "function"
-          ? (it || ((it = Object.create(Object.prototype)), Ft(it)), Object.setPrototypeOf(L, it))
-          : Ft(L)),
+          ? (at || ((at = Object.create(Object.prototype)), zt(at)), Object.setPrototypeOf(L, at))
+          : zt(L)),
       L
     );
   }
-  e.attachFlowNodeDebugInfo = sn;
-  let cr;
-  function br(L) {
+  e.attachFlowNodeDebugInfo = on;
+  let lr;
+  function vr(L) {
     "__tsDebuggerDisplay" in L ||
       Object.defineProperties(L, {
         __tsDebuggerDisplay: {
@@ -701,32 +701,32 @@ Verbose Debug Information: ` + (typeof de == "string" ? de : de())),
         },
       });
   }
-  function vr(L) {
-    ln &&
+  function xr(L) {
+    un &&
       (typeof Object.setPrototypeOf == "function"
-        ? (cr || ((cr = Object.create(Array.prototype)), br(cr)), Object.setPrototypeOf(L, cr))
-        : br(L));
+        ? (lr || ((lr = Object.create(Array.prototype)), vr(lr)), Object.setPrototypeOf(L, lr))
+        : vr(L));
   }
-  e.attachNodeArrayDebugInfo = vr;
-  function Wn() {
-    if (ln) return;
+  e.attachNodeArrayDebugInfo = xr;
+  function Gn() {
+    if (un) return;
     let L = new WeakMap(),
       se = new WeakMap();
-    (Object.defineProperties(Ct.getSymbolConstructor().prototype, {
+    (Object.defineProperties(Dt.getSymbolConstructor().prototype, {
       __tsDebuggerDisplay: {
         value() {
           let Se = this.flags & 33554432 ? "TransientSymbol" : "Symbol",
-            $e = this.flags & -33554433;
-          return `${Se} '${zp(this)}'${$e ? ` (${ct($e)})` : ""}`;
+            Qe = this.flags & -33554433;
+          return `${Se} '${zp(this)}'${Qe ? ` (${lt(Qe)})` : ""}`;
         },
       },
       __debugFlags: {
         get() {
-          return ct(this.flags);
+          return lt(this.flags);
         },
       },
     }),
-      Object.defineProperties(Ct.getTypeConstructor().prototype, {
+      Object.defineProperties(Dt.getTypeConstructor().prototype, {
         __tsDebuggerDisplay: {
           value() {
             let Se =
@@ -773,18 +773,18 @@ Verbose Debug Information: ` + (typeof de == "string" ? de : de())),
                                                           ? "EvolvingArrayType"
                                                           : "ObjectType"
                                             : "Type",
-              $e = this.flags & 1048576 ? this.objectFlags & -142607680 : 0;
-            return `${Se}${this.symbol ? ` '${zp(this.symbol)}'` : ""}${$e ? ` (${Rt($e)})` : ""}`;
+              Qe = this.flags & 1048576 ? this.objectFlags & -142607680 : 0;
+            return `${Se}${this.symbol ? ` '${zp(this.symbol)}'` : ""}${Qe ? ` (${Ut(Qe)})` : ""}`;
           },
         },
         __debugFlags: {
           get() {
-            return st(this.flags);
+            return ot(this.flags);
           },
         },
         __debugObjectFlags: {
           get() {
-            return this.flags & 1048576 ? Rt(this.objectFlags) : "";
+            return this.flags & 1048576 ? Ut(this.objectFlags) : "";
           },
         },
         __debugTypeToString: {
@@ -794,10 +794,10 @@ Verbose Debug Information: ` + (typeof de == "string" ? de : de())),
           },
         },
       }),
-      Object.defineProperties(Ct.getSignatureConstructor().prototype, {
+      Object.defineProperties(Dt.getSignatureConstructor().prototype, {
         __debugFlags: {
           get() {
-            return qt(this.flags);
+            return Ft(this.flags);
           },
         },
         __debugSignatureToString: {
@@ -808,22 +808,22 @@ Verbose Debug Information: ` + (typeof de == "string" ? de : de())),
         },
       }));
     let de = [
-      Ct.getNodeConstructor(),
-      Ct.getIdentifierConstructor(),
-      Ct.getTokenConstructor(),
-      Ct.getSourceFileConstructor(),
+      Dt.getNodeConstructor(),
+      Dt.getIdentifierConstructor(),
+      Dt.getTokenConstructor(),
+      Dt.getSourceFileConstructor(),
     ];
     for (let Se of de)
-      Or(Se.prototype, "__debugKind") ||
+      Mr(Se.prototype, "__debugKind") ||
         Object.defineProperties(Se.prototype, {
           __tsDebuggerDisplay: {
             value() {
-              return `${Fa(this) ? "GeneratedIdentifier" : et(this) ? `Identifier '${Pn(this)}'` : xi(this) ? `PrivateIdentifier '${Pn(this)}'` : Lr(this) ? `StringLiteral ${JSON.stringify(this.text.length < 10 ? this.text : this.text.slice(10) + "...")}` : sa(this) ? `NumericLiteral ${this.text}` : M1(this) ? `BigIntLiteral ${this.text}n` : Mf(this) ? "TypeParameterDeclaration" : x_(this) ? "ParameterDeclaration" : Lf(this) ? "ConstructorDeclaration" : Al(this) ? "GetAccessorDeclaration" : S_(this) ? "SetAccessorDeclaration" : U1(this) ? "CallSignatureDeclaration" : B1(this) ? "ConstructSignatureDeclaration" : jf(this) ? "IndexSignatureDeclaration" : q1(this) ? "TypePredicateNode" : Jf(this) ? "TypeReferenceNode" : Rf(this) ? "FunctionTypeNode" : Uf(this) ? "ConstructorTypeNode" : nv(this) ? "TypeQueryNode" : F1(this) ? "TypeLiteralNode" : rv(this) ? "ArrayTypeNode" : iv(this) ? "TupleTypeNode" : av(this) ? "OptionalTypeNode" : sv(this) ? "RestTypeNode" : V1(this) ? "UnionTypeNode" : W1(this) ? "IntersectionTypeNode" : _v(this) ? "ConditionalTypeNode" : ov(this) ? "InferTypeNode" : G1(this) ? "ParenthesizedTypeNode" : cv(this) ? "ThisTypeNode" : Y1(this) ? "TypeOperatorNode" : lv(this) ? "IndexedAccessTypeNode" : H1(this) ? "MappedTypeNode" : uv(this) ? "LiteralTypeNode" : z1(this) ? "NamedTupleMember" : pv(this) ? "ImportTypeNode" : jt(this.kind)}${this.flags ? ` (${Jt(this.flags)})` : ""}`;
+              return `${Fa(this) ? "GeneratedIdentifier" : tt(this) ? `Identifier '${Nn(this)}'` : Ti(this) ? `PrivateIdentifier '${Nn(this)}'` : jr(this) ? `StringLiteral ${JSON.stringify(this.text.length < 10 ? this.text : this.text.slice(10) + "...")}` : oa(this) ? `NumericLiteral ${this.text}` : L1(this) ? `BigIntLiteral ${this.text}n` : Mf(this) ? "TypeParameterDeclaration" : To(this) ? "ParameterDeclaration" : Lf(this) ? "ConstructorDeclaration" : Al(this) ? "GetAccessorDeclaration" : wo(this) ? "SetAccessorDeclaration" : B1(this) ? "CallSignatureDeclaration" : q1(this) ? "ConstructSignatureDeclaration" : jf(this) ? "IndexSignatureDeclaration" : F1(this) ? "TypePredicateNode" : Rf(this) ? "TypeReferenceNode" : Jf(this) ? "FunctionTypeNode" : Uf(this) ? "ConstructorTypeNode" : rv(this) ? "TypeQueryNode" : z1(this) ? "TypeLiteralNode" : iv(this) ? "ArrayTypeNode" : av(this) ? "TupleTypeNode" : sv(this) ? "OptionalTypeNode" : ov(this) ? "RestTypeNode" : W1(this) ? "UnionTypeNode" : G1(this) ? "IntersectionTypeNode" : _v(this) ? "ConditionalTypeNode" : cv(this) ? "InferTypeNode" : Y1(this) ? "ParenthesizedTypeNode" : lv(this) ? "ThisTypeNode" : H1(this) ? "TypeOperatorNode" : uv(this) ? "IndexedAccessTypeNode" : X1(this) ? "MappedTypeNode" : pv(this) ? "LiteralTypeNode" : V1(this) ? "NamedTupleMember" : fv(this) ? "ImportTypeNode" : Rt(this.kind)}${this.flags ? ` (${Jt(this.flags)})` : ""}`;
             },
           },
           __debugKind: {
             get() {
-              return jt(this.kind);
+              return Rt(this.kind);
             },
           },
           __debugNodeFlags: {
@@ -833,12 +833,12 @@ Verbose Debug Information: ` + (typeof de == "string" ? de : de())),
           },
           __debugModifierFlags: {
             get() {
-              return Ke(cb(this));
+              return Ze(lb(this));
             },
           },
           __debugTransformFlags: {
             get() {
-              return Vn(this.transformFlags);
+              return Wn(this.transformFlags);
             },
           },
           __debugIsParseTreeNode: {
@@ -848,26 +848,26 @@ Verbose Debug Information: ` + (typeof de == "string" ? de : de())),
           },
           __debugEmitFlags: {
             get() {
-              return Zt(Ga(this));
+              return en(Ga(this));
             },
           },
           __debugGetText: {
-            value($e) {
+            value(Qe) {
               if (Ua(this)) return "";
-              let Ze = se.get(this);
-              if (Ze === void 0) {
-                let _t = Pg(this),
-                  Pt = _t && bi(_t);
-                ((Ze = Pt ? zd(Pt, _t, $e) : ""), se.set(this, Ze));
+              let et = se.get(this);
+              if (et === void 0) {
+                let _t = Ng(this),
+                  Nt = _t && vi(_t);
+                ((et = Nt ? Vd(Nt, _t, Qe) : ""), se.set(this, et));
               }
-              return Ze;
+              return et;
             },
           },
         });
-    ln = !0;
+    un = !0;
   }
-  e.enableDebugInfo = Wn;
-  function Gn(L) {
+  e.enableDebugInfo = Gn;
+  function Yn(L) {
     let se = L & 7,
       de =
         se === 0
@@ -883,8 +883,8 @@ Verbose Debug Information: ` + (typeof de == "string" ? de : de())),
                   : "";
     return (L & 8 ? (de += " (unmeasurable)") : L & 16 && (de += " (unreliable)"), de);
   }
-  e.formatVariance = Gn;
-  class Rr {
+  e.formatVariance = Yn;
+  class Ur {
     __debugToString() {
       var se;
       switch (this.kind) {
@@ -893,13 +893,13 @@ Verbose Debug Information: ` + (typeof de == "string" ? de : de())),
         case 0:
           return `${this.source.__debugTypeToString()} -> ${this.target.__debugTypeToString()}`;
         case 1:
-          return Ad(
+          return Cd(
             this.sources,
-            this.targets || Jp(this.sources, () => "any"),
+            this.targets || Rp(this.sources, () => "any"),
             (de, Se) => `${de.__debugTypeToString()} -> ${typeof Se == "string" ? Se : Se.__debugTypeToString()}`,
           ).join(", ");
         case 2:
-          return Ad(
+          return Cd(
             this.sources,
             this.targets,
             (de, Se) => `${de.__debugTypeToString()} -> ${Se().__debugTypeToString()}`,
@@ -917,16 +917,16 @@ m2: ${this.mapper2.__debugToString().split(`
       }
     }
   }
-  e.DebugTypeMapper = Rr;
-  function Yn(L) {
-    return e.isDebugging ? Object.setPrototypeOf(L, Rr.prototype) : L;
+  e.DebugTypeMapper = Ur;
+  function Hn(L) {
+    return e.isDebugging ? Object.setPrototypeOf(L, Ur.prototype) : L;
   }
-  e.attachDebugPrototypeIfDebug = Yn;
+  e.attachDebugPrototypeIfDebug = Hn;
   function Pe(L) {
-    return console.log(xr(L));
+    return console.log(Tr(L));
   }
   e.printControlFlowGraph = Pe;
-  function xr(L) {
+  function Tr(L) {
     let se = -1;
     function de(u) {
       return (u.id || ((u.id = se), se--), u.id);
@@ -945,7 +945,7 @@ m2: ${this.mapper2.__debugToString().split(`
         (u.ulr = "\u2534"),
         (u.udlr = "\u256B"));
     })(Se || (Se = {}));
-    let $e;
+    let Qe;
     ((u) => {
       ((u[(u.None = 0)] = "None"),
         (u[(u.Up = 1)] = "Up"),
@@ -964,25 +964,25 @@ m2: ${this.mapper2.__debugToString().split(`
         (u[(u.DownLeftRight = 14)] = "DownLeftRight"),
         (u[(u.UpDownLeftRight = 15)] = "UpDownLeftRight"),
         (u[(u.NoChildren = 16)] = "NoChildren"));
-    })($e || ($e = {}));
-    let Ze = 2032,
+    })(Qe || (Qe = {}));
+    let et = 2032,
       _t = 882,
-      Pt = Object.create(null),
-      St = [],
-      ut = [],
-      Ur = ke(L, new Set());
-    for (let u of St) ((u.text = at(u.flowNode, u.circular)), ge(u));
-    let Tr = Ye(Ur),
-      Ln = tt(Tr);
-    return (Xe(Ur, 0), un());
-    function Hn(u) {
+      Nt = Object.create(null),
+      wt = [],
+      pt = [],
+      Br = Ee(L, new Set());
+    for (let u of wt) ((u.text = st(u.flowNode, u.circular)), ge(u));
+    let Sr = He(Br),
+      jn = nt(Sr);
+    return ($e(Br, 0), pn());
+    function Xn(u) {
       return !!(u.flags & 128);
     }
-    function Ei(u) {
+    function Ai(u) {
       return !!(u.flags & 12) && !!u.antecedent;
     }
     function U(u) {
-      return !!(u.flags & Ze);
+      return !!(u.flags & et);
     }
     function K(u) {
       return !!(u.flags & _t);
@@ -997,30 +997,30 @@ m2: ${this.mapper2.__debugToString().split(`
       for (let je of u.edges) je.target === u && Me.push(je.source);
       return Me;
     }
-    function ke(u, Me) {
+    function Ee(u, Me) {
       let je = de(u),
-        B = Pt[je];
+        B = Nt[je];
       if (B && Me.has(u))
         return (
           (B.circular = !0),
           (B = { id: -1, flowNode: u, edges: [], text: "", lane: -1, endLane: -1, level: -1, circular: "circularity" }),
-          St.push(B),
+          wt.push(B),
           B
         );
       if ((Me.add(u), !B))
         if (
-          ((Pt[je] = B = { id: je, flowNode: u, edges: [], text: "", lane: -1, endLane: -1, level: -1, circular: !1 }),
-          St.push(B),
-          Ei(u))
+          ((Nt[je] = B = { id: je, flowNode: u, edges: [], text: "", lane: -1, endLane: -1, level: -1, circular: !1 }),
+          wt.push(B),
+          Ai(u))
         )
-          for (let ze of u.antecedent) Ee(B, ze, Me);
-        else U(u) && Ee(B, u.antecedent, Me);
+          for (let ze of u.antecedent) ke(B, ze, Me);
+        else U(u) && ke(B, u.antecedent, Me);
       return (Me.delete(u), B);
     }
-    function Ee(u, Me, je) {
-      let B = ke(Me, je),
+    function ke(u, Me, je) {
+      let B = Ee(Me, je),
         ze = { source: u, target: B };
-      (ut.push(ze), u.edges.push(ze), B.edges.push(ze));
+      (pt.push(ze), u.edges.push(ze), B.edges.push(ze));
     }
     function ge(u) {
       if (u.level !== -1) return u.level;
@@ -1028,24 +1028,24 @@ m2: ${this.mapper2.__debugToString().split(`
       for (let je of we(u)) Me = Math.max(Me, ge(je) + 1);
       return (u.level = Me);
     }
-    function Ye(u) {
+    function He(u) {
       let Me = 0;
-      for (let je of Z(u)) Me = Math.max(Me, Ye(je));
+      for (let je of Z(u)) Me = Math.max(Me, He(je));
       return Me + 1;
     }
-    function tt(u) {
+    function nt(u) {
       let Me = M(Array(u), 0);
-      for (let je of St) Me[je.level] = Math.max(Me[je.level], je.text.length);
+      for (let je of wt) Me[je.level] = Math.max(Me[je.level], je.text.length);
       return Me;
     }
-    function Xe(u, Me) {
+    function $e(u, Me) {
       if (u.lane === -1) {
         ((u.lane = Me), (u.endLane = Me));
         let je = Z(u);
         for (let B = 0; B < je.length; B++) {
           B > 0 && Me++;
           let ze = je[B];
-          (Xe(ze, Me), ze.endLane > u.endLane && (Me = ze.endLane));
+          ($e(ze, Me), ze.endLane > u.endLane && (Me = ze.endLane));
         }
         u.endLane = Me;
       }
@@ -1064,75 +1064,75 @@ m2: ${this.mapper2.__debugToString().split(`
       if (u & 1) return "Unreachable";
       throw new Error();
     }
-    function xn(u) {
-      let Me = bi(u);
-      return zd(Me, u, !1);
+    function Tn(u) {
+      let Me = vi(u);
+      return Vd(Me, u, !1);
     }
-    function at(u, Me) {
+    function st(u, Me) {
       let je = De(u.flags);
-      if ((Me && (je = `${je}#${de(u)}`), Hn(u))) {
+      if ((Me && (je = `${je}#${de(u)}`), Xn(u))) {
         let B = [],
-          { switchStatement: ze, clauseStart: _n, clauseEnd: Ge } = u.node;
-        for (let Qe = _n; Qe < Ge; Qe++) {
-          let Nt = ze.caseBlock.clauses[Qe];
-          gv(Nt) ? B.push("default") : B.push(xn(Nt.expression));
+          { switchStatement: ze, clauseStart: _n, clauseEnd: Ye } = u.node;
+        for (let Ke = _n; Ke < Ye; Ke++) {
+          let It = ze.caseBlock.clauses[Ke];
+          bv(It) ? B.push("default") : B.push(Tn(It.expression));
         }
         je += ` (${B.join(", ")})`;
-      } else K(u) && u.node && (je += ` (${xn(u.node)})`);
+      } else K(u) && u.node && (je += ` (${Tn(u.node)})`);
       return Me === "circularity" ? `Circular(${je})` : je;
     }
-    function un() {
-      let u = Ln.length,
-        Me = Fy(St, 0, (Ge) => Ge.lane) + 1,
+    function pn() {
+      let u = jn.length,
+        Me = zy(wt, 0, (Ye) => Ye.lane) + 1,
         je = M(Array(Me), ""),
-        B = Ln.map(() => Array(Me)),
-        ze = Ln.map(() => M(Array(Me), 0));
-      for (let Ge of St) {
-        B[Ge.level][Ge.lane] = Ge;
-        let Qe = Z(Ge);
-        for (let Et = 0; Et < Qe.length; Et++) {
-          let It = Qe[Et],
-            zt = 8;
-          (It.lane === Ge.lane && (zt |= 4),
-            Et > 0 && (zt |= 1),
-            Et < Qe.length - 1 && (zt |= 2),
-            (ze[Ge.level][It.lane] |= zt));
+        B = jn.map(() => Array(Me)),
+        ze = jn.map(() => M(Array(Me), 0));
+      for (let Ye of wt) {
+        B[Ye.level][Ye.lane] = Ye;
+        let Ke = Z(Ye);
+        for (let At = 0; At < Ke.length; At++) {
+          let Ot = Ke[At],
+            Vt = 8;
+          (Ot.lane === Ye.lane && (Vt |= 4),
+            At > 0 && (Vt |= 1),
+            At < Ke.length - 1 && (Vt |= 2),
+            (ze[Ye.level][Ot.lane] |= Vt));
         }
-        Qe.length === 0 && (ze[Ge.level][Ge.lane] |= 16);
-        let Nt = we(Ge);
-        for (let Et = 0; Et < Nt.length; Et++) {
-          let It = Nt[Et],
-            zt = 4;
-          (Et > 0 && (zt |= 1), Et < Nt.length - 1 && (zt |= 2), (ze[Ge.level - 1][It.lane] |= zt));
+        Ke.length === 0 && (ze[Ye.level][Ye.lane] |= 16);
+        let It = we(Ye);
+        for (let At = 0; At < It.length; At++) {
+          let Ot = It[At],
+            Vt = 4;
+          (At > 0 && (Vt |= 1), At < It.length - 1 && (Vt |= 2), (ze[Ye.level - 1][Ot.lane] |= Vt));
         }
       }
-      for (let Ge = 0; Ge < u; Ge++)
-        for (let Qe = 0; Qe < Me; Qe++) {
-          let Nt = Ge > 0 ? ze[Ge - 1][Qe] : 0,
-            Et = Qe > 0 ? ze[Ge][Qe - 1] : 0,
-            It = ze[Ge][Qe];
-          It || (Nt & 8 && (It |= 12), Et & 2 && (It |= 3), (ze[Ge][Qe] = It));
+      for (let Ye = 0; Ye < u; Ye++)
+        for (let Ke = 0; Ke < Me; Ke++) {
+          let It = Ye > 0 ? ze[Ye - 1][Ke] : 0,
+            At = Ke > 0 ? ze[Ye][Ke - 1] : 0,
+            Ot = ze[Ye][Ke];
+          Ot || (It & 8 && (Ot |= 12), At & 2 && (Ot |= 3), (ze[Ye][Ke] = Ot));
         }
-      for (let Ge = 0; Ge < u; Ge++)
-        for (let Qe = 0; Qe < je.length; Qe++) {
-          let Nt = ze[Ge][Qe],
-            Et = Nt & 4 ? "\u2500" : " ",
-            It = B[Ge][Qe];
-          (It
-            ? (_n(Qe, It.text), Ge < u - 1 && (_n(Qe, " "), _n(Qe, qe(Et, Ln[Ge] - It.text.length))))
-            : Ge < u - 1 && _n(Qe, qe(Et, Ln[Ge] + 1)),
-            _n(Qe, ei(Nt)),
-            _n(Qe, Nt & 8 && Ge < u - 1 && !B[Ge + 1][Qe] ? "\u2500" : " "));
+      for (let Ye = 0; Ye < u; Ye++)
+        for (let Ke = 0; Ke < je.length; Ke++) {
+          let It = ze[Ye][Ke],
+            At = It & 4 ? "\u2500" : " ",
+            Ot = B[Ye][Ke];
+          (Ot
+            ? (_n(Ke, Ot.text), Ye < u - 1 && (_n(Ke, " "), _n(Ke, qe(At, jn[Ye] - Ot.text.length))))
+            : Ye < u - 1 && _n(Ke, qe(At, jn[Ye] + 1)),
+            _n(Ke, ti(It)),
+            _n(Ke, It & 8 && Ye < u - 1 && !B[Ye + 1][Ke] ? "\u2500" : " "));
         }
       return `
 ${je.join(`
 `)}
 `;
-      function _n(Ge, Qe) {
-        je[Ge] += Qe;
+      function _n(Ye, Ke) {
+        je[Ye] += Ke;
       }
     }
-    function ei(u) {
+    function ti(u) {
       switch (u) {
         case 3:
           return "\u2502";
@@ -1171,11 +1171,11 @@ ${je.join(`
       return je;
     }
   }
-  e.formatControlFlowGraph = xr;
+  e.formatControlFlowGraph = Tr;
 })(q || (q = {}));
-var T3 = Date.now,
-  Dd = () => {},
-  Hy = () => {},
+var Sx = Date.now,
+  Pd = () => {},
+  Xy = () => {},
   hl,
   Ae = ((e) => (
     (e[(e.Unknown = 0)] = "Unknown"),
@@ -1576,7 +1576,7 @@ var T3 = Date.now,
     (e[(e.LastContextualKeyword = 166)] = "LastContextualKeyword"),
     e
   ))(Ae || {}),
-  rn = ((e) => (
+  an = ((e) => (
     (e[(e.None = 0)] = "None"),
     (e[(e.Let = 1)] = "Let"),
     (e[(e.Const = 2)] = "Const"),
@@ -1620,7 +1620,7 @@ var T3 = Date.now,
     (e[(e.IdentifierHasExtendedUnicodeEscape = 256)] = "IdentifierHasExtendedUnicodeEscape"),
     (e[(e.IdentifierIsInJSDocNamespace = 4096)] = "IdentifierIsInJSDocNamespace"),
     e
-  ))(rn || {}),
+  ))(an || {}),
   af = ((e) => (
     (e[(e.None = 0)] = "None"),
     (e[(e.Public = 1)] = "Public"),
@@ -1662,7 +1662,7 @@ var T3 = Date.now,
     (e[(e.Modifier = 98303)] = "Modifier"),
     e
   ))(af || {});
-var Mm = ((e) => (
+var Lm = ((e) => (
   (e[(e.None = 0)] = "None"),
   (e[(e.Succeeded = 1)] = "Succeeded"),
   (e[(e.Failed = 2)] = "Failed"),
@@ -1673,7 +1673,7 @@ var Mm = ((e) => (
   (e[(e.StackDepthOverflow = 64)] = "StackDepthOverflow"),
   (e[(e.Overflow = 96)] = "Overflow"),
   e
-))(Mm || {});
+))(Lm || {});
 var Bp = ((e) => (
   (e[(e.Unreachable = 1)] = "Unreachable"),
   (e[(e.Start = 2)] = "Start"),
@@ -1760,7 +1760,7 @@ var sf = ((e) => (
   (e[(e.LateBindingContainer = 6256)] = "LateBindingContainer"),
   e
 ))(sf || {});
-var Lm = ((e) => (
+var jm = ((e) => (
     (e[(e.None = 0)] = "None"),
     (e[(e.TypeChecked = 1)] = "TypeChecked"),
     (e[(e.LexicalThis = 2)] = "LexicalThis"),
@@ -1788,8 +1788,8 @@ var Lm = ((e) => (
     (e[(e.PartiallyTypeChecked = 8388608)] = "PartiallyTypeChecked"),
     (e[(e.LazyFlags = 539358128)] = "LazyFlags"),
     e
-  ))(Lm || {}),
-  an = ((e) => (
+  ))(jm || {}),
+  sn = ((e) => (
     (e[(e.Any = 1)] = "Any"),
     (e[(e.Unknown = 2)] = "Unknown"),
     (e[(e.Undefined = 4)] = "Undefined"),
@@ -1863,8 +1863,8 @@ var Lm = ((e) => (
     (e[(e.IncludesError = 1073741824)] = "IncludesError"),
     (e[(e.NotPrimitiveUnion = 286523411)] = "NotPrimitiveUnion"),
     e
-  ))(an || {}),
-  _f = ((e) => (
+  ))(sn || {}),
+  of = ((e) => (
     (e[(e.None = 0)] = "None"),
     (e[(e.Class = 1)] = "Class"),
     (e[(e.Interface = 2)] = "Interface"),
@@ -1910,8 +1910,8 @@ var Lm = ((e) => (
     (e[(e.IsNeverIntersection = 33554432)] = "IsNeverIntersection"),
     (e[(e.IsConstrainedTypeVariable = 67108864)] = "IsConstrainedTypeVariable"),
     e
-  ))(_f || {});
-var jm = ((e) => (
+  ))(of || {});
+var Rm = ((e) => (
   (e[(e.None = 0)] = "None"),
   (e[(e.HasRestParameter = 1)] = "HasRestParameter"),
   (e[(e.HasLiteralTypes = 2)] = "HasLiteralTypes"),
@@ -1924,8 +1924,8 @@ var jm = ((e) => (
   (e[(e.PropagatingFlags = 167)] = "PropagatingFlags"),
   (e[(e.CallChainFlags = 24)] = "CallChainFlags"),
   e
-))(jm || {});
-var Mr = ((e) => (
+))(Rm || {});
+var Lr = ((e) => (
     (e[(e.Unknown = 0)] = "Unknown"),
     (e[(e.JS = 1)] = "JS"),
     (e[(e.JSX = 2)] = "JSX"),
@@ -1935,8 +1935,8 @@ var Mr = ((e) => (
     (e[(e.JSON = 6)] = "JSON"),
     (e[(e.Deferred = 7)] = "Deferred"),
     e
-  ))(Mr || {}),
-  w_ = ((e) => (
+  ))(Lr || {}),
+  Eo = ((e) => (
     (e[(e.ES3 = 0)] = "ES3"),
     (e[(e.ES5 = 1)] = "ES5"),
     (e[(e.ES2015 = 2)] = "ES2015"),
@@ -1955,9 +1955,9 @@ var Mr = ((e) => (
     (e[(e.Latest = 99)] = "Latest"),
     (e[(e.LatestStandard = 12)] = "LatestStandard"),
     e
-  ))(w_ || {}),
+  ))(Eo || {}),
   Pl = ((e) => ((e[(e.Standard = 0)] = "Standard"), (e[(e.JSX = 1)] = "JSX"), e))(Pl || {});
-var Nn = ((e) => (
+var In = ((e) => (
     (e.Ts = ".ts"),
     (e.Tsx = ".tsx"),
     (e.Dts = ".d.ts"),
@@ -1972,7 +1972,7 @@ var Nn = ((e) => (
     (e.Cts = ".cts"),
     (e.Dcts = ".d.cts"),
     e
-  ))(Nn || {}),
+  ))(In || {}),
   Jm = ((e) => (
     (e[(e.None = 0)] = "None"),
     (e[(e.ContainsTypeScript = 1)] = "ContainsTypeScript"),
@@ -2040,14 +2040,14 @@ var Nn = ((e) => (
     (e[(e.PropertyNamePropagatingFlags = 134234112)] = "PropertyNamePropagatingFlags"),
     e
   ))(Jm || {}),
-  Rm = ((e) => (
+  Um = ((e) => (
     (e[(e.TabStop = 0)] = "TabStop"),
     (e[(e.Placeholder = 1)] = "Placeholder"),
     (e[(e.Choice = 2)] = "Choice"),
     (e[(e.Variable = 3)] = "Variable"),
     e
-  ))(Rm || {}),
-  Um = ((e) => (
+  ))(Um || {}),
+  Bm = ((e) => (
     (e[(e.None = 0)] = "None"),
     (e[(e.SingleLine = 1)] = "SingleLine"),
     (e[(e.MultiLine = 2)] = "MultiLine"),
@@ -2078,8 +2078,8 @@ var Nn = ((e) => (
     (e[(e.Iterator = 8388608)] = "Iterator"),
     (e[(e.NoAsciiEscaping = 16777216)] = "NoAsciiEscaping"),
     e
-  ))(Um || {});
-var n_ = {
+  ))(Bm || {});
+var no = {
   Classes: 2,
   ForOf: 2,
   Generators: 2,
@@ -2115,7 +2115,7 @@ var n_ = {
   UsingAndAwaitUsing: 99,
   ClassAndClassElementDecorators: 99,
 };
-var Bm = {
+var qm = {
     reference: {
       args: [
         { name: "types", optional: !0, captureSpan: !0 },
@@ -2143,23 +2143,23 @@ var Bm = {
     (e[(e.ParseForTypeInfo = 3)] = "ParseForTypeInfo"),
     e
   ))($a || {});
-var Kr = "/",
-  Xy = "\\",
-  Pd = "://",
-  $y = /\\/g;
-/** @returns {boolean} */ function Qy(/** @type {number} */ e) {
+var Zr = "/",
+  $y = "\\",
+  Nd = "://",
+  Qy = /\\/g;
+/** @returns {boolean} */ function Ky(/** @type {number} */ e) {
   return e === 47 || e === 92;
 }
-/** @returns {boolean} */ function Ky(/** @type {string} */ e, /** @type {string} */ t) {
-  return e.length > t.length && Vy(e, t);
+/** @returns {boolean} */ function Zy(/** @type {string} */ e, /** @type {string} */ t) {
+  return e.length > t.length && Wy(e, t);
 }
-/** @returns {boolean} */ function of(/** @type {string} */ e) {
-  return e.length > 0 && Qy(e.charCodeAt(e.length - 1));
+/** @returns {boolean} */ function _f(/** @type {string} */ e) {
+  return e.length > 0 && Ky(e.charCodeAt(e.length - 1));
 }
-/** @returns {boolean} */ function Nd(/** @type {number} */ e) {
+/** @returns {boolean} */ function Id(/** @type {number} */ e) {
   return (e >= 97 && e <= 122) || (e >= 65 && e <= 90);
 }
-function Zy(e, t) {
+function eg(e, t) {
   let a = e.charCodeAt(t);
   if (a === 58) return t + 1;
   if (a === 37 && e.charCodeAt(t + 1) === 51) {
@@ -2168,31 +2168,31 @@ function Zy(e, t) {
   }
   return -1;
 }
-/** @returns {number} */ function eg(/** @type {string} */ e) {
+/** @returns {number} */ function tg(/** @type {string} */ e) {
   if (!e) return 0;
   let t = e.charCodeAt(0);
   if (t === 47 || t === 92) {
     if (e.charCodeAt(1) !== t) return 1;
-    let s = e.indexOf(t === 47 ? Kr : Xy, 2);
+    let s = e.indexOf(t === 47 ? Zr : $y, 2);
     return s < 0 ? e.length : s + 1;
   }
-  if (Nd(t) && e.charCodeAt(1) === 58) {
+  if (Id(t) && e.charCodeAt(1) === 58) {
     let s = e.charCodeAt(2);
     if (s === 47 || s === 92) return 3;
     if (e.length === 2) return 2;
   }
-  let a = e.indexOf(Pd);
+  let a = e.indexOf(Nd);
   if (a !== -1) {
-    let s = a + Pd.length,
-      f = e.indexOf(Kr, s);
+    let s = a + Nd.length,
+      f = e.indexOf(Zr, s);
     if (f !== -1) {
       let h = e.slice(0, a),
-        b = e.slice(s, f);
-      if (h === "file" && (b === "" || b === "localhost") && Nd(e.charCodeAt(f + 1))) {
-        let v = Zy(e, f + 2);
-        if (v !== -1) {
-          if (e.charCodeAt(v) === 47) return ~(v + 1);
-          if (v === e.length) return ~v;
+        v = e.slice(s, f);
+      if (h === "file" && (v === "" || v === "localhost") && Id(e.charCodeAt(f + 1))) {
+        let b = eg(e, f + 2);
+        if (b !== -1) {
+          if (e.charCodeAt(b) === 47) return ~(b + 1);
+          if (b === e.length) return ~b;
         }
       }
       return ~(f + 1);
@@ -2201,97 +2201,97 @@ function Zy(e, t) {
   }
   return 0;
 }
-/** @returns {number} */ function d_(/** @type {string} */ e) {
-  let t = eg(e);
+/** @returns {number} */ function mo(/** @type {string} */ e) {
+  let t = tg(e);
   return t < 0 ? ~t : t;
 }
-/** @returns {string} */ function qm(/** @type {string} */ e, t, a) {
-  if (((e = m_(e)), d_(e) === e.length)) return "";
+/** @returns {string} */ function Fm(/** @type {string} */ e, t, a) {
+  if (((e = ho(e)), mo(e) === e.length)) return "";
   e = Tl(e);
-  let f = e.slice(Math.max(d_(e), e.lastIndexOf(Kr) + 1)),
-    h = t !== void 0 && a !== void 0 ? Fm(f, t, a) : void 0;
+  let f = e.slice(Math.max(mo(e), e.lastIndexOf(Zr) + 1)),
+    h = t !== void 0 && a !== void 0 ? zm(f, t, a) : void 0;
   return h ? f.slice(0, f.length - h.length) : f;
 }
-/** @returns {string | undefined} */ function Id(/** @type {string} */ e, /** @type {string} */ t, a) {
+/** @returns {string | undefined} */ function Od(/** @type {string} */ e, /** @type {string} */ t, a) {
   if ((xl(t, ".") || (t = "." + t), e.length >= t.length && e.charCodeAt(e.length - t.length) === 46)) {
     let s = e.slice(e.length - t.length);
     if (a(s, t)) return s;
   }
 }
-/** @returns {string} */ function tg(/** @type {string} */ e, t, a) {
-  if (typeof t == "string") return Id(e, t, a) || "";
+/** @returns {string} */ function ng(/** @type {string} */ e, t, a) {
+  if (typeof t == "string") return Od(e, t, a) || "";
   for (let s of t) {
-    let f = Id(e, s, a);
+    let f = Od(e, s, a);
     if (f) return f;
   }
   return "";
 }
-/** @returns {string} */ function Fm(/** @type {string} */ e, t, /** @type {boolean} */ a) {
-  if (t) return tg(Tl(e), t, a ? rf : By);
-  let s = qm(e),
+/** @returns {string} */ function zm(/** @type {string} */ e, t, /** @type {boolean} */ a) {
+  if (t) return ng(Tl(e), t, a ? rf : qy);
+  let s = Fm(e),
     f = s.lastIndexOf(".");
   return f >= 0 ? s.substring(f) : "";
 }
-/** @returns {string} */ function m_(/** @type {string} */ e) {
-  return e.includes("\\") ? e.replace($y, Kr) : e;
+/** @returns {string} */ function ho(/** @type {string} */ e) {
+  return e.includes("\\") ? e.replace(Qy, Zr) : e;
 }
-function ng(e, ...t) {
-  e && (e = m_(e));
-  for (let a of t) a && ((a = m_(a)), !e || d_(a) !== 0 ? (e = a) : (e = Vm(e) + a));
+function rg(e, ...t) {
+  e && (e = ho(e));
+  for (let a of t) a && ((a = ho(a)), !e || mo(a) !== 0 ? (e = a) : (e = Wm(e) + a));
   return e;
 }
-function rg(e, t) {
-  let a = d_(e);
-  a === 0 && t ? ((e = ng(t, e)), (a = d_(e))) : (e = m_(e));
-  let s = zm(e);
+function ig(e, t) {
+  let a = mo(e);
+  a === 0 && t ? ((e = rg(t, e)), (a = mo(e))) : (e = ho(e));
+  let s = Vm(e);
   if (s !== void 0) return s.length > a ? Tl(s) : s;
   let f = e.length,
     h = e.substring(0, a),
-    b,
-    v = a,
-    l = v,
-    W = v,
+    v,
+    b = a,
+    l = b,
+    W = b,
     y = a !== 0;
-  for (; v < f;) {
-    l = v;
-    let G = e.charCodeAt(v);
-    for (; G === 47 && v + 1 < f;) (v++, (G = e.charCodeAt(v)));
-    v > l && (b ?? (b = e.substring(0, l - 1)), (l = v));
-    let k = e.indexOf(Kr, v + 1);
-    k === -1 && (k = f);
-    let A = k - l;
-    if (A === 1 && e.charCodeAt(v) === 46) b ?? (b = e.substring(0, W));
-    else if (A === 2 && e.charCodeAt(v) === 46 && e.charCodeAt(v + 1) === 46)
-      if (!y) b !== void 0 ? (b += b.length === a ? ".." : "/..") : (W = v + 2);
-      else if (b === void 0)
-        W - 2 >= 0 ? (b = e.substring(0, Math.max(a, e.lastIndexOf(Kr, W - 2)))) : (b = e.substring(0, W));
+  for (; b < f;) {
+    l = b;
+    let G = e.charCodeAt(b);
+    for (; G === 47 && b + 1 < f;) (b++, (G = e.charCodeAt(b)));
+    b > l && (v ?? (v = e.substring(0, l - 1)), (l = b));
+    let E = e.indexOf(Zr, b + 1);
+    E === -1 && (E = f);
+    let A = E - l;
+    if (A === 1 && e.charCodeAt(b) === 46) v ?? (v = e.substring(0, W));
+    else if (A === 2 && e.charCodeAt(b) === 46 && e.charCodeAt(b + 1) === 46)
+      if (!y) v !== void 0 ? (v += v.length === a ? ".." : "/..") : (W = b + 2);
+      else if (v === void 0)
+        W - 2 >= 0 ? (v = e.substring(0, Math.max(a, e.lastIndexOf(Zr, W - 2)))) : (v = e.substring(0, W));
       else {
-        let R = b.lastIndexOf(Kr);
-        (R !== -1 ? (b = b.substring(0, Math.max(a, R))) : (b = h), b.length === a && (y = a !== 0));
+        let J = v.lastIndexOf(Zr);
+        (J !== -1 ? (v = v.substring(0, Math.max(a, J))) : (v = h), v.length === a && (y = a !== 0));
       }
-    else b !== void 0 ? (b.length !== a && (b += Kr), (y = !0), (b += e.substring(l, k))) : ((y = !0), (W = k));
-    v = k + 1;
+    else v !== void 0 ? (v.length !== a && (v += Zr), (y = !0), (v += e.substring(l, E))) : ((y = !0), (W = E));
+    b = E + 1;
   }
-  return b ?? (f > a ? Tl(e) : e);
+  return v ?? (f > a ? Tl(e) : e);
 }
-/** @returns {string} */ function ig(/** @type {string} */ e) {
-  e = m_(e);
-  let t = zm(e);
-  return t !== void 0 ? t : ((t = rg(e, "")), t && of(e) ? Vm(t) : t);
+/** @returns {string} */ function ag(/** @type {string} */ e) {
+  e = ho(e);
+  let t = Vm(e);
+  return t !== void 0 ? t : ((t = ig(e, "")), t && _f(e) ? Wm(t) : t);
 }
-/** @returns {string} */ function zm(/** @type {string} */ e) {
-  if (!Od.test(e)) return e;
+/** @returns {string} */ function Vm(/** @type {string} */ e) {
+  if (!Md.test(e)) return e;
   let t = e.replace(/\/\.\//g, "/");
-  if ((t.startsWith("./") && (t = t.slice(2)), t !== e && ((e = t), !Od.test(e)))) return e;
+  if ((t.startsWith("./") && (t = t.slice(2)), t !== e && ((e = t), !Md.test(e)))) return e;
 }
 /** @returns {string} */ function Tl(/** @type {string} */ e) {
-  return of(e) ? e.substr(0, e.length - 1) : e;
+  return _f(e) ? e.substr(0, e.length - 1) : e;
 }
-function Vm(e) {
-  return of(e) ? e : e + Kr;
+function Wm(e) {
+  return _f(e) ? e : e + Zr;
 }
-var Od = /\/\/|(?:^|\/)\.\.?(?:$|\/)/;
-function n(/** @type {number} */ e, /** @type {number} */ t, /** @type {string} */ a, /** @type {string} */ s, /** @type {boolean | undefined} */ f, /** @type {boolean | undefined} */ h, /** @type {boolean | undefined} */ b) {
+var Md = /\/\/|(?:^|\/)\.\.?(?:$|\/)/;
+function n(/** @type {number} */ e, /** @type {number} */ t, /** @type {string} */ a, /** @type {string} */ s, /** @type {boolean | undefined} */ f, /** @type {boolean | undefined} */ h, /** @type {boolean | undefined} */ v) {
   return {
     code: e,
     category: t,
@@ -2299,10 +2299,10 @@ function n(/** @type {number} */ e, /** @type {number} */ t, /** @type {string} 
     message: s,
     reportsUnnecessary: f,
     elidedInCompatabilityPyramid: h,
-    reportsDeprecated: b,
+    reportsDeprecated: v,
   };
 }
-var E = {
+var k = {
   Unterminated_string_literal: n(1002, 1, "Unterminated_string_literal_1002", "Unterminated string literal."),
   Identifier_expected: n(1003, 1, "Identifier_expected_1003", "Identifier expected."),
   _0_expected: n(1005, 1, "_0_expected_1005", "'{0}' expected."),
@@ -13737,7 +13737,7 @@ var E = {
 /** @returns {boolean} */ function kt(/** @type {number} */ e) {
   return e >= 80;
 }
-/** @returns {boolean} */ function ag(/** @type {number} */ e) {
+/** @returns {boolean} */ function sg(/** @type {number} */ e) {
   return e === 32 || kt(e);
 }
 var cf = {
@@ -13826,8 +13826,8 @@ var cf = {
     await: 135,
     of: 165,
   },
-  sg = new Map(Object.entries(cf)),
-  Wm = new Map(
+  og = new Map(Object.entries(cf)),
+  Gm = new Map(
     Object.entries({
       ...cf,
       "{": 19,
@@ -13893,7 +13893,7 @@ var cf = {
       "`": 62,
     }),
   ),
-  Gm = new Map([
+  Ym = new Map([
     [100, 1],
     [103, 2],
     [105, 4],
@@ -13904,13 +13904,13 @@ var cf = {
     [121, 128],
   ]),
   _g = new Map([
-    [1, n_.RegularExpressionFlagsHasIndices],
-    [16, n_.RegularExpressionFlagsDotAll],
-    [32, n_.RegularExpressionFlagsUnicode],
-    [64, n_.RegularExpressionFlagsUnicodeSets],
-    [128, n_.RegularExpressionFlagsSticky],
+    [1, no.RegularExpressionFlagsHasIndices],
+    [16, no.RegularExpressionFlagsDotAll],
+    [32, no.RegularExpressionFlagsUnicode],
+    [64, no.RegularExpressionFlagsUnicodeSets],
+    [128, no.RegularExpressionFlagsSticky],
   ]),
-  og = [
+  cg = [
     170, 170, 181, 181, 186, 186, 192, 214, 216, 246, 248, 705, 710, 721, 736, 740, 748, 748, 750, 750, 880, 884, 886,
     887, 890, 893, 902, 902, 904, 906, 908, 908, 910, 929, 931, 1013, 1015, 1153, 1162, 1319, 1329, 1366, 1369, 1369,
     1377, 1415, 1488, 1514, 1520, 1522, 1568, 1610, 1646, 1647, 1649, 1747, 1749, 1749, 1765, 1766, 1774, 1775, 1786,
@@ -13953,7 +13953,7 @@ var cf = {
     64326, 64433, 64467, 64829, 64848, 64911, 64914, 64967, 65008, 65019, 65136, 65140, 65142, 65276, 65313, 65338,
     65345, 65370, 65382, 65470, 65474, 65479, 65482, 65487, 65490, 65495, 65498, 65500,
   ],
-  cg = [
+  lg = [
     170, 170, 181, 181, 186, 186, 192, 214, 216, 246, 248, 705, 710, 721, 736, 740, 748, 748, 750, 750, 768, 884, 886,
     887, 890, 893, 902, 902, 904, 906, 908, 908, 910, 929, 931, 1013, 1015, 1153, 1155, 1159, 1162, 1319, 1329, 1366,
     1369, 1369, 1377, 1415, 1425, 1469, 1471, 1471, 1473, 1474, 1476, 1477, 1479, 1479, 1488, 1514, 1520, 1522, 1552,
@@ -14002,7 +14002,7 @@ var cf = {
     65024, 65039, 65056, 65062, 65075, 65076, 65101, 65103, 65136, 65140, 65142, 65276, 65296, 65305, 65313, 65338,
     65343, 65343, 65345, 65370, 65382, 65470, 65474, 65479, 65482, 65487, 65490, 65495, 65498, 65500,
   ],
-  lg = [
+  ug = [
     65, 90, 97, 122, 170, 170, 181, 181, 186, 186, 192, 214, 216, 246, 248, 705, 710, 721, 736, 740, 748, 748, 750, 750,
     880, 884, 886, 887, 890, 893, 895, 895, 902, 902, 904, 906, 908, 908, 910, 929, 931, 1013, 1015, 1153, 1162, 1327,
     1329, 1366, 1369, 1369, 1376, 1416, 1488, 1514, 1519, 1522, 1568, 1610, 1646, 1647, 1649, 1747, 1749, 1749, 1765,
@@ -14083,7 +14083,7 @@ var cf = {
     126627, 126629, 126633, 126635, 126651, 131072, 173791, 173824, 177977, 177984, 178205, 178208, 183969, 183984,
     191456, 191472, 192093, 194560, 195101, 196608, 201546, 201552, 205743,
   ],
-  ug = [
+  pg = [
     48, 57, 65, 90, 95, 95, 97, 122, 170, 170, 181, 181, 183, 183, 186, 186, 192, 214, 216, 246, 248, 705, 710, 721,
     736, 740, 748, 748, 750, 750, 768, 884, 886, 887, 890, 893, 895, 895, 902, 906, 908, 908, 910, 929, 931, 1013, 1015,
     1153, 1155, 1159, 1162, 1327, 1329, 1366, 1369, 1369, 1376, 1416, 1425, 1469, 1471, 1471, 1473, 1474, 1476, 1477,
@@ -14177,9 +14177,9 @@ var cf = {
     126651, 130032, 130041, 131072, 173791, 173824, 177977, 177984, 178205, 178208, 183969, 183984, 191456, 191472,
     192093, 194560, 195101, 196608, 201546, 201552, 205743, 917760, 917999,
   ],
-  pg = /^\/\/\/?\s*@(ts-expect-error|ts-ignore)/,
-  fg = /^(?:\/|\*)*\s*@(ts-expect-error|ts-ignore)/,
-  dg = /@(?:see|link)/i;
+  fg = /^\/\/\/?\s*@(ts-expect-error|ts-ignore)/,
+  dg = /^(?:\/|\*)*\s*@(ts-expect-error|ts-ignore)/,
+  mg = /@(?:see|link)/i;
 /** @returns {boolean} */ function Sl(/** @type {number} */ e, t) {
   if (e < t[0]) return !1;
   let a = 0,
@@ -14191,13 +14191,13 @@ var cf = {
   }
   return !1;
 }
-/** @returns {boolean} */ function mg(/** @type {number} */ e, /** @type {number} */ t) {
-  return t >= 2 ? Sl(e, lg) : Sl(e, og);
-}
-function hg(e, t) {
+/** @returns {boolean} */ function hg(/** @type {number} */ e, /** @type {number} */ t) {
   return t >= 2 ? Sl(e, ug) : Sl(e, cg);
 }
-function Ym(e) {
+function yg(e, t) {
+  return t >= 2 ? Sl(e, pg) : Sl(e, lg);
+}
+function Hm(e) {
   let t = [];
   return (
     e.forEach((/** @type {number} */ a, s) => {
@@ -14206,18 +14206,18 @@ function Ym(e) {
     t
   );
 }
-var yg = Ym(Wm);
-/** @returns {string} */ function rt(/** @type {number} */ e) {
-  return yg[e];
+var gg = Hm(Gm);
+/** @returns {string} */ function it(/** @type {number} */ e) {
+  return gg[e];
 }
-/** @returns {number | undefined} */ function Hm(/** @type {string} */ e) {
-  return Wm.get(e);
-}
-var S3 = Ym(Gm);
-function Md(e) {
+/** @returns {number | undefined} */ function Xm(/** @type {string} */ e) {
   return Gm.get(e);
 }
-/** @returns {number[]} */ function Xm(/** @type {string} */ e) {
+var wx = Hm(Ym);
+function Ld(e) {
+  return Ym.get(e);
+}
+/** @returns {number[]} */ function $m(/** @type {string} */ e) {
   /** @type {number[]} */
   let t = [],
     a = 0,
@@ -14231,18 +14231,18 @@ function Md(e) {
         (t.push(s), (s = a));
         break;
       default:
-        f > 127 && Cn(f) && (t.push(s), (s = a));
+        f > 127 && Dn(f) && (t.push(s), (s = a));
         break;
     }
   }
   return (t.push(s), t);
 }
-function gg(e, t, a, s, f) {
+function bg(e, t, a, s, f) {
   (t < 0 || t >= e.length) &&
     (f
       ? (t = t < 0 ? 0 : t >= e.length ? e.length - 1 : t)
       : q.fail(
-          `Bad line number. Line: ${t}, lineStarts.length: ${e.length} , line map is correct? ${s !== void 0 ? ky(e, Xm(s)) : "unknown"}`,
+          `Bad line number. Line: ${t}, lineStarts.length: ${e.length} , line map is correct? ${s !== void 0 ? ky(e, $m(s)) : "unknown"}`,
         ));
   let h = e[t] + a;
   return f
@@ -14253,24 +14253,24 @@ function gg(e, t, a, s, f) {
         : h
     : (t < e.length - 1 ? q.assert(h < e[t + 1]) : s !== void 0 && q.assert(h <= s.length), h);
 }
-/** @returns {number[]} */ function qp(/** @type {d6} */ e) {
-  return e.lineMap || (e.lineMap = Xm(e.text));
+/** @returns {number[]} */ function qp(/** @type {m6} */ e) {
+  return e.lineMap || (e.lineMap = $m(e.text));
 }
-/** @returns {TsLineAndCharacter} */ function bg(/** @type {number[]} */ e, /** @type {number} */ t) {
-  let a = vg(e, t);
+/** @returns {TsLineAndCharacter} */ function vg(/** @type {number[]} */ e, /** @type {number} */ t) {
+  let a = xg(e, t);
   return { line: a, character: t - e[a] };
 }
-/** @returns {number} */ function vg(/** @type {number[]} */ e, /** @type {number} */ t, /** @type {number | undefined} */ a) {
-  let s = Ny(e, t, xt, Om, a);
+/** @returns {number} */ function xg(/** @type {number[]} */ e, /** @type {number} */ t, /** @type {number | undefined} */ a) {
+  let s = Iy(e, t, Tt, Mm, a);
   return (s < 0 && ((s = ~s - 1), q.assert(s !== -1, "position cannot precede the beginning of the file")), s);
 }
-/** @returns {TsLineAndCharacter} */ function $m(/** @type {d6 | m6} */ e, /** @type {number} */ t) {
-  return bg(qp(e), t);
+/** @returns {TsLineAndCharacter} */ function Qm(/** @type {m6 | h6} */ e, /** @type {number} */ t) {
+  return vg(qp(e), t);
 }
 /** @returns {boolean} */ function Va(/** @type {number} */ e) {
-  return o_(e) || Cn(e);
+  return _o(e) || Dn(e);
 }
-/** @returns {boolean} */ function o_(/** @type {number} */ e) {
+/** @returns {boolean} */ function _o(/** @type {number} */ e) {
   return (
     e === 32 ||
     e === 9 ||
@@ -14286,30 +14286,30 @@ function gg(e, t, a, s, f) {
     e === 65279
   );
 }
-/** @returns {boolean} */ function Cn(/** @type {number} */ e) {
+/** @returns {boolean} */ function Dn(/** @type {number} */ e) {
   return e === 10 || e === 13 || e === 8232 || e === 8233;
 }
-/** @returns {boolean} */ function hi(/** @type {int} */ e) {
+/** @returns {boolean} */ function yi(/** @type {int} */ e) {
   return e >= 48 && e <= 57;
 }
 /** @returns {boolean} */ function Ap(/** @type {number} */ e) {
-  return hi(e) || (e >= 65 && e <= 70) || (e >= 97 && e <= 102);
+  return yi(e) || (e >= 65 && e <= 70) || (e >= 97 && e <= 102);
 }
 /** @returns {boolean} */ function lf(/** @type {number} */ e) {
   return (e >= 65 && e <= 90) || (e >= 97 && e <= 122);
 }
-/** @returns {boolean} */ function Qm(/** @type {number} */ e) {
-  return lf(e) || hi(e) || e === 95;
+/** @returns {boolean} */ function Km(/** @type {number} */ e) {
+  return lf(e) || yi(e) || e === 95;
 }
 function Cp(e) {
   return e >= 48 && e <= 55;
 }
-/** @returns {number} */ function Ir(/** @type {string} */ e, /** @type {number} */ t, /** @type {boolean | undefined} */ a, /** @type {boolean | undefined} */ s, /** @type {boolean | undefined} */ f) {
-  if (v_(t)) return t;
+/** @returns {number} */ function Or(/** @type {string} */ e, /** @type {number} */ t, /** @type {boolean | undefined} */ a, /** @type {boolean | undefined} */ s, /** @type {boolean | undefined} */ f) {
+  if (xo(t)) return t;
   let h = !1;
   for (;;) {
-    let b = e.charCodeAt(t);
-    switch (b) {
+    let v = e.charCodeAt(t);
+    switch (v) {
       case 13:
         e.charCodeAt(t + 1) === 10 && t++;
       case 10:
@@ -14325,7 +14325,7 @@ function Cp(e) {
       case 47:
         if (s) break;
         if (e.charCodeAt(t + 1) === 47) {
-          for (t += 2; t < e.length && !Cn(e.charCodeAt(t));) t++;
+          for (t += 2; t < e.length && !Dn(e.charCodeAt(t));) t++;
           h = !1;
           continue;
         }
@@ -14345,14 +14345,14 @@ function Cp(e) {
       case 124:
       case 61:
       case 62:
-        if (Qi(e, t)) {
-          ((t = Ja(e, t)), (h = !1));
+        if (Ki(e, t)) {
+          ((t = Ra(e, t)), (h = !1));
           continue;
         }
         break;
       case 35:
-        if (t === 0 && Km(e, t)) {
-          ((t = Zm(e, t)), (h = !1));
+        if (t === 0 && Zm(e, t)) {
+          ((t = e1(e, t)), (h = !1));
           continue;
         }
         break;
@@ -14363,7 +14363,7 @@ function Cp(e) {
         }
         break;
       default:
-        if (b > 127 && Va(b)) {
+        if (v > 127 && Va(v)) {
           t++;
           continue;
         }
@@ -14373,8 +14373,8 @@ function Cp(e) {
   }
 }
 var yl = 7;
-/** @returns {boolean} */ function Qi(/** @type {string} */ e, /** @type {number} */ t) {
-  if ((q.assert(t >= 0), t === 0 || Cn(e.charCodeAt(t - 1)))) {
+/** @returns {boolean} */ function Ki(/** @type {string} */ e, /** @type {number} */ t) {
+  if ((q.assert(t >= 0), t === 0 || Dn(e.charCodeAt(t - 1)))) {
     let a = e.charCodeAt(t);
     if (t + yl < e.length) {
       for (let s = 0; s < yl; s++) if (e.charCodeAt(t + s) !== a) return !1;
@@ -14383,49 +14383,49 @@ var yl = 7;
   }
   return !1;
 }
-function Ja(e, t, a) {
-  a && a(E.Merge_conflict_marker_encountered, t, yl);
+function Ra(e, t, a) {
+  a && a(k.Merge_conflict_marker_encountered, t, yl);
   let s = e.charCodeAt(t),
     f = e.length;
-  if (s === 60 || s === 62) for (; t < f && !Cn(e.charCodeAt(t));) t++;
+  if (s === 60 || s === 62) for (; t < f && !Dn(e.charCodeAt(t));) t++;
   else
     for (q.assert(s === 124 || s === 61); t < f;) {
       let h = e.charCodeAt(t);
-      if ((h === 61 || h === 62) && h !== s && Qi(e, t)) break;
+      if ((h === 61 || h === 62) && h !== s && Ki(e, t)) break;
       t++;
     }
   return t;
 }
 var uf = /^#!.*/;
-function Km(e, t) {
+function Zm(e, t) {
   return (q.assert(t === 0), uf.test(e));
 }
-function Zm(e, t) {
+function e1(e, t) {
   let a = uf.exec(e)[0];
   return ((t = t + a.length), t);
 }
 /** @typedef {(pos: number, end: number, kind: number, hasTrailingNewLine: boolean, state: any, memo: any) => any} CommentRangeCallback */
-function Nl(/** @type {boolean} */ e, /** @type {string} */ t, /** @type {int} */ a, /** @type {boolean} */ s, /** @type {CommentRangeCallback} */ f, h, b) {
-  let v,
+function Nl(/** @type {boolean} */ e, /** @type {string} */ t, /** @type {int} */ a, /** @type {boolean} */ s, /** @type {CommentRangeCallback} */ f, h, v) {
+  let b,
     l,
     W,
     y,
     G = !1,
-    k = s,
-    A = b;
+    E = s,
+    A = v;
   if (a === 0) {
-    k = !0;
-    let R = pf(t);
-    R && (a = R.length);
+    E = !0;
+    let J = pf(t);
+    J && (a = J.length);
   }
   e: for (; a >= 0 && a < t.length;) {
-    let R = t.charCodeAt(a);
-    switch (R) {
+    let J = t.charCodeAt(a);
+    switch (J) {
       case 13:
         t.charCodeAt(a + 1) === 10 && a++;
       case 10:
         if ((a++, s)) break e;
-        ((k = !0), G && (y = !0));
+        ((E = !0), G && (y = !0));
         continue;
       case 9:
       case 11:
@@ -14441,7 +14441,7 @@ function Nl(/** @type {boolean} */ e, /** @type {string} */ t, /** @type {int} *
             me = a;
           if (((a += 2), pe === 47))
             for (; a < t.length;) {
-              if (Cn(t.charCodeAt(a))) {
+              if (Dn(t.charCodeAt(a))) {
                 xe = !0;
                 break;
               }
@@ -14455,124 +14455,124 @@ function Nl(/** @type {boolean} */ e, /** @type {string} */ t, /** @type {int} *
               }
               a++;
             }
-          if (k) {
-            if (G && ((A = f(v, l, W, y, h, A)), !e && A)) return A;
-            ((v = me), (l = a), (W = be), (y = xe), (G = !0));
+          if (E) {
+            if (G && ((A = f(b, l, W, y, h, A)), !e && A)) return A;
+            ((b = me), (l = a), (W = be), (y = xe), (G = !0));
           }
           continue;
         }
         break e;
       default:
-        if (R > 127 && Va(R)) {
-          (G && Cn(R) && (y = !0), a++);
+        if (J > 127 && Va(J)) {
+          (G && Dn(J) && (y = !0), a++);
           continue;
         }
         break e;
     }
   }
-  return (G && (A = f(v, l, W, y, h, A)), A);
-}
-function e1(/** @type {string} */ e, /** @type {int} */ t, /** @type {CommentRangeCallback} */ a, s) {
-  return Nl(!1, e, t, !1, a, s);
+  return (G && (A = f(b, l, W, y, h, A)), A);
 }
 function t1(/** @type {string} */ e, /** @type {int} */ t, /** @type {CommentRangeCallback} */ a, s) {
+  return Nl(!1, e, t, !1, a, s);
+}
+function n1(/** @type {string} */ e, /** @type {int} */ t, /** @type {CommentRangeCallback} */ a, s) {
   return Nl(!1, e, t, !0, a, s);
 }
-function xg(/** @type {string} */ e, /** @type {int} */ t, /** @type {CommentRangeCallback} */ a, s, f) {
+function Tg(/** @type {string} */ e, /** @type {int} */ t, /** @type {CommentRangeCallback} */ a, s, f) {
   return Nl(!0, e, t, !1, a, s, f);
 }
-function Tg(/** @type {string} */ e, /** @type {int} */ t, /** @type {CommentRangeCallback} */ a, s, f) {
+function Sg(/** @type {string} */ e, /** @type {int} */ t, /** @type {CommentRangeCallback} */ a, s, f) {
   return Nl(!0, e, t, !0, a, s, f);
 }
-function n1(/** @type {number} */ e, /** @type {number} */ t, /** @type {number} */ a, /** @type {boolean} */ s, f, h = []) {
+function r1(/** @type {number} */ e, /** @type {number} */ t, /** @type {number} */ a, /** @type {boolean} */ s, f, h = []) {
   return (h.push({ kind: a, pos: e, end: t, hasTrailingNewLine: s }), h);
 }
 function Fp(/** @type {string} */ e, /** @type {number} */ t) {
-  return xg(e, t, n1, void 0, void 0);
+  return Tg(e, t, r1, void 0, void 0);
 }
-function Sg(e, t) {
-  return Tg(e, t, n1, void 0, void 0);
+function wg(e, t) {
+  return Sg(e, t, r1, void 0, void 0);
 }
 function pf(/** @type {string} */ e) {
   let t = uf.exec(e);
   if (t) return t[0];
 }
-/** @returns {boolean} */ function nr(/** @type {number} */ e, /** @type {number} */ t) {
-  return lf(e) || e === 36 || e === 95 || (e > 127 && mg(e, t));
+/** @returns {boolean} */ function rr(/** @type {number} */ e, /** @type {number} */ t) {
+  return lf(e) || e === 36 || e === 95 || (e > 127 && hg(e, t));
 }
-/** @returns {boolean} */ function Nr(/** @type {int} */ e, /** @type {number} */ t, /** @type {number | undefined} */ a) {
-  return Qm(e) || e === 36 || (a === 1 ? e === 45 || e === 58 : !1) || (e > 127 && hg(e, t));
+/** @returns {boolean} */ function Ir(/** @type {int} */ e, /** @type {number} */ t, /** @type {number | undefined} */ a) {
+  return Km(e) || e === 36 || (a === 1 ? e === 45 || e === 58 : !1) || (e > 127 && yg(e, t));
 }
-/** @returns {boolean} */ function wg(/** @type {string} */ e, /** @type {number} */ t, a) {
-  let s = Ki(e, 0);
-  if (!nr(s, t)) return !1;
-  for (let f = Wt(s); f < e.length; f += Wt(s)) if (!Nr((s = Ki(e, f)), t, a)) return !1;
+/** @returns {boolean} */ function Eg(/** @type {string} */ e, /** @type {number} */ t, a) {
+  let s = Zi(e, 0);
+  if (!rr(s, t)) return !1;
+  for (let f = Gt(s); f < e.length; f += Gt(s)) if (!Ir((s = Zi(e, f)), t, a)) return !1;
   return !0;
 }
-function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b) {
-  var v = s,
+function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, v) {
+  var b = s,
     /** @type {int} */ l,
     /** @type {int} */ W,
     /** @type {int} */ y,
     /** @type {int} */ G,
-    /** @type {int} */ k,
+    /** @type {int} */ E,
     A,
-    /** @type {int} */ R,
+    /** @type {int} */ J,
     pe,
     xe = 0,
     be = 0,
     me = 0;
-  Pt(v, h, b);
+  Nt(b, h, v);
   var O = {
     getTokenFullStart: /** @returns {number} */ () => y,
     getStartPos: () => y,
     getTokenEnd: /** @returns {number} */ () => l,
     getTextPos: () => l,
-    getToken: () => k,
+    getToken: () => E,
     getTokenStart: /** @returns {number} */ () => G,
     getTokenPos: () => G,
-    getTokenText: /** @returns {string} */ () => v.substring(G, l),
+    getTokenText: /** @returns {string} */ () => b.substring(G, l),
     getTokenValue: /** @returns {string} */ () => A,
-    hasUnicodeEscape: /** @returns {boolean} */ () => (R & 1024) !== 0,
-    hasExtendedUnicodeEscape: /** @returns {boolean} */ () => (R & 8) !== 0,
-    hasPrecedingLineBreak: /** @returns {boolean} */ () => (R & 1) !== 0,
-    hasPrecedingJSDocComment: /** @returns {boolean} */ () => (R & 2) !== 0,
-    hasPrecedingJSDocLeadingAsterisks: /** @returns {boolean} */ () => (R & 32768) !== 0,
-    isIdentifier: () => k === 80 || k > 118,
-    isReservedWord: /** @returns {boolean} */ () => k >= 83 && k <= 118,
-    isUnterminated: /** @returns {boolean} */ () => (R & 4) !== 0,
+    hasUnicodeEscape: /** @returns {boolean} */ () => (J & 1024) !== 0,
+    hasExtendedUnicodeEscape: /** @returns {boolean} */ () => (J & 8) !== 0,
+    hasPrecedingLineBreak: /** @returns {boolean} */ () => (J & 1) !== 0,
+    hasPrecedingJSDocComment: /** @returns {boolean} */ () => (J & 2) !== 0,
+    hasPrecedingJSDocLeadingAsterisks: /** @returns {boolean} */ () => (J & 32768) !== 0,
+    isIdentifier: () => E === 80 || E > 118,
+    isReservedWord: /** @returns {boolean} */ () => E >= 83 && E <= 118,
+    isUnterminated: /** @returns {boolean} */ () => (J & 4) !== 0,
     getCommentDirectives: () => pe,
-    getNumericLiteralFlags: /** @returns {number} */ () => R & 25584,
-    getTokenFlags: /** @returns {number} */ () => R,
-    reScanGreaterToken: lt,
-    reScanAsteriskEqualsToken: or,
-    reScanSlashToken: ht,
-    reScanTemplateToken: Ft,
-    reScanTemplateHeadOrNoSubstitutionTemplate: sn,
-    scanJsxIdentifier: Rr,
-    scanJsxAttributeValue: Yn,
+    getNumericLiteralFlags: /** @returns {number} */ () => J & 25584,
+    getTokenFlags: /** @returns {number} */ () => J,
+    reScanGreaterToken: ut,
+    reScanAsteriskEqualsToken: cr,
+    reScanSlashToken: yt,
+    reScanTemplateToken: zt,
+    reScanTemplateHeadOrNoSubstitutionTemplate: on,
+    scanJsxIdentifier: Ur,
+    scanJsxAttributeValue: Hn,
     reScanJsxAttributeValue: Pe,
-    reScanJsxToken: cr,
-    reScanLessThanToken: br,
-    reScanHashToken: vr,
-    reScanQuestionToken: Wn,
-    reScanInvalidIdentifier: qt,
-    scanJsxToken: Gn,
+    reScanJsxToken: lr,
+    reScanLessThanToken: vr,
+    reScanHashToken: xr,
+    reScanQuestionToken: Gn,
+    reScanInvalidIdentifier: Ft,
+    scanJsxToken: Yn,
     scanJsDocToken: L,
-    scanJSDocCommentTextToken: xr,
-    scan: ct,
-    getText: Ze,
+    scanJSDocCommentTextToken: Tr,
+    scan: lt,
+    getText: et,
     clearCommentDirectives: _t,
-    setText: Pt,
-    setScriptTarget: ut,
-    setLanguageVariant: Ur,
-    setScriptKind: Tr,
-    setJSDocParsingMode: Ln,
-    setOnError: St,
-    resetTokenState: Hn,
-    setTextPos: Hn,
-    setSkipJsDocLeadingAsterisks: Ei,
-    tryScan: $e,
+    setText: Nt,
+    setScriptTarget: pt,
+    setLanguageVariant: Br,
+    setScriptKind: Sr,
+    setJSDocParsingMode: jn,
+    setOnError: wt,
+    resetTokenState: Xn,
+    setTextPos: Xn,
+    setSkipJsDocLeadingAsterisks: Ai,
+    tryScan: Qe,
     lookAhead: Se,
     scanRange: de,
   };
@@ -14587,39 +14587,39 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
     O
   );
   /** @returns {int} */ function ae(/** @type {int} */ U) {
-    return Ki(v, U);
+    return Zi(b, U);
   }
   /** @returns {int} */ function Le(/** @type {int} */ U) {
     return U >= 0 && U < W ? ae(U) : -1;
   }
   /** @returns {number} */ function V(/** @type {int} */ U) {
-    return v.charCodeAt(U);
+    return b.charCodeAt(U);
   }
-  /** @returns {number} */ function oe(/** @type {int} */ U) {
+  /** @returns {number} */ function _e(/** @type {int} */ U) {
     return U >= 0 && U < W ? V(U) : -1;
   }
   function Y(U, /** @type {number} */ K = l, Z, we) {
     if (f) {
-      let ke = l;
-      ((l = K), f(U, Z || 0, we), (l = ke));
+      let Ee = l;
+      ((l = K), f(U, Z || 0, we), (l = Ee));
     }
   }
-  /** @returns {string} */ function mt() {
+  /** @returns {string} */ function ht() {
     let U = l,
       K = !1,
       Z = !1,
       we = "";
     for (;;) {
-      let ke = V(l);
-      if (ke === 95) {
-        ((R |= 512),
+      let Ee = V(l);
+      if (Ee === 95) {
+        ((J |= 512),
           K
-            ? ((K = !1), (Z = !0), (we += v.substring(U, l)))
-            : ((R |= 16384),
+            ? ((K = !1), (Z = !0), (we += b.substring(U, l)))
+            : ((J |= 16384),
               Y(
                 Z
-                  ? E.Multiple_consecutive_numeric_separators_are_not_permitted
-                  : E.Numeric_separators_are_not_allowed_here,
+                  ? k.Multiple_consecutive_numeric_separators_are_not_permitted
+                  : k.Numeric_separators_are_not_allowed_here,
                 l,
                 1,
               )),
@@ -14627,98 +14627,98 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
           (U = l));
         continue;
       }
-      if (hi(ke)) {
+      if (yi(Ee)) {
         ((K = !0), (Z = !1), l++);
         continue;
       }
       break;
     }
     return (
-      V(l - 1) === 95 && ((R |= 16384), Y(E.Numeric_separators_are_not_allowed_here, l - 1, 1)),
-      we + v.substring(U, l)
+      V(l - 1) === 95 && ((J |= 16384), Y(k.Numeric_separators_are_not_allowed_here, l - 1, 1)),
+      we + b.substring(U, l)
     );
   }
-  /** @returns {number} */ function ar() {
+  /** @returns {number} */ function sr() {
     let U = l,
       K;
     if (V(l) === 48)
-      if ((l++, V(l) === 95)) ((R |= 16896), Y(E.Numeric_separators_are_not_allowed_here, l, 1), l--, (K = mt()));
-      else if (!sr()) ((R |= 8192), (K = "" + +A));
+      if ((l++, V(l) === 95)) ((J |= 16896), Y(k.Numeric_separators_are_not_allowed_here, l, 1), l--, (K = ht()));
+      else if (!or()) ((J |= 8192), (K = "" + +A));
       else if (!A) K = "0";
       else {
-        ((A = "" + parseInt(A, 8)), (R |= 32));
-        let ge = k === 41,
-          Ye = (ge ? "-" : "") + "0o" + (+A).toString(8);
-        return (ge && U--, Y(E.Octal_literals_are_not_allowed_Use_the_syntax_0, U, l - U, Ye), 9);
+        ((A = "" + parseInt(A, 8)), (J |= 32));
+        let ge = E === 41,
+          He = (ge ? "-" : "") + "0o" + (+A).toString(8);
+        return (ge && U--, Y(k.Octal_literals_are_not_allowed_Use_the_syntax_0, U, l - U, He), 9);
       }
-    else K = mt();
+    else K = ht();
     let Z, we;
-    V(l) === 46 && (l++, (Z = mt()));
-    let ke = l;
+    V(l) === 46 && (l++, (Z = ht()));
+    let Ee = l;
     if (V(l) === 69 || V(l) === 101) {
-      (l++, (R |= 16), (V(l) === 43 || V(l) === 45) && l++);
+      (l++, (J |= 16), (V(l) === 43 || V(l) === 45) && l++);
       let ge = l,
-        Ye = mt();
-      Ye ? ((we = v.substring(ke, ge) + Ye), (ke = l)) : Y(E.Digit_expected);
+        He = ht();
+      He ? ((we = b.substring(Ee, ge) + He), (Ee = l)) : Y(k.Digit_expected);
     }
-    let Ee;
-    if ((R & 512 ? ((Ee = K), Z && (Ee += "." + Z), we && (Ee += we)) : (Ee = v.substring(U, ke)), R & 8192))
-      return (Y(E.Decimals_with_leading_zeros_are_not_allowed, U, ke - U), (A = "" + +Ee), 9);
-    if (Z !== void 0 || R & 16) return (gn(U, Z === void 0 && !!(R & 16)), (A = "" + +Ee), 9);
+    let ke;
+    if ((J & 512 ? ((ke = K), Z && (ke += "." + Z), we && (ke += we)) : (ke = b.substring(U, Ee)), J & 8192))
+      return (Y(k.Decimals_with_leading_zeros_are_not_allowed, U, Ee - U), (A = "" + +ke), 9);
+    if (Z !== void 0 || J & 16) return (bn(U, Z === void 0 && !!(J & 16)), (A = "" + +ke), 9);
     {
-      A = Ee;
-      let ge = Zt();
-      return (gn(U), ge);
+      A = ke;
+      let ge = en();
+      return (bn(U), ge);
     }
   }
-  function gn(/** @type {number} */ U, /** @type {boolean | undefined} */ K) {
-    if (!nr(ae(l), e)) return;
+  function bn(/** @type {number} */ U, /** @type {boolean | undefined} */ K) {
+    if (!rr(ae(l), e)) return;
     let Z = l,
-      { length: we } = gt();
-    we === 1 && v[Z] === "n"
-      ? Y(K ? E.A_bigint_literal_cannot_use_exponential_notation : E.A_bigint_literal_must_be_an_integer, U, Z - U + 1)
-      : (Y(E.An_identifier_or_keyword_cannot_immediately_follow_a_numeric_literal, Z, we), (l = Z));
+      { length: we } = bt();
+    we === 1 && b[Z] === "n"
+      ? Y(K ? k.A_bigint_literal_cannot_use_exponential_notation : k.A_bigint_literal_must_be_an_integer, U, Z - U + 1)
+      : (Y(k.An_identifier_or_keyword_cannot_immediately_follow_a_numeric_literal, Z, we), (l = Z));
   }
-  /** @returns {boolean} */ function sr() {
+  /** @returns {boolean} */ function or() {
     let U = l,
       K = !0;
-    for (; hi(oe(l));) (Cp(V(l)) || (K = !1), l++);
-    return ((A = v.substring(U, l)), K);
+    for (; yi(_e(l));) (Cp(V(l)) || (K = !1), l++);
+    return ((A = b.substring(U, l)), K);
   }
-  function bn(U, K) {
-    let Z = He(U, !1, K);
+  function vn(U, K) {
+    let Z = Xe(U, !1, K);
     return Z ? parseInt(Z, 16) : -1;
   }
-  /** @returns {string} */ function On(/** @type {number} */ U, K) {
-    return He(U, !0, K);
+  /** @returns {string} */ function Mn(/** @type {number} */ U, K) {
+    return Xe(U, !0, K);
   }
-  /** @returns {string} */ function He(/** @type {number} */ U, K, Z) {
+  /** @returns {string} */ function Xe(/** @type {number} */ U, K, Z) {
     let we = [],
-      ke = !1,
-      Ee = !1;
+      Ee = !1,
+      ke = !1;
     for (; we.length < U || K;) {
       let ge = V(l);
       if (Z && ge === 95) {
-        ((R |= 512),
-          ke
-            ? ((ke = !1), (Ee = !0))
+        ((J |= 512),
+          Ee
+            ? ((Ee = !1), (ke = !0))
             : Y(
-                Ee
-                  ? E.Multiple_consecutive_numeric_separators_are_not_permitted
-                  : E.Numeric_separators_are_not_allowed_here,
+                ke
+                  ? k.Multiple_consecutive_numeric_separators_are_not_permitted
+                  : k.Numeric_separators_are_not_allowed_here,
                 l,
                 1,
               ),
           l++);
         continue;
       }
-      if (((ke = Z), ge >= 65 && ge <= 70)) ge += 32;
+      if (((Ee = Z), ge >= 65 && ge <= 70)) ge += 32;
       else if (!((ge >= 48 && ge <= 57) || (ge >= 97 && ge <= 102))) break;
-      (we.push(ge), l++, (Ee = !1));
+      (we.push(ge), l++, (ke = !1));
     }
     return (
       we.length < U && (we = []),
-      V(l - 1) === 95 && Y(E.Numeric_separators_are_not_allowed_here, l - 1, 1),
+      V(l - 1) === 95 && Y(k.Numeric_separators_are_not_allowed_here, l - 1, 1),
       String.fromCharCode(...we)
     );
   }
@@ -14729,20 +14729,20 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
       we = l;
     for (;;) {
       if (l >= W) {
-        ((Z += v.substring(we, l)), (R |= 4), Y(E.Unterminated_string_literal));
+        ((Z += b.substring(we, l)), (J |= 4), Y(k.Unterminated_string_literal));
         break;
       }
-      let ke = V(l);
-      if (ke === K) {
-        ((Z += v.substring(we, l)), l++);
+      let Ee = V(l);
+      if (Ee === K) {
+        ((Z += b.substring(we, l)), l++);
         break;
       }
-      if (ke === 92 && !U) {
-        ((Z += v.substring(we, l)), (Z += jt(3)), (we = l));
+      if (Ee === 92 && !U) {
+        ((Z += b.substring(we, l)), (Z += Rt(3)), (we = l));
         continue;
       }
-      if ((ke === 10 || ke === 13) && !U) {
-        ((Z += v.substring(we, l)), (R |= 4), Y(E.Unterminated_string_literal));
+      if ((Ee === 10 || Ee === 13) && !U) {
+        ((Z += b.substring(we, l)), (J |= 4), Y(k.Unterminated_string_literal));
         break;
       }
       l++;
@@ -14754,27 +14754,27 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
     l++;
     let Z = l,
       we = "",
-      ke;
+      Ee;
     for (;;) {
       if (l >= W) {
-        ((we += v.substring(Z, l)), (R |= 4), Y(E.Unterminated_template_literal), (ke = K ? 15 : 18));
+        ((we += b.substring(Z, l)), (J |= 4), Y(k.Unterminated_template_literal), (Ee = K ? 15 : 18));
         break;
       }
-      let Ee = V(l);
-      if (Ee === 96) {
-        ((we += v.substring(Z, l)), l++, (ke = K ? 15 : 18));
+      let ke = V(l);
+      if (ke === 96) {
+        ((we += b.substring(Z, l)), l++, (Ee = K ? 15 : 18));
         break;
       }
-      if (Ee === 36 && l + 1 < W && V(l + 1) === 123) {
-        ((we += v.substring(Z, l)), (l += 2), (ke = K ? 16 : 17));
+      if (ke === 36 && l + 1 < W && V(l + 1) === 123) {
+        ((we += b.substring(Z, l)), (l += 2), (Ee = K ? 16 : 17));
         break;
       }
-      if (Ee === 92) {
-        ((we += v.substring(Z, l)), (we += jt(1 | (U ? 2 : 0))), (Z = l));
+      if (ke === 92) {
+        ((we += b.substring(Z, l)), (we += Rt(1 | (U ? 2 : 0))), (Z = l));
         continue;
       }
-      if (Ee === 13) {
-        ((we += v.substring(Z, l)),
+      if (ke === 13) {
+        ((we += b.substring(Z, l)),
           l++,
           l < W && V(l) === 10 && l++,
           (we += `
@@ -14784,15 +14784,15 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
       }
       l++;
     }
-    return (q.assert(ke !== void 0), (A = we), ke);
+    return (q.assert(Ee !== void 0), (A = we), Ee);
   }
-  /** @returns {string} */ function jt(/** @type {number} */ U) {
+  /** @returns {string} */ function Rt(/** @type {number} */ U) {
     let K = l;
-    if ((l++, l >= W)) return (Y(E.Unexpected_end_of_text), "");
+    if ((l++, l >= W)) return (Y(k.Unexpected_end_of_text), "");
     let Z = V(l);
     switch ((l++, Z)) {
       case 48:
-        if (l >= W || !hi(V(l))) return "\0";
+        if (l >= W || !yi(V(l))) return "\0";
       case 49:
       case 50:
       case 51:
@@ -14801,36 +14801,36 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
       case 53:
       case 54:
       case 55:
-        if ((l < W && Cp(V(l)) && l++, (R |= 2048), U & 6)) {
-          let Ee = parseInt(v.substring(K + 1, l), 8);
+        if ((l < W && Cp(V(l)) && l++, (J |= 2048), U & 6)) {
+          let ke = parseInt(b.substring(K + 1, l), 8);
           return (
             U & 4 && !(U & 32) && Z !== 48
               ? Y(
-                  E.Octal_escape_sequences_and_backreferences_are_not_allowed_in_a_character_class_If_this_was_intended_as_an_escape_sequence_use_the_syntax_0_instead,
+                  k.Octal_escape_sequences_and_backreferences_are_not_allowed_in_a_character_class_If_this_was_intended_as_an_escape_sequence_use_the_syntax_0_instead,
                   K,
                   l - K,
-                  "\\x" + Ee.toString(16).padStart(2, "0"),
+                  "\\x" + ke.toString(16).padStart(2, "0"),
                 )
               : Y(
-                  E.Octal_escape_sequences_are_not_allowed_Use_the_syntax_0,
+                  k.Octal_escape_sequences_are_not_allowed_Use_the_syntax_0,
                   K,
                   l - K,
-                  "\\x" + Ee.toString(16).padStart(2, "0"),
+                  "\\x" + ke.toString(16).padStart(2, "0"),
                 ),
-            String.fromCharCode(Ee)
+            String.fromCharCode(ke)
           );
         }
-        return v.substring(K, l);
+        return b.substring(K, l);
       case 56:
       case 57:
         return (
-          (R |= 2048),
+          (J |= 2048),
           U & 6
             ? (U & 4 && !(U & 32)
-                ? Y(E.Decimal_escape_sequences_and_backreferences_are_not_allowed_in_a_character_class, K, l - K)
-                : Y(E.Escape_sequence_0_is_not_allowed, K, l - K, v.substring(K, l)),
+                ? Y(k.Decimal_escape_sequences_and_backreferences_are_not_allowed_in_a_character_class, K, l - K)
+                : Y(k.Escape_sequence_0_is_not_allowed, K, l - K, b.substring(K, l)),
               String.fromCharCode(Z))
-            : v.substring(K, l)
+            : b.substring(K, l)
         );
       case 98:
         return "\b";
@@ -14852,36 +14852,36 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
       case 117:
         if (l < W && V(l) === 123) {
           l -= 2;
-          let Ee = zn(!!(U & 6));
+          let ke = Vn(!!(U & 6));
           return (
             U & 17 ||
-              ((R |= 2048),
+              ((J |= 2048),
               U & 6 &&
                 Y(
-                  E.Unicode_escape_sequences_are_only_available_when_the_Unicode_u_flag_or_the_Unicode_Sets_v_flag_is_set,
+                  k.Unicode_escape_sequences_are_only_available_when_the_Unicode_u_flag_or_the_Unicode_Sets_v_flag_is_set,
                   K,
                   l - K,
                 )),
-            Ee
+            ke
           );
         }
         for (; l < K + 6; l++)
-          if (!(l < W && Ap(V(l)))) return ((R |= 2048), U & 6 && Y(E.Hexadecimal_digit_expected), v.substring(K, l));
-        R |= 1024;
-        let we = parseInt(v.substring(K + 2, l), 16),
-          ke = String.fromCharCode(we);
-        if (U & 16 && we >= 55296 && we <= 56319 && l + 6 < W && v.substring(l, l + 2) === "\\u" && V(l + 2) !== 123) {
-          let Ee = l,
+          if (!(l < W && Ap(V(l)))) return ((J |= 2048), U & 6 && Y(k.Hexadecimal_digit_expected), b.substring(K, l));
+        J |= 1024;
+        let we = parseInt(b.substring(K + 2, l), 16),
+          Ee = String.fromCharCode(we);
+        if (U & 16 && we >= 55296 && we <= 56319 && l + 6 < W && b.substring(l, l + 2) === "\\u" && V(l + 2) !== 123) {
+          let ke = l,
             ge = l + 2;
-          for (; ge < Ee + 6; ge++) if (!Ap(V(ge))) return ke;
-          let Ye = parseInt(v.substring(Ee + 2, ge), 16);
-          if (Ye >= 56320 && Ye <= 57343) return ((l = ge), ke + String.fromCharCode(Ye));
+          for (; ge < ke + 6; ge++) if (!Ap(V(ge))) return Ee;
+          let He = parseInt(b.substring(ke + 2, ge), 16);
+          if (He >= 56320 && He <= 57343) return ((l = ge), Ee + String.fromCharCode(He));
         }
-        return ke;
+        return Ee;
       case 120:
         for (; l < K + 4; l++)
-          if (!(l < W && Ap(V(l)))) return ((R |= 2048), U & 6 && Y(E.Hexadecimal_digit_expected), v.substring(K, l));
-        return ((R |= 4096), String.fromCharCode(parseInt(v.substring(K + 2, l), 16)));
+          if (!(l < W && Ap(V(l)))) return ((J |= 2048), U & 6 && Y(k.Hexadecimal_digit_expected), b.substring(K, l));
+        return ((J |= 4096), String.fromCharCode(parseInt(b.substring(K + 2, l), 16)));
       case 13:
         l < W && V(l) === 10 && l++;
       case 10:
@@ -14890,37 +14890,37 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
         return "";
       default:
         return (
-          (U & 16 || (U & 4 && !(U & 8) && Nr(Z, e))) &&
-            Y(E.This_character_cannot_be_escaped_in_a_regular_expression, l - 2, 2),
+          (U & 16 || (U & 4 && !(U & 8) && Ir(Z, e))) &&
+            Y(k.This_character_cannot_be_escaped_in_a_regular_expression, l - 2, 2),
           String.fromCharCode(Z)
         );
     }
   }
-  /** @returns {string} */ function zn(/** @type {boolean} */ U) {
+  /** @returns {string} */ function Vn(/** @type {boolean} */ U) {
     let K = l;
     l += 3;
     let Z = l,
-      we = On(1, !1),
-      ke = we ? parseInt(we, 16) : -1,
-      Ee = !1;
+      we = Mn(1, !1),
+      Ee = we ? parseInt(we, 16) : -1,
+      ke = !1;
     return (
-      ke < 0
-        ? (U && Y(E.Hexadecimal_digit_expected), (Ee = !0))
-        : ke > 1114111 &&
-          (U && Y(E.An_extended_Unicode_escape_value_must_be_between_0x0_and_0x10FFFF_inclusive, Z, l - Z), (Ee = !0)),
+      Ee < 0
+        ? (U && Y(k.Hexadecimal_digit_expected), (ke = !0))
+        : Ee > 1114111 &&
+          (U && Y(k.An_extended_Unicode_escape_value_must_be_between_0x0_and_0x10FFFF_inclusive, Z, l - Z), (ke = !0)),
       l >= W
-        ? (U && Y(E.Unexpected_end_of_text), (Ee = !0))
+        ? (U && Y(k.Unexpected_end_of_text), (ke = !0))
         : V(l) === 125
           ? l++
-          : (U && Y(E.Unterminated_Unicode_escape_sequence), (Ee = !0)),
-      Ee ? ((R |= 2048), v.substring(K, l)) : ((R |= 8), Ld(ke))
+          : (U && Y(k.Unterminated_Unicode_escape_sequence), (ke = !0)),
+      ke ? ((J |= 2048), b.substring(K, l)) : ((J |= 8), jd(Ee))
     );
   }
-  function Mn() {
+  function Ln() {
     if (l + 5 < W && V(l + 1) === 117) {
       let U = l;
       l += 2;
-      let K = bn(4, !1);
+      let K = vn(4, !1);
       return ((l = U), K);
     }
     return -1;
@@ -14929,85 +14929,85 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
     if (ae(l + 1) === 117 && ae(l + 2) === 123) {
       let U = l;
       l += 3;
-      let K = On(1, !1),
+      let K = Mn(1, !1),
         Z = K ? parseInt(K, 16) : -1;
       return ((l = U), Z);
     }
     return -1;
   }
-  /** @returns {string} */ function gt() {
+  /** @returns {string} */ function bt() {
     let U = "",
       K = l;
     for (; l < W;) {
       let Z = ae(l);
-      if (Nr(Z, e)) l += Wt(Z);
+      if (Ir(Z, e)) l += Gt(Z);
       else if (Z === 92) {
-        if (((Z = Jt()), Z >= 0 && Nr(Z, e))) {
-          ((U += zn(!0)), (K = l));
+        if (((Z = Jt()), Z >= 0 && Ir(Z, e))) {
+          ((U += Vn(!0)), (K = l));
           continue;
         }
-        if (((Z = Mn()), !(Z >= 0 && Nr(Z, e)))) break;
-        ((R |= 1024), (U += v.substring(K, l)), (U += Ld(Z)), (l += 6), (K = l));
+        if (((Z = Ln()), !(Z >= 0 && Ir(Z, e)))) break;
+        ((J |= 1024), (U += b.substring(K, l)), (U += jd(Z)), (l += 6), (K = l));
       } else break;
     }
-    return ((U += v.substring(K, l)), U);
+    return ((U += b.substring(K, l)), U);
   }
-  /** @returns {number} */ function Ke() {
+  /** @returns {number} */ function Ze() {
     let U = A.length;
     if (U >= 2 && U <= 12) {
       let K = A.charCodeAt(0);
       if (K >= 97 && K <= 122) {
-        let Z = sg.get(A);
-        if (Z !== void 0) return (k = Z);
+        let Z = og.get(A);
+        if (Z !== void 0) return (E = Z);
       }
     }
-    return (k = 80);
+    return (E = 80);
   }
-  /** @returns {string} */ function Vn(/** @type {number} */ U) {
+  /** @returns {string} */ function Wn(/** @type {number} */ U) {
     let K = "",
       Z = !1,
       we = !1;
     for (;;) {
-      let ke = V(l);
-      if (ke === 95) {
-        ((R |= 512),
+      let Ee = V(l);
+      if (Ee === 95) {
+        ((J |= 512),
           Z
             ? ((Z = !1), (we = !0))
             : Y(
                 we
-                  ? E.Multiple_consecutive_numeric_separators_are_not_permitted
-                  : E.Numeric_separators_are_not_allowed_here,
+                  ? k.Multiple_consecutive_numeric_separators_are_not_permitted
+                  : k.Numeric_separators_are_not_allowed_here,
                 l,
                 1,
               ),
           l++);
         continue;
       }
-      if (((Z = !0), !hi(ke) || ke - 48 >= U)) break;
-      ((K += v[l]), l++, (we = !1));
+      if (((Z = !0), !yi(Ee) || Ee - 48 >= U)) break;
+      ((K += b[l]), l++, (we = !1));
     }
-    return (V(l - 1) === 95 && Y(E.Numeric_separators_are_not_allowed_here, l - 1, 1), K);
+    return (V(l - 1) === 95 && Y(k.Numeric_separators_are_not_allowed_here, l - 1, 1), K);
   }
-  /** @returns {number} */ function Zt() {
+  /** @returns {number} */ function en() {
     return V(l) === 110
-      ? ((A += "n"), R & 384 && (A = Lb(A) + "n"), l++, 10)
-      : ((A = "" + (R & 128 ? parseInt(A.slice(2), 2) : R & 256 ? parseInt(A.slice(2), 8) : +A)), 9);
+      ? ((A += "n"), J & 384 && (A = jb(A) + "n"), l++, 10)
+      : ((A = "" + (J & 128 ? parseInt(A.slice(2), 2) : J & 256 ? parseInt(A.slice(2), 8) : +A)), 9);
   }
-  /** @returns {number} */ function ct() {
-    for (y = l, R = 0; ;) {
-      if (((G = l), l >= W)) return (k = 1);
+  /** @returns {number} */ function lt() {
+    for (y = l, J = 0; ;) {
+      if (((G = l), l >= W)) return (E = 1);
       let U = ae(l);
-      if (l === 0 && U === 35 && Km(v, l)) {
-        if (((l = Zm(v, l)), t)) continue;
-        return (k = 6);
+      if (l === 0 && U === 35 && Zm(b, l)) {
+        if (((l = e1(b, l)), t)) continue;
+        return (E = 6);
       }
       switch (U) {
         case 10:
         case 13:
-          if (((R |= 1), t)) {
+          if (((J |= 1), t)) {
             l++;
             continue;
-          } else return (U === 13 && l + 1 < W && V(l + 1) === 10 ? (l += 2) : l++, (k = 4));
+          } else return (U === 13 && l + 1 < W && V(l + 1) === 10 ? (l += 2) : l++, (E = 4));
         case 9:
         case 11:
         case 12:
@@ -15034,101 +15034,101 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
             l++;
             continue;
           } else {
-            for (; l < W && o_(V(l));) l++;
-            return (k = 5);
+            for (; l < W && _o(V(l));) l++;
+            return (E = 5);
           }
         case 33:
-          return V(l + 1) === 61 ? (V(l + 2) === 61 ? ((l += 3), (k = 38)) : ((l += 2), (k = 36))) : (l++, (k = 54));
+          return V(l + 1) === 61 ? (V(l + 2) === 61 ? ((l += 3), (E = 38)) : ((l += 2), (E = 36))) : (l++, (E = 54));
         case 34:
         case 39:
-          return ((A = _r()), (k = 11));
+          return ((A = _r()), (E = 11));
         case 96:
-          return (k = Jr(!1));
+          return (E = Jr(!1));
         case 37:
-          return V(l + 1) === 61 ? ((l += 2), (k = 70)) : (l++, (k = 45));
+          return V(l + 1) === 61 ? ((l += 2), (E = 70)) : (l++, (E = 45));
         case 38:
           return V(l + 1) === 38
             ? V(l + 2) === 61
-              ? ((l += 3), (k = 77))
-              : ((l += 2), (k = 56))
+              ? ((l += 3), (E = 77))
+              : ((l += 2), (E = 56))
             : V(l + 1) === 61
-              ? ((l += 2), (k = 74))
-              : (l++, (k = 51));
+              ? ((l += 2), (E = 74))
+              : (l++, (E = 51));
         case 40:
-          return (l++, (k = 21));
+          return (l++, (E = 21));
         case 41:
-          return (l++, (k = 22));
+          return (l++, (E = 22));
         case 42:
-          if (V(l + 1) === 61) return ((l += 2), (k = 67));
-          if (V(l + 1) === 42) return V(l + 2) === 61 ? ((l += 3), (k = 68)) : ((l += 2), (k = 43));
-          if ((l++, xe && (R & 32768) === 0 && R & 1)) {
-            R |= 32768;
+          if (V(l + 1) === 61) return ((l += 2), (E = 67));
+          if (V(l + 1) === 42) return V(l + 2) === 61 ? ((l += 3), (E = 68)) : ((l += 2), (E = 43));
+          if ((l++, xe && (J & 32768) === 0 && J & 1)) {
+            J |= 32768;
             continue;
           }
-          return (k = 42);
+          return (E = 42);
         case 43:
-          return V(l + 1) === 43 ? ((l += 2), (k = 46)) : V(l + 1) === 61 ? ((l += 2), (k = 65)) : (l++, (k = 40));
+          return V(l + 1) === 43 ? ((l += 2), (E = 46)) : V(l + 1) === 61 ? ((l += 2), (E = 65)) : (l++, (E = 40));
         case 44:
-          return (l++, (k = 28));
+          return (l++, (E = 28));
         case 45:
-          return V(l + 1) === 45 ? ((l += 2), (k = 47)) : V(l + 1) === 61 ? ((l += 2), (k = 66)) : (l++, (k = 41));
+          return V(l + 1) === 45 ? ((l += 2), (E = 47)) : V(l + 1) === 61 ? ((l += 2), (E = 66)) : (l++, (E = 41));
         case 46:
-          return hi(V(l + 1))
-            ? (ar(), (k = 9))
+          return yi(V(l + 1))
+            ? (sr(), (E = 9))
             : V(l + 1) === 46 && V(l + 2) === 46
-              ? ((l += 3), (k = 26))
-              : (l++, (k = 25));
+              ? ((l += 3), (E = 26))
+              : (l++, (E = 25));
         case 47:
           if (V(l + 1) === 47) {
-            for (l += 2; l < W && !Cn(V(l));) l++;
-            if (((pe = ln(pe, v.slice(G, l), pg, G)), t)) continue;
-            return (k = 2);
+            for (l += 2; l < W && !Dn(V(l));) l++;
+            if (((pe = un(pe, b.slice(G, l), fg, G)), t)) continue;
+            return (E = 2);
           }
           if (V(l + 1) === 42) {
             l += 2;
             let ge = V(l) === 42 && V(l + 1) !== 47,
-              Ye = !1,
-              tt = G;
+              He = !1,
+              nt = G;
             for (; l < W;) {
-              let Xe = V(l);
-              if (Xe === 42 && V(l + 1) === 47) {
-                ((l += 2), (Ye = !0));
+              let $e = V(l);
+              if ($e === 42 && V(l + 1) === 47) {
+                ((l += 2), (He = !0));
                 break;
               }
-              (l++, Cn(Xe) && ((tt = l), (R |= 1)));
+              (l++, Dn($e) && ((nt = l), (J |= 1)));
             }
-            if ((ge && st() && (R |= 2), (pe = ln(pe, v.slice(tt, l), fg, tt)), Ye || Y(E.Asterisk_Slash_expected), t))
+            if ((ge && ot() && (J |= 2), (pe = un(pe, b.slice(nt, l), dg, nt)), He || Y(k.Asterisk_Slash_expected), t))
               continue;
-            return (Ye || (R |= 4), (k = 3));
+            return (He || (J |= 4), (E = 3));
           }
-          return V(l + 1) === 61 ? ((l += 2), (k = 69)) : (l++, (k = 44));
+          return V(l + 1) === 61 ? ((l += 2), (E = 69)) : (l++, (E = 44));
         case 48:
           if (l + 2 < W && (V(l + 1) === 88 || V(l + 1) === 120))
             return (
               (l += 2),
-              (A = On(1, !0)),
-              A || (Y(E.Hexadecimal_digit_expected), (A = "0")),
+              (A = Mn(1, !0)),
+              A || (Y(k.Hexadecimal_digit_expected), (A = "0")),
               (A = "0x" + A),
-              (R |= 64),
-              (k = Zt())
+              (J |= 64),
+              (E = en())
             );
           if (l + 2 < W && (V(l + 1) === 66 || V(l + 1) === 98))
             return (
               (l += 2),
-              (A = Vn(2)),
-              A || (Y(E.Binary_digit_expected), (A = "0")),
+              (A = Wn(2)),
+              A || (Y(k.Binary_digit_expected), (A = "0")),
               (A = "0b" + A),
-              (R |= 128),
-              (k = Zt())
+              (J |= 128),
+              (E = en())
             );
           if (l + 2 < W && (V(l + 1) === 79 || V(l + 1) === 111))
             return (
               (l += 2),
-              (A = Vn(8)),
-              A || (Y(E.Octal_digit_expected), (A = "0")),
+              (A = Wn(8)),
+              A || (Y(k.Octal_digit_expected), (A = "0")),
               (A = "0o" + A),
-              (R |= 256),
-              (k = Zt())
+              (J |= 256),
+              (E = en())
             );
         case 49:
         case 50:
@@ -15139,265 +15139,265 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
         case 55:
         case 56:
         case 57:
-          return (k = ar());
+          return (E = sr());
         case 58:
-          return (l++, (k = 59));
+          return (l++, (E = 59));
         case 59:
-          return (l++, (k = 27));
+          return (l++, (E = 27));
         case 60:
-          if (Qi(v, l)) {
-            if (((l = Ja(v, l, Y)), t)) continue;
-            return (k = 7);
+          if (Ki(b, l)) {
+            if (((l = Ra(b, l, Y)), t)) continue;
+            return (E = 7);
           }
           return V(l + 1) === 60
             ? V(l + 2) === 61
-              ? ((l += 3), (k = 71))
-              : ((l += 2), (k = 48))
+              ? ((l += 3), (E = 71))
+              : ((l += 2), (E = 48))
             : V(l + 1) === 61
-              ? ((l += 2), (k = 33))
+              ? ((l += 2), (E = 33))
               : a === 1 && V(l + 1) === 47 && V(l + 2) !== 42
-                ? ((l += 2), (k = 31))
-                : (l++, (k = 30));
+                ? ((l += 2), (E = 31))
+                : (l++, (E = 30));
         case 61:
-          if (Qi(v, l)) {
-            if (((l = Ja(v, l, Y)), t)) continue;
-            return (k = 7);
+          if (Ki(b, l)) {
+            if (((l = Ra(b, l, Y)), t)) continue;
+            return (E = 7);
           }
           return V(l + 1) === 61
             ? V(l + 2) === 61
-              ? ((l += 3), (k = 37))
-              : ((l += 2), (k = 35))
+              ? ((l += 3), (E = 37))
+              : ((l += 2), (E = 35))
             : V(l + 1) === 62
-              ? ((l += 2), (k = 39))
-              : (l++, (k = 64));
+              ? ((l += 2), (E = 39))
+              : (l++, (E = 64));
         case 62:
-          if (Qi(v, l)) {
-            if (((l = Ja(v, l, Y)), t)) continue;
-            return (k = 7);
+          if (Ki(b, l)) {
+            if (((l = Ra(b, l, Y)), t)) continue;
+            return (E = 7);
           }
-          return (l++, (k = 32));
+          return (l++, (E = 32));
         case 63:
-          return V(l + 1) === 46 && !hi(V(l + 2))
-            ? ((l += 2), (k = 29))
+          return V(l + 1) === 46 && !yi(V(l + 2))
+            ? ((l += 2), (E = 29))
             : V(l + 1) === 63
               ? V(l + 2) === 61
-                ? ((l += 3), (k = 78))
-                : ((l += 2), (k = 61))
-              : (l++, (k = 58));
+                ? ((l += 3), (E = 78))
+                : ((l += 2), (E = 61))
+              : (l++, (E = 58));
         case 91:
-          return (l++, (k = 23));
+          return (l++, (E = 23));
         case 93:
-          return (l++, (k = 24));
+          return (l++, (E = 24));
         case 94:
-          return V(l + 1) === 61 ? ((l += 2), (k = 79)) : (l++, (k = 53));
+          return V(l + 1) === 61 ? ((l += 2), (E = 79)) : (l++, (E = 53));
         case 123:
-          return (l++, (k = 19));
+          return (l++, (E = 19));
         case 124:
-          if (Qi(v, l)) {
-            if (((l = Ja(v, l, Y)), t)) continue;
-            return (k = 7);
+          if (Ki(b, l)) {
+            if (((l = Ra(b, l, Y)), t)) continue;
+            return (E = 7);
           }
           return V(l + 1) === 124
             ? V(l + 2) === 61
-              ? ((l += 3), (k = 76))
-              : ((l += 2), (k = 57))
+              ? ((l += 3), (E = 76))
+              : ((l += 2), (E = 57))
             : V(l + 1) === 61
-              ? ((l += 2), (k = 75))
-              : (l++, (k = 52));
+              ? ((l += 2), (E = 75))
+              : (l++, (E = 52));
         case 125:
-          return (l++, (k = 20));
+          return (l++, (E = 20));
         case 126:
-          return (l++, (k = 55));
+          return (l++, (E = 55));
         case 64:
-          return (l++, (k = 60));
+          return (l++, (E = 60));
         case 92:
           let K = Jt();
-          if (K >= 0 && nr(K, e)) return ((A = zn(!0) + gt()), (k = Ke()));
-          let Z = Mn();
-          return Z >= 0 && nr(Z, e)
-            ? ((l += 6), (R |= 1024), (A = String.fromCharCode(Z) + gt()), (k = Ke()))
-            : (Y(E.Invalid_character), l++, (k = 0));
+          if (K >= 0 && rr(K, e)) return ((A = Vn(!0) + bt()), (E = Ze()));
+          let Z = Ln();
+          return Z >= 0 && rr(Z, e)
+            ? ((l += 6), (J |= 1024), (A = String.fromCharCode(Z) + bt()), (E = Ze()))
+            : (Y(k.Invalid_character), l++, (E = 0));
         case 35:
-          if (l !== 0 && v[l + 1] === "!") return (Y(E.can_only_be_used_at_the_start_of_a_file, l, 2), l++, (k = 0));
+          if (l !== 0 && b[l + 1] === "!") return (Y(k.can_only_be_used_at_the_start_of_a_file, l, 2), l++, (E = 0));
           let we = ae(l + 1);
           if (we === 92) {
             l++;
             let ge = Jt();
-            if (ge >= 0 && nr(ge, e)) return ((A = "#" + zn(!0) + gt()), (k = 81));
-            let Ye = Mn();
-            if (Ye >= 0 && nr(Ye, e))
-              return ((l += 6), (R |= 1024), (A = "#" + String.fromCharCode(Ye) + gt()), (k = 81));
+            if (ge >= 0 && rr(ge, e)) return ((A = "#" + Vn(!0) + bt()), (E = 81));
+            let He = Ln();
+            if (He >= 0 && rr(He, e))
+              return ((l += 6), (J |= 1024), (A = "#" + String.fromCharCode(He) + bt()), (E = 81));
             l--;
           }
-          return (nr(we, e) ? (l++, Rt(we, e)) : ((A = "#"), Y(E.Invalid_character, l++, Wt(U))), (k = 81));
+          return (rr(we, e) ? (l++, Ut(we, e)) : ((A = "#"), Y(k.Invalid_character, l++, Gt(U))), (E = 81));
         case 65533:
-          return (Y(E.File_appears_to_be_binary, 0, 0), (l = W), (k = 8));
+          return (Y(k.File_appears_to_be_binary, 0, 0), (l = W), (E = 8));
         default:
-          let ke = Rt(U, e);
-          if (ke) return (k = ke);
-          if (o_(U)) {
-            l += Wt(U);
+          let Ee = Ut(U, e);
+          if (Ee) return (E = Ee);
+          if (_o(U)) {
+            l += Gt(U);
             continue;
-          } else if (Cn(U)) {
-            ((R |= 1), (l += Wt(U)));
+          } else if (Dn(U)) {
+            ((J |= 1), (l += Gt(U)));
             continue;
           }
-          let Ee = Wt(U);
-          return (Y(E.Invalid_character, l, Ee), (l += Ee), (k = 0));
+          let ke = Gt(U);
+          return (Y(k.Invalid_character, l, ke), (l += ke), (E = 0));
       }
     }
   }
-  /** @returns {boolean} */ function st() {
+  /** @returns {boolean} */ function ot() {
     switch (me) {
       case 0:
         return !0;
       case 1:
         return !1;
     }
-    return be !== 3 && be !== 4 ? !0 : me === 3 ? !1 : dg.test(v.slice(y, l));
+    return be !== 3 && be !== 4 ? !0 : me === 3 ? !1 : mg.test(b.slice(y, l));
   }
-  function qt() {
+  function Ft() {
     (q.assert(
-      k === 0,
+      E === 0,
       "'reScanInvalidIdentifier' should only be called when the current token is 'SyntaxKind.Unknown'.",
     ),
       (l = G = y),
-      (R = 0));
+      (J = 0));
     let U = ae(l),
-      K = Rt(U, 99);
-    return K ? (k = K) : ((l += Wt(U)), k);
+      K = Ut(U, 99);
+    return K ? (E = K) : ((l += Gt(U)), E);
   }
-  /** @returns {number | undefined} */ function Rt(/** @type {int} */ U, K) {
+  /** @returns {number | undefined} */ function Ut(/** @type {int} */ U, K) {
     let Z = U;
-    if (nr(Z, K)) {
-      for (l += Wt(Z); l < W && Nr((Z = ae(l)), K);) l += Wt(Z);
-      return ((A = v.substring(G, l)), Z === 92 && (A += gt()), Ke());
+    if (rr(Z, K)) {
+      for (l += Gt(Z); l < W && Ir((Z = ae(l)), K);) l += Gt(Z);
+      return ((A = b.substring(G, l)), Z === 92 && (A += bt()), Ze());
     }
   }
-  /** @returns {number} */ function lt() {
-    if (k === 32) {
+  /** @returns {number} */ function ut() {
+    if (E === 32) {
       if (V(l) === 62)
         return V(l + 1) === 62
           ? V(l + 2) === 61
-            ? ((l += 3), (k = 73))
-            : ((l += 2), (k = 50))
+            ? ((l += 3), (E = 73))
+            : ((l += 2), (E = 50))
           : V(l + 1) === 61
-            ? ((l += 2), (k = 72))
-            : (l++, (k = 49));
-      if (V(l) === 61) return (l++, (k = 34));
+            ? ((l += 2), (E = 72))
+            : (l++, (E = 49));
+      if (V(l) === 61) return (l++, (E = 34));
     }
-    return k;
+    return E;
   }
-  function or() {
-    return (q.assert(k === 67, "'reScanAsteriskEqualsToken' should only be called on a '*='"), (l = G + 1), (k = 64));
+  function cr() {
+    return (q.assert(E === 67, "'reScanAsteriskEqualsToken' should only be called on a '*='"), (l = G + 1), (E = 64));
   }
-  /** @returns {number} */ function ht(U) {
-    if (k === 44 || k === 69) {
+  /** @returns {number} */ function yt(U) {
+    if (E === 44 || E === 69) {
       let K = G + 1;
       l = K;
       let Z = !1,
         we = !1,
-        ke = !1;
+        Ee = !1;
       for (;;) {
-        let ge = oe(l);
-        if (ge === -1 || Cn(ge)) {
-          R |= 4;
+        let ge = _e(l);
+        if (ge === -1 || Dn(ge)) {
+          J |= 4;
           break;
         }
         if (Z) Z = !1;
         else {
-          if (ge === 47 && !ke) break;
+          if (ge === 47 && !Ee) break;
           ge === 91
-            ? (ke = !0)
+            ? (Ee = !0)
             : ge === 92
               ? (Z = !0)
               : ge === 93
-                ? (ke = !1)
-                : !ke &&
+                ? (Ee = !1)
+                : !Ee &&
                   ge === 40 &&
-                  oe(l + 1) === 63 &&
-                  oe(l + 2) === 60 &&
-                  oe(l + 3) !== 61 &&
-                  oe(l + 3) !== 33 &&
+                  _e(l + 1) === 63 &&
+                  _e(l + 2) === 60 &&
+                  _e(l + 3) !== 61 &&
+                  _e(l + 3) !== 33 &&
                   (we = !0);
         }
         l++;
       }
-      let Ee = l;
-      if (R & 4) {
+      let ke = l;
+      if (J & 4) {
         ((l = K), (Z = !1));
         let ge = 0,
-          Ye = !1,
-          tt = 0;
-        for (; l < Ee;) {
-          let Xe = V(l);
+          He = !1,
+          nt = 0;
+        for (; l < ke;) {
+          let $e = V(l);
           if (Z) Z = !1;
-          else if (Xe === 92) Z = !0;
-          else if (Xe === 91) ge++;
-          else if (Xe === 93 && ge) ge--;
+          else if ($e === 92) Z = !0;
+          else if ($e === 91) ge++;
+          else if ($e === 93 && ge) ge--;
           else if (!ge) {
-            if (Xe === 123) Ye = !0;
-            else if (Xe === 125 && Ye) Ye = !1;
-            else if (!Ye) {
-              if (Xe === 40) tt++;
-              else if (Xe === 41 && tt) tt--;
-              else if (Xe === 41 || Xe === 93 || Xe === 125) break;
+            if ($e === 123) He = !0;
+            else if ($e === 125 && He) He = !1;
+            else if (!He) {
+              if ($e === 40) nt++;
+              else if ($e === 41 && nt) nt--;
+              else if ($e === 41 || $e === 93 || $e === 125) break;
             }
           }
           l++;
         }
-        for (; Va(oe(l - 1)) || oe(l - 1) === 59;) l--;
-        Y(E.Unterminated_regular_expression_literal, G, l - G);
+        for (; Va(_e(l - 1)) || _e(l - 1) === 59;) l--;
+        Y(k.Unterminated_regular_expression_literal, G, l - G);
       } else {
         l++;
         let ge = 0;
         for (;;) {
-          let Ye = Le(l);
-          if (Ye === -1 || !Nr(Ye, e)) break;
-          let tt = Wt(Ye);
+          let He = Le(l);
+          if (He === -1 || !Ir(He, e)) break;
+          let nt = Gt(He);
           if (U) {
-            let Xe = Md(Ye);
-            Xe === void 0
-              ? Y(E.Unknown_regular_expression_flag, l, tt)
-              : ge & Xe
-                ? Y(E.Duplicate_regular_expression_flag, l, tt)
-                : ((ge | Xe) & 96) === 96
-                  ? Y(E.The_Unicode_u_flag_and_the_Unicode_Sets_v_flag_cannot_be_set_simultaneously, l, tt)
-                  : ((ge |= Xe), bt(Xe, tt));
+            let $e = Ld(He);
+            $e === void 0
+              ? Y(k.Unknown_regular_expression_flag, l, nt)
+              : ge & $e
+                ? Y(k.Duplicate_regular_expression_flag, l, nt)
+                : ((ge | $e) & 96) === 96
+                  ? Y(k.The_Unicode_u_flag_and_the_Unicode_Sets_v_flag_cannot_be_set_simultaneously, l, nt)
+                  : ((ge |= $e), vt($e, nt));
           }
-          l += tt;
+          l += nt;
         }
         U &&
-          de(K, Ee - K, () => {
-            vn(ge, !0, we);
+          de(K, ke - K, () => {
+            xn(ge, !0, we);
           });
       }
-      ((A = v.substring(G, l)), (k = 14));
+      ((A = b.substring(G, l)), (E = 14));
     }
-    return k;
+    return E;
   }
-  function vn(U, K, Z) {
+  function xn(U, K, Z) {
     var we = !!(U & 64),
-      ke = !!(U & 96),
-      Ee = ke || !K,
+      Ee = !!(U & 96),
+      ke = Ee || !K,
       ge = !1,
-      Ye = 0,
-      tt,
-      Xe,
+      He = 0,
+      nt,
+      $e,
       De,
-      xn = [],
-      at;
-    function un(H) {
+      Tn = [],
+      st;
+    function pn(H) {
       for (;;) {
-        if ((xn.push(at), (at = void 0), ei(H), (at = xn.pop()), oe(l) !== 124)) return;
+        if ((Tn.push(st), (st = void 0), ti(H), (st = Tn.pop()), _e(l) !== 124)) return;
         l++;
       }
     }
-    function ei(H) {
+    function ti(H) {
       let ue = !1;
       for (;;) {
         let Ve = l,
-          Te = oe(l);
+          Te = _e(l);
         switch (Te) {
           case -1:
             return;
@@ -15406,7 +15406,7 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
             (l++, (ue = !1));
             break;
           case 92:
-            switch ((l++, oe(l))) {
+            switch ((l++, _e(l))) {
               case 98:
               case 66:
                 (l++, (ue = !1));
@@ -15417,72 +15417,72 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
             }
             break;
           case 40:
-            if ((l++, oe(l) === 63))
-              switch ((l++, oe(l))) {
+            if ((l++, _e(l) === 63))
+              switch ((l++, _e(l))) {
                 case 61:
                 case 33:
-                  (l++, (ue = !Ee));
+                  (l++, (ue = !ke));
                   break;
                 case 60:
-                  let wt = l;
-                  switch ((l++, oe(l))) {
+                  let Et = l;
+                  switch ((l++, _e(l))) {
                     case 61:
                     case 33:
                       (l++, (ue = !1));
                       break;
                     default:
                       (je(!1),
-                        pn(62),
+                        fn(62),
                         e < 5 &&
-                          Y(E.Named_capturing_groups_are_only_available_when_targeting_ES2018_or_later, wt, l - wt),
-                        Ye++,
+                          Y(k.Named_capturing_groups_are_only_available_when_targeting_ES2018_or_later, Et, l - Et),
+                        He++,
                         (ue = !0));
                       break;
                   }
                   break;
                 default:
-                  let Ut = l,
-                    fn = M(0);
-                  (oe(l) === 45 &&
+                  let Bt = l,
+                    dn = M(0);
+                  (_e(l) === 45 &&
                     (l++,
-                    M(fn),
-                    l === Ut + 1 && Y(E.Subpattern_flags_must_be_present_when_there_is_a_minus_sign, Ut, l - Ut)),
-                    pn(58),
+                    M(dn),
+                    l === Bt + 1 && Y(k.Subpattern_flags_must_be_present_when_there_is_a_minus_sign, Bt, l - Bt)),
+                    fn(58),
                     (ue = !0));
                   break;
               }
-            else (Ye++, (ue = !0));
-            (un(!0), pn(41));
+            else (He++, (ue = !0));
+            (pn(!0), fn(41));
             break;
           case 123:
             l++;
             let j = l;
-            sr();
-            let yt = A;
-            if (!Ee && !yt) {
+            or();
+            let gt = A;
+            if (!ke && !gt) {
               ue = !0;
               break;
             }
-            if (oe(l) === 44) {
-              (l++, sr());
-              let wt = A;
-              if (yt)
-                wt &&
-                  Number.parseInt(yt) > Number.parseInt(wt) &&
-                  (Ee || oe(l) === 125) &&
-                  Y(E.Numbers_out_of_order_in_quantifier, j, l - j);
-              else if (wt || oe(l) === 125) Y(E.Incomplete_quantifier_Digit_expected, j, 0);
+            if (_e(l) === 44) {
+              (l++, or());
+              let Et = A;
+              if (gt)
+                Et &&
+                  Number.parseInt(gt) > Number.parseInt(Et) &&
+                  (ke || _e(l) === 125) &&
+                  Y(k.Numbers_out_of_order_in_quantifier, j, l - j);
+              else if (Et || _e(l) === 125) Y(k.Incomplete_quantifier_Digit_expected, j, 0);
               else {
-                (Y(E.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, Ve, 1, String.fromCharCode(Te)), (ue = !0));
+                (Y(k.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, Ve, 1, String.fromCharCode(Te)), (ue = !0));
                 break;
               }
-            } else if (!yt) {
-              (Ee && Y(E.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, Ve, 1, String.fromCharCode(Te)),
+            } else if (!gt) {
+              (ke && Y(k.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, Ve, 1, String.fromCharCode(Te)),
                 (ue = !0));
               break;
             }
-            if (oe(l) !== 125)
-              if (Ee) (Y(E._0_expected, l, 0, "}"), l--);
+            if (_e(l) !== 125)
+              if (ke) (Y(k._0_expected, l, 0, "}"), l--);
               else {
                 ue = !0;
                 break;
@@ -15490,20 +15490,20 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
           case 42:
           case 43:
           case 63:
-            (l++, oe(l) === 63 && l++, ue || Y(E.There_is_nothing_available_for_repetition, Ve, l - Ve), (ue = !1));
+            (l++, _e(l) === 63 && l++, ue || Y(k.There_is_nothing_available_for_repetition, Ve, l - Ve), (ue = !1));
             break;
           case 46:
             (l++, (ue = !0));
             break;
           case 91:
-            (l++, we ? _n() : ze(), pn(93), (ue = !0));
+            (l++, we ? _n() : ze(), fn(93), (ue = !0));
             break;
           case 41:
             if (H) return;
           case 93:
           case 125:
-            ((Ee || Te === 41) &&
-              Y(E.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, l, 1, String.fromCharCode(Te)),
+            ((ke || Te === 41) &&
+              Y(k.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, l, 1, String.fromCharCode(Te)),
               l++,
               (ue = !0));
             break;
@@ -15511,7 +15511,7 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
           case 124:
             return;
           default:
-            (Ai(), (ue = !0));
+            (Ci(), (ue = !0));
             break;
         }
       }
@@ -15519,56 +15519,56 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
     function M(H) {
       for (;;) {
         let ue = Le(l);
-        if (ue === -1 || !Nr(ue, e)) break;
-        let Ve = Wt(ue),
-          Te = Md(ue);
+        if (ue === -1 || !Ir(ue, e)) break;
+        let Ve = Gt(ue),
+          Te = Ld(ue);
         (Te === void 0
-          ? Y(E.Unknown_regular_expression_flag, l, Ve)
+          ? Y(k.Unknown_regular_expression_flag, l, Ve)
           : H & Te
-            ? Y(E.Duplicate_regular_expression_flag, l, Ve)
+            ? Y(k.Duplicate_regular_expression_flag, l, Ve)
             : Te & 28
-              ? ((H |= Te), bt(Te, Ve))
-              : Y(E.This_regular_expression_flag_cannot_be_toggled_within_a_subpattern, l, Ve),
+              ? ((H |= Te), vt(Te, Ve))
+              : Y(k.This_regular_expression_flag_cannot_be_toggled_within_a_subpattern, l, Ve),
           (l += Ve));
       }
       return H;
     }
     function qe() {
-      switch ((q.assertEqual(V(l - 1), 92), oe(l))) {
+      switch ((q.assertEqual(V(l - 1), 92), _e(l))) {
         case 107:
           (l++,
-            oe(l) === 60
-              ? (l++, je(!0), pn(62))
-              : (Ee || Z) && Y(E.k_must_be_followed_by_a_capturing_group_name_enclosed_in_angle_brackets, l - 2, 2));
+            _e(l) === 60
+              ? (l++, je(!0), fn(62))
+              : (ke || Z) && Y(k.k_must_be_followed_by_a_capturing_group_name_enclosed_in_angle_brackets, l - 2, 2));
           break;
         case 113:
           if (we) {
-            (l++, Y(E.q_is_only_available_inside_character_class, l - 2, 2));
+            (l++, Y(k.q_is_only_available_inside_character_class, l - 2, 2));
             break;
           }
         default:
-          q.assert(zt() || u() || Me(!0));
+          q.assert(Vt() || u() || Me(!0));
           break;
       }
     }
     function u() {
       q.assertEqual(V(l - 1), 92);
-      let H = oe(l);
+      let H = _e(l);
       if (H >= 49 && H <= 57) {
         let ue = l;
-        return (sr(), (De = An(De, { pos: ue, end: l, value: +A })), !0);
+        return (or(), (De = Cn(De, { pos: ue, end: l, value: +A })), !0);
       }
       return !1;
     }
     function Me(H) {
       q.assertEqual(V(l - 1), 92);
-      let ue = oe(l);
+      let ue = _e(l);
       switch (ue) {
         case -1:
-          return (Y(E.Undetermined_character_escape, l - 1, 1), "\\");
+          return (Y(k.Undetermined_character_escape, l - 1, 1), "\\");
         case 99:
-          if ((l++, (ue = oe(l)), lf(ue))) return (l++, String.fromCharCode(ue & 31));
-          if (Ee) Y(E.c_must_be_followed_by_an_ASCII_letter, l - 2, 2);
+          if ((l++, (ue = _e(l)), lf(ue))) return (l++, String.fromCharCode(ue & 31));
+          if (ke) Y(k.c_must_be_followed_by_an_ASCII_letter, l - 2, 2);
           else if (H) return (l--, "\\");
           return String.fromCharCode(ue);
         case 94:
@@ -15588,260 +15588,260 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
         case 124:
           return (l++, String.fromCharCode(ue));
         default:
-          return (l--, jt(4 | (K ? 8 : 0) | (ke ? 16 : 0) | (H ? 32 : 0)));
+          return (l--, Rt(4 | (K ? 8 : 0) | (Ee ? 16 : 0) | (H ? 32 : 0)));
       }
     }
     function je(H) {
       (q.assertEqual(V(l - 1), 60),
         (G = l),
-        Rt(Le(l), e),
+        Ut(Le(l), e),
         l === G
-          ? Y(E.Expected_a_capturing_group_name)
+          ? Y(k.Expected_a_capturing_group_name)
           : H
-            ? (Xe = An(Xe, { pos: G, end: l, name: A }))
-            : at?.has(A) || xn.some((ue) => ue?.has(A))
-              ? Y(E.Named_capturing_groups_with_the_same_name_must_be_mutually_exclusive_to_each_other, G, l - G)
-              : (at ?? (at = new Set()), at.add(A), tt ?? (tt = new Set()), tt.add(A)));
+            ? ($e = Cn($e, { pos: G, end: l, name: A }))
+            : st?.has(A) || Tn.some((ue) => ue?.has(A))
+              ? Y(k.Named_capturing_groups_with_the_same_name_must_be_mutually_exclusive_to_each_other, G, l - G)
+              : (st ?? (st = new Set()), st.add(A), nt ?? (nt = new Set()), nt.add(A)));
     }
     function B(H) {
       return H === 93 || H === -1 || l >= W;
     }
     function ze() {
-      for (q.assertEqual(V(l - 1), 91), oe(l) === 94 && l++; ;) {
-        let H = oe(l);
+      for (q.assertEqual(V(l - 1), 91), _e(l) === 94 && l++; ;) {
+        let H = _e(l);
         if (B(H)) return;
         let ue = l,
-          Ve = It();
-        if (oe(l) === 45) {
+          Ve = Ot();
+        if (_e(l) === 45) {
           l++;
-          let Te = oe(l);
+          let Te = _e(l);
           if (B(Te)) return;
-          !Ve && Ee && Y(E.A_character_class_range_must_not_be_bounded_by_another_character_class, ue, l - 1 - ue);
+          !Ve && ke && Y(k.A_character_class_range_must_not_be_bounded_by_another_character_class, ue, l - 1 - ue);
           let j = l,
-            yt = It();
-          if (!yt && Ee) {
-            Y(E.A_character_class_range_must_not_be_bounded_by_another_character_class, j, l - j);
+            gt = Ot();
+          if (!gt && ke) {
+            Y(k.A_character_class_range_must_not_be_bounded_by_another_character_class, j, l - j);
             continue;
           }
           if (!Ve) continue;
-          let wt = Ki(Ve, 0),
-            Ut = Ki(yt, 0);
-          Ve.length === Wt(wt) &&
-            yt.length === Wt(Ut) &&
-            wt > Ut &&
-            Y(E.Range_out_of_order_in_character_class, ue, l - ue);
+          let Et = Zi(Ve, 0),
+            Bt = Zi(gt, 0);
+          Ve.length === Gt(Et) &&
+            gt.length === Gt(Bt) &&
+            Et > Bt &&
+            Y(k.Range_out_of_order_in_character_class, ue, l - ue);
         }
       }
     }
     function _n() {
       q.assertEqual(V(l - 1), 91);
       let H = !1;
-      oe(l) === 94 && (l++, (H = !0));
+      _e(l) === 94 && (l++, (H = !0));
       let ue = !1,
-        Ve = oe(l);
+        Ve = _e(l);
       if (B(Ve)) return;
       let Te = l,
         j;
-      switch (v.slice(l, l + 2)) {
+      switch (b.slice(l, l + 2)) {
         case "--":
         case "&&":
-          (Y(E.Expected_a_class_set_operand), (ge = !1));
+          (Y(k.Expected_a_class_set_operand), (ge = !1));
           break;
         default:
-          j = Qe();
+          j = Ke();
           break;
       }
-      switch (oe(l)) {
+      switch (_e(l)) {
         case 45:
-          if (oe(l + 1) === 45) {
+          if (_e(l + 1) === 45) {
             (H &&
               ge &&
               Y(
-                E.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class,
+                k.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class,
                 Te,
                 l - Te,
               ),
               (ue = ge),
-              Ge(3),
+              Ye(3),
               (ge = !H && ue));
             return;
           }
           break;
         case 38:
-          if (oe(l + 1) === 38) {
-            (Ge(2),
+          if (_e(l + 1) === 38) {
+            (Ye(2),
               H &&
                 ge &&
                 Y(
-                  E.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class,
+                  k.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class,
                   Te,
                   l - Te,
                 ),
               (ue = ge),
               (ge = !H && ue));
             return;
-          } else Y(E.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, l, 1, String.fromCharCode(Ve));
+          } else Y(k.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, l, 1, String.fromCharCode(Ve));
           break;
         default:
           (H &&
             ge &&
             Y(
-              E.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class,
+              k.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class,
               Te,
               l - Te,
             ),
             (ue = ge));
           break;
       }
-      for (; (Ve = oe(l)), Ve !== -1;) {
+      for (; (Ve = _e(l)), Ve !== -1;) {
         switch (Ve) {
           case 45:
-            if ((l++, (Ve = oe(l)), B(Ve))) {
+            if ((l++, (Ve = _e(l)), B(Ve))) {
               ge = !H && ue;
               return;
             }
             if (Ve === 45) {
               (l++,
-                Y(E.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, l - 2, 2),
+                Y(k.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, l - 2, 2),
                 (Te = l - 2),
-                (j = v.slice(Te, l)));
+                (j = b.slice(Te, l)));
               continue;
             } else {
-              j || Y(E.A_character_class_range_must_not_be_bounded_by_another_character_class, Te, l - 1 - Te);
-              let yt = l,
-                wt = Qe();
+              j || Y(k.A_character_class_range_must_not_be_bounded_by_another_character_class, Te, l - 1 - Te);
+              let gt = l,
+                Et = Ke();
               if (
                 (H &&
                   ge &&
                   Y(
-                    E.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class,
-                    yt,
-                    l - yt,
+                    k.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class,
+                    gt,
+                    l - gt,
                   ),
                 ue || (ue = ge),
-                !wt)
+                !Et)
               ) {
-                Y(E.A_character_class_range_must_not_be_bounded_by_another_character_class, yt, l - yt);
+                Y(k.A_character_class_range_must_not_be_bounded_by_another_character_class, gt, l - gt);
                 break;
               }
               if (!j) break;
-              let Ut = Ki(j, 0),
-                fn = Ki(wt, 0);
-              j.length === Wt(Ut) &&
-                wt.length === Wt(fn) &&
-                Ut > fn &&
-                Y(E.Range_out_of_order_in_character_class, Te, l - Te);
+              let Bt = Zi(j, 0),
+                dn = Zi(Et, 0);
+              j.length === Gt(Bt) &&
+                Et.length === Gt(dn) &&
+                Bt > dn &&
+                Y(k.Range_out_of_order_in_character_class, Te, l - Te);
             }
             break;
           case 38:
             ((Te = l),
               l++,
-              oe(l) === 38
+              _e(l) === 38
                 ? (l++,
-                  Y(E.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, l - 2, 2),
-                  oe(l) === 38 &&
-                    (Y(E.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, l, 1, String.fromCharCode(Ve)), l++))
-                : Y(E.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, l - 1, 1, String.fromCharCode(Ve)),
-              (j = v.slice(Te, l)));
+                  Y(k.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, l - 2, 2),
+                  _e(l) === 38 &&
+                    (Y(k.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, l, 1, String.fromCharCode(Ve)), l++))
+                : Y(k.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, l - 1, 1, String.fromCharCode(Ve)),
+              (j = b.slice(Te, l)));
             continue;
         }
-        if (B(oe(l))) break;
-        switch (((Te = l), v.slice(l, l + 2))) {
+        if (B(_e(l))) break;
+        switch (((Te = l), b.slice(l, l + 2))) {
           case "--":
           case "&&":
-            (Y(E.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, l, 2),
+            (Y(k.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead, l, 2),
               (l += 2),
-              (j = v.slice(Te, l)));
+              (j = b.slice(Te, l)));
             break;
           default:
-            j = Qe();
+            j = Ke();
             break;
         }
       }
       ge = !H && ue;
     }
-    function Ge(H) {
+    function Ye(H) {
       let ue = ge;
       for (;;) {
-        let Ve = oe(l);
+        let Ve = _e(l);
         if (B(Ve)) break;
         switch (Ve) {
           case 45:
             (l++,
-              oe(l) === 45
+              _e(l) === 45
                 ? (l++,
                   H !== 3 &&
                     Y(
-                      E.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead,
+                      k.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead,
                       l - 2,
                       2,
                     ))
                 : Y(
-                    E.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead,
+                    k.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead,
                     l - 1,
                     1,
                   ));
             break;
           case 38:
             (l++,
-              oe(l) === 38
+              _e(l) === 38
                 ? (l++,
                   H !== 2 &&
                     Y(
-                      E.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead,
+                      k.Operators_must_not_be_mixed_within_a_character_class_Wrap_it_in_a_nested_class_instead,
                       l - 2,
                       2,
                     ),
-                  oe(l) === 38 &&
-                    (Y(E.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, l, 1, String.fromCharCode(Ve)), l++))
-                : Y(E.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, l - 1, 1, String.fromCharCode(Ve)));
+                  _e(l) === 38 &&
+                    (Y(k.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, l, 1, String.fromCharCode(Ve)), l++))
+                : Y(k.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, l - 1, 1, String.fromCharCode(Ve)));
             break;
           default:
             switch (H) {
               case 3:
-                Y(E._0_expected, l, 0, "--");
+                Y(k._0_expected, l, 0, "--");
                 break;
               case 2:
-                Y(E._0_expected, l, 0, "&&");
+                Y(k._0_expected, l, 0, "&&");
                 break;
               default:
                 break;
             }
             break;
         }
-        if (((Ve = oe(l)), B(Ve))) {
-          Y(E.Expected_a_class_set_operand);
+        if (((Ve = _e(l)), B(Ve))) {
+          Y(k.Expected_a_class_set_operand);
           break;
         }
-        (Qe(), ue && (ue = ge));
+        (Ke(), ue && (ue = ge));
       }
       ge = ue;
     }
-    function Qe() {
-      switch (((ge = !1), oe(l))) {
+    function Ke() {
+      switch (((ge = !1), _e(l))) {
         case -1:
           return "";
         case 91:
-          return (l++, _n(), pn(93), "");
+          return (l++, _n(), fn(93), "");
         case 92:
-          if ((l++, zt())) return "";
-          if (oe(l) === 113)
+          if ((l++, Vt())) return "";
+          if (_e(l) === 113)
             return (
               l++,
-              oe(l) === 123
-                ? (l++, Nt(), pn(125), "")
-                : (Y(E.q_must_be_followed_by_string_alternatives_enclosed_in_braces, l - 2, 2), "q")
+              _e(l) === 123
+                ? (l++, It(), fn(125), "")
+                : (Y(k.q_must_be_followed_by_string_alternatives_enclosed_in_braces, l - 2, 2), "q")
             );
           l--;
         default:
-          return Et();
+          return At();
       }
     }
-    function Nt() {
+    function It() {
       q.assertEqual(V(l - 1), 123);
       let H = 0;
       for (;;)
-        switch (oe(l)) {
+        switch (_e(l)) {
           case -1:
             return;
           case 125:
@@ -15851,16 +15851,16 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
             (H !== 1 && (ge = !0), l++, (h = l), (H = 0));
             break;
           default:
-            (Et(), H++);
+            (At(), H++);
             break;
         }
     }
-    function Et() {
-      let H = oe(l);
+    function At() {
+      let H = _e(l);
       if (H === -1) return "";
       if (H === 92) {
         l++;
-        let ue = oe(l);
+        let ue = _e(l);
         switch (ue) {
           case 98:
             return (l++, "\b");
@@ -15882,7 +15882,7 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
           default:
             return Me(!1);
         }
-      } else if (H === oe(l + 1))
+      } else if (H === _e(l + 1))
         switch (H) {
           case 38:
           case 33:
@@ -15903,12 +15903,12 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
           case 126:
             return (
               Y(
-                E.A_character_class_must_not_contain_a_reserved_double_punctuator_Did_you_mean_to_escape_it_with_backslash,
+                k.A_character_class_must_not_contain_a_reserved_double_punctuator_Did_you_mean_to_escape_it_with_backslash,
                 l,
                 2,
               ),
               (l += 2),
-              v.substring(l - 2, l)
+              b.substring(l - 2, l)
             );
         }
       switch (H) {
@@ -15922,32 +15922,32 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
         case 45:
         case 124:
           return (
-            Y(E.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, l, 1, String.fromCharCode(H)),
+            Y(k.Unexpected_0_Did_you_mean_to_escape_it_with_backslash, l, 1, String.fromCharCode(H)),
             l++,
             String.fromCharCode(H)
           );
       }
-      return Ai();
+      return Ci();
     }
-    function It() {
-      if (oe(l) === 92) {
+    function Ot() {
+      if (_e(l) === 92) {
         l++;
-        let H = oe(l);
+        let H = _e(l);
         switch (H) {
           case 98:
             return (l++, "\b");
           case 45:
             return (l++, String.fromCharCode(H));
           default:
-            return zt() ? "" : Me(!1);
+            return Vt() ? "" : Me(!1);
         }
-      } else return Ai();
+      } else return Ci();
     }
-    function zt() {
+    function Vt() {
       q.assertEqual(V(l - 1), 92);
       let H = !1,
         ue = l - 1,
-        Ve = oe(l);
+        Ve = _e(l);
       switch (Ve) {
         case 100:
         case 68:
@@ -15959,57 +15959,57 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
         case 80:
           H = !0;
         case 112:
-          if ((l++, oe(l) === 123)) {
+          if ((l++, _e(l) === 123)) {
             l++;
             let Te = l,
-              j = Xn();
-            if (oe(l) === 61) {
-              let yt = jd.get(j);
-              if (l === Te) Y(E.Expected_a_Unicode_property_name);
-              else if (yt === void 0) {
-                Y(E.Unknown_Unicode_property_name, Te, l - Te);
-                let fn = __(j, jd.keys(), xt);
-                fn && Y(E.Did_you_mean_0, Te, l - Te, fn);
+              j = $n();
+            if (_e(l) === 61) {
+              let gt = Rd.get(j);
+              if (l === Te) Y(k.Expected_a_Unicode_property_name);
+              else if (gt === void 0) {
+                Y(k.Unknown_Unicode_property_name, Te, l - Te);
+                let dn = oo(j, Rd.keys(), Tt);
+                dn && Y(k.Did_you_mean_0, Te, l - Te, dn);
               }
               l++;
-              let wt = l,
-                Ut = Xn();
-              if (l === wt) Y(E.Expected_a_Unicode_property_value);
-              else if (yt !== void 0 && !qa[yt].has(Ut)) {
-                Y(E.Unknown_Unicode_property_value, wt, l - wt);
-                let fn = __(Ut, qa[yt], xt);
-                fn && Y(E.Did_you_mean_0, wt, l - wt, fn);
+              let Et = l,
+                Bt = $n();
+              if (l === Et) Y(k.Expected_a_Unicode_property_value);
+              else if (gt !== void 0 && !qa[gt].has(Bt)) {
+                Y(k.Unknown_Unicode_property_value, Et, l - Et);
+                let dn = oo(Bt, qa[gt], Tt);
+                dn && Y(k.Did_you_mean_0, Et, l - Et, dn);
               }
-            } else if (l === Te) Y(E.Expected_a_Unicode_property_name_or_value);
-            else if (Rd.has(j))
+            } else if (l === Te) Y(k.Expected_a_Unicode_property_name_or_value);
+            else if (Ud.has(j))
               we
                 ? H
                   ? Y(
-                      E.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class,
+                      k.Anything_that_would_possibly_match_more_than_a_single_character_is_invalid_inside_a_negated_character_class,
                       Te,
                       l - Te,
                     )
                   : (ge = !0)
                 : Y(
-                    E.Any_Unicode_property_that_would_possibly_match_more_than_a_single_character_is_only_available_when_the_Unicode_Sets_v_flag_is_set,
+                    k.Any_Unicode_property_that_would_possibly_match_more_than_a_single_character_is_only_available_when_the_Unicode_Sets_v_flag_is_set,
                     Te,
                     l - Te,
                   );
             else if (!qa.General_Category.has(j) && !Jd.has(j)) {
-              Y(E.Unknown_Unicode_property_name_or_value, Te, l - Te);
-              let yt = __(j, [...qa.General_Category, ...Jd, ...Rd], xt);
-              yt && Y(E.Did_you_mean_0, Te, l - Te, yt);
+              Y(k.Unknown_Unicode_property_name_or_value, Te, l - Te);
+              let gt = oo(j, [...qa.General_Category, ...Jd, ...Ud], Tt);
+              gt && Y(k.Did_you_mean_0, Te, l - Te, gt);
             }
-            (pn(125),
-              ke ||
+            (fn(125),
+              Ee ||
                 Y(
-                  E.Unicode_property_value_expressions_are_only_available_when_the_Unicode_u_flag_or_the_Unicode_Sets_v_flag_is_set,
+                  k.Unicode_property_value_expressions_are_only_available_when_the_Unicode_u_flag_or_the_Unicode_Sets_v_flag_is_set,
                   ue,
                   l - ue,
                 ));
-          } else if (Ee)
+          } else if (ke)
             Y(
-              E._0_must_be_followed_by_a_Unicode_property_value_expression_enclosed_in_braces,
+              k._0_must_be_followed_by_a_Unicode_property_value_expression_enclosed_in_braces,
               l - 2,
               2,
               String.fromCharCode(Ve),
@@ -16019,57 +16019,57 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
       }
       return !1;
     }
-    function Xn() {
+    function $n() {
       let H = "";
       for (;;) {
-        let ue = oe(l);
-        if (ue === -1 || !Qm(ue)) break;
+        let ue = _e(l);
+        if (ue === -1 || !Km(ue)) break;
         ((H += String.fromCharCode(ue)), l++);
       }
       return H;
     }
-    function Ai() {
-      let H = ke ? Wt(Le(l)) : 1;
-      return ((l += H), H > 0 ? v.substring(l - H, l) : "");
+    function Ci() {
+      let H = Ee ? Gt(Le(l)) : 1;
+      return ((l += H), H > 0 ? b.substring(l - H, l) : "");
     }
-    function pn(H) {
-      oe(l) === H ? l++ : Y(E._0_expected, l, 0, String.fromCharCode(H));
+    function fn(H) {
+      _e(l) === H ? l++ : Y(k._0_expected, l, 0, String.fromCharCode(H));
     }
-    (un(!1),
-      qn(Xe, (H) => {
+    (pn(!1),
+      Fn($e, (H) => {
         if (
-          !tt?.has(H.name) &&
-          (Y(E.There_is_no_capturing_group_named_0_in_this_regular_expression, H.pos, H.end - H.pos, H.name), tt)
+          !nt?.has(H.name) &&
+          (Y(k.There_is_no_capturing_group_named_0_in_this_regular_expression, H.pos, H.end - H.pos, H.name), nt)
         ) {
-          let ue = __(H.name, tt, xt);
-          ue && Y(E.Did_you_mean_0, H.pos, H.end - H.pos, ue);
+          let ue = oo(H.name, nt, Tt);
+          ue && Y(k.Did_you_mean_0, H.pos, H.end - H.pos, ue);
         }
       }),
-      qn(De, (H) => {
-        H.value > Ye &&
-          (Ye
+      Fn(De, (H) => {
+        H.value > He &&
+          (He
             ? Y(
-                E.This_backreference_refers_to_a_group_that_does_not_exist_There_are_only_0_capturing_groups_in_this_regular_expression,
+                k.This_backreference_refers_to_a_group_that_does_not_exist_There_are_only_0_capturing_groups_in_this_regular_expression,
                 H.pos,
                 H.end - H.pos,
-                Ye,
+                He,
               )
             : Y(
-                E.This_backreference_refers_to_a_group_that_does_not_exist_There_are_no_capturing_groups_in_this_regular_expression,
+                k.This_backreference_refers_to_a_group_that_does_not_exist_There_are_no_capturing_groups_in_this_regular_expression,
                 H.pos,
                 H.end - H.pos,
               ));
       }));
   }
-  function bt(U, K) {
+  function vt(U, K) {
     let Z = _g.get(U);
-    Z && e < Z && Y(E.This_regular_expression_flag_is_only_available_when_targeting_0_or_later, l, K, Eb(Z));
+    Z && e < Z && Y(k.This_regular_expression_flag_is_only_available_when_targeting_0_or_later, l, K, Ab(Z));
   }
-  function ln(U, /** @type {string} */ K, Z, /** @type {number} */ we) {
-    let ke = it(K.trimStart(), Z);
-    return ke === void 0 ? U : An(U, { range: { pos: we, end: l }, type: ke });
+  function un(U, /** @type {string} */ K, Z, /** @type {number} */ we) {
+    let Ee = at(K.trimStart(), Z);
+    return Ee === void 0 ? U : Cn(U, { range: { pos: we, end: l }, type: Ee });
   }
-  /** @returns {number | undefined} */ function it(/** @type {string} */ U, /** @type {RegExp | undefined} */ K) {
+  /** @returns {number | undefined} */ function at(/** @type {string} */ U, /** @type {RegExp | undefined} */ K) {
     let Z = K.exec(U);
     if (Z)
       switch (Z[1]) {
@@ -16079,207 +16079,207 @@ function ff(/** @type {number} */ e, /** @type {boolean} */ t, a = 0, s, f, h, b
           return 1;
       }
   }
-  /** @returns {number} */ function Ft(/** @type {boolean} */ U) {
-    return ((l = G), (k = Jr(!U)));
+  /** @returns {number} */ function zt(/** @type {boolean} */ U) {
+    return ((l = G), (E = Jr(!U)));
   }
-  function sn() {
-    return ((l = G), (k = Jr(!0)));
+  function on() {
+    return ((l = G), (E = Jr(!0)));
   }
-  /** @returns {number} */ function cr(U = !0) {
-    return ((l = G = y), (k = Gn(U)));
+  /** @returns {number} */ function lr(U = !0) {
+    return ((l = G = y), (E = Yn(U)));
   }
-  /** @returns {number} */ function br() {
-    return k === 48 ? ((l = G + 1), (k = 30)) : k;
+  /** @returns {number} */ function vr() {
+    return E === 48 ? ((l = G + 1), (E = 30)) : E;
   }
-  function vr() {
-    return k === 81 ? ((l = G + 1), (k = 63)) : k;
+  function xr() {
+    return E === 81 ? ((l = G + 1), (E = 63)) : E;
   }
-  function Wn() {
-    return (q.assert(k === 61, "'reScanQuestionToken' should only be called on a '??'"), (l = G + 1), (k = 58));
+  function Gn() {
+    return (q.assert(E === 61, "'reScanQuestionToken' should only be called on a '??'"), (l = G + 1), (E = 58));
   }
-  /** @returns {number} */ function Gn(U = !0) {
-    if (((y = G = l), l >= W)) return (k = 1);
+  /** @returns {number} */ function Yn(U = !0) {
+    if (((y = G = l), l >= W)) return (E = 1);
     let K = V(l);
-    if (K === 60) return V(l + 1) === 47 ? ((l += 2), (k = 31)) : (l++, (k = 30));
-    if (K === 123) return (l++, (k = 19));
+    if (K === 60) return V(l + 1) === 47 ? ((l += 2), (E = 31)) : (l++, (E = 30));
+    if (K === 123) return (l++, (E = 19));
     let Z = 0;
     for (; l < W && ((K = V(l)), K !== 123);) {
       if (K === 60) {
-        if (Qi(v, l)) return ((l = Ja(v, l, Y)), (k = 7));
+        if (Ki(b, l)) return ((l = Ra(b, l, Y)), (E = 7));
         break;
       }
       if (
-        (K === 62 && Y(E.Unexpected_token_Did_you_mean_or_gt, l, 1),
-        K === 125 && Y(E.Unexpected_token_Did_you_mean_or_rbrace, l, 1),
-        Cn(K) && Z === 0)
+        (K === 62 && Y(k.Unexpected_token_Did_you_mean_or_gt, l, 1),
+        K === 125 && Y(k.Unexpected_token_Did_you_mean_or_rbrace, l, 1),
+        Dn(K) && Z === 0)
       )
         Z = -1;
       else {
-        if (!U && Cn(K) && Z > 0) break;
+        if (!U && Dn(K) && Z > 0) break;
         Va(K) || (Z = l);
       }
       l++;
     }
-    return ((A = v.substring(y, l)), Z === -1 ? 13 : 12);
+    return ((A = b.substring(y, l)), Z === -1 ? 13 : 12);
   }
-  /** @returns {number} */ function Rr() {
-    if (kt(k)) {
+  /** @returns {number} */ function Ur() {
+    if (kt(E)) {
       for (; l < W;) {
         if (V(l) === 45) {
           ((A += "-"), l++);
           continue;
         }
         let K = l;
-        if (((A += gt()), l === K)) break;
+        if (((A += bt()), l === K)) break;
       }
-      return Ke();
+      return Ze();
     }
-    return k;
+    return E;
   }
-  /** @returns {number} */ function Yn() {
+  /** @returns {number} */ function Hn() {
     switch (((y = l), V(l))) {
       case 34:
       case 39:
-        return ((A = _r(!0)), (k = 11));
+        return ((A = _r(!0)), (E = 11));
       default:
-        return ct();
+        return lt();
     }
   }
   function Pe() {
-    return ((l = G = y), Yn());
+    return ((l = G = y), Hn());
   }
-  function xr(U) {
-    if (((y = G = l), (R = 0), l >= W)) return (k = 1);
-    for (let K = V(l); l < W && !Cn(K) && K !== 96; K = ae(++l))
+  function Tr(U) {
+    if (((y = G = l), (J = 0), l >= W)) return (E = 1);
+    for (let K = V(l); l < W && !Dn(K) && K !== 96; K = ae(++l))
       if (!U) {
         if (K === 123) break;
-        if (K === 64 && l - 1 >= 0 && o_(V(l - 1)) && !(l + 1 < W && Va(V(l + 1)))) break;
+        if (K === 64 && l - 1 >= 0 && _o(V(l - 1)) && !(l + 1 < W && Va(V(l + 1)))) break;
       }
-    return l === G ? L() : ((A = v.substring(G, l)), (k = 82));
+    return l === G ? L() : ((A = b.substring(G, l)), (E = 82));
   }
   function L() {
-    if (((y = G = l), (R = 0), l >= W)) return (k = 1);
+    if (((y = G = l), (J = 0), l >= W)) return (E = 1);
     let U = ae(l);
-    switch (((l += Wt(U)), U)) {
+    switch (((l += Gt(U)), U)) {
       case 9:
       case 11:
       case 12:
       case 32:
-        for (; l < W && o_(V(l));) l++;
-        return (k = 5);
+        for (; l < W && _o(V(l));) l++;
+        return (E = 5);
       case 64:
-        return (k = 60);
+        return (E = 60);
       case 13:
         V(l) === 10 && l++;
       case 10:
-        return ((R |= 1), (k = 4));
+        return ((J |= 1), (E = 4));
       case 42:
-        return (k = 42);
+        return (E = 42);
       case 123:
-        return (k = 19);
+        return (E = 19);
       case 125:
-        return (k = 20);
+        return (E = 20);
       case 91:
-        return (k = 23);
+        return (E = 23);
       case 93:
-        return (k = 24);
+        return (E = 24);
       case 40:
-        return (k = 21);
+        return (E = 21);
       case 41:
-        return (k = 22);
+        return (E = 22);
       case 60:
-        return (k = 30);
+        return (E = 30);
       case 62:
-        return (k = 32);
+        return (E = 32);
       case 61:
-        return (k = 64);
+        return (E = 64);
       case 44:
-        return (k = 28);
+        return (E = 28);
       case 46:
-        return (k = 25);
+        return (E = 25);
       case 96:
-        return (k = 62);
+        return (E = 62);
       case 35:
-        return (k = 63);
+        return (E = 63);
       case 92:
         l--;
         let K = Jt();
-        if (K >= 0 && nr(K, e)) return ((A = zn(!0) + gt()), (k = Ke()));
-        let Z = Mn();
-        return Z >= 0 && nr(Z, e)
-          ? ((l += 6), (R |= 1024), (A = String.fromCharCode(Z) + gt()), (k = Ke()))
-          : (l++, (k = 0));
+        if (K >= 0 && rr(K, e)) return ((A = Vn(!0) + bt()), (E = Ze()));
+        let Z = Ln();
+        return Z >= 0 && rr(Z, e)
+          ? ((l += 6), (J |= 1024), (A = String.fromCharCode(Z) + bt()), (E = Ze()))
+          : (l++, (E = 0));
     }
-    if (nr(U, e)) {
+    if (rr(U, e)) {
       let K = U;
-      for (; (l < W && Nr((K = ae(l)), e)) || K === 45;) l += Wt(K);
-      return ((A = v.substring(G, l)), K === 92 && (A += gt()), (k = Ke()));
-    } else return (k = 0);
+      for (; (l < W && Ir((K = ae(l)), e)) || K === 45;) l += Gt(K);
+      return ((A = b.substring(G, l)), K === 92 && (A += bt()), (E = Ze()));
+    } else return (E = 0);
   }
   function se(U, K) {
     let Z = l,
       we = y,
-      ke = G,
-      Ee = k,
+      Ee = G,
+      ke = E,
       ge = A,
-      Ye = R,
-      tt = U();
-    return ((!tt || K) && ((l = Z), (y = we), (G = ke), (k = Ee), (A = ge), (R = Ye)), tt);
+      He = J,
+      nt = U();
+    return ((!nt || K) && ((l = Z), (y = we), (G = Ee), (E = ke), (A = ge), (J = He)), nt);
   }
   function de(/** @type {number} */ U, /** @type {number} */ K, Z) {
     let we = W,
-      ke = l,
-      Ee = y,
+      Ee = l,
+      ke = y,
       ge = G,
-      Ye = k,
-      tt = A,
-      Xe = R,
+      He = E,
+      nt = A,
+      $e = J,
       De = pe;
-    Pt(v, U, K);
-    let xn = Z();
-    return ((W = we), (l = ke), (y = Ee), (G = ge), (k = Ye), (A = tt), (R = Xe), (pe = De), xn);
+    Nt(b, U, K);
+    let Tn = Z();
+    return ((W = we), (l = Ee), (y = ke), (G = ge), (E = He), (A = nt), (J = $e), (pe = De), Tn);
   }
   function Se(U) {
     return se(U, !0);
   }
-  function $e(U) {
+  function Qe(U) {
     return se(U, !1);
   }
-  function Ze() {
-    return v;
+  function et() {
+    return b;
   }
   function _t() {
     pe = void 0;
   }
-  function Pt(/** @type {string | undefined} */ U, K, Z) {
-    ((v = U || ""), (W = Z === void 0 ? v.length : K + Z), Hn(K || 0));
+  function Nt(/** @type {string | undefined} */ U, K, Z) {
+    ((b = U || ""), (W = Z === void 0 ? b.length : K + Z), Xn(K || 0));
   }
-  function St(U) {
+  function wt(U) {
     f = U;
   }
-  function ut(/** @type {number} */ U) {
+  function pt(/** @type {number} */ U) {
     e = U;
   }
-  function Ur(/** @type {number} */ U) {
+  function Br(/** @type {number} */ U) {
     a = U;
   }
-  function Tr(/** @type {number} */ U) {
+  function Sr(/** @type {number} */ U) {
     be = U;
   }
-  function Ln(/** @type {number} */ U) {
+  function jn(/** @type {number} */ U) {
     me = U;
   }
-  function Hn(/** @type {number} */ U) {
-    (q.assert(U >= 0), (l = U), (y = U), (G = U), (k = 0), (A = void 0), (R = 0));
+  function Xn(/** @type {number} */ U) {
+    (q.assert(U >= 0), (l = U), (y = U), (G = U), (E = 0), (A = void 0), (J = 0));
   }
-  function Ei(U) {
+  function Ai(U) {
     xe += U ? 1 : -1;
   }
 }
-/** @returns {int} */ function Ki(/** @type {string} */ e, /** @type {int} */ t) {
+/** @returns {int} */ function Zi(/** @type {string} */ e, /** @type {int} */ t) {
   return e.codePointAt(t);
 }
-/** @returns {int} */ function Wt(/** @type {int} */ e) {
+/** @returns {int} */ function Gt(/** @type {int} */ e) {
   return e >= 65536 ? 2 : e === -1 ? 0 : 1;
 }
 function kg(e) {
@@ -16288,11 +16288,11 @@ function kg(e) {
     a = ((e - 65536) % 1024) + 56320;
   return String.fromCharCode(t, a);
 }
-var Eg = String.fromCodePoint ? /** @returns {string} */ (/** @type {number} */ e) => String.fromCodePoint(e) : kg;
-/** @returns {string} */ function Ld(/** @type {number} */ e) {
-  return Eg(e);
+var Ag = String.fromCodePoint ? /** @returns {string} */ (/** @type {number} */ e) => String.fromCodePoint(e) : kg;
+/** @returns {string} */ function jd(/** @type {number} */ e) {
+  return Ag(e);
 }
-var jd = new Map(
+var Rd = new Map(
     Object.entries({
       General_Category: "General_Category",
       gc: "General_Category",
@@ -16402,7 +16402,7 @@ var jd = new Map(
     "XID_Start",
     "XIDS",
   ]),
-  Rd = new Set([
+  Ud = new Set([
     "Basic_Emoji",
     "Emoji_Keycap_Sequence",
     "RGI_Emoji_Modifier_Sequence",
@@ -16823,10 +16823,10 @@ var jd = new Map(
     Script_Extensions: void 0,
   };
 qa.Script_Extensions = qa.Script;
-function Dr(e) {
+function Pr(e) {
   return e.start + e.length;
 }
-function Ag(e) {
+function Cg(e) {
   return e.length === 0;
 }
 function df(/** @type {number} */ e, /** @type {number} */ t) {
@@ -16834,21 +16834,21 @@ function df(/** @type {number} */ e, /** @type {number} */ t) {
   if (t < 0) throw new Error("length < 0");
   return { start: e, length: t };
 }
-function Cg(e, t) {
+function Dg(e, t) {
   return df(e, t - e);
 }
-function r_(e) {
+function ro(e) {
   return df(e.span.start, e.newLength);
 }
-function Dg(e) {
-  return Ag(e.span) && e.newLength === 0;
+function Pg(e) {
+  return Cg(e.span) && e.newLength === 0;
 }
-function r1(e, /** @type {number} */ t) {
+function i1(e, /** @type {number} */ t) {
   if (t < 0) throw new Error("newLength < 0");
   return { span: e, newLength: t };
 }
-var w3 = r1(df(0, 0), 0);
-function mf(/** @type {ed | wh | Sh | kh} */ e, t) {
+var Ex = i1(df(0, 0), 0);
+function mf(/** @type {ed | Eh | wh | kh} */ e, t) {
   for (; e;) {
     let a = t(e);
     if (a === "quit") return;
@@ -16859,34 +16859,34 @@ function mf(/** @type {ed | wh | Sh | kh} */ e, t) {
 function wl(e) {
   return (e.flags & 16) === 0;
 }
-function Pg(e, t) {
+function Ng(e, t) {
   if (e === void 0 || wl(e)) return e;
   for (e = e.original; e;) {
     if (wl(e)) return !t || t(e) ? e : void 0;
     e = e.original;
   }
 }
-/** @returns {string} */ function Ra(/** @type {string} */ e) {
+/** @returns {string} */ function Ja(/** @type {string} */ e) {
   return e.length >= 2 && e.charCodeAt(0) === 95 && e.charCodeAt(1) === 95 ? "_" + e : e;
 }
-/** @returns {string} */ function h_(/** @type {string} */ e) {
+/** @returns {string} */ function yo(/** @type {string} */ e) {
   let t = e;
   return t.length >= 3 && t.charCodeAt(0) === 95 && t.charCodeAt(1) === 95 && t.charCodeAt(2) === 95 ? t.substr(1) : t;
 }
-/** @returns {string} */ function Pn(/** @type {wh | kh} */ e) {
-  return h_(e.escapedText);
+/** @returns {string} */ function Nn(/** @type {Eh | kh} */ e) {
+  return yo(e.escapedText);
 }
-/** @returns {number | undefined} */ function hf(/** @type {InstanceType<typeof wh>} */ e) {
-  let t = Hm(e.escapedText);
-  return t ? Ry(t, yi) : void 0;
+/** @returns {number | undefined} */ function hf(/** @type {InstanceType<typeof Eh>} */ e) {
+  let t = Xm(e.escapedText);
+  return t ? Uy(t, gi) : void 0;
 }
 function zp(e) {
-  return e.valueDeclaration && Kg(e.valueDeclaration) ? Pn(e.valueDeclaration.name) : h_(e.escapedName);
+  return e.valueDeclaration && Zg(e.valueDeclaration) ? Nn(e.valueDeclaration.name) : yo(e.escapedName);
 }
-function i1(e) {
+function a1(e) {
   let t = e.parent.parent;
   if (t) {
-    if (qd(t)) return cl(t);
+    if (Fd(t)) return cl(t);
     switch (t.kind) {
       case 244:
         if (t.declarationList && t.declarationList.declarations[0]) return cl(t.declarationList.declarations[0]);
@@ -16898,26 +16898,26 @@ function i1(e) {
             return a.name;
           case 213:
             let s = a.argumentExpression;
-            if (et(s)) return s;
+            if (tt(s)) return s;
         }
         break;
       case 218:
         return cl(t.expression);
       case 257: {
-        if (qd(t.statement) || h1(t.statement)) return cl(t.statement);
+        if (Fd(t.statement) || y1(t.statement)) return cl(t.statement);
         break;
       }
     }
   }
 }
 function cl(e) {
-  let t = a1(e);
-  return t && et(t) ? t : void 0;
+  let t = s1(e);
+  return t && tt(t) ? t : void 0;
 }
-function Ng(e) {
-  return e.name || i1(e);
+function Ig(e) {
+  return e.name || a1(e);
 }
-/** @returns {boolean} */ function Ig(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function Og(/** @type {ed | Eh | wh | kh} */ e) {
   return !!e.name;
 }
 function yf(e) {
@@ -16933,12 +16933,12 @@ function yf(e) {
     case 214:
     case 227: {
       let a = e;
-      switch (kf(a)) {
+      switch (Ef(a)) {
         case 1:
         case 4:
         case 5:
         case 3:
-          return Ef(a.left);
+          return kf(a.left);
         case 7:
         case 8:
         case 9:
@@ -16948,135 +16948,135 @@ function yf(e) {
       }
     }
     case 347:
-      return Ng(e);
+      return Ig(e);
     case 341:
-      return i1(e);
+      return a1(e);
     case 278: {
       let { expression: a } = e;
-      return et(a) ? a : void 0;
+      return tt(a) ? a : void 0;
     }
     case 213:
       let t = e;
-      if (S1(t)) return t.argumentExpression;
+      if (w1(t)) return t.argumentExpression;
   }
   return e.name;
 }
-function a1(e) {
-  if (e !== void 0) return yf(e) || (Ff(e) || zf(e) || Cl(e) ? Og(e) : void 0);
+function s1(e) {
+  if (e !== void 0) return yf(e) || (Ff(e) || zf(e) || Cl(e) ? Mg(e) : void 0);
 }
-function Og(e) {
+function Mg(e) {
   if (e.parent) {
-    if (_h(e.parent) || X1(e.parent)) return e.parent.name;
-    if (ra(e.parent) && e === e.parent.right) {
-      if (et(e.parent.left)) return e.parent.left;
-      if (D1(e.parent.left)) return Ef(e.parent.left);
-    } else if (Vf(e.parent) && et(e.parent.name)) return e.parent.name;
+    if (_h(e.parent) || $1(e.parent)) return e.parent.name;
+    if (ia(e.parent) && e === e.parent.right) {
+      if (tt(e.parent.left)) return e.parent.left;
+      if (P1(e.parent.left)) return kf(e.parent.left);
+    } else if (Vf(e.parent) && tt(e.parent.name)) return e.parent.name;
   } else return;
 }
-function gf(/** @type {d6 | ed | wh | Sh | kh} */ e) {
-  if (rb(e)) return Qr(e.modifiers, Qa);
+function gf(/** @type {m6 | ed | Eh | wh | kh} */ e) {
+  if (ib(e)) return Kr(e.modifiers, Qa);
 }
-function s1(/** @type {d6 | ed | wh | Sh | kh} */ e) {
-  if (E_(e, 98303)) return Qr(e.modifiers, t2);
+function o1(/** @type {m6 | ed | Eh | wh | kh} */ e) {
+  if (Ao(e, 98303)) return Kr(e.modifiers, n2);
 }
 function _1(e, t) {
   if (e.name)
-    if (et(e.name)) {
+    if (tt(e.name)) {
       let a = e.name.escapedText;
-      return y_(e.parent, t).filter((s) => $p(s) && et(s.name) && s.name.escapedText === a);
+      return go(e.parent, t).filter((s) => $p(s) && tt(s.name) && s.name.escapedText === a);
     } else {
       let a = e.parent.parameters.indexOf(e);
       q.assert(a > -1, "Parameters should always be in their parents' parameter list");
-      let s = y_(e.parent, t).filter($p);
+      let s = go(e.parent, t).filter($p);
       if (a < s.length) return [s[a]];
     }
-  return Tt;
-}
-function Mg(e) {
-  return _1(e, !1);
+  return St;
 }
 function Lg(e) {
-  return _1(e, !0);
-}
-function o1(e, t) {
-  let a = e.name.escapedText;
-  return y_(e.parent, t).filter((s) => fh(s) && s.typeParameters.some((f) => f.name.escapedText === a));
+  return _1(e, !1);
 }
 function jg(e) {
-  return o1(e, !1);
+  return _1(e, !0);
 }
-function Jg(e) {
-  return o1(e, !0);
+function c1(e, t) {
+  let a = e.name.escapedText;
+  return go(e.parent, t).filter((s) => dh(s) && s.typeParameters.some((f) => f.name.escapedText === a));
 }
 function Rg(e) {
-  return Ti(e, vv);
+  return c1(e, !1);
+}
+function Jg(e) {
+  return c1(e, !0);
 }
 function Ug(e) {
-  return Yg(e, Dv);
+  return Si(e, xv);
 }
 function Bg(e) {
-  return Ti(e, xv, !0);
+  return Hg(e, Pv);
 }
 function qg(e) {
-  return Ti(e, Tv, !0);
+  return Si(e, Tv, !0);
 }
 function Fg(e) {
-  return Ti(e, Sv, !0);
+  return Si(e, Sv, !0);
 }
 function zg(e) {
-  return Ti(e, wv, !0);
+  return Si(e, wv, !0);
 }
 function Vg(e) {
-  return Ti(e, kv, !0);
+  return Si(e, Ev, !0);
 }
 function Wg(e) {
-  return Ti(e, Av, !0);
+  return Si(e, kv, !0);
 }
 function Gg(e) {
-  let t = Ti(e, Qf);
+  return Si(e, Cv, !0);
+}
+function Yg(e) {
+  let t = Si(e, Qf);
   if (t && t.typeExpression && t.typeExpression.type) return t;
 }
-function y_(e, t) {
+function go(e, t) {
   var a;
-  if (!Af(e)) return Tt;
+  if (!Af(e)) return St;
   let s = (a = e.jsDoc) == null ? void 0 : a.jsDocCache;
   if (s === void 0 || t) {
-    let f = q2(e, t);
+    let f = F2(e, t);
     (q.assert(f.length < 2 || f[0] !== f[1]),
-      (s = Nm(f, (h) => (ph(h) ? h.tags : h))),
+      (s = Im(f, (h) => (fh(h) ? h.tags : h))),
       t || (e.jsDoc ?? (e.jsDoc = []), (e.jsDoc.jsDocCache = s)));
   }
   return s;
 }
-function c1(e) {
-  return y_(e, !1);
+function l1(e) {
+  return go(e, !1);
 }
-function Ti(e, t, a) {
-  return Dm(y_(e, a), t);
+function Si(e, t, a) {
+  return Pm(go(e, a), t);
 }
-function Yg(e, t) {
-  return c1(e).filter(t);
+function Hg(e, t) {
+  return l1(e).filter(t);
 }
 function Vp(e) {
   return e.kind === 80 || e.kind === 81;
 }
-function Hg(e) {
-  return yr(e) && !!(e.flags & 64);
-}
 function Xg(e) {
+  return gr(e) && !!(e.flags & 64);
+}
+function $g(e) {
   return Ka(e) && !!(e.flags & 64);
 }
-function Ud(e) {
+function Bd(e) {
   return qf(e) && !!(e.flags & 64);
 }
-/** @returns {boolean} */ function bf(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function bf(/** @type {ed | wh | Eh | kh} */ e) {
   let t = e.kind;
   return !!(e.flags & 64) && (t === 212 || t === 213 || t === 214 || t === 236);
 }
-/** @returns {Sh | ed | wh} */ function vf(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {wh | ed | Eh} */ function vf(/** @type {ed | wh | Eh | kh} */ e) {
   return Kf(e, 8);
 }
-function $g(e) {
+function Qg(e) {
   return bl(e) && !!(e.flags & 64);
 }
 /** @returns {boolean} */ function xf(/** @type {number} */ e) {
@@ -17085,30 +17085,30 @@ function $g(e) {
 /** @returns {boolean} */ function Tf(/** @type {number} */ e) {
   return e >= 0 && e <= 166;
 }
-/** @returns {boolean} */ function l1(/** @type {d6 | ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function u1(/** @type {m6 | ed | Eh | wh | kh} */ e) {
   return Tf(e.kind);
 }
-/** @returns {boolean} */ function gi(e) {
-  return Or(e, "pos") && Or(e, "end");
+/** @returns {boolean} */ function bi(e) {
+  return Mr(e, "pos") && Mr(e, "end");
 }
-/** @returns {boolean} */ function Qg(/** @type {number} */ e) {
+/** @returns {boolean} */ function Kg(/** @type {number} */ e) {
   return 9 <= e && e <= 15;
 }
-/** @returns {boolean} */ function Bd(/** @type {number} */ e) {
+/** @returns {boolean} */ function qd(/** @type {number} */ e) {
   return 15 <= e && e <= 18;
 }
-/** @returns {boolean} */ function Fa(/** @type {InstanceType<typeof wh>} */ e) {
+/** @returns {boolean} */ function Fa(/** @type {InstanceType<typeof Eh>} */ e) {
   var t;
-  return et(e) && ((t = e.emitNode) == null ? void 0 : t.autoGenerate) !== void 0;
+  return tt(e) && ((t = e.emitNode) == null ? void 0 : t.autoGenerate) !== void 0;
 }
-function u1(e) {
+function p1(e) {
   var t;
-  return xi(e) && ((t = e.emitNode) == null ? void 0 : t.autoGenerate) !== void 0;
+  return Ti(e) && ((t = e.emitNode) == null ? void 0 : t.autoGenerate) !== void 0;
 }
-function Kg(e) {
-  return (Ha(e) || i2(e)) && xi(e.name);
+function Zg(e) {
+  return (Ha(e) || a2(e)) && Ti(e.name);
 }
-/** @returns {boolean} */ function $r(/** @type {number} */ e) {
+/** @returns {boolean} */ function Qr(/** @type {number} */ e) {
   switch (e) {
     case 128:
     case 129:
@@ -17129,23 +17129,23 @@ function Kg(e) {
   }
   return !1;
 }
-/** @returns {boolean} */ function Zg(/** @type {number} */ e) {
-  return !!(A1(e) & 31);
-}
 /** @returns {boolean} */ function e2(/** @type {number} */ e) {
-  return Zg(e) || e === 126 || e === 164 || e === 129;
+  return !!(C1(e) & 31);
 }
-/** @returns {boolean} */ function t2(/** @type {ed | Sh | wh | kh} */ e) {
-  return $r(e.kind);
+/** @returns {boolean} */ function t2(/** @type {number} */ e) {
+  return e2(e) || e === 126 || e === 164 || e === 129;
 }
-/** @returns {boolean} */ function p1(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function n2(/** @type {ed | wh | Eh | kh} */ e) {
+  return Qr(e.kind);
+}
+/** @returns {boolean} */ function f1(/** @type {ed | Eh | wh | kh} */ e) {
   let t = e.kind;
   return t === 80 || t === 81 || t === 11 || t === 9 || t === 168;
 }
-/** @returns {boolean} */ function Sf(/** @type {ed | Sh | wh | kh} */ e) {
-  return !!e && r2(e.kind);
+/** @returns {boolean} */ function Sf(/** @type {ed | wh | Eh | kh} */ e) {
+  return !!e && i2(e.kind);
 }
-/** @returns {boolean} */ function n2(/** @type {number} */ e) {
+/** @returns {boolean} */ function r2(/** @type {number} */ e) {
   switch (e) {
     case 263:
     case 175:
@@ -17159,7 +17159,7 @@ function Kg(e) {
       return !1;
   }
 }
-/** @returns {boolean} */ function r2(/** @type {number} */ e) {
+/** @returns {boolean} */ function i2(/** @type {number} */ e) {
   switch (e) {
     case 174:
     case 180:
@@ -17171,13 +17171,13 @@ function Kg(e) {
     case 186:
       return !0;
     default:
-      return n2(e);
+      return r2(e);
   }
 }
-/** @returns {boolean} */ function ia(/** @type {ed | d6} */ e) {
+/** @returns {boolean} */ function aa(/** @type {ed | m6} */ e) {
   return e && (e.kind === 264 || e.kind === 232);
 }
-function i2(e) {
+function a2(e) {
   switch (e.kind) {
     case 175:
     case 178:
@@ -17187,14 +17187,14 @@ function i2(e) {
       return !1;
   }
 }
-function a2(e) {
+function s2(e) {
   let t = e.kind;
   return t === 304 || t === 305 || t === 306 || t === 175 || t === 178 || t === 179;
 }
-function f1(e) {
-  return db(e.kind);
+function d1(e) {
+  return mb(e.kind);
 }
-function s2(e) {
+function o2(e) {
   if (e) {
     let t = e.kind;
     return t === 208 || t === 207;
@@ -17205,7 +17205,7 @@ function _2(e) {
   let t = e.kind;
   return t === 210 || t === 211;
 }
-function o2(e) {
+function c2(e) {
   switch (e.kind) {
     case 261:
     case 170:
@@ -17214,10 +17214,10 @@ function o2(e) {
   }
   return !1;
 }
-/** @returns {boolean} */ function Wa(/** @type {ed | wh | Sh | kh} */ e) {
-  return d1(vf(e).kind);
+/** @returns {boolean} */ function Wa(/** @type {ed | Eh | wh | kh} */ e) {
+  return m1(vf(e).kind);
 }
-/** @returns {boolean} */ function d1(/** @type {number} */ e) {
+/** @returns {boolean} */ function m1(/** @type {number} */ e) {
   switch (e) {
     case 212:
     case 213:
@@ -17255,10 +17255,10 @@ function o2(e) {
       return !1;
   }
 }
-/** @returns {boolean} */ function c2(/** @type {ed | Sh | wh | kh} */ e) {
-  return m1(vf(e).kind);
+/** @returns {boolean} */ function l2(/** @type {ed | wh | Eh | kh} */ e) {
+  return h1(vf(e).kind);
 }
-/** @returns {boolean} */ function m1(/** @type {number} */ e) {
+/** @returns {boolean} */ function h1(/** @type {number} */ e) {
   switch (e) {
     case 225:
     case 226:
@@ -17269,13 +17269,13 @@ function o2(e) {
     case 217:
       return !0;
     default:
-      return d1(e);
+      return m1(e);
   }
 }
-function h1(e) {
-  return l2(vf(e).kind);
+function y1(e) {
+  return u2(vf(e).kind);
 }
-function l2(e) {
+function u2(e) {
   switch (e) {
     case 228:
     case 230:
@@ -17289,10 +17289,10 @@ function l2(e) {
     case 239:
       return !0;
     default:
-      return m1(e);
+      return h1(e);
   }
 }
-function u2(e) {
+function p2(e) {
   return (
     e === 220 ||
     e === 209 ||
@@ -17332,7 +17332,7 @@ function u2(e) {
     e === 203
   );
 }
-function y1(e) {
+function g1(e) {
   return (
     e === 263 ||
     e === 283 ||
@@ -17348,7 +17348,7 @@ function y1(e) {
     e === 271
   );
 }
-function g1(e) {
+function b1(e) {
   return (
     e === 253 ||
     e === 252 ||
@@ -17371,27 +17371,27 @@ function g1(e) {
     e === 354
   );
 }
-function qd(e) {
-  return e.kind === 169 ? (e.parent && e.parent.kind !== 346) || aa(e) : u2(e.kind);
-}
-function p2(e) {
-  let t = e.kind;
-  return g1(t) || y1(t) || f2(e);
+function Fd(e) {
+  return e.kind === 169 ? (e.parent && e.parent.kind !== 346) || sa(e) : p2(e.kind);
 }
 function f2(e) {
-  return e.kind !== 242 || (e.parent !== void 0 && (e.parent.kind === 259 || e.parent.kind === 300)) ? !1 : !C2(e);
+  let t = e.kind;
+  return b1(t) || g1(t) || d2(e);
 }
 function d2(e) {
-  let t = e.kind;
-  return g1(t) || y1(t) || t === 242;
+  return e.kind !== 242 || (e.parent !== void 0 && (e.parent.kind === 259 || e.parent.kind === 300)) ? !1 : !D2(e);
 }
-/** @returns {boolean} */ function b1(/** @type {d6 | wh | Sh | ed | kh} */ e) {
+function m2(e) {
+  let t = e.kind;
+  return b1(t) || g1(t) || t === 242;
+}
+/** @returns {boolean} */ function v1(/** @type {m6 | Eh | wh | ed | kh} */ e) {
   return e.kind >= 310 && e.kind <= 352;
 }
-/** @returns {boolean} */ function m2(/** @type {ed | d6} */ e) {
-  return e.kind === 321 || e.kind === 320 || e.kind === 322 || g2(e) || h2(e) || bv(e) || Jl(e);
+/** @returns {boolean} */ function h2(/** @type {ed | m6} */ e) {
+  return e.kind === 321 || e.kind === 320 || e.kind === 322 || b2(e) || y2(e) || vv(e) || Rl(e);
 }
-/** @returns {boolean} */ function h2(/** @type {ed | d6} */ e) {
+/** @returns {boolean} */ function y2(/** @type {ed | m6} */ e) {
   return e.kind >= 328 && e.kind <= 352;
 }
 function ll(e) {
@@ -17400,25 +17400,25 @@ function ll(e) {
 function ul(e) {
   return e.kind === 178;
 }
-/** @returns {boolean} */ function Zi(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function ea(/** @type {ed | Eh | wh | kh} */ e) {
   if (!Af(e)) return !1;
   let { jsDoc: t } = e;
   return !!t && t.length > 0;
 }
-function y2(e) {
+function g2(e) {
   return !!e.initializer;
 }
-/** @returns {boolean} */ function Il(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function Il(/** @type {ed | Eh | wh | kh} */ e) {
   return e.kind === 11 || e.kind === 15;
 }
-/** @returns {boolean} */ function g2(/** @type {ed | d6} */ e) {
+/** @returns {boolean} */ function b2(/** @type {ed | m6} */ e) {
   return e.kind === 325 || e.kind === 326 || e.kind === 327;
 }
-function Fd(e) {
+function zd(e) {
   return (e.flags & 33554432) !== 0;
 }
-var k3 = b2();
-function b2() {
+var kx = v2();
+function v2() {
   var e = "";
   let t = (a) => (e += a);
   return {
@@ -17449,64 +17449,64 @@ function b2() {
     clear: () => (e = ""),
   };
 }
-function v2(e, t) {
+function x2(e, t) {
   let a = e.entries();
   for (let [s, f] of a) {
     let h = t(f, s);
     if (h) return h;
   }
 }
-/** @returns {number} */ function x2(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {number} */ function T2(/** @type {ed | Eh | wh | kh} */ e) {
   return e.end - e.pos;
 }
-function v1(e) {
-  return (T2(e), (e.flags & 1048576) !== 0);
+function x1(e) {
+  return (S2(e), (e.flags & 1048576) !== 0);
 }
-function T2(e) {
-  e.flags & 2097152 || (((e.flags & 262144) !== 0 || $t(e, v1)) && (e.flags |= 1048576), (e.flags |= 2097152));
+function S2(e) {
+  e.flags & 2097152 || (((e.flags & 262144) !== 0 || Zt(e, x1)) && (e.flags |= 1048576), (e.flags |= 2097152));
 }
-/** @returns {d6} */ function bi(/** @type {ed | d6 | wh | Sh | kh} */ e) {
+/** @returns {m6} */ function vi(/** @type {ed | m6 | Eh | wh | kh} */ e) {
   for (; e && e.kind !== 308;) e = e.parent;
   return e;
 }
-/** @returns {boolean} */ function ea(/** @type {d6 | ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function ta(/** @type {m6 | ed | Eh | wh | kh} */ e) {
   return e === void 0 ? !0 : e.pos === e.end && e.pos >= 0 && e.kind !== 1;
 }
-/** @returns {boolean} */ function Wp(/** @type {InstanceType<typeof Sh>} */ e) {
-  return !ea(e);
+/** @returns {boolean} */ function Wp(/** @type {InstanceType<typeof wh>} */ e) {
+  return !ta(e);
 }
-/** @returns {number} */ function kl(/** @type {InstanceType<typeof d6> | InstanceType<typeof ed> | InstanceType<typeof wh> | InstanceType<typeof Sh>} */ e, /** @type {d6 | undefined} */ t, /** @type {boolean | undefined} */ a) {
-  if (ea(e)) return e.pos;
-  if (b1(e) || e.kind === 12) return Ir((t ?? bi(e)).text, e.pos, !1, !0);
-  if (a && Zi(e)) return kl(e.jsDoc[0], t);
+/** @returns {number} */ function El(/** @type {InstanceType<typeof m6> | InstanceType<typeof ed> | InstanceType<typeof Eh> | InstanceType<typeof wh>} */ e, /** @type {m6 | undefined} */ t, /** @type {boolean | undefined} */ a) {
+  if (ta(e)) return e.pos;
+  if (v1(e) || e.kind === 12) return Or((t ?? vi(e)).text, e.pos, !1, !0);
+  if (a && ea(e)) return El(e.jsDoc[0], t);
   if (e.kind === 353) {
-    t ?? (t = bi(e));
-    let s = tf(dh(e, t));
-    if (s) return kl(s, t, a);
+    t ?? (t = vi(e));
+    let s = tf(mh(e, t));
+    if (s) return El(s, t, a);
   }
-  return Ir((t ?? bi(e)).text, e.pos, !1, !1, D2(e));
+  return Or((t ?? vi(e)).text, e.pos, !1, !1, P2(e));
 }
-function zd(e, t, a = !1) {
-  return c_(e.text, t, a);
+function Vd(e, t, a = !1) {
+  return co(e.text, t, a);
 }
-function S2(e) {
-  return !!mf(e, ch);
+function w2(e) {
+  return !!mf(e, lh);
 }
-function c_(e, t, a = !1) {
-  if (ea(t)) return "";
-  let s = e.substring(a ? t.pos : Ir(e, t.pos), t.end);
+function co(e, t, a = !1) {
+  if (ta(t)) return "";
+  let s = e.substring(a ? t.pos : Or(e, t.pos), t.end);
   return (
-    S2(t) &&
+    w2(t) &&
       (s = s.split(/\r\n|\n|\r/).map((f) => f.replace(/^\s*\*/, "").trimStart()).join(`
 `)),
     s
   );
 }
-/** @returns {number} */ function Ga(/** @type {InstanceType<typeof wh>} */ e) {
+/** @returns {number} */ function Ga(/** @type {InstanceType<typeof Eh>} */ e) {
   let t = e.emitNode;
   return (t && t.flags) || 0;
 }
-function w2(/** @type {string} */ e, /** @type {number} */ t, /** @type {number} */ a) {
+function E2(/** @type {string} */ e, /** @type {number} */ t, /** @type {number} */ a) {
   (q.assertGreaterThanOrEqual(t, 0),
     q.assertGreaterThanOrEqual(a, 0),
     q.assertLessThanOrEqual(t, e.length),
@@ -17518,16 +17518,16 @@ function gl(e) {
 function wf(e) {
   return !!(Ga(e) & 2097152);
 }
-function Vd(e) {
+function Wd(e) {
   return wf(e) && Wf(e);
 }
 function k2(e) {
-  return et(e.name) && !e.initializer;
+  return tt(e.name) && !e.initializer;
 }
-function Wd(e) {
+function Gd(e) {
   return wf(e) && Za(e) && Zp(e.declarationList.declarations, k2);
 }
-function E2(e, t) {
+function A2(e, t) {
   let a =
     e.kind === 170 ||
     e.kind === 169 ||
@@ -17536,9 +17536,9 @@ function E2(e, t) {
     e.kind === 218 ||
     e.kind === 261 ||
     e.kind === 282
-      ? ef(Sg(t, e.pos), Fp(t, e.pos))
+      ? ef(wg(t, e.pos), Fp(t, e.pos))
       : Fp(t, e.pos);
-  return Qr(
+  return Kr(
     a,
     (s) =>
       s.end <= e.end &&
@@ -17547,7 +17547,7 @@ function E2(e, t) {
       t.charCodeAt(s.pos + 3) !== 47,
   );
 }
-function A2(e) {
+function C2(e) {
   if (e)
     switch (e.kind) {
       case 209:
@@ -17562,113 +17562,113 @@ function A2(e) {
     }
   return !1;
 }
-function C2(e) {
+function D2(e) {
   return e && e.kind === 242 && Sf(e.parent);
 }
-/** @returns {boolean} */ function Gd(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function Yd(/** @type {ed | Eh | wh | kh} */ e) {
   let t = e.kind;
   return (t === 212 || t === 213) && e.expression.kind === 108;
 }
-function aa(e) {
+function sa(e) {
   return !!e && !!(e.flags & 524288);
 }
-/** @returns {boolean} */ function D2(/** @type {d6 | ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function P2(/** @type {m6 | ed | Eh | wh | kh} */ e) {
   return !!e && !!(e.flags & 16777216);
 }
-function P2(e) {
-  for (; El(e, !0);) e = e.right;
+function N2(e) {
+  for (; kl(e, !0);) e = e.right;
   return e;
 }
-function N2(e) {
-  return et(e) && e.escapedText === "exports";
-}
 function I2(e) {
-  return et(e) && e.escapedText === "module";
-}
-function x1(e) {
-  return (yr(e) || T1(e)) && I2(e.expression) && b_(e) === "exports";
-}
-function kf(e) {
-  let t = M2(e);
-  return t === 5 || aa(e) ? t : 0;
+  return tt(e) && e.escapedText === "exports";
 }
 function O2(e) {
-  return (
-    s_(e.arguments) === 3 &&
-    yr(e.expression) &&
-    et(e.expression.expression) &&
-    Pn(e.expression.expression) === "Object" &&
-    Pn(e.expression.name) === "defineProperty" &&
-    Ol(e.arguments[1]) &&
-    g_(e.arguments[0], !0)
-  );
+  return tt(e) && e.escapedText === "module";
 }
 function T1(e) {
-  return Ka(e) && Ol(e.argumentExpression);
-}
-function k_(e, t) {
-  return (yr(e) && ((!t && e.expression.kind === 110) || (et(e.name) && g_(e.expression, !0)))) || S1(e, t);
-}
-function S1(e, t) {
-  return T1(e) && ((!t && e.expression.kind === 110) || Pf(e.expression) || k_(e.expression, !0));
-}
-function g_(e, t) {
-  return Pf(e) || k_(e, t);
-}
-function M2(e) {
-  if (qf(e)) {
-    if (!O2(e)) return 0;
-    let t = e.arguments[0];
-    return N2(t) || x1(t) ? 8 : k_(t) && b_(t) === "prototype" ? 9 : 7;
-  }
-  return e.operatorToken.kind !== 64 || !D1(e.left) || L2(P2(e))
-    ? 0
-    : g_(e.left.expression, !0) && b_(e.left) === "prototype" && Bf(J2(e))
-      ? 6
-      : j2(e.left);
-}
-function L2(e) {
-  return fv(e) && sa(e.expression) && e.expression.text === "0";
+  return (gr(e) || S1(e)) && O2(e.expression) && vo(e) === "exports";
 }
 function Ef(e) {
-  if (yr(e)) return e.name;
-  let t = Cf(e.argumentExpression);
-  return sa(t) || Il(t) ? t : e;
+  let t = L2(e);
+  return t === 5 || sa(e) ? t : 0;
 }
-function b_(e) {
-  let t = Ef(e);
-  if (t) {
-    if (et(t)) return t.escapedText;
-    if (Il(t) || sa(t)) return Ra(t.text);
+function M2(e) {
+  return (
+    so(e.arguments) === 3 &&
+    gr(e.expression) &&
+    tt(e.expression.expression) &&
+    Nn(e.expression.expression) === "Object" &&
+    Nn(e.expression.name) === "defineProperty" &&
+    Ol(e.arguments[1]) &&
+    bo(e.arguments[0], !0)
+  );
+}
+function S1(e) {
+  return Ka(e) && Ol(e.argumentExpression);
+}
+function ko(e, t) {
+  return (gr(e) && ((!t && e.expression.kind === 110) || (tt(e.name) && bo(e.expression, !0)))) || w1(e, t);
+}
+function w1(e, t) {
+  return S1(e) && ((!t && e.expression.kind === 110) || Pf(e.expression) || ko(e.expression, !0));
+}
+function bo(e, t) {
+  return Pf(e) || ko(e, t);
+}
+function L2(e) {
+  if (qf(e)) {
+    if (!M2(e)) return 0;
+    let t = e.arguments[0];
+    return I2(t) || T1(t) ? 8 : ko(t) && vo(t) === "prototype" ? 9 : 7;
   }
+  return e.operatorToken.kind !== 64 || !P1(e.left) || j2(N2(e))
+    ? 0
+    : bo(e.left.expression, !0) && vo(e.left) === "prototype" && Bf(J2(e))
+      ? 6
+      : R2(e.left);
 }
 function j2(e) {
+  return dv(e) && oa(e.expression) && e.expression.text === "0";
+}
+function kf(e) {
+  if (gr(e)) return e.name;
+  let t = Cf(e.argumentExpression);
+  return oa(t) || Il(t) ? t : e;
+}
+function vo(e) {
+  let t = kf(e);
+  if (t) {
+    if (tt(t)) return t.escapedText;
+    if (Il(t) || oa(t)) return Ja(t.text);
+  }
+}
+function R2(e) {
   if (e.expression.kind === 110) return 4;
-  if (x1(e)) return 2;
-  if (g_(e.expression, !0)) {
-    if (pb(e.expression)) return 3;
+  if (T1(e)) return 2;
+  if (bo(e.expression, !0)) {
+    if (fb(e.expression)) return 3;
     let t = e;
-    for (; !et(t.expression);) t = t.expression;
+    for (; !tt(t.expression);) t = t.expression;
     let a = t.expression;
-    if ((a.escapedText === "exports" || (a.escapedText === "module" && b_(t) === "exports")) && k_(e)) return 1;
-    if (g_(e, !0) || (Ka(e) && Q2(e))) return 5;
+    if ((a.escapedText === "exports" || (a.escapedText === "module" && vo(t) === "exports")) && ko(e)) return 1;
+    if (bo(e, !0) || (Ka(e) && K2(e))) return 5;
   }
   return 0;
 }
 function J2(e) {
-  for (; ra(e.right);) e = e.right;
+  for (; ia(e.right);) e = e.right;
   return e.right;
 }
-function R2(e) {
+function U2(e) {
   return Ll(e) &&
-    ra(e.expression) &&
-    kf(e.expression) !== 0 &&
-    ra(e.expression.right) &&
+    ia(e.expression) &&
+    Ef(e.expression) !== 0 &&
+    ia(e.expression.right) &&
     (e.expression.right.operatorToken.kind === 57 || e.expression.right.operatorToken.kind === 61)
     ? e.expression.right.right
     : void 0;
 }
-function U2(e) {
+function B2(e) {
   switch (e.kind) {
     case 244:
       let t = Gp(e);
@@ -17682,10 +17682,10 @@ function U2(e) {
 function Gp(e) {
   return Za(e) ? tf(e.declarationList.declarations) : void 0;
 }
-function B2(e) {
-  return Si(e) && e.body && e.body.kind === 268 ? e.body : void 0;
+function q2(e) {
+  return wi(e) && e.body && e.body.kind === 268 ? e.body : void 0;
 }
-/** @returns {boolean} */ function Af(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function Af(/** @type {ed | Eh | wh | kh} */ e) {
   switch (e.kind) {
     case 220:
     case 227:
@@ -17758,36 +17758,36 @@ function B2(e) {
       return !1;
   }
 }
-function q2(e, t) {
+function F2(e, t) {
   let a;
-  A2(e) && y2(e) && Zi(e.initializer) && (a = Dn(a, Yd(e, e.initializer.jsDoc)));
+  C2(e) && g2(e) && ea(e.initializer) && (a = Pn(a, Hd(e, e.initializer.jsDoc)));
   let s = e;
   for (; s && s.parent;) {
-    if ((Zi(s) && (a = Dn(a, Yd(e, s.jsDoc))), s.kind === 170)) {
-      a = Dn(a, (t ? Lg : Mg)(s));
+    if ((ea(s) && (a = Pn(a, Hd(e, s.jsDoc))), s.kind === 170)) {
+      a = Pn(a, (t ? jg : Lg)(s));
       break;
     }
     if (s.kind === 169) {
-      a = Dn(a, (t ? Jg : jg)(s));
+      a = Pn(a, (t ? Jg : Rg)(s));
       break;
     }
-    s = z2(s);
+    s = V2(s);
   }
-  return a || Tt;
+  return a || St;
 }
-function Yd(e, t) {
-  let a = Dy(t);
-  return Nm(t, (s) => {
+function Hd(e, t) {
+  let a = Py(t);
+  return Im(t, (s) => {
     if (s === a) {
-      let f = Qr(s.tags, (h) => F2(e, h));
+      let f = Kr(s.tags, (h) => z2(e, h));
       return s.tags === f ? [s] : f;
-    } else return Qr(s.tags, Ev);
+    } else return Kr(s.tags, Av);
   });
 }
-function F2(e, t) {
-  return !(Qf(t) || Pv(t)) || !t.parent || !ph(t.parent) || !Ml(t.parent.parent) || t.parent.parent === e;
+function z2(e, t) {
+  return !(Qf(t) || Nv(t)) || !t.parent || !fh(t.parent) || !Ml(t.parent.parent) || t.parent.parent === e;
 }
-function z2(e) {
+function V2(e) {
   let t = e.parent;
   if (
     t.kind === 304 ||
@@ -17795,40 +17795,40 @@ function z2(e) {
     t.kind === 173 ||
     (t.kind === 245 && e.kind === 212) ||
     t.kind === 254 ||
-    B2(t) ||
-    El(e)
+    q2(t) ||
+    kl(e)
   )
     return t;
-  if (t.parent && (Gp(t.parent) === e || El(t))) return t.parent;
-  if (t.parent && t.parent.parent && (Gp(t.parent.parent) || U2(t.parent.parent) === e || R2(t.parent.parent)))
+  if (t.parent && (Gp(t.parent) === e || kl(t))) return t.parent;
+  if (t.parent && t.parent.parent && (Gp(t.parent.parent) || B2(t.parent.parent) === e || U2(t.parent.parent)))
     return t.parent.parent;
 }
 function Cf(e, t) {
   return Kf(e, t ? -2147483647 : 1);
 }
-function V2(e) {
-  let t = W2(e);
-  if (t && aa(e)) {
-    let a = Rg(e);
+function W2(e) {
+  let t = G2(e);
+  if (t && sa(e)) {
+    let a = Ug(e);
     if (a) return a.class;
   }
   return t;
 }
-function W2(e) {
+function G2(e) {
   let t = Df(e.heritageClauses, 96);
   return t && t.types.length > 0 ? t.types[0] : void 0;
 }
-function G2(e) {
-  if (aa(e)) return Ug(e).map((t) => t.class);
+function Y2(e) {
+  if (sa(e)) return Bg(e).map((t) => t.class);
   {
     let t = Df(e.heritageClauses, 119);
     return t?.types;
   }
 }
-function Y2(e) {
-  return A_(e) ? H2(e) || Tt : (ia(e) && ef(Up(V2(e)), G2(e))) || Tt;
-}
 function H2(e) {
+  return Co(e) ? X2(e) || St : (aa(e) && ef(Up(W2(e)), Y2(e))) || St;
+}
+function X2(e) {
   let t = Df(e.heritageClauses, 96);
   return t ? t.types : void 0;
 }
@@ -17837,31 +17837,31 @@ function Df(e, t) {
     for (let a of e) if (a.token === t) return a;
   }
 }
-/** @returns {boolean} */ function yi(/** @type {number | undefined} */ e) {
+/** @returns {boolean} */ function gi(/** @type {number | undefined} */ e) {
   return 83 <= e && e <= 166;
 }
-function X2(e) {
+function $2(e) {
   return 19 <= e && e <= 79;
 }
 function Dp(e) {
-  return yi(e) || X2(e);
+  return gi(e) || $2(e);
 }
-/** @returns {boolean} */ function Ol(/** @type {ed | wh | Sh | kh} */ e) {
-  return Il(e) || sa(e);
-}
-function $2(e) {
-  return K1(e) && (e.operator === 40 || e.operator === 41) && sa(e.operand);
+/** @returns {boolean} */ function Ol(/** @type {ed | Eh | wh | kh} */ e) {
+  return Il(e) || oa(e);
 }
 function Q2(e) {
-  if (!(e.kind === 168 || e.kind === 213)) return !1;
-  let t = Ka(e) ? Cf(e.argumentExpression) : e.expression;
-  return !Ol(t) && !$2(t);
+  return Z1(e) && (e.operator === 40 || e.operator === 41) && oa(e.operand);
 }
 function K2(e) {
-  return Vp(e) ? Pn(e) : sh(e) ? qb(e) : e.text;
+  if (!(e.kind === 168 || e.kind === 213)) return !1;
+  let t = Ka(e) ? Cf(e.argumentExpression) : e.expression;
+  return !Ol(t) && !Q2(t);
+}
+function Z2(e) {
+  return Vp(e) ? Nn(e) : oh(e) ? Fb(e) : e.text;
 }
 function Ua(e) {
-  return v_(e.pos) || v_(e.end);
+  return xo(e.pos) || xo(e.end);
 }
 /** @returns {number} */ function Pp(/** @type {number} */ e) {
   switch (e) {
@@ -17907,13 +17907,13 @@ function Ua(e) {
   }
   return -1;
 }
-/** @returns {boolean} */ function Np(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function Np(/** @type {ed | wh | Eh | kh} */ e) {
   return !!((e.templateFlags || 0) & 2048);
 }
-/** @returns {boolean} */ function Z2(/** @type {ed | Sh | wh | kh} */ e) {
-  return e && !!(L1(e) ? Np(e) : Np(e.head) || nn(e.templateSpans, /** @returns {boolean} */ (/** @type {ed} */ t) => Np(t.literal)));
+/** @returns {boolean} */ function eb(/** @type {ed | wh | Eh | kh} */ e) {
+  return e && !!(j1(e) ? Np(e) : Np(e.head) || rn(e.templateSpans, /** @returns {boolean} */ (/** @type {ed} */ t) => Np(t.literal)));
 }
-var E3 = new Map(
+var Ax = new Map(
   Object.entries({
     "	": "\\t",
     "\v": "\\v",
@@ -17931,49 +17931,49 @@ var E3 = new Map(
     "\r\n": "\\r\\n",
   }),
 );
-var A3 = new Map(Object.entries({ '"': "&quot;", "'": "&apos;" }));
-/** @returns {boolean} */ function eb(/** @type {ed | wh | Sh | kh} */ e) {
-  return !!e && e.kind === 80 && tb(e);
+var Cx = new Map(Object.entries({ '"': "&quot;", "'": "&apos;" }));
+/** @returns {boolean} */ function tb(/** @type {ed | Eh | wh | kh} */ e) {
+  return !!e && e.kind === 80 && nb(e);
 }
-/** @returns {boolean} */ function tb(/** @type {InstanceType<typeof wh>} */ e) {
+/** @returns {boolean} */ function nb(/** @type {InstanceType<typeof Eh>} */ e) {
   return e.escapedText === "this";
 }
-/** @returns {boolean} */ function E_(/** @type {d6 | ed | wh | Sh | kh} */ e, /** @type {number} */ t) {
-  return !!ib(e, t);
+/** @returns {boolean} */ function Ao(/** @type {m6 | ed | Eh | wh | kh} */ e, /** @type {number} */ t) {
+  return !!ab(e, t);
 }
-function nb(e) {
-  return E_(e, 256);
+function rb(e) {
+  return Ao(e, 256);
 }
-/** @returns {boolean} */ function rb(/** @type {d6 | ed | wh | Sh | kh} */ e) {
-  return E_(e, 32768);
+/** @returns {boolean} */ function ib(/** @type {m6 | ed | Eh | wh | kh} */ e) {
+  return Ao(e, 32768);
 }
-/** @returns {number} */ function ib(/** @type {d6 | ed | wh | Sh | kh} */ e, /** @type {number} */ t) {
-  return sb(e) & t;
+/** @returns {number} */ function ab(/** @type {m6 | ed | Eh | wh | kh} */ e, /** @type {number} */ t) {
+  return ob(e) & t;
 }
-/** @returns {number} */ function ab(/** @type {d6 | ed | wh | Sh | kh} */ e, /** @type {boolean} */ t, a) {
+/** @returns {number} */ function sb(/** @type {m6 | ed | Eh | wh | kh} */ e, /** @type {boolean} */ t, a) {
   return e.kind >= 0 && e.kind <= 166
     ? 0
-    : (e.modifierFlagsCache & 536870912 || (e.modifierFlagsCache = E1(e) | 536870912),
-      a || (t && aa(e))
-        ? (!(e.modifierFlagsCache & 268435456) && e.parent && (e.modifierFlagsCache |= w1(e) | 268435456),
+    : (e.modifierFlagsCache & 536870912 || (e.modifierFlagsCache = A1(e) | 536870912),
+      a || (t && sa(e))
+        ? (!(e.modifierFlagsCache & 268435456) && e.parent && (e.modifierFlagsCache |= E1(e) | 268435456),
           k1(e.modifierFlagsCache))
         : _b(e.modifierFlagsCache));
 }
-/** @returns {number} */ function sb(/** @type {d6 | ed | wh | Sh | kh} */ e) {
-  return ab(e, !1);
+/** @returns {number} */ function ob(/** @type {m6 | ed | Eh | wh | kh} */ e) {
+  return sb(e, !1);
 }
-function w1(e) {
+function E1(e) {
   let t = 0;
   return (
     e.parent &&
-      !x_(e) &&
-      (aa(e) &&
-        (Bg(e) && (t |= 8388608),
-        qg(e) && (t |= 16777216),
-        Fg(e) && (t |= 33554432),
-        zg(e) && (t |= 67108864),
-        Vg(e) && (t |= 134217728)),
-      Wg(e) && (t |= 65536)),
+      !To(e) &&
+      (sa(e) &&
+        (qg(e) && (t |= 8388608),
+        Fg(e) && (t |= 16777216),
+        zg(e) && (t |= 33554432),
+        Vg(e) && (t |= 67108864),
+        Wg(e) && (t |= 134217728)),
+      Gg(e) && (t |= 65536)),
     t
   );
 }
@@ -17983,22 +17983,22 @@ function w1(e) {
 function k1(e) {
   return (e & 131071) | ((e & 260046848) >>> 23);
 }
-function ob(e) {
-  return k1(w1(e));
-}
 function cb(e) {
-  return E1(e) | ob(e);
+  return k1(E1(e));
 }
-/** @returns {number} */ function E1(/** @type {d6 | ed | wh | Sh | kh} */ e) {
-  let t = Rl(e) ? Bn(e.modifiers) : 0;
+function lb(e) {
+  return A1(e) | cb(e);
+}
+/** @returns {number} */ function A1(/** @type {m6 | ed | Eh | wh | kh} */ e) {
+  let t = Jl(e) ? qn(e.modifiers) : 0;
   return ((e.flags & 8 || (e.kind === 80 && e.flags & 4096)) && (t |= 32), t);
 }
-/** @returns {number} */ function Bn(e) {
+/** @returns {number} */ function qn(e) {
   let t = 0;
-  if (e) for (let a of e) t |= A1(a.kind);
+  if (e) for (let a of e) t |= C1(a.kind);
   return t;
 }
-/** @returns {number} */ function A1(/** @type {number} */ e) {
+/** @returns {number} */ function C1(/** @type {number} */ e) {
   switch (e) {
     case 126:
       return 256;
@@ -18035,31 +18035,31 @@ function cb(e) {
   }
   return 0;
 }
-/** @returns {boolean} */ function lb(/** @type {number} */ e) {
+/** @returns {boolean} */ function ub(/** @type {number} */ e) {
   return e === 76 || e === 77 || e === 78;
 }
-/** @returns {boolean} */ function C1(/** @type {number} */ e) {
+/** @returns {boolean} */ function D1(/** @type {number} */ e) {
   return e >= 64 && e <= 79;
 }
-function El(e, t) {
-  return ra(e) && (t ? e.operatorToken.kind === 64 : C1(e.operatorToken.kind)) && Wa(e.left);
+function kl(e, t) {
+  return ia(e) && (t ? e.operatorToken.kind === 64 : D1(e.operatorToken.kind)) && Wa(e.left);
 }
 function Pf(e) {
-  return e.kind === 80 || ub(e);
-}
-function ub(e) {
-  return yr(e) && et(e.name) && Pf(e.expression);
+  return e.kind === 80 || pb(e);
 }
 function pb(e) {
-  return k_(e) && b_(e) === "prototype";
+  return gr(e) && tt(e.name) && Pf(e.expression);
+}
+function fb(e) {
+  return ko(e) && vo(e) === "prototype";
 }
 function Ip(e) {
   return e.flags & 403963917 ? e.objectFlags : 0;
 }
-function fb(e) {
+function db(e) {
   let t;
   return (
-    $t(
+    Zt(
       e,
       (a) => {
         Wp(a) && (t = a);
@@ -18075,7 +18075,7 @@ function fb(e) {
     t
   );
 }
-function db(e) {
+function mb(e) {
   return (
     (e >= 183 && e <= 206) ||
     e === 133 ||
@@ -18100,10 +18100,10 @@ function db(e) {
     e === 319
   );
 }
-function D1(e) {
+function P1(e) {
   return e.kind === 212 || e.kind === 213;
 }
-function mb(e, t) {
+function hb(e, t) {
   ((this.flags = e),
     (this.escapedName = t),
     (this.declarations = void 0),
@@ -18119,10 +18119,10 @@ function mb(e, t) {
     (this.lastAssignmentPos = void 0),
     (this.links = void 0));
 }
-function hb(e, t) {
+function yb(e, t) {
   ((this.flags = t), (q.isDebugging || hl) && (this.checker = e));
 }
-function yb(e, t) {
+function gb(e, t) {
   ((this.flags = t), q.isDebugging && (this.checker = e));
 }
 function Op(e, t, a) {
@@ -18137,7 +18137,7 @@ function Op(e, t, a) {
     (this.original = void 0),
     (this.emitNode = void 0));
 }
-function gb(e, t, a) {
+function bb(e, t, a) {
   ((this.pos = t),
     (this.end = a),
     (this.kind = e),
@@ -18147,7 +18147,7 @@ function gb(e, t, a) {
     (this.parent = void 0),
     (this.emitNode = void 0));
 }
-function bb(e, t, a) {
+function vb(e, t, a) {
   ((this.pos = t),
     (this.end = a),
     (this.kind = e),
@@ -18158,41 +18158,41 @@ function bb(e, t, a) {
     (this.original = void 0),
     (this.emitNode = void 0));
 }
-function vb(e, t, a) {
+function xb(e, t, a) {
   ((this.fileName = e), (this.text = t), (this.skipTrivia = a || ((s) => s)));
 }
-var Ct = {
+var Dt = {
     getNodeConstructor: () => Op,
-    getTokenConstructor: () => gb,
-    getIdentifierConstructor: () => bb,
+    getTokenConstructor: () => bb,
+    getIdentifierConstructor: () => vb,
     getPrivateIdentifierConstructor: () => Op,
     getSourceFileConstructor: () => Op,
-    getSymbolConstructor: () => mb,
-    getTypeConstructor: () => hb,
-    getSignatureConstructor: () => yb,
-    getSourceMapSourceConstructor: () => vb,
+    getSymbolConstructor: () => hb,
+    getTypeConstructor: () => yb,
+    getSignatureConstructor: () => gb,
+    getSourceMapSourceConstructor: () => xb,
   },
-  xb = [];
-function Tb(e) {
-  (Object.assign(Ct, e), qn(xb, (t) => t(Ct)));
+  Tb = [];
+function Sb(e) {
+  (Object.assign(Dt, e), Fn(Tb, (t) => t(Dt)));
 }
-/** @returns {string} */ function Sb(/** @type {string} */ e, t) {
+/** @returns {string} */ function wb(/** @type {string} */ e, t) {
   return e.replace(/\{(\d+)\}/g, /** @returns {string} */ (a, s) => "" + q.checkDefined(t[+s]));
 }
-var Hd;
-/** @returns {string} */ function wb(e) {
-  return (Hd && Hd[e.key]) || e.message;
+var Xd;
+/** @returns {string} */ function Eb(e) {
+  return (Xd && Xd[e.key]) || e.message;
 }
 function ja(/** @type {string} */ e, /** @type {string} */ t, /** @type {number} */ a, /** @type {number} */ s, f, ...h) {
-  (a + s > t.length && (s = t.length - a), w2(t, a, s));
-  let b = wb(f);
+  (a + s > t.length && (s = t.length - a), E2(t, a, s));
+  let v = Eb(f);
   return (
-    nn(h) && (b = Sb(b, h)),
+    rn(h) && (v = wb(v, h)),
     {
       file: void 0,
       start: a,
       length: s,
-      messageText: b,
+      messageText: v,
       category: f.category,
       code: f.code,
       reportsUnnecessary: f.reportsUnnecessary,
@@ -18203,7 +18203,7 @@ function ja(/** @type {string} */ e, /** @type {string} */ t, /** @type {number}
 function kb(e) {
   return e.file === void 0 && e.start !== void 0 && e.length !== void 0 && typeof e.fileName == "string";
 }
-function P1(e, /** @type {InstanceType<typeof d6>} */ t) {
+function N1(e, /** @type {InstanceType<typeof m6>} */ t) {
   let a = t.fileName || "",
     s = t.text.length;
   (q.assertEqual(e.fileName, a), q.assertLessThanOrEqual(e.start, s), q.assertLessThanOrEqual(e.start + e.length, s));
@@ -18222,20 +18222,20 @@ function P1(e, /** @type {InstanceType<typeof d6>} */ t) {
       kb(h) && h.fileName === a
         ? (q.assertLessThanOrEqual(h.start, s),
           q.assertLessThanOrEqual(h.start + h.length, s),
-          f.relatedInformation.push(P1(h, t)))
+          f.relatedInformation.push(N1(h, t)))
         : f.relatedInformation.push(h);
   }
   return f;
 }
-function Hi(e, /** @type {d6 | ed | wh | Sh | kh} */ t) {
+function Xi(e, /** @type {m6 | ed | Eh | wh | kh} */ t) {
   let a = [];
-  for (let s of e) a.push(P1(s, t));
+  for (let s of e) a.push(N1(s, t));
   return a;
 }
-/** @returns {number} */ function Xd(/** @type {number} */ e) {
+/** @returns {number} */ function $d(/** @type {number} */ e) {
   return e === 4 || e === 2 || e === 1 || e === 6 ? 1 : 0;
 }
-var dt = {
+var mt = {
   allowImportingTsExtensions: {
     dependencies: ["rewriteRelativeImportExtensions"],
     computeValue: (e) => !!(e.allowImportingTsExtensions || e.rewriteRelativeImportExtensions),
@@ -18245,7 +18245,7 @@ var dt = {
     dependencies: ["target"],
     computeValue: (e) => {
       if (typeof e.module == "number") return e.module;
-      let t = dt.target.computeValue(e);
+      let t = mt.target.computeValue(e);
       return t === 99 ? 99 : t >= 9 ? 7 : t >= 7 ? 6 : t >= 2 ? 5 : 1;
     },
   },
@@ -18253,7 +18253,7 @@ var dt = {
     dependencies: ["module", "target"],
     computeValue: (e) => {
       if (e.moduleResolution !== void 0) return e.moduleResolution;
-      let t = dt.module.computeValue(e);
+      let t = mt.module.computeValue(e);
       switch (t) {
         case 0:
         case 2:
@@ -18270,7 +18270,7 @@ var dt = {
     dependencies: ["module", "target"],
     computeValue: (e) => {
       if (e.moduleDetection !== void 0) return e.moduleDetection;
-      let t = dt.module.computeValue(e);
+      let t = mt.module.computeValue(e);
       return 100 <= t && t <= 199 ? 3 : 2;
     },
   },
@@ -18286,8 +18286,8 @@ var dt = {
   resolvePackageJsonExports: {
     dependencies: ["moduleResolution", "module", "target"],
     computeValue: (e) => {
-      let t = dt.moduleResolution.computeValue(e);
-      if (!$d(t)) return !1;
+      let t = mt.moduleResolution.computeValue(e);
+      if (!Qd(t)) return !1;
       if (e.resolvePackageJsonExports !== void 0) return e.resolvePackageJsonExports;
       switch (t) {
         case 3:
@@ -18301,8 +18301,8 @@ var dt = {
   resolvePackageJsonImports: {
     dependencies: ["moduleResolution", "resolvePackageJsonExports", "module", "target"],
     computeValue: (e) => {
-      let t = dt.moduleResolution.computeValue(e);
-      if (!$d(t)) return !1;
+      let t = mt.moduleResolution.computeValue(e);
+      if (!Qd(t)) return !1;
       if (e.resolvePackageJsonImports !== void 0) return e.resolvePackageJsonImports;
       switch (t) {
         case 3:
@@ -18317,89 +18317,89 @@ var dt = {
     dependencies: ["moduleResolution", "module", "target"],
     computeValue: (e) => {
       if (e.resolveJsonModule !== void 0) return e.resolveJsonModule;
-      switch (dt.module.computeValue(e)) {
+      switch (mt.module.computeValue(e)) {
         case 102:
         case 199:
           return !0;
       }
-      return dt.moduleResolution.computeValue(e) === 100;
+      return mt.moduleResolution.computeValue(e) === 100;
     },
   },
   declaration: { dependencies: ["composite"], computeValue: (e) => !!(e.declaration || e.composite) },
   preserveConstEnums: {
     dependencies: ["isolatedModules", "verbatimModuleSyntax"],
-    computeValue: (e) => !!(e.preserveConstEnums || dt.isolatedModules.computeValue(e)),
+    computeValue: (e) => !!(e.preserveConstEnums || mt.isolatedModules.computeValue(e)),
   },
   incremental: { dependencies: ["composite"], computeValue: (e) => !!(e.incremental || e.composite) },
   declarationMap: {
     dependencies: ["declaration", "composite"],
-    computeValue: (e) => !!(e.declarationMap && dt.declaration.computeValue(e)),
+    computeValue: (e) => !!(e.declarationMap && mt.declaration.computeValue(e)),
   },
   allowJs: { dependencies: ["checkJs"], computeValue: (e) => (e.allowJs === void 0 ? !!e.checkJs : e.allowJs) },
   useDefineForClassFields: {
     dependencies: ["target", "module"],
     computeValue: (e) =>
-      e.useDefineForClassFields === void 0 ? dt.target.computeValue(e) >= 9 : e.useDefineForClassFields,
+      e.useDefineForClassFields === void 0 ? mt.target.computeValue(e) >= 9 : e.useDefineForClassFields,
   },
-  noImplicitAny: { dependencies: ["strict"], computeValue: (e) => fi(e, "noImplicitAny") },
-  noImplicitThis: { dependencies: ["strict"], computeValue: (e) => fi(e, "noImplicitThis") },
-  strictNullChecks: { dependencies: ["strict"], computeValue: (e) => fi(e, "strictNullChecks") },
-  strictFunctionTypes: { dependencies: ["strict"], computeValue: (e) => fi(e, "strictFunctionTypes") },
-  strictBindCallApply: { dependencies: ["strict"], computeValue: (e) => fi(e, "strictBindCallApply") },
+  noImplicitAny: { dependencies: ["strict"], computeValue: (e) => di(e, "noImplicitAny") },
+  noImplicitThis: { dependencies: ["strict"], computeValue: (e) => di(e, "noImplicitThis") },
+  strictNullChecks: { dependencies: ["strict"], computeValue: (e) => di(e, "strictNullChecks") },
+  strictFunctionTypes: { dependencies: ["strict"], computeValue: (e) => di(e, "strictFunctionTypes") },
+  strictBindCallApply: { dependencies: ["strict"], computeValue: (e) => di(e, "strictBindCallApply") },
   strictPropertyInitialization: {
     dependencies: ["strict"],
-    computeValue: (e) => fi(e, "strictPropertyInitialization"),
+    computeValue: (e) => di(e, "strictPropertyInitialization"),
   },
-  strictBuiltinIteratorReturn: { dependencies: ["strict"], computeValue: (e) => fi(e, "strictBuiltinIteratorReturn") },
+  strictBuiltinIteratorReturn: { dependencies: ["strict"], computeValue: (e) => di(e, "strictBuiltinIteratorReturn") },
   alwaysStrict: { dependencies: [], computeValue: (e) => e.alwaysStrict !== !1 },
-  useUnknownInCatchVariables: { dependencies: ["strict"], computeValue: (e) => fi(e, "useUnknownInCatchVariables") },
+  useUnknownInCatchVariables: { dependencies: ["strict"], computeValue: (e) => di(e, "useUnknownInCatchVariables") },
 };
-var C3 = dt.allowImportingTsExtensions.computeValue,
-  D3 = dt.target.computeValue,
-  P3 = dt.module.computeValue,
-  N3 = dt.moduleResolution.computeValue,
-  I3 = dt.moduleDetection.computeValue,
-  O3 = dt.isolatedModules.computeValue,
-  M3 = dt.esModuleInterop.computeValue,
-  L3 = dt.allowSyntheticDefaultImports.computeValue,
-  j3 = dt.resolvePackageJsonExports.computeValue,
-  J3 = dt.resolvePackageJsonImports.computeValue,
-  R3 = dt.resolveJsonModule.computeValue,
-  U3 = dt.declaration.computeValue,
-  B3 = dt.preserveConstEnums.computeValue,
-  q3 = dt.incremental.computeValue,
-  F3 = dt.declarationMap.computeValue,
-  z3 = dt.allowJs.computeValue,
-  V3 = dt.useDefineForClassFields.computeValue,
-  W3 = dt.alwaysStrict.computeValue;
-function $d(e) {
+var Dx = mt.allowImportingTsExtensions.computeValue,
+  Px = mt.target.computeValue,
+  Nx = mt.module.computeValue,
+  Ix = mt.moduleResolution.computeValue,
+  Ox = mt.moduleDetection.computeValue,
+  Mx = mt.isolatedModules.computeValue,
+  Lx = mt.esModuleInterop.computeValue,
+  jx = mt.allowSyntheticDefaultImports.computeValue,
+  Rx = mt.resolvePackageJsonExports.computeValue,
+  Jx = mt.resolvePackageJsonImports.computeValue,
+  Ux = mt.resolveJsonModule.computeValue,
+  Bx = mt.declaration.computeValue,
+  qx = mt.preserveConstEnums.computeValue,
+  Fx = mt.incremental.computeValue,
+  zx = mt.declarationMap.computeValue,
+  Vx = mt.allowJs.computeValue,
+  Wx = mt.useDefineForClassFields.computeValue,
+  Gx = mt.alwaysStrict.computeValue;
+function Qd(e) {
   return (e >= 3 && e <= 99) || e === 100;
 }
-function fi(e, t) {
+function di(e, t) {
   return e[t] === void 0 ? e.strict !== !1 : !!e[t];
 }
-function Eb(e) {
-  return v2(targetOptionDeclaration.type, (t, a) => (t === e ? a : void 0));
+function Ab(e) {
+  return x2(targetOptionDeclaration.type, (t, a) => (t === e ? a : void 0));
 }
-var Ab = ["node_modules", "bower_components", "jspm_packages"],
-  N1 = `(?!(?:${Ab.join("|")})(?:/|$))`,
-  Cb = {
-    singleAsteriskRegexFragment: "(?:[^./]|(?:\\.(?!min\\.js$))?)*",
-    doubleAsteriskRegexFragment: `(?:/${N1}[^/.][^/]*)*?`,
-    replaceWildcardCharacter: (e) => I1(e, Cb.singleAsteriskRegexFragment),
-  },
+var Cb = ["node_modules", "bower_components", "jspm_packages"],
+  I1 = `(?!(?:${Cb.join("|")})(?:/|$))`,
   Db = {
+    singleAsteriskRegexFragment: "(?:[^./]|(?:\\.(?!min\\.js$))?)*",
+    doubleAsteriskRegexFragment: `(?:/${I1}[^/.][^/]*)*?`,
+    replaceWildcardCharacter: (e) => O1(e, Db.singleAsteriskRegexFragment),
+  },
+  Pb = {
     singleAsteriskRegexFragment: "[^/]*",
-    doubleAsteriskRegexFragment: `(?:/${N1}[^/.][^/]*)*?`,
-    replaceWildcardCharacter: (e) => I1(e, Db.singleAsteriskRegexFragment),
+    doubleAsteriskRegexFragment: `(?:/${I1}[^/.][^/]*)*?`,
+    replaceWildcardCharacter: (e) => O1(e, Pb.singleAsteriskRegexFragment),
   };
-function I1(e, t) {
+function O1(e, t) {
   return e === "*" ? t : e === "?" ? "[^/]" : "\\" + e;
 }
-/** @returns {number} */ function Pb(/** @type {string} */ e, /** @type {number} */ t) {
-  return t || Nb(e) || 3;
+/** @returns {number} */ function Nb(/** @type {string} */ e, /** @type {number} */ t) {
+  return t || Ib(e) || 3;
 }
-function Nb(e) {
+function Ib(e) {
   switch (e.substr(e.lastIndexOf(".")).toLowerCase()) {
     case ".js":
     case ".cjs":
@@ -18419,23 +18419,23 @@ function Nb(e) {
       return 0;
   }
 }
-var O1 = [
+var M1 = [
     [".ts", ".tsx", ".d.ts"],
     [".cts", ".d.cts"],
     [".mts", ".d.mts"],
   ],
-  G3 = Pm(O1),
-  Y3 = [...O1, [".json"]];
-var Ib = [[".js", ".jsx"], [".mjs"], [".cjs"]],
-  H3 = Pm(Ib),
-  Ob = [
+  Yx = Nm(M1),
+  Hx = [...M1, [".json"]];
+var Ob = [[".js", ".jsx"], [".mjs"], [".cjs"]],
+  Xx = Nm(Ob),
+  Mb = [
     [".ts", ".tsx", ".d.ts", ".js", ".jsx"],
     [".cts", ".d.cts", ".cjs"],
     [".mts", ".d.mts", ".mjs"],
   ],
-  X3 = [...Ob, [".json"]],
-  Mb = [".d.ts", ".d.cts", ".d.mts"];
-/** @returns {boolean} */ function v_(/** @type {number} */ e) {
+  $x = [...Mb, [".json"]],
+  Lb = [".d.ts", ".d.cts", ".d.mts"];
+/** @returns {boolean} */ function xo(/** @type {number} */ e) {
   return !(e >= 0);
 }
 function pl(e, ...t) {
@@ -18443,14 +18443,14 @@ function pl(e, ...t) {
     t.length &&
       (e.relatedInformation || (e.relatedInformation = []),
       q.assert(
-        e.relatedInformation !== Tt,
+        e.relatedInformation !== St,
         "Diagnostic had empty array singleton for related info, but is still being constructed!",
       ),
       e.relatedInformation.push(...t)),
     e
   );
 }
-function Lb(e) {
+function jb(e) {
   let t;
   switch (e.charCodeAt(1)) {
     case 98:
@@ -18477,28 +18477,28 @@ function Lb(e) {
     h = new Uint16Array((f >>> 4) + (f & 15 ? 1 : 0));
   for (let W = s - 1, y = 0; W >= a; W--, y += t) {
     let G = y >>> 4,
-      k = e.charCodeAt(W),
-      R = (k <= 57 ? k - 48 : 10 + k - (k <= 70 ? 65 : 97)) << (y & 15);
-    h[G] |= R;
-    let pe = R >>> 16;
+      E = e.charCodeAt(W),
+      J = (E <= 57 ? E - 48 : 10 + E - (E <= 70 ? 65 : 97)) << (y & 15);
+    h[G] |= J;
+    let pe = J >>> 16;
     pe && (h[G + 1] |= pe);
   }
-  let b = "",
-    v = h.length - 1,
+  let v = "",
+    b = h.length - 1,
     l = !0;
   for (; l;) {
     let W = 0;
     l = !1;
-    for (let y = v; y >= 0; y--) {
+    for (let y = b; y >= 0; y--) {
       let G = (W << 16) | h[y],
-        k = (G / 10) | 0;
-      ((h[y] = k), (W = G - k * 10), k && !l && ((v = y), (l = !0)));
+        E = (G / 10) | 0;
+      ((h[y] = E), (W = G - E * 10), E && !l && ((b = y), (l = !0)));
     }
-    b = W + b;
+    v = W + v;
   }
-  return b;
+  return v;
 }
-function jb({ negative: e, base10Value: t }) {
+function Rb({ negative: e, base10Value: t }) {
   return (e && t !== "0" ? "-" : "") + t;
 }
 function Yp(e, /** @type {number} */ t) {
@@ -18507,40 +18507,40 @@ function Yp(e, /** @type {number} */ t) {
 function Jb(e, /** @type {number} */ t) {
   return ((e.end = t), e);
 }
-function vi(e, /** @type {number} */ t, /** @type {number} */ a) {
+function xi(e, /** @type {number} */ t, /** @type {number} */ a) {
   return Jb(Yp(e, t), a);
 }
-function Qd(/** @type {d6 | Sh} */ e, /** @type {number} */ t, /** @type {number} */ a) {
-  return vi(e, t, t + a);
+function Kd(/** @type {m6 | wh} */ e, /** @type {number} */ t, /** @type {number} */ a) {
+  return xi(e, t, t + a);
 }
-/** @returns {ed | wh | Sh | kh} */ function Nf(/** @type {ed | wh | Sh | kh} */ e, /** @type {d6 | ed} */ t) {
+/** @returns {ed | Eh | wh | kh} */ function Nf(/** @type {ed | Eh | wh | kh} */ e, /** @type {m6 | ed} */ t) {
   return (e && t && (e.parent = t), e);
 }
-/** @returns {InstanceType<typeof d6>} */ function Rb(/** @type {InstanceType<typeof d6>} */ e, /** @type {boolean} */ t) {
+/** @returns {InstanceType<typeof m6>} */ function Ub(/** @type {InstanceType<typeof m6>} */ e, /** @type {boolean} */ t) {
   if (!e) return e;
-  return (wm(e, b1(e) ? a : f), e);
-  function a(/** @type {ed | wh | Sh | kh | undefined} */ h, /** @type {d6 | ed | undefined} */ b) {
-    if (t && h.parent === b) return "skip";
-    Nf(h, b);
+  return (Em(e, v1(e) ? a : f), e);
+  function a(/** @type {ed | Eh | wh | kh | undefined} */ h, /** @type {m6 | ed | undefined} */ v) {
+    if (t && h.parent === v) return "skip";
+    Nf(h, v);
   }
-  function s(/** @type {ed | wh | Sh | kh | undefined} */ h) {
-    if (Zi(h)) for (let b of h.jsDoc) (a(b, h), wm(b, a));
+  function s(/** @type {ed | Eh | wh | kh | undefined} */ h) {
+    if (ea(h)) for (let v of h.jsDoc) (a(v, h), Em(v, a));
   }
-  function f(/** @type {ed | wh | Sh | kh | undefined} */ h, /** @type {d6 | ed | undefined} */ b) {
-    return a(h, b) || s(h);
+  function f(/** @type {ed | Eh | wh | kh | undefined} */ h, /** @type {m6 | ed | undefined} */ v) {
+    return a(h, v) || s(h);
   }
-}
-function Ub(e) {
-  return !!(e.flags & 524288 && e.isThisType);
 }
 function Bb(e) {
+  return !!(e.flags & 524288 && e.isThisType);
+}
+function qb(e) {
   var t;
   return ((t = getSnippetElement(e)) == null ? void 0 : t.kind) === 0;
 }
-function qb(e) {
-  return `${Pn(e.namespace)}:${Pn(e.name)}`;
+function Fb(e) {
+  return `${Nn(e.namespace)}:${Nn(e.name)}`;
 }
-var $3 = String.prototype.replace;
+var Qx = String.prototype.replace;
 var Hp = [
     "assert",
     "assert/strict",
@@ -18597,84 +18597,84 @@ var Hp = [
     "worker_threads",
     "zlib",
   ],
-  Q3 = new Set(Hp),
-  Fb = new Set(["node:quic", "node:sea", "node:sqlite", "node:test", "node:test/reporters"]),
-  K3 = new Set([...Hp, ...Hp.map(/** @returns {string} */ (e) => `node:${e}`), ...Fb]);
-function zb() {
+  Kx = new Set(Hp),
+  zb = new Set(["node:quic", "node:sea", "node:sqlite", "node:test", "node:test/reporters"]),
+  Zx = new Set([...Hp, ...Hp.map(/** @returns {string} */ (e) => `node:${e}`), ...zb]);
+function Vb() {
   let e, t, a, s, f;
   return {
     createBaseSourceFileNode: h,
-    createBaseIdentifierNode: b,
-    createBasePrivateIdentifierNode: v,
+    createBaseIdentifierNode: v,
+    createBasePrivateIdentifierNode: b,
     createBaseTokenNode: l,
     createBaseNode: W,
   };
   function h(y) {
-    return new (f || (f = Ct.getSourceFileConstructor()))(y, -1, -1);
-  }
-  function b(y) {
-    return new (a || (a = Ct.getIdentifierConstructor()))(y, -1, -1);
+    return new (f || (f = Dt.getSourceFileConstructor()))(y, -1, -1);
   }
   function v(y) {
-    return new (s || (s = Ct.getPrivateIdentifierConstructor()))(y, -1, -1);
+    return new (a || (a = Dt.getIdentifierConstructor()))(y, -1, -1);
+  }
+  function b(y) {
+    return new (s || (s = Dt.getPrivateIdentifierConstructor()))(y, -1, -1);
   }
   function l(y) {
-    return new (t || (t = Ct.getTokenConstructor()))(y, -1, -1);
+    return new (t || (t = Dt.getTokenConstructor()))(y, -1, -1);
   }
   function W(y) {
-    return new (e || (e = Ct.getNodeConstructor()))(y, -1, -1);
+    return new (e || (e = Dt.getNodeConstructor()))(y, -1, -1);
   }
 }
-var Vb = {
-    getParenthesizeLeftSideOfBinaryForOperator: (e) => xt,
-    getParenthesizeRightSideOfBinaryForOperator: (e) => xt,
-    parenthesizeLeftSideOfBinary: /** @returns {ed | wh | Sh | kh} */ (/** @type {number} */ e, /** @type {ed | wh | Sh | kh} */ t) => t,
-    parenthesizeRightSideOfBinary: /** @returns {ed | wh | Sh | kh} */ (/** @type {number} */ e, /** @type {ed | wh | Sh | kh | undefined} */ t, /** @type {ed | wh | Sh | kh} */ a) => a,
-    parenthesizeExpressionOfComputedPropertyName: xt,
-    parenthesizeConditionOfConditionalExpression: xt,
-    parenthesizeBranchOfConditionalExpression: xt,
-    parenthesizeExpressionOfExportDefault: xt,
-    parenthesizeExpressionOfNew: /** @returns {ed | wh | Sh | kh} */ (/** @type {ed | wh | Sh | kh} */ e) => Pr(e, Wa),
-    parenthesizeLeftSideOfAccess: /** @returns {ed | wh | Sh | kh} */ (/** @type {ed | wh | Sh | kh} */ e) => Pr(e, Wa),
-    parenthesizeOperandOfPostfixUnary: /** @returns {ed | wh | Sh | kh} */ (/** @type {ed | wh | Sh | kh} */ e) => Pr(e, Wa),
-    parenthesizeOperandOfPrefixUnary: /** @returns {ed | wh | Sh | kh} */ (/** @type {ed | wh | Sh | kh} */ e) => Pr(e, c2),
-    parenthesizeExpressionsOfCommaDelimitedList: (e) => Pr(e, gi),
-    parenthesizeExpressionForDisallowedComma: xt,
-    parenthesizeExpressionOfExpressionStatement: xt,
-    parenthesizeConciseBodyOfArrowFunction: xt,
-    parenthesizeCheckTypeOfConditionalType: xt,
-    parenthesizeExtendsTypeOfConditionalType: xt,
-    parenthesizeConstituentTypesOfUnionType: (e) => Pr(e, gi),
-    parenthesizeConstituentTypeOfUnionType: xt,
-    parenthesizeConstituentTypesOfIntersectionType: (e) => Pr(e, gi),
-    parenthesizeConstituentTypeOfIntersectionType: xt,
-    parenthesizeOperandOfTypeOperator: xt,
-    parenthesizeOperandOfReadonlyTypeOperator: xt,
-    parenthesizeNonArrayTypeOfPostfixType: xt,
-    parenthesizeElementTypesOfTupleType: (e) => Pr(e, gi),
-    parenthesizeElementTypeOfTupleType: xt,
-    parenthesizeTypeOfOptionalType: xt,
-    parenthesizeTypeArguments: (e) => e && Pr(e, gi),
-    parenthesizeLeadingTypeArgument: xt,
+var Wb = {
+    getParenthesizeLeftSideOfBinaryForOperator: (e) => Tt,
+    getParenthesizeRightSideOfBinaryForOperator: (e) => Tt,
+    parenthesizeLeftSideOfBinary: /** @returns {ed | Eh | wh | kh} */ (/** @type {number} */ e, /** @type {ed | Eh | wh | kh} */ t) => t,
+    parenthesizeRightSideOfBinary: /** @returns {ed | Eh | wh | kh} */ (/** @type {number} */ e, /** @type {ed | Eh | wh | kh | undefined} */ t, /** @type {ed | Eh | wh | kh} */ a) => a,
+    parenthesizeExpressionOfComputedPropertyName: Tt,
+    parenthesizeConditionOfConditionalExpression: Tt,
+    parenthesizeBranchOfConditionalExpression: Tt,
+    parenthesizeExpressionOfExportDefault: Tt,
+    parenthesizeExpressionOfNew: /** @returns {ed | Eh | wh | kh} */ (/** @type {ed | Eh | wh | kh} */ e) => Nr(e, Wa),
+    parenthesizeLeftSideOfAccess: /** @returns {ed | Eh | wh | kh} */ (/** @type {ed | Eh | wh | kh} */ e) => Nr(e, Wa),
+    parenthesizeOperandOfPostfixUnary: /** @returns {ed | Eh | wh | kh} */ (/** @type {ed | Eh | wh | kh} */ e) => Nr(e, Wa),
+    parenthesizeOperandOfPrefixUnary: /** @returns {ed | Eh | wh | kh} */ (/** @type {ed | Eh | wh | kh} */ e) => Nr(e, l2),
+    parenthesizeExpressionsOfCommaDelimitedList: (e) => Nr(e, bi),
+    parenthesizeExpressionForDisallowedComma: Tt,
+    parenthesizeExpressionOfExpressionStatement: Tt,
+    parenthesizeConciseBodyOfArrowFunction: Tt,
+    parenthesizeCheckTypeOfConditionalType: Tt,
+    parenthesizeExtendsTypeOfConditionalType: Tt,
+    parenthesizeConstituentTypesOfUnionType: (e) => Nr(e, bi),
+    parenthesizeConstituentTypeOfUnionType: Tt,
+    parenthesizeConstituentTypesOfIntersectionType: (e) => Nr(e, bi),
+    parenthesizeConstituentTypeOfIntersectionType: Tt,
+    parenthesizeOperandOfTypeOperator: Tt,
+    parenthesizeOperandOfReadonlyTypeOperator: Tt,
+    parenthesizeNonArrayTypeOfPostfixType: Tt,
+    parenthesizeElementTypesOfTupleType: (e) => Nr(e, bi),
+    parenthesizeElementTypeOfTupleType: Tt,
+    parenthesizeTypeOfOptionalType: Tt,
+    parenthesizeTypeArguments: (e) => e && Nr(e, bi),
+    parenthesizeLeadingTypeArgument: Tt,
   },
   fl = 0;
-var Wb = [];
-function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kind: number) => d6, createBaseIdentifierNode: (kind: number) => wh, createBasePrivateIdentifierNode: (kind: number) => kh, createBaseTokenNode: (kind: number) => Sh, createBaseNode: (kind: number) => ed }} */ t) {
-  let a = e & 8 ? xt : $b,
-    s = Cd(() => (e & 1 ? Vb : createParenthesizerRules(be))),
-    f = Cd(() => (e & 2 ? nullNodeConverters : createNodeConverters(be))),
-    h = tr((r) => (i, _) => ya(i, r, _)),
-    b = tr((r) => (i) => Vr(r, i)),
-    v = tr((r) => (i) => ri(i, r)),
-    l = tr((r) => () => rc(r)),
-    W = tr((r) => (i) => Ls(r, i)),
-    y = tr((r) => (i, _) => Nu(r, i, _)),
-    G = tr((r) => (i, /** @type {boolean} */ _) => ic(r, i, _)),
-    k = tr((r) => (i, _) => Pu(r, i, _)),
-    A = tr((r) => (i, _) => Tc(r, i, _)),
-    R = tr((r) => (i, _, c) => Fu(r, i, _, c)),
-    pe = tr((r) => (i, _, c) => Sc(r, i, _, c)),
-    xe = tr((r) => (i, _, c, d) => zu(r, i, _, c, d)),
+var Gb = [];
+function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kind: number) => m6, createBaseIdentifierNode: (kind: number) => Eh, createBasePrivateIdentifierNode: (kind: number) => kh, createBaseTokenNode: (kind: number) => wh, createBaseNode: (kind: number) => ed }} */ t) {
+  let a = e & 8 ? Tt : Qb,
+    s = Dd(() => (e & 1 ? Wb : createParenthesizerRules(be))),
+    f = Dd(() => (e & 2 ? nullNodeConverters : createNodeConverters(be))),
+    h = nr((r) => (i, o) => ya(i, r, o)),
+    v = nr((r) => (i) => Wr(r, i)),
+    b = nr((r) => (i) => ii(i, r)),
+    l = nr((r) => () => rc(r)),
+    W = nr((r) => (i) => Ls(r, i)),
+    y = nr((r) => (i, o) => Nu(r, i, o)),
+    G = nr((r) => (i, /** @type {boolean} */ o) => ic(r, i, o)),
+    E = nr((r) => (i, o) => Pu(r, i, o)),
+    A = nr((r) => (i, o) => Tc(r, i, o)),
+    J = nr((r) => (i, o, c) => Fu(r, i, o, c)),
+    pe = nr((r) => (i, o, c) => Sc(r, i, o, c)),
+    xe = nr((r) => (i, o, c, d) => zu(r, i, o, c, d)),
     be = {
       get parenthesizer() {
         return s();
@@ -18686,275 +18686,275 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       flags: e,
       createNodeArray: me,
       createNumericLiteral: V,
-      createBigIntLiteral: oe,
-      createStringLiteral: mt,
-      createStringLiteralFromNode: ar,
-      createRegularExpressionLiteral: gn,
-      createLiteralLikeNode: sr,
-      createIdentifier: He,
+      createBigIntLiteral: _e,
+      createStringLiteral: ht,
+      createStringLiteralFromNode: sr,
+      createRegularExpressionLiteral: bn,
+      createLiteralLikeNode: or,
+      createIdentifier: Xe,
       createTempVariable: _r,
       createLoopVariable: Jr,
-      createUniqueName: jt,
-      getGeneratedNameForNode: zn,
+      createUniqueName: Rt,
+      getGeneratedNameForNode: Vn,
       createPrivateIdentifier: Jt,
-      createUniquePrivateName: Ke,
-      getGeneratedPrivateNameForNode: Vn,
-      createToken: ct,
-      createSuper: st,
-      createThis: qt,
-      createNull: Rt,
-      createTrue: lt,
-      createFalse: or,
-      createModifier: ht,
-      createModifiersFromModifierFlags: vn,
-      createQualifiedName: bt,
-      updateQualifiedName: ln,
-      createComputedPropertyName: it,
-      updateComputedPropertyName: Ft,
-      createTypeParameterDeclaration: sn,
-      updateTypeParameterDeclaration: cr,
-      createParameterDeclaration: br,
-      updateParameterDeclaration: vr,
-      createDecorator: Wn,
-      updateDecorator: Gn,
-      createPropertySignature: Rr,
-      updatePropertySignature: Yn,
-      createPropertyDeclaration: xr,
+      createUniquePrivateName: Ze,
+      getGeneratedPrivateNameForNode: Wn,
+      createToken: lt,
+      createSuper: ot,
+      createThis: Ft,
+      createNull: Ut,
+      createTrue: ut,
+      createFalse: cr,
+      createModifier: yt,
+      createModifiersFromModifierFlags: xn,
+      createQualifiedName: vt,
+      updateQualifiedName: un,
+      createComputedPropertyName: at,
+      updateComputedPropertyName: zt,
+      createTypeParameterDeclaration: on,
+      updateTypeParameterDeclaration: lr,
+      createParameterDeclaration: vr,
+      updateParameterDeclaration: xr,
+      createDecorator: Gn,
+      updateDecorator: Yn,
+      createPropertySignature: Ur,
+      updatePropertySignature: Hn,
+      createPropertyDeclaration: Tr,
       updatePropertyDeclaration: L,
       createMethodSignature: se,
       updateMethodSignature: de,
       createMethodDeclaration: Se,
-      updateMethodDeclaration: $e,
-      createConstructorDeclaration: ut,
-      updateConstructorDeclaration: Ur,
-      createGetAccessorDeclaration: Ln,
-      updateGetAccessorDeclaration: Hn,
+      updateMethodDeclaration: Qe,
+      createConstructorDeclaration: pt,
+      updateConstructorDeclaration: Br,
+      createGetAccessorDeclaration: jn,
+      updateGetAccessorDeclaration: Xn,
       createSetAccessorDeclaration: U,
       updateSetAccessorDeclaration: K,
       createCallSignature: we,
-      updateCallSignature: ke,
-      createConstructSignature: Ee,
+      updateCallSignature: Ee,
+      createConstructSignature: ke,
       updateConstructSignature: ge,
-      createIndexSignature: Ye,
-      updateIndexSignature: tt,
+      createIndexSignature: He,
+      updateIndexSignature: nt,
       createClassStaticBlockDeclaration: _t,
-      updateClassStaticBlockDeclaration: Pt,
-      createTemplateLiteralTypeSpan: Xe,
+      updateClassStaticBlockDeclaration: Nt,
+      createTemplateLiteralTypeSpan: $e,
       updateTemplateLiteralTypeSpan: De,
-      createKeywordTypeNode: xn,
-      createTypePredicateNode: at,
-      updateTypePredicateNode: un,
-      createTypeReferenceNode: ei,
+      createKeywordTypeNode: Tn,
+      createTypePredicateNode: st,
+      updateTypePredicateNode: pn,
+      createTypeReferenceNode: ti,
       updateTypeReferenceNode: M,
       createFunctionTypeNode: qe,
       updateFunctionTypeNode: u,
       createConstructorTypeNode: je,
       updateConstructorTypeNode: _n,
-      createTypeQueryNode: Nt,
-      updateTypeQueryNode: Et,
-      createTypeLiteralNode: It,
-      updateTypeLiteralNode: zt,
-      createArrayTypeNode: Xn,
-      updateArrayTypeNode: Ai,
-      createTupleTypeNode: pn,
+      createTypeQueryNode: It,
+      updateTypeQueryNode: At,
+      createTypeLiteralNode: Ot,
+      updateTypeLiteralNode: Vt,
+      createArrayTypeNode: $n,
+      updateArrayTypeNode: Ci,
+      createTupleTypeNode: fn,
       updateTupleTypeNode: H,
       createNamedTupleMember: ue,
       updateNamedTupleMember: Ve,
       createOptionalTypeNode: Te,
       updateOptionalTypeNode: j,
-      createRestTypeNode: yt,
-      updateRestTypeNode: wt,
+      createRestTypeNode: gt,
+      updateRestTypeNode: Et,
       createUnionTypeNode: Hl,
-      updateUnionTypeNode: M_,
-      createIntersectionTypeNode: Br,
-      updateIntersectionTypeNode: Je,
-      createConditionalTypeNode: ft,
+      updateUnionTypeNode: Lo,
+      createIntersectionTypeNode: qr,
+      updateIntersectionTypeNode: Re,
+      createConditionalTypeNode: dt,
       updateConditionalTypeNode: Xl,
-      createInferTypeNode: $n,
+      createInferTypeNode: Qn,
       updateInferTypeNode: $l,
-      createImportTypeNode: lr,
+      createImportTypeNode: ur,
       updateImportTypeNode: ua,
-      createParenthesizedType: en,
-      updateParenthesizedType: Dt,
+      createParenthesizedType: tn,
+      updateParenthesizedType: Pt,
       createThisTypeNode: D,
-      createTypeOperatorNode: Yt,
-      updateTypeOperatorNode: qr,
-      createIndexedAccessTypeNode: ur,
+      createTypeOperatorNode: $t,
+      updateTypeOperatorNode: Fr,
+      createIndexedAccessTypeNode: pr,
       updateIndexedAccessTypeNode: as,
-      createMappedTypeNode: vt,
-      updateMappedTypeNode: Bt,
-      createLiteralTypeNode: ti,
-      updateLiteralTypeNode: Sr,
-      createTemplateLiteralType: Gt,
+      createMappedTypeNode: xt,
+      updateMappedTypeNode: qt,
+      createLiteralTypeNode: ni,
+      updateLiteralTypeNode: wr,
+      createTemplateLiteralType: Xt,
       updateTemplateLiteralType: Ql,
-      createObjectBindingPattern: L_,
+      createObjectBindingPattern: jo,
       updateObjectBindingPattern: Kl,
-      createArrayBindingPattern: Fr,
+      createArrayBindingPattern: zr,
       updateArrayBindingPattern: Zl,
       createBindingElement: pa,
-      updateBindingElement: ni,
+      updateBindingElement: ri,
       createArrayLiteralExpression: ss,
-      updateArrayLiteralExpression: j_,
-      createObjectLiteralExpression: Ci,
+      updateArrayLiteralExpression: Ro,
+      createObjectLiteralExpression: Di,
       updateObjectLiteralExpression: eu,
-      createPropertyAccessExpression: e & 4 ? (r, i) => setEmitFlags(pr(r, i), 262144) : pr,
+      createPropertyAccessExpression: e & 4 ? (r, i) => setEmitFlags(fr(r, i), 262144) : fr,
       updatePropertyAccessExpression: tu,
-      createPropertyAccessChain: e & 4 ? (r, i, _) => setEmitFlags(Di(r, i, _), 262144) : Di,
+      createPropertyAccessChain: e & 4 ? (r, i, o) => setEmitFlags(Pi(r, i, o), 262144) : Pi,
       updatePropertyAccessChain: fa,
-      createElementAccessExpression: Pi,
+      createElementAccessExpression: Ni,
       updateElementAccessExpression: nu,
-      createElementAccessChain: U_,
-      updateElementAccessChain: _s,
-      createCallExpression: Ni,
+      createElementAccessChain: Bo,
+      updateElementAccessChain: os,
+      createCallExpression: Ii,
       updateCallExpression: da,
-      createCallChain: os,
-      updateCallChain: q_,
-      createNewExpression: Tn,
+      createCallChain: _s,
+      updateCallChain: Fo,
+      createNewExpression: Sn,
       updateNewExpression: cs,
       createTaggedTemplateExpression: ma,
-      updateTaggedTemplateExpression: F_,
-      createTypeAssertion: z_,
-      updateTypeAssertion: V_,
+      updateTaggedTemplateExpression: zo,
+      createTypeAssertion: Vo,
+      updateTypeAssertion: Wo,
       createParenthesizedExpression: ls,
-      updateParenthesizedExpression: W_,
+      updateParenthesizedExpression: Go,
       createFunctionExpression: us,
-      updateFunctionExpression: G_,
+      updateFunctionExpression: Yo,
       createArrowFunction: ps,
-      updateArrowFunction: Y_,
-      createDeleteExpression: H_,
-      updateDeleteExpression: X_,
+      updateArrowFunction: Ho,
+      createDeleteExpression: Xo,
+      updateDeleteExpression: $o,
       createTypeOfExpression: ha,
-      updateTypeOfExpression: dn,
+      updateTypeOfExpression: mn,
       createVoidExpression: fs,
-      updateVoidExpression: fr,
-      createAwaitExpression: $_,
-      updateAwaitExpression: zr,
-      createPrefixUnaryExpression: Vr,
+      updateVoidExpression: dr,
+      createAwaitExpression: Qo,
+      updateAwaitExpression: Vr,
+      createPrefixUnaryExpression: Wr,
       updatePrefixUnaryExpression: ru,
-      createPostfixUnaryExpression: ri,
+      createPostfixUnaryExpression: ii,
       updatePostfixUnaryExpression: iu,
       createBinaryExpression: ya,
       updateBinaryExpression: au,
-      createConditionalExpression: K_,
-      updateConditionalExpression: Z_,
-      createTemplateExpression: eo,
-      updateTemplateExpression: Qn,
-      createTemplateHead: no,
+      createConditionalExpression: Zo,
+      updateConditionalExpression: e_,
+      createTemplateExpression: t_,
+      updateTemplateExpression: Kn,
+      createTemplateHead: r_,
       createTemplateMiddle: ga,
       createTemplateTail: ds,
-      createNoSubstitutionTemplateLiteral: _u,
-      createTemplateLiteralLikeNode: ai,
+      createNoSubstitutionTemplateLiteral: ou,
+      createTemplateLiteralLikeNode: si,
       createYieldExpression: ms,
-      updateYieldExpression: ou,
-      createSpreadElement: ro,
+      updateYieldExpression: _u,
+      createSpreadElement: i_,
       updateSpreadElement: cu,
-      createClassExpression: io,
+      createClassExpression: a_,
       updateClassExpression: hs,
       createOmittedExpression: ys,
-      createExpressionWithTypeArguments: ao,
-      updateExpressionWithTypeArguments: so,
-      createAsExpression: mn,
+      createExpressionWithTypeArguments: s_,
+      updateExpressionWithTypeArguments: o_,
+      createAsExpression: hn,
       updateAsExpression: ba,
-      createNonNullExpression: _o,
-      updateNonNullExpression: oo,
+      createNonNullExpression: __,
+      updateNonNullExpression: c_,
       createSatisfiesExpression: gs,
-      updateSatisfiesExpression: co,
+      updateSatisfiesExpression: l_,
       createNonNullChain: bs,
-      updateNonNullChain: jn,
-      createMetaProperty: lo,
+      updateNonNullChain: Rn,
+      createMetaProperty: u_,
       updateMetaProperty: vs,
-      createTemplateSpan: Kn,
+      createTemplateSpan: Zn,
       updateTemplateSpan: va,
-      createSemicolonClassElement: uo,
-      createBlock: Wr,
+      createSemicolonClassElement: p_,
+      createBlock: Gr,
       updateBlock: lu,
       createVariableStatement: xs,
-      updateVariableStatement: po,
-      createEmptyStatement: fo,
-      createExpressionStatement: Oi,
-      updateExpressionStatement: mo,
-      createIfStatement: ho,
-      updateIfStatement: yo,
-      createDoStatement: go,
-      updateDoStatement: bo,
-      createWhileStatement: vo,
+      updateVariableStatement: f_,
+      createEmptyStatement: d_,
+      createExpressionStatement: Mi,
+      updateExpressionStatement: m_,
+      createIfStatement: h_,
+      updateIfStatement: y_,
+      createDoStatement: g_,
+      updateDoStatement: b_,
+      createWhileStatement: v_,
       updateWhileStatement: uu,
-      createForStatement: xo,
-      updateForStatement: To,
+      createForStatement: x_,
+      updateForStatement: T_,
       createForInStatement: Ts,
       updateForInStatement: pu,
-      createForOfStatement: So,
+      createForOfStatement: S_,
       updateForOfStatement: fu,
-      createContinueStatement: wo,
+      createContinueStatement: w_,
       updateContinueStatement: du,
       createBreakStatement: Ss,
-      updateBreakStatement: ko,
+      updateBreakStatement: E_,
       createReturnStatement: ws,
       updateReturnStatement: mu,
-      createWithStatement: ks,
-      updateWithStatement: Eo,
-      createSwitchStatement: Es,
-      updateSwitchStatement: si,
-      createLabeledStatement: Ao,
-      updateLabeledStatement: Co,
-      createThrowStatement: Do,
+      createWithStatement: Es,
+      updateWithStatement: k_,
+      createSwitchStatement: ks,
+      updateSwitchStatement: oi,
+      createLabeledStatement: A_,
+      updateLabeledStatement: C_,
+      createThrowStatement: D_,
       updateThrowStatement: hu,
-      createTryStatement: Po,
+      createTryStatement: P_,
       updateTryStatement: yu,
-      createDebuggerStatement: No,
+      createDebuggerStatement: N_,
       createVariableDeclaration: xa,
-      updateVariableDeclaration: Io,
+      updateVariableDeclaration: I_,
       createVariableDeclarationList: As,
       updateVariableDeclarationList: gu,
-      createFunctionDeclaration: Oo,
+      createFunctionDeclaration: O_,
       updateFunctionDeclaration: Cs,
-      createClassDeclaration: Mo,
+      createClassDeclaration: M_,
       updateClassDeclaration: Ta,
-      createInterfaceDeclaration: Lo,
-      updateInterfaceDeclaration: jo,
-      createTypeAliasDeclaration: ot,
-      updateTypeAliasDeclaration: wr,
+      createInterfaceDeclaration: L_,
+      updateInterfaceDeclaration: j_,
+      createTypeAliasDeclaration: ct,
+      updateTypeAliasDeclaration: Er,
       createEnumDeclaration: Ds,
       updateEnumDeclaration: kr,
-      createModuleDeclaration: Jo,
-      updateModuleDeclaration: At,
-      createModuleBlock: Er,
-      updateModuleBlock: Vt,
-      createCaseBlock: Ro,
+      createModuleDeclaration: R_,
+      updateModuleDeclaration: Ct,
+      createModuleBlock: Ar,
+      updateModuleBlock: Wt,
+      createCaseBlock: J_,
       updateCaseBlock: vu,
-      createNamespaceExportDeclaration: Uo,
-      updateNamespaceExportDeclaration: Bo,
-      createImportEqualsDeclaration: qo,
-      updateImportEqualsDeclaration: Fo,
-      createImportDeclaration: zo,
-      updateImportDeclaration: Vo,
-      createImportClause: Wo,
-      updateImportClause: Go,
+      createNamespaceExportDeclaration: U_,
+      updateNamespaceExportDeclaration: B_,
+      createImportEqualsDeclaration: q_,
+      updateImportEqualsDeclaration: F_,
+      createImportDeclaration: z_,
+      updateImportDeclaration: V_,
+      createImportClause: W_,
+      updateImportClause: G_,
       createAssertClause: Ps,
       updateAssertClause: Tu,
-      createAssertEntry: Mi,
-      updateAssertEntry: Yo,
+      createAssertEntry: Li,
+      updateAssertEntry: Y_,
       createImportTypeAssertionContainer: Ns,
-      updateImportTypeAssertionContainer: Ho,
-      createImportAttributes: Xo,
+      updateImportTypeAssertionContainer: H_,
+      createImportAttributes: X_,
       updateImportAttributes: Is,
-      createImportAttribute: $o,
-      updateImportAttribute: Qo,
-      createNamespaceImport: Ko,
+      createImportAttribute: $_,
+      updateImportAttribute: Q_,
+      createNamespaceImport: K_,
       updateNamespaceImport: Su,
-      createNamespaceExport: Zo,
+      createNamespaceExport: Z_,
       updateNamespaceExport: wu,
       createNamedImports: ec,
       updateNamedImports: tc,
-      createImportSpecifier: Ar,
-      updateImportSpecifier: ku,
+      createImportSpecifier: Cr,
+      updateImportSpecifier: Eu,
       createExportAssignment: Sa,
-      updateExportAssignment: Li,
+      updateExportAssignment: ji,
       createExportDeclaration: wa,
       updateExportDeclaration: nc,
       createNamedExports: Os,
-      updateNamedExports: Eu,
-      createExportSpecifier: ka,
+      updateNamedExports: ku,
+      createExportSpecifier: Ea,
       updateExportSpecifier: Au,
       createMissingDeclaration: Cu,
       createExternalModuleReference: Ms,
@@ -18969,13 +18969,13 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
         return G(316);
       },
       get updateJSDocNonNullableType() {
-        return k(316);
+        return E(316);
       },
       get createJSDocNullableType() {
         return G(315);
       },
       get updateJSDocNullableType() {
-        return k(315);
+        return E(315);
       },
       get createJSDocOptionalType() {
         return W(317);
@@ -18999,15 +18999,15 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       updateJSDocFunctionType: Iu,
       createJSDocTypeLiteral: sc,
       updateJSDocTypeLiteral: Ou,
-      createJSDocTypeExpression: _c,
+      createJSDocTypeExpression: oc,
       updateJSDocTypeExpression: js,
-      createJSDocSignature: oc,
+      createJSDocSignature: _c,
       updateJSDocSignature: Mu,
-      createJSDocTemplateTag: Js,
+      createJSDocTemplateTag: Rs,
       updateJSDocTemplateTag: cc,
-      createJSDocTypedefTag: Ea,
+      createJSDocTypedefTag: ka,
       updateJSDocTypedefTag: Lu,
-      createJSDocParameterTag: Rs,
+      createJSDocParameterTag: Js,
       updateJSDocParameterTag: ju,
       createJSDocPropertyTag: lc,
       updateJSDocPropertyTag: uc,
@@ -19019,14 +19019,14 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       updateJSDocAugmentsTag: Ji,
       createJSDocImplementsTag: mc,
       updateJSDocImplementsTag: qu,
-      createJSDocSeeTag: Yr,
+      createJSDocSeeTag: Hr,
       updateJSDocSeeTag: Aa,
-      createJSDocImportTag: Ec,
+      createJSDocImportTag: kc,
       updateJSDocImportTag: Ac,
       createJSDocNameReference: hc,
-      updateJSDocNameReference: Ju,
+      updateJSDocNameReference: Ru,
       createJSDocMemberName: yc,
-      updateJSDocMemberName: Ru,
+      updateJSDocMemberName: Ju,
       createJSDocLink: gc,
       updateJSDocLink: bc,
       createJSDocLinkCode: vc,
@@ -19055,49 +19055,49 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
         return A(331);
       },
       get updateJSDocAuthorTag() {
-        return R(331);
+        return J(331);
       },
       get createJSDocClassTag() {
         return A(333);
       },
       get updateJSDocClassTag() {
-        return R(333);
+        return J(333);
       },
       get createJSDocPublicTag() {
         return A(334);
       },
       get updateJSDocPublicTag() {
-        return R(334);
+        return J(334);
       },
       get createJSDocPrivateTag() {
         return A(335);
       },
       get updateJSDocPrivateTag() {
-        return R(335);
+        return J(335);
       },
       get createJSDocProtectedTag() {
         return A(336);
       },
       get updateJSDocProtectedTag() {
-        return R(336);
+        return J(336);
       },
       get createJSDocReadonlyTag() {
         return A(337);
       },
       get updateJSDocReadonlyTag() {
-        return R(337);
+        return J(337);
       },
       get createJSDocOverrideTag() {
         return A(338);
       },
       get updateJSDocOverrideTag() {
-        return R(338);
+        return J(338);
       },
       get createJSDocDeprecatedTag() {
         return A(332);
       },
       get updateJSDocDeprecatedTag() {
-        return R(332);
+        return J(332);
       },
       get createJSDocThrowsTag() {
         return pe(350);
@@ -19111,13 +19111,13 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       get updateJSDocSatisfiesTag() {
         return xe(351);
       },
-      createJSDocEnumTag: kc,
+      createJSDocEnumTag: Ec,
       updateJSDocEnumTag: qs,
       createJSDocUnknownTag: wc,
       updateJSDocUnknownTag: Vu,
       createJSDocText: Fs,
       updateJSDocText: Wu,
-      createJSDocComment: Ri,
+      createJSDocComment: Ui,
       updateJSDocComment: Cc,
       createJsxElement: Dc,
       updateJsxElement: Gu,
@@ -19127,26 +19127,26 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       updateJsxOpeningElement: Nc,
       createJsxClosingElement: zs,
       updateJsxClosingElement: Da,
-      createJsxFragment: Ht,
-      createJsxText: Ui,
+      createJsxFragment: Qt,
+      createJsxText: Bi,
       updateJsxText: Hu,
       createJsxOpeningFragment: Oc,
       createJsxJsxClosingFragment: Mc,
       updateJsxFragment: Ic,
       createJsxAttribute: Lc,
       updateJsxAttribute: Xu,
-      createJsxAttributes: Bi,
+      createJsxAttributes: qi,
       updateJsxAttributes: $u,
       createJsxSpreadAttribute: jc,
       updateJsxSpreadAttribute: Qu,
-      createJsxExpression: Jc,
+      createJsxExpression: Rc,
       updateJsxExpression: Vs,
       createJsxNamespacedName: _i,
       updateJsxNamespacedName: Ku,
       createCaseClause: Pa,
-      updateCaseClause: Rc,
+      updateCaseClause: Jc,
       createDefaultClause: Uc,
-      updateDefaultClause: oi,
+      updateDefaultClause: ci,
       createHeritageClause: Ws,
       updateHeritageClause: Zu,
       createCatchClause: Bc,
@@ -19167,7 +19167,7 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       createSyntheticExpression: ap,
       createSyntaxList: sp,
       createNotEmittedStatement: Ia,
-      createNotEmittedTypeElement: _p,
+      createNotEmittedTypeElement: op,
       createPartiallyEmittedExpression: $s,
       updatePartiallyEmittedExpression: Xc,
       createCommaListExpression: Qs,
@@ -19248,76 +19248,76 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
         return h(43);
       },
       get createPrefixPlus() {
-        return b(40);
+        return v(40);
       },
       get createPrefixMinus() {
-        return b(41);
+        return v(41);
       },
       get createPrefixIncrement() {
-        return b(46);
-      },
-      get createPrefixDecrement() {
-        return b(47);
-      },
-      get createBitwiseNot() {
-        return b(55);
-      },
-      get createLogicalNot() {
-        return b(54);
-      },
-      get createPostfixIncrement() {
         return v(46);
       },
-      get createPostfixDecrement() {
+      get createPrefixDecrement() {
         return v(47);
+      },
+      get createBitwiseNot() {
+        return v(55);
+      },
+      get createLogicalNot() {
+        return v(54);
+      },
+      get createPostfixIncrement() {
+        return b(46);
+      },
+      get createPostfixDecrement() {
+        return b(47);
       },
       createImmediatelyInvokedFunctionExpression: pp,
       createImmediatelyInvokedArrowFunction: fp,
-      createVoidZero: qi,
+      createVoidZero: Fi,
       createExportDefault: Zc,
       createExternalModuleExport: el,
       createTypeCheck: dp,
       createIsNotTypeCheck: Zs,
-      createMethodCall: Hr,
-      createGlobalMethodCall: Fi,
+      createMethodCall: Xr,
+      createGlobalMethodCall: zi,
       createFunctionBindCall: mp,
       createFunctionCallCall: hp,
       createFunctionApplyCall: yp,
       createArraySliceCall: gp,
-      createArrayConcatCall: zi,
+      createArrayConcatCall: Vi,
       createObjectDefinePropertyCall: bp,
-      createObjectGetOwnPropertyDescriptorCall: e_,
-      createReflectGetCall: li,
+      createObjectGetOwnPropertyDescriptorCall: eo,
+      createReflectGetCall: ui,
       createReflectSetCall: tl,
       createPropertyDescriptor: vp,
       createCallBinding: al,
       createAssignmentTargetWrapper: sl,
-      inlineExpressions: o,
+      inlineExpressions: _,
       getInternalName: m,
       getLocalName: g,
       getExportName: x,
       getDeclarationName: P,
       getNamespaceMemberName: Q,
-      getExternalModuleOrNamespaceExportName: _e,
+      getExternalModuleOrNamespaceExportName: oe,
       restoreOuterExpressions: rl,
       restoreEnclosingLabel: il,
       createUseStrictPrologue: ce,
       copyPrologue: ee,
       copyStandardPrologue: Ue,
-      copyCustomPrologue: Re,
+      copyCustomPrologue: Je,
       ensureUseStrict: Ne,
-      liftToBlock: Xt,
-      mergeLexicalEnvironment: dr,
-      replaceModifiers: mr,
-      replaceDecoratorsAndModifiers: Rn,
-      replacePropertyName: Xr,
+      liftToBlock: Kt,
+      mergeLexicalEnvironment: mr,
+      replaceModifiers: hr,
+      replaceDecoratorsAndModifiers: Un,
+      replacePropertyName: $r,
     };
-  return (qn(Wb, (r) => r(be)), be);
+  return (Fn(Gb, (r) => r(be)), be);
   function me(r, /** @type {boolean | undefined} */ i) {
-    if (r === void 0 || r === Tt) r = [];
-    else if (gi(r)) {
+    if (r === void 0 || r === St) r = [];
+    else if (bi(r)) {
       if (i === void 0 || r.hasTrailingComma === i)
-        return (r.transformFlags === void 0 && Zd(r), q.attachNodeArrayDebugInfo(r), r);
+        return (r.transformFlags === void 0 && em(r), q.attachNodeArrayDebugInfo(r), r);
       let d = r.slice();
       return (
         (d.pos = r.pos),
@@ -19328,14 +19328,14 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
         d
       );
     }
-    let _ = r.length,
-      c = _ >= 1 && _ <= 4 ? r.slice() : r;
+    let o = r.length,
+      c = o >= 1 && o <= 4 ? r.slice() : r;
     return (
       (c.pos = -1),
       (c.end = -1),
       (c.hasTrailingComma = !!i),
       (c.transformFlags = 0),
-      Zd(c),
+      em(c),
       q.attachNodeArrayDebugInfo(c),
       c
     );
@@ -19348,137 +19348,137 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
     return ((i.symbol = void 0), (i.localSymbol = void 0), i);
   }
   function Le(r, i) {
-    return (r !== i && (r.typeArguments = i.typeArguments), J(r, i));
+    return (r !== i && (r.typeArguments = i.typeArguments), R(r, i));
   }
   /** @returns {ed} */ function V(/** @type {string} */ r, i = 0) {
-    let _ = typeof r == "number" ? r + "" : r;
+    let o = typeof r == "number" ? r + "" : r;
     q.assert(
-      _.charCodeAt(0) !== 45,
+      o.charCodeAt(0) !== 45,
       "Negative numbers should be created in combination with createPrefixUnaryExpression",
     );
-    /** @type {ed | Sh | wh | kh} */ let c = ae(9);
-    return ((c.text = _), (c.numericLiteralFlags = i), i & 384 && (c.transformFlags |= 1024), c);
+    /** @type {ed | wh | Eh | kh} */ let c = ae(9);
+    return ((c.text = o), (c.numericLiteralFlags = i), i & 384 && (c.transformFlags |= 1024), c);
   }
-  /** @returns {Sh} */ function oe(r) {
-    /** @type {ed | Sh | wh | kh} */ let i = Zt(10);
-    return ((i.text = typeof r == "string" ? r : jb(r) + "n"), (i.transformFlags |= 32), i);
+  /** @returns {wh} */ function _e(r) {
+    /** @type {ed | wh | Eh | kh} */ let i = en(10);
+    return ((i.text = typeof r == "string" ? r : Rb(r) + "n"), (i.transformFlags |= 32), i);
   }
   /** @returns {ed} */ function Y(/** @type {string} */ r, i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = ae(11);
-    return ((_.text = r), (_.singleQuote = i), _);
+    /** @type {ed | wh | Eh | kh} */ let o = ae(11);
+    return ((o.text = r), (o.singleQuote = i), o);
   }
-  /** @returns {ed} */ function mt(/** @type {string | undefined} */ r, i, _) {
-    /** @type {ed | Sh | wh | kh} */ let c = Y(r, i);
-    return ((c.hasExtendedUnicodeEscape = _), _ && (c.transformFlags |= 1024), c);
+  /** @returns {ed} */ function ht(/** @type {string | undefined} */ r, i, o) {
+    /** @type {ed | wh | Eh | kh} */ let c = Y(r, i);
+    return ((c.hasExtendedUnicodeEscape = o), o && (c.transformFlags |= 1024), c);
   }
-  function ar(r) {
-    let i = Y(K2(r), void 0);
+  function sr(r) {
+    let i = Y(Z2(r), void 0);
     return ((i.textSourceNode = r), i);
   }
-  /** @returns {InstanceType<typeof Sh>} */ function gn(/** @type {string} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = Zt(14);
+  /** @returns {InstanceType<typeof wh>} */ function bn(/** @type {string} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = en(14);
     return ((i.text = r), i);
   }
-  function sr(r, /** @type {string | undefined} */ i) {
+  function or(r, /** @type {string | undefined} */ i) {
     switch (r) {
       case 9:
         return V(i, 0);
       case 10:
-        return oe(i);
+        return _e(i);
       case 11:
-        return mt(i, void 0);
+        return ht(i, void 0);
       case 12:
-        return Ui(i, !1);
+        return Bi(i, !1);
       case 13:
-        return Ui(i, !0);
+        return Bi(i, !0);
       case 14:
-        return gn(i);
+        return bn(i);
       case 15:
-        return ai(r, i, void 0, 0);
+        return si(r, i, void 0, 0);
     }
   }
-  /** @returns {InstanceType<typeof wh>} */ function bn(/** @type {string} */ r) {
-    /** @type {wh} */ let i = t.createBaseIdentifierNode(80);
+  /** @returns {InstanceType<typeof Eh>} */ function vn(/** @type {string} */ r) {
+    /** @type {Eh} */ let i = t.createBaseIdentifierNode(80);
     return ((i.escapedText = r), (i.jsDoc = void 0), (i.flowNode = void 0), (i.symbol = void 0), i);
   }
-  function On(r, i, _, c) {
-    let d = bn(Ra(r));
-    return (setIdentifierAutoGenerate(d, { flags: i, id: fl, prefix: _, suffix: c }), fl++, d);
+  function Mn(r, i, o, c) {
+    let d = vn(Ja(r));
+    return (setIdentifierAutoGenerate(d, { flags: i, id: fl, prefix: o, suffix: c }), fl++, d);
   }
-  /** @returns {wh} */ function He(r, i, _) {
-    (i === void 0 && r && (i = Hm(r)), i === 80 && (i = void 0));
-    /** @type {ed | Sh | wh | kh} */ let c = bn(Ra(r));
+  /** @returns {Eh} */ function Xe(r, i, o) {
+    (i === void 0 && r && (i = Xm(r)), i === 80 && (i = void 0));
+    /** @type {ed | wh | Eh | kh} */ let c = vn(Ja(r));
     return (
-      _ && (c.flags |= 256),
+      o && (c.flags |= 256),
       c.escapedText === "await" && (c.transformFlags |= 67108864),
       c.flags & 256 && (c.transformFlags |= 1024),
       c
     );
   }
-  function _r(r, i, _, c) {
+  function _r(r, i, o, c) {
     let d = 1;
     i && (d |= 8);
-    let T = On("", d, _, c);
+    let T = Mn("", d, o, c);
     return (r && r(T), T);
   }
   function Jr(r) {
     let i = 2;
-    return (r && (i |= 8), On("", i, void 0, void 0));
+    return (r && (i |= 8), Mn("", i, void 0, void 0));
   }
-  function jt(r, i = 0, _, c) {
+  function Rt(r, i = 0, o, c) {
     return (
       q.assert(!(i & 7), "Argument out of range: flags"),
       q.assert(
         (i & 48) !== 32,
         "GeneratedIdentifierFlags.FileLevel cannot be set without also setting GeneratedIdentifierFlags.Optimistic",
       ),
-      On(r, 3 | i, _, c)
+      Mn(r, 3 | i, o, c)
     );
   }
-  function zn(r, i = 0, _, c) {
+  function Vn(r, i = 0, o, c) {
     q.assert(!(i & 7), "Argument out of range: flags");
-    let d = r ? (Vp(r) ? Qp(!1, _, r, c, Pn) : `generated@${getNodeId(r)}`) : "";
-    (_ || c) && (i |= 16);
-    let T = On(d, 4 | i, _, c);
+    let d = r ? (Vp(r) ? Qp(!1, o, r, c, Nn) : `generated@${getNodeId(r)}`) : "";
+    (o || c) && (i |= 16);
+    let T = Mn(d, 4 | i, o, c);
     return ((T.original = r), T);
   }
-  function Mn(/** @type {string | undefined} */ r) {
+  function Ln(/** @type {string | undefined} */ r) {
     /** @type {kh} */ let i = t.createBasePrivateIdentifierNode(81);
     return ((i.escapedText = r), (i.transformFlags |= 16777216), i);
   }
   function Jt(r) {
-    return (xl(r, "#") || q.fail("First character of private identifier must be #: " + r), Mn(Ra(r)));
+    return (xl(r, "#") || q.fail("First character of private identifier must be #: " + r), Ln(Ja(r)));
   }
-  function gt(r, i, _, c) {
-    let d = Mn(Ra(r));
-    return (setIdentifierAutoGenerate(d, { flags: i, id: fl, prefix: _, suffix: c }), fl++, d);
+  function bt(r, i, o, c) {
+    let d = Ln(Ja(r));
+    return (setIdentifierAutoGenerate(d, { flags: i, id: fl, prefix: o, suffix: c }), fl++, d);
   }
-  function Ke(r, i, _) {
+  function Ze(r, i, o) {
     r && !xl(r, "#") && q.fail("First character of private identifier must be #: " + r);
     let c = 8 | (r ? 3 : 1);
-    return gt(r ?? "", c, i, _);
+    return bt(r ?? "", c, i, o);
   }
-  function Vn(r, i, _) {
-    let c = Vp(r) ? Qp(!0, i, r, _, Pn) : `#generated@${getNodeId(r)}`,
-      T = gt(c, 4 | (i || _ ? 16 : 0), i, _);
+  function Wn(r, i, o) {
+    let c = Vp(r) ? Qp(!0, i, r, o, Nn) : `#generated@${getNodeId(r)}`,
+      T = bt(c, 4 | (i || o ? 16 : 0), i, o);
     return ((T.original = r), T);
   }
-  /** @returns {InstanceType<typeof Sh>} */ function Zt(r) {
+  /** @returns {InstanceType<typeof wh>} */ function en(r) {
     return t.createBaseTokenNode(r);
   }
-  /** @returns {Sh} */ function ct(r) {
+  /** @returns {wh} */ function lt(r) {
     (q.assert(r >= 0 && r <= 166, "Invalid token"),
       q.assert(r <= 15 || r >= 18, "Invalid token. Use 'createTemplateLiteralLikeNode' to create template literals."),
       q.assert(r <= 9 || r >= 15, "Invalid token. Use 'createLiteralLikeNode' to create literals."),
       q.assert(r !== 80, "Invalid token. Use 'createIdentifier' to create identifiers"));
-    let i = Zt(r),
-      _ = 0;
+    let i = en(r),
+      o = 0;
     switch (r) {
       case 134:
-        _ = 384;
+        o = 384;
         break;
       case 160:
-        _ = 4;
+        o = 4;
         break;
       case 125:
       case 123:
@@ -19501,86 +19501,86 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       case 116:
       case 159:
       case 157:
-        _ = 1;
+        o = 1;
         break;
       case 108:
-        ((_ = 134218752), (i.flowNode = void 0));
+        ((o = 134218752), (i.flowNode = void 0));
         break;
       case 126:
-        _ = 1024;
+        o = 1024;
         break;
       case 129:
-        _ = 16777216;
+        o = 16777216;
         break;
       case 110:
-        ((_ = 16384), (i.flowNode = void 0));
+        ((o = 16384), (i.flowNode = void 0));
         break;
     }
-    return (_ && (i.transformFlags |= _), i);
+    return (o && (i.transformFlags |= o), i);
   }
-  function st() {
-    return ct(108);
+  function ot() {
+    return lt(108);
   }
-  function qt() {
-    return ct(110);
+  function Ft() {
+    return lt(110);
   }
-  function Rt() {
-    return ct(106);
+  function Ut() {
+    return lt(106);
   }
-  function lt() {
-    return ct(112);
+  function ut() {
+    return lt(112);
   }
-  function or() {
-    return ct(97);
+  function cr() {
+    return lt(97);
   }
-  function ht(r) {
-    return ct(r);
+  function yt(r) {
+    return lt(r);
   }
-  function vn(r) {
+  function xn(r) {
     let i = [];
     return (
-      r & 32 && i.push(ht(95)),
-      r & 128 && i.push(ht(138)),
-      r & 2048 && i.push(ht(90)),
-      r & 4096 && i.push(ht(87)),
-      r & 1 && i.push(ht(125)),
-      r & 2 && i.push(ht(123)),
-      r & 4 && i.push(ht(124)),
-      r & 64 && i.push(ht(128)),
-      r & 256 && i.push(ht(126)),
-      r & 16 && i.push(ht(164)),
-      r & 8 && i.push(ht(148)),
-      r & 512 && i.push(ht(129)),
-      r & 1024 && i.push(ht(134)),
-      r & 8192 && i.push(ht(103)),
-      r & 16384 && i.push(ht(147)),
+      r & 32 && i.push(yt(95)),
+      r & 128 && i.push(yt(138)),
+      r & 2048 && i.push(yt(90)),
+      r & 4096 && i.push(yt(87)),
+      r & 1 && i.push(yt(125)),
+      r & 2 && i.push(yt(123)),
+      r & 4 && i.push(yt(124)),
+      r & 64 && i.push(yt(128)),
+      r & 256 && i.push(yt(126)),
+      r & 16 && i.push(yt(164)),
+      r & 8 && i.push(yt(148)),
+      r & 512 && i.push(yt(129)),
+      r & 1024 && i.push(yt(134)),
+      r & 8192 && i.push(yt(103)),
+      r & 16384 && i.push(yt(147)),
       i.length ? i : void 0
     );
   }
-  /** @returns {ed} */ function bt(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(167);
-    return ((_.left = r), (_.right = nt(i)), (_.transformFlags |= z(_.left) | Ba(_.right)), (_.flowNode = void 0), _);
+  /** @returns {ed} */ function vt(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(167);
+    return ((o.left = r), (o.right = rt(i)), (o.transformFlags |= z(o.left) | Ba(o.right)), (o.flowNode = void 0), o);
   }
-  function ln(r, i, _) {
-    return r.left !== i || r.right !== _ ? J(bt(i, _), r) : r;
+  function un(r, i, o) {
+    return r.left !== i || r.right !== o ? R(vt(i, o), r) : r;
   }
-  /** @returns {ed} */ function it(/** @type {ed | Sh | wh | kh} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(168);
+  /** @returns {ed} */ function at(/** @type {ed | wh | Eh | kh} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(168);
     return (
       (i.expression = s().parenthesizeExpressionOfComputedPropertyName(r)),
       (i.transformFlags |= z(i.expression) | 1024 | 131072),
       i
     );
   }
-  function Ft(r, i) {
-    return r.expression !== i ? J(it(i), r) : r;
+  function zt(r, i) {
+    return r.expression !== i ? R(at(i), r) : r;
   }
-  /** @returns {ed} */ function sn(r, /** @type {ed | Sh | wh | kh} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _, /** @type {ed | Sh | wh | kh | undefined} */ c) {
-    /** @type {ed | Sh | wh | kh} */ let d = ae(169);
+  /** @returns {ed} */ function on(r, /** @type {ed | wh | Eh | kh} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o, /** @type {ed | wh | Eh | kh | undefined} */ c) {
+    /** @type {ed | wh | Eh | kh} */ let d = ae(169);
     return (
       (d.modifiers = Ie(r)),
-      (d.name = nt(i)),
-      (d.constraint = _),
+      (d.name = rt(i)),
+      (d.constraint = o),
       (d.default = c),
       (d.transformFlags = 1),
       (d.expression = void 0),
@@ -19588,110 +19588,110 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       d
     );
   }
-  function cr(r, i, _, c, d) {
-    return r.modifiers !== i || r.name !== _ || r.constraint !== c || r.default !== d ? J(sn(i, _, c, d), r) : r;
+  function lr(r, i, o, c, d) {
+    return r.modifiers !== i || r.name !== o || r.constraint !== c || r.default !== d ? R(on(i, o, c, d), r) : r;
   }
-  /** @returns {ed} */ function br(r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _, /** @type {ed | Sh | wh | kh | undefined} */ c, /** @type {ed | Sh | wh | kh | undefined} */ d, /** @type {ed | Sh | wh | kh | undefined} */ T) {
-    /** @type {ed | Sh | wh | kh} */ let F = ae(170);
+  /** @returns {ed} */ function vr(r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o, /** @type {ed | wh | Eh | kh | undefined} */ c, /** @type {ed | wh | Eh | kh | undefined} */ d, /** @type {ed | wh | Eh | kh | undefined} */ T) {
+    /** @type {ed | wh | Eh | kh} */ let F = ae(170);
     return (
       (F.modifiers = Ie(r)),
       (F.dotDotDotToken = i),
-      (F.name = nt(_)),
+      (F.name = rt(o)),
       (F.questionToken = c),
       (F.type = d),
-      (F.initializer = Vi(T)),
-      eb(F.name)
+      (F.initializer = Wi(T)),
+      tb(F.name)
         ? (F.transformFlags = 1)
         : (F.transformFlags =
             Ce(F.modifiers) |
             z(F.dotDotDotToken) |
-            Un(F.name) |
+            Bn(F.name) |
             z(F.questionToken) |
             z(F.initializer) |
             ((F.questionToken ?? F.type) ? 1 : 0) |
             ((F.dotDotDotToken ?? F.initializer) ? 1024 : 0) |
-            (Bn(F.modifiers) & 31 ? 8192 : 0)),
+            (qn(F.modifiers) & 31 ? 8192 : 0)),
       (F.jsDoc = void 0),
       F
     );
   }
-  function vr(r, i, _, c, d, T, F) {
+  function xr(r, i, o, c, d, T, F) {
     return r.modifiers !== i ||
-      r.dotDotDotToken !== _ ||
+      r.dotDotDotToken !== o ||
       r.name !== c ||
       r.questionToken !== d ||
       r.type !== T ||
       r.initializer !== F
-      ? J(br(i, _, c, d, T, F), r)
+      ? R(vr(i, o, c, d, T, F), r)
       : r;
   }
-  /** @returns {ed} */ function Wn(/** @type {ed | Sh | wh | kh} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(171);
+  /** @returns {ed} */ function Gn(/** @type {ed | wh | Eh | kh} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(171);
     return (
       (i.expression = s().parenthesizeLeftSideOfAccess(r, !1)),
       (i.transformFlags |= z(i.expression) | 1 | 8192 | 33554432),
       i
     );
   }
-  function Gn(r, i) {
-    return r.expression !== i ? J(Wn(i), r) : r;
+  function Yn(r, i) {
+    return r.expression !== i ? R(Gn(i), r) : r;
   }
-  /** @returns {ed} */ function Rr(r, /** @type {ed | Sh | wh | kh} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _, /** @type {ed | Sh | wh | kh | undefined} */ c) {
-    /** @type {ed | Sh | wh | kh} */ let d = ae(172);
+  /** @returns {ed} */ function Ur(r, /** @type {ed | wh | Eh | kh} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o, /** @type {ed | wh | Eh | kh | undefined} */ c) {
+    /** @type {ed | wh | Eh | kh} */ let d = ae(172);
     return (
       (d.modifiers = Ie(r)),
-      (d.name = nt(i)),
+      (d.name = rt(i)),
       (d.type = c),
-      (d.questionToken = _),
+      (d.questionToken = o),
       (d.transformFlags = 1),
       (d.initializer = void 0),
       (d.jsDoc = void 0),
       d
     );
   }
-  function Yn(r, i, _, c, d) {
-    return r.modifiers !== i || r.name !== _ || r.questionToken !== c || r.type !== d ? Pe(Rr(i, _, c, d), r) : r;
+  function Hn(r, i, o, c, d) {
+    return r.modifiers !== i || r.name !== o || r.questionToken !== c || r.type !== d ? Pe(Ur(i, o, c, d), r) : r;
   }
   function Pe(r, i) {
-    return (r !== i && (r.initializer = i.initializer), J(r, i));
+    return (r !== i && (r.initializer = i.initializer), R(r, i));
   }
-  /** @returns {ed} */ function xr(r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _, /** @type {ed | Sh | wh | kh | undefined} */ c, /** @type {ed | Sh | wh | kh | undefined} */ d) {
-    /** @type {ed | Sh | wh | kh} */ let T = ae(173);
+  /** @returns {ed} */ function Tr(r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o, /** @type {ed | wh | Eh | kh | undefined} */ c, /** @type {ed | wh | Eh | kh | undefined} */ d) {
+    /** @type {ed | wh | Eh | kh} */ let T = ae(173);
     ((T.modifiers = Ie(r)),
-      (T.name = nt(i)),
-      (T.questionToken = _ && tm(_) ? _ : void 0),
-      (T.exclamationToken = _ && em(_) ? _ : void 0),
+      (T.name = rt(i)),
+      (T.questionToken = o && nm(o) ? o : void 0),
+      (T.exclamationToken = o && tm(o) ? o : void 0),
       (T.type = c),
-      (T.initializer = Vi(d)));
-    let F = T.flags & 33554432 || Bn(T.modifiers) & 128;
+      (T.initializer = Wi(d)));
+    let F = T.flags & 33554432 || qn(T.modifiers) & 128;
     return (
       (T.transformFlags =
         Ce(T.modifiers) |
-        Un(T.name) |
+        Bn(T.name) |
         z(T.initializer) |
         (F || T.questionToken || T.exclamationToken || T.type ? 1 : 0) |
-        (Of(T.name) || (Bn(T.modifiers) & 256 && T.initializer) ? 8192 : 0) |
+        (Of(T.name) || (qn(T.modifiers) & 256 && T.initializer) ? 8192 : 0) |
         16777216),
       (T.jsDoc = void 0),
       T
     );
   }
-  function L(r, i, _, c, d, T) {
+  function L(r, i, o, c, d, T) {
     return r.modifiers !== i ||
-      r.name !== _ ||
-      r.questionToken !== (c !== void 0 && tm(c) ? c : void 0) ||
-      r.exclamationToken !== (c !== void 0 && em(c) ? c : void 0) ||
+      r.name !== o ||
+      r.questionToken !== (c !== void 0 && nm(c) ? c : void 0) ||
+      r.exclamationToken !== (c !== void 0 && tm(c) ? c : void 0) ||
       r.type !== d ||
       r.initializer !== T
-      ? J(xr(i, _, c, d, T), r)
+      ? R(Tr(i, o, c, d, T), r)
       : r;
   }
-  /** @returns {ed} */ function se(r, /** @type {ed | Sh | wh | kh | undefined} */ i, _, c, d, /** @type {ed | Sh | wh | kh | undefined} */ T) {
-    /** @type {ed | Sh | wh | kh} */ let F = ae(174);
+  /** @returns {ed} */ function se(r, /** @type {ed | wh | Eh | kh | undefined} */ i, o, c, d, /** @type {ed | wh | Eh | kh | undefined} */ T) {
+    /** @type {ed | wh | Eh | kh} */ let F = ae(174);
     return (
       (F.modifiers = Ie(r)),
-      (F.name = nt(i)),
-      (F.questionToken = _),
+      (F.name = rt(i)),
+      (F.questionToken = o),
       (F.typeParameters = Ie(c)),
       (F.parameters = Ie(d)),
       (F.type = T),
@@ -19703,22 +19703,22 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       F
     );
   }
-  function de(r, i, _, c, d, T, F) {
+  function de(r, i, o, c, d, T, F) {
     return r.modifiers !== i ||
-      r.name !== _ ||
+      r.name !== o ||
       r.questionToken !== c ||
       r.typeParameters !== d ||
       r.parameters !== T ||
       r.type !== F
-      ? Le(se(i, _, c, d, T, F), r)
+      ? Le(se(i, o, c, d, T, F), r)
       : r;
   }
-  /** @returns {ed} */ function Se(r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _, c, d, T, /** @type {ed | Sh | wh | kh | undefined} */ F, /** @type {ed | Sh | wh | kh | undefined} */ fe) {
-    /** @type {ed | Sh | wh | kh} */ let We = ae(175);
+  /** @returns {ed} */ function Se(r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o, c, d, T, /** @type {ed | wh | Eh | kh | undefined} */ F, /** @type {ed | wh | Eh | kh | undefined} */ fe) {
+    /** @type {ed | wh | Eh | kh} */ let We = ae(175);
     if (
       ((We.modifiers = Ie(r)),
       (We.asteriskToken = i),
-      (We.name = nt(_)),
+      (We.name = rt(o)),
       (We.questionToken = c),
       (We.exclamationToken = void 0),
       (We.typeParameters = Ie(d)),
@@ -19729,19 +19729,19 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
     )
       We.transformFlags = 1;
     else {
-      let Mt = Bn(We.modifiers) & 1024,
-        hr = !!We.asteriskToken,
-        kn = Mt && hr;
+      let Lt = qn(We.modifiers) & 1024,
+        yr = !!We.asteriskToken,
+        kn = Lt && yr;
       We.transformFlags =
         Ce(We.modifiers) |
         z(We.asteriskToken) |
-        Un(We.name) |
+        Bn(We.name) |
         z(We.questionToken) |
         Ce(We.typeParameters) |
         Ce(We.parameters) |
         z(We.type) |
         (z(We.body) & -67108865) |
-        (kn ? 128 : Mt ? 256 : hr ? 2048 : 0) |
+        (kn ? 128 : Lt ? 256 : yr ? 2048 : 0) |
         (We.questionToken || We.typeParameters || We.type ? 1 : 0) |
         1024;
     }
@@ -19756,22 +19756,22 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       We
     );
   }
-  function $e(r, i, _, c, d, T, F, fe, We) {
+  function Qe(r, i, o, c, d, T, F, fe, We) {
     return r.modifiers !== i ||
-      r.asteriskToken !== _ ||
+      r.asteriskToken !== o ||
       r.name !== c ||
       r.questionToken !== d ||
       r.typeParameters !== T ||
       r.parameters !== F ||
       r.type !== fe ||
       r.body !== We
-      ? Ze(Se(i, _, c, d, T, F, fe, We), r)
+      ? et(Se(i, o, c, d, T, F, fe, We), r)
       : r;
   }
-  function Ze(r, i) {
-    return (r !== i && (r.exclamationToken = i.exclamationToken), J(r, i));
+  function et(r, i) {
+    return (r !== i && (r.exclamationToken = i.exclamationToken), R(r, i));
   }
-  /** @returns {ed} */ function _t(/** @type {ed | wh | Sh | kh} */ r) {
+  /** @returns {ed} */ function _t(/** @type {ed | Eh | wh | kh} */ r) {
     let i = ae(176);
     return (
       (i.body = r),
@@ -19785,18 +19785,18 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       i
     );
   }
-  function Pt(r, i) {
-    return r.body !== i ? St(_t(i), r) : r;
+  function Nt(r, i) {
+    return r.body !== i ? wt(_t(i), r) : r;
   }
-  function St(r, i) {
-    return (r !== i && (r.modifiers = i.modifiers), J(r, i));
+  function wt(r, i) {
+    return (r !== i && (r.modifiers = i.modifiers), R(r, i));
   }
-  /** @returns {ed} */ function ut(r, i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = ae(177);
+  /** @returns {ed} */ function pt(r, i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = ae(177);
     return (
       (c.modifiers = Ie(r)),
       (c.parameters = me(i)),
-      (c.body = _),
+      (c.body = o),
       c.body
         ? (c.transformFlags = Ce(c.modifiers) | Ce(c.parameters) | (z(c.body) & -67108865) | 1024)
         : (c.transformFlags = 1),
@@ -19811,23 +19811,23 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       c
     );
   }
-  function Ur(r, i, _, c) {
-    return r.modifiers !== i || r.parameters !== _ || r.body !== c ? Tr(ut(i, _, c), r) : r;
+  function Br(r, i, o, c) {
+    return r.modifiers !== i || r.parameters !== o || r.body !== c ? Sr(pt(i, o, c), r) : r;
   }
-  function Tr(r, i) {
+  function Sr(r, i) {
     return (r !== i && ((r.typeParameters = i.typeParameters), (r.type = i.type)), Le(r, i));
   }
-  /** @returns {ed} */ function Ln(r, /** @type {ed | Sh | wh | kh | undefined} */ i, _, /** @type {ed | Sh | wh | kh | undefined} */ c, /** @type {ed | Sh | wh | kh | undefined} */ d) {
-    /** @type {ed | Sh | wh | kh} */ let T = ae(178);
+  /** @returns {ed} */ function jn(r, /** @type {ed | wh | Eh | kh | undefined} */ i, o, /** @type {ed | wh | Eh | kh | undefined} */ c, /** @type {ed | wh | Eh | kh | undefined} */ d) {
+    /** @type {ed | wh | Eh | kh} */ let T = ae(178);
     return (
       (T.modifiers = Ie(r)),
-      (T.name = nt(i)),
-      (T.parameters = me(_)),
+      (T.name = rt(i)),
+      (T.parameters = me(o)),
       (T.type = c),
       (T.body = d),
       T.body
         ? (T.transformFlags =
-            Ce(T.modifiers) | Un(T.name) | Ce(T.parameters) | z(T.type) | (z(T.body) & -67108865) | (T.type ? 1 : 0))
+            Ce(T.modifiers) | Bn(T.name) | Ce(T.parameters) | z(T.type) | (z(T.body) & -67108865) | (T.type ? 1 : 0))
         : (T.transformFlags = 1),
       (T.typeArguments = void 0),
       (T.typeParameters = void 0),
@@ -19840,24 +19840,24 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       T
     );
   }
-  function Hn(r, i, _, c, d, T) {
-    return r.modifiers !== i || r.name !== _ || r.parameters !== c || r.type !== d || r.body !== T
-      ? Ei(Ln(i, _, c, d, T), r)
+  function Xn(r, i, o, c, d, T) {
+    return r.modifiers !== i || r.name !== o || r.parameters !== c || r.type !== d || r.body !== T
+      ? Ai(jn(i, o, c, d, T), r)
       : r;
   }
-  function Ei(r, i) {
+  function Ai(r, i) {
     return (r !== i && (r.typeParameters = i.typeParameters), Le(r, i));
   }
-  /** @returns {ed} */ function U(r, /** @type {ed | Sh | wh | kh | undefined} */ i, _, /** @type {ed | Sh | wh | kh | undefined} */ c) {
-    /** @type {ed | Sh | wh | kh} */ let d = ae(179);
+  /** @returns {ed} */ function U(r, /** @type {ed | wh | Eh | kh | undefined} */ i, o, /** @type {ed | wh | Eh | kh | undefined} */ c) {
+    /** @type {ed | wh | Eh | kh} */ let d = ae(179);
     return (
       (d.modifiers = Ie(r)),
-      (d.name = nt(i)),
-      (d.parameters = me(_)),
+      (d.name = rt(i)),
+      (d.parameters = me(o)),
       (d.body = c),
       d.body
         ? (d.transformFlags =
-            Ce(d.modifiers) | Un(d.name) | Ce(d.parameters) | (z(d.body) & -67108865) | (d.type ? 1 : 0))
+            Ce(d.modifiers) | Bn(d.name) | Ce(d.parameters) | (z(d.body) & -67108865) | (d.type ? 1 : 0))
         : (d.transformFlags = 1),
       (d.typeArguments = void 0),
       (d.typeParameters = void 0),
@@ -19871,18 +19871,18 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       d
     );
   }
-  function K(r, i, _, c, d) {
-    return r.modifiers !== i || r.name !== _ || r.parameters !== c || r.body !== d ? Z(U(i, _, c, d), r) : r;
+  function K(r, i, o, c, d) {
+    return r.modifiers !== i || r.name !== o || r.parameters !== c || r.body !== d ? Z(U(i, o, c, d), r) : r;
   }
   function Z(r, i) {
     return (r !== i && ((r.typeParameters = i.typeParameters), (r.type = i.type)), Le(r, i));
   }
-  /** @returns {ed} */ function we(r, i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = ae(180);
+  /** @returns {ed} */ function we(r, i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = ae(180);
     return (
       (c.typeParameters = Ie(r)),
       (c.parameters = Ie(i)),
-      (c.type = _),
+      (c.type = o),
       (c.transformFlags = 1),
       (c.jsDoc = void 0),
       (c.locals = void 0),
@@ -19891,15 +19891,15 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       c
     );
   }
-  function ke(r, i, _, c) {
-    return r.typeParameters !== i || r.parameters !== _ || r.type !== c ? Le(we(i, _, c), r) : r;
+  function Ee(r, i, o, c) {
+    return r.typeParameters !== i || r.parameters !== o || r.type !== c ? Le(we(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function Ee(r, i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = ae(181);
+  /** @returns {ed} */ function ke(r, i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = ae(181);
     return (
       (c.typeParameters = Ie(r)),
       (c.parameters = Ie(i)),
-      (c.type = _),
+      (c.type = o),
       (c.transformFlags = 1),
       (c.jsDoc = void 0),
       (c.locals = void 0),
@@ -19908,15 +19908,15 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       c
     );
   }
-  function ge(r, i, _, c) {
-    return r.typeParameters !== i || r.parameters !== _ || r.type !== c ? Le(Ee(i, _, c), r) : r;
+  function ge(r, i, o, c) {
+    return r.typeParameters !== i || r.parameters !== o || r.type !== c ? Le(ke(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function Ye(r, i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = ae(182);
+  /** @returns {ed} */ function He(r, i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = ae(182);
     return (
       (c.modifiers = Ie(r)),
       (c.parameters = Ie(i)),
-      (c.type = _),
+      (c.type = o),
       (c.transformFlags = 1),
       (c.jsDoc = void 0),
       (c.locals = void 0),
@@ -19925,44 +19925,44 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       c
     );
   }
-  function tt(r, i, _, c) {
-    return r.parameters !== _ || r.type !== c || r.modifiers !== i ? Le(Ye(i, _, c), r) : r;
+  function nt(r, i, o, c) {
+    return r.parameters !== o || r.type !== c || r.modifiers !== i ? Le(He(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function Xe(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(205);
-    return ((_.type = r), (_.literal = i), (_.transformFlags = 1), _);
+  /** @returns {ed} */ function $e(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(205);
+    return ((o.type = r), (o.literal = i), (o.transformFlags = 1), o);
   }
-  function De(r, i, _) {
-    return r.type !== i || r.literal !== _ ? J(Xe(i, _), r) : r;
+  function De(r, i, o) {
+    return r.type !== i || r.literal !== o ? R($e(i, o), r) : r;
   }
-  function xn(r) {
-    return ct(r);
+  function Tn(r) {
+    return lt(r);
   }
-  /** @returns {ed} */ function at(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = O(183);
-    return ((c.assertsModifier = r), (c.parameterName = nt(i)), (c.type = _), (c.transformFlags = 1), c);
+  /** @returns {ed} */ function st(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = O(183);
+    return ((c.assertsModifier = r), (c.parameterName = rt(i)), (c.type = o), (c.transformFlags = 1), c);
   }
-  function un(r, i, _, c) {
-    return r.assertsModifier !== i || r.parameterName !== _ || r.type !== c ? J(at(i, _, c), r) : r;
+  function pn(r, i, o, c) {
+    return r.assertsModifier !== i || r.parameterName !== o || r.type !== c ? R(st(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function ei(/** @type {ed | Sh | wh | kh} */ r, i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(184);
+  /** @returns {ed} */ function ti(/** @type {ed | wh | Eh | kh} */ r, i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(184);
     return (
-      (_.typeName = nt(r)),
-      (_.typeArguments = i && s().parenthesizeTypeArguments(me(i))),
-      (_.transformFlags = 1),
-      _
+      (o.typeName = rt(r)),
+      (o.typeArguments = i && s().parenthesizeTypeArguments(me(i))),
+      (o.transformFlags = 1),
+      o
     );
   }
-  function M(r, i, _) {
-    return r.typeName !== i || r.typeArguments !== _ ? J(ei(i, _), r) : r;
+  function M(r, i, o) {
+    return r.typeName !== i || r.typeArguments !== o ? R(ti(i, o), r) : r;
   }
-  /** @returns {ed} */ function qe(r, i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = ae(185);
+  /** @returns {ed} */ function qe(r, i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = ae(185);
     return (
       (c.typeParameters = Ie(r)),
       (c.parameters = Ie(i)),
-      (c.type = _),
+      (c.type = o),
       (c.transformFlags = 1),
       (c.modifiers = void 0),
       (c.jsDoc = void 0),
@@ -19972,8 +19972,8 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       c
     );
   }
-  function u(r, i, _, c) {
-    return r.typeParameters !== i || r.parameters !== _ || r.type !== c ? Me(qe(i, _, c), r) : r;
+  function u(r, i, o, c) {
+    return r.typeParameters !== i || r.parameters !== o || r.type !== c ? Me(qe(i, o, c), r) : r;
   }
   function Me(r, i) {
     return (r !== i && (r.modifiers = i.modifiers), Le(r, i));
@@ -19981,12 +19981,12 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
   function je(...r) {
     return r.length === 4 ? B(...r) : r.length === 3 ? ze(...r) : q.fail("Incorrect number of arguments specified.");
   }
-  /** @returns {ed} */ function B(r, i, _, /** @type {ed | Sh | wh | kh | undefined} */ c) {
-    /** @type {ed | Sh | wh | kh} */ let d = ae(186);
+  /** @returns {ed} */ function B(r, i, o, /** @type {ed | wh | Eh | kh | undefined} */ c) {
+    /** @type {ed | wh | Eh | kh} */ let d = ae(186);
     return (
       (d.modifiers = Ie(r)),
       (d.typeParameters = Ie(i)),
-      (d.parameters = Ie(_)),
+      (d.parameters = Ie(o)),
       (d.type = c),
       (d.transformFlags = 1),
       (d.jsDoc = void 0),
@@ -19996,102 +19996,102 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       d
     );
   }
-  function ze(r, i, _) {
-    return B(void 0, r, i, _);
+  function ze(r, i, o) {
+    return B(void 0, r, i, o);
   }
   function _n(...r) {
-    return r.length === 5 ? Ge(...r) : r.length === 4 ? Qe(...r) : q.fail("Incorrect number of arguments specified.");
+    return r.length === 5 ? Ye(...r) : r.length === 4 ? Ke(...r) : q.fail("Incorrect number of arguments specified.");
   }
-  function Ge(r, i, _, c, d) {
-    return r.modifiers !== i || r.typeParameters !== _ || r.parameters !== c || r.type !== d
-      ? Le(je(i, _, c, d), r)
+  function Ye(r, i, o, c, d) {
+    return r.modifiers !== i || r.typeParameters !== o || r.parameters !== c || r.type !== d
+      ? Le(je(i, o, c, d), r)
       : r;
   }
-  function Qe(r, i, _, c) {
-    return Ge(r, r.modifiers, i, _, c);
+  function Ke(r, i, o, c) {
+    return Ye(r, r.modifiers, i, o, c);
   }
-  /** @returns {ed} */ function Nt(/** @type {ed | Sh | wh | kh | undefined} */ r, i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(187);
-    return ((_.exprName = r), (_.typeArguments = i && s().parenthesizeTypeArguments(i)), (_.transformFlags = 1), _);
+  /** @returns {ed} */ function It(/** @type {ed | wh | Eh | kh | undefined} */ r, i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(187);
+    return ((o.exprName = r), (o.typeArguments = i && s().parenthesizeTypeArguments(i)), (o.transformFlags = 1), o);
   }
-  function Et(r, i, _) {
-    return r.exprName !== i || r.typeArguments !== _ ? J(Nt(i, _), r) : r;
+  function At(r, i, o) {
+    return r.exprName !== i || r.typeArguments !== o ? R(It(i, o), r) : r;
   }
-  /** @returns {ed} */ function It(r) {
-    /** @type {ed | Sh | wh | kh} */ let i = ae(188);
+  /** @returns {ed} */ function Ot(r) {
+    /** @type {ed | wh | Eh | kh} */ let i = ae(188);
     return ((i.members = me(r)), (i.transformFlags = 1), i);
   }
-  function zt(r, i) {
-    return r.members !== i ? J(It(i), r) : r;
+  function Vt(r, i) {
+    return r.members !== i ? R(Ot(i), r) : r;
   }
-  /** @returns {ed} */ function Xn(/** @type {ed | Sh | wh | kh | undefined} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(189);
+  /** @returns {ed} */ function $n(/** @type {ed | wh | Eh | kh | undefined} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(189);
     return ((i.elementType = s().parenthesizeNonArrayTypeOfPostfixType(r)), (i.transformFlags = 1), i);
   }
-  function Ai(r, i) {
-    return r.elementType !== i ? J(Xn(i), r) : r;
+  function Ci(r, i) {
+    return r.elementType !== i ? R($n(i), r) : r;
   }
-  /** @returns {ed} */ function pn(r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(190);
+  /** @returns {ed} */ function fn(r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(190);
     return ((i.elements = me(s().parenthesizeElementTypesOfTupleType(r))), (i.transformFlags = 1), i);
   }
   function H(r, i) {
-    return r.elements !== i ? J(pn(i), r) : r;
+    return r.elements !== i ? R(fn(i), r) : r;
   }
-  /** @returns {ed} */ function ue(r, /** @type {ed | Sh | wh | kh | undefined} */ i, _, /** @type {ed | Sh | wh | kh | undefined} */ c) {
-    /** @type {ed | Sh | wh | kh} */ let d = ae(203);
+  /** @returns {ed} */ function ue(r, /** @type {ed | wh | Eh | kh | undefined} */ i, o, /** @type {ed | wh | Eh | kh | undefined} */ c) {
+    /** @type {ed | wh | Eh | kh} */ let d = ae(203);
     return (
       (d.dotDotDotToken = r),
       (d.name = i),
-      (d.questionToken = _),
+      (d.questionToken = o),
       (d.type = c),
       (d.transformFlags = 1),
       (d.jsDoc = void 0),
       d
     );
   }
-  function Ve(r, i, _, c, d) {
-    return r.dotDotDotToken !== i || r.name !== _ || r.questionToken !== c || r.type !== d ? J(ue(i, _, c, d), r) : r;
+  function Ve(r, i, o, c, d) {
+    return r.dotDotDotToken !== i || r.name !== o || r.questionToken !== c || r.type !== d ? R(ue(i, o, c, d), r) : r;
   }
   function Te(r) {
     let i = O(191);
     return ((i.type = s().parenthesizeTypeOfOptionalType(r)), (i.transformFlags = 1), i);
   }
   function j(r, i) {
-    return r.type !== i ? J(Te(i), r) : r;
+    return r.type !== i ? R(Te(i), r) : r;
   }
-  /** @returns {ed} */ function yt(/** @type {ed | Sh | wh | kh} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(192);
+  /** @returns {ed} */ function gt(/** @type {ed | wh | Eh | kh} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(192);
     return ((i.type = r), (i.transformFlags = 1), i);
   }
-  function wt(r, i) {
-    return r.type !== i ? J(yt(i), r) : r;
+  function Et(r, i) {
+    return r.type !== i ? R(gt(i), r) : r;
   }
-  /** @returns {InstanceType<typeof ed>} */ function Ut(/** @type {number} */ r, i, _) {
-    /** @type {ed | Sh | wh | kh} */ let c = O(r);
-    return ((c.types = be.createNodeArray(_(i))), (c.transformFlags = 1), c);
+  /** @returns {InstanceType<typeof ed>} */ function Bt(/** @type {number} */ r, i, o) {
+    /** @type {ed | wh | Eh | kh} */ let c = O(r);
+    return ((c.types = be.createNodeArray(o(i))), (c.transformFlags = 1), c);
   }
-  function fn(r, i, _) {
-    return r.types !== i ? J(Ut(r.kind, i, _), r) : r;
+  function dn(r, i, o) {
+    return r.types !== i ? R(Bt(r.kind, i, o), r) : r;
   }
   /** @returns {ed} */ function Hl(r) {
-    return Ut(193, r, s().parenthesizeConstituentTypesOfUnionType);
+    return Bt(193, r, s().parenthesizeConstituentTypesOfUnionType);
   }
-  function M_(r, i) {
-    return fn(r, i, s().parenthesizeConstituentTypesOfUnionType);
+  function Lo(r, i) {
+    return dn(r, i, s().parenthesizeConstituentTypesOfUnionType);
   }
-  /** @returns {ed} */ function Br(r) {
-    return Ut(194, r, s().parenthesizeConstituentTypesOfIntersectionType);
+  /** @returns {ed} */ function qr(r) {
+    return Bt(194, r, s().parenthesizeConstituentTypesOfIntersectionType);
   }
-  function Je(r, i) {
-    return fn(r, i, s().parenthesizeConstituentTypesOfIntersectionType);
+  function Re(r, i) {
+    return dn(r, i, s().parenthesizeConstituentTypesOfIntersectionType);
   }
-  /** @returns {ed} */ function ft(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _, /** @type {ed | Sh | wh | kh | undefined} */ c) {
-    /** @type {ed | Sh | wh | kh} */ let d = O(195);
+  /** @returns {ed} */ function dt(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o, /** @type {ed | wh | Eh | kh | undefined} */ c) {
+    /** @type {ed | wh | Eh | kh} */ let d = O(195);
     return (
       (d.checkType = s().parenthesizeCheckTypeOfConditionalType(r)),
       (d.extendsType = s().parenthesizeExtendsTypeOfConditionalType(i)),
-      (d.trueType = _),
+      (d.trueType = o),
       (d.falseType = c),
       (d.transformFlags = 1),
       (d.locals = void 0),
@@ -20099,83 +20099,83 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       d
     );
   }
-  function Xl(r, i, _, c, d) {
-    return r.checkType !== i || r.extendsType !== _ || r.trueType !== c || r.falseType !== d ? J(ft(i, _, c, d), r) : r;
+  function Xl(r, i, o, c, d) {
+    return r.checkType !== i || r.extendsType !== o || r.trueType !== c || r.falseType !== d ? R(dt(i, o, c, d), r) : r;
   }
-  function $n(r) {
+  function Qn(r) {
     let i = O(196);
     return ((i.typeParameter = r), (i.transformFlags = 1), i);
   }
   function $l(r, i) {
-    return r.typeParameter !== i ? J($n(i), r) : r;
+    return r.typeParameter !== i ? R(Qn(i), r) : r;
   }
-  /** @returns {ed} */ function Gt(/** @type {ed | Sh | wh | kh | undefined} */ r, i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(204);
-    return ((_.head = r), (_.templateSpans = me(i)), (_.transformFlags = 1), _);
+  /** @returns {ed} */ function Xt(/** @type {ed | wh | Eh | kh | undefined} */ r, i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(204);
+    return ((o.head = r), (o.templateSpans = me(i)), (o.transformFlags = 1), o);
   }
-  function Ql(r, i, _) {
-    return r.head !== i || r.templateSpans !== _ ? J(Gt(i, _), r) : r;
+  function Ql(r, i, o) {
+    return r.head !== i || r.templateSpans !== o ? R(Xt(i, o), r) : r;
   }
-  /** @returns {ed} */ function lr(/** @type {ed | Sh | wh | kh | undefined} */ r, i, /** @type {ed | Sh | wh | kh | undefined} */ _, c, d = !1) {
-    /** @type {ed | Sh | wh | kh} */ let T = O(206);
+  /** @returns {ed} */ function ur(/** @type {ed | wh | Eh | kh | undefined} */ r, i, /** @type {ed | wh | Eh | kh | undefined} */ o, c, d = !1) {
+    /** @type {ed | wh | Eh | kh} */ let T = O(206);
     return (
       (T.argument = r),
       (T.attributes = i),
       T.assertions && T.assertions.assertClause && T.attributes && (T.assertions.assertClause = T.attributes),
-      (T.qualifier = _),
+      (T.qualifier = o),
       (T.typeArguments = c && s().parenthesizeTypeArguments(c)),
       (T.isTypeOf = d),
       (T.transformFlags = 1),
       T
     );
   }
-  function ua(r, i, _, c, d, T = r.isTypeOf) {
-    return r.argument !== i || r.attributes !== _ || r.qualifier !== c || r.typeArguments !== d || r.isTypeOf !== T
-      ? J(lr(i, _, c, d, T), r)
+  function ua(r, i, o, c, d, T = r.isTypeOf) {
+    return r.argument !== i || r.attributes !== o || r.qualifier !== c || r.typeArguments !== d || r.isTypeOf !== T
+      ? R(ur(i, o, c, d, T), r)
       : r;
   }
-  /** @returns {ed} */ function en(/** @type {ed | Sh | wh | kh | undefined} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(197);
+  /** @returns {ed} */ function tn(/** @type {ed | wh | Eh | kh | undefined} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(197);
     return ((i.type = r), (i.transformFlags = 1), i);
   }
-  function Dt(r, i) {
-    return r.type !== i ? J(en(i), r) : r;
+  function Pt(r, i) {
+    return r.type !== i ? R(tn(i), r) : r;
   }
   /** @returns {ed} */ function D() {
-    /** @type {ed | Sh | wh | kh} */ let r = O(198);
+    /** @type {ed | wh | Eh | kh} */ let r = O(198);
     return ((r.transformFlags = 1), r);
   }
-  /** @returns {ed} */ function Yt(r, /** @type {ed | Sh | wh | kh} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(199);
+  /** @returns {ed} */ function $t(r, /** @type {ed | wh | Eh | kh} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(199);
     return (
-      (_.operator = r),
-      (_.type =
+      (o.operator = r),
+      (o.type =
         r === 148 ? s().parenthesizeOperandOfReadonlyTypeOperator(i) : s().parenthesizeOperandOfTypeOperator(i)),
-      (_.transformFlags = 1),
-      _
+      (o.transformFlags = 1),
+      o
     );
   }
-  function qr(r, i) {
-    return r.type !== i ? J(Yt(r.operator, i), r) : r;
+  function Fr(r, i) {
+    return r.type !== i ? R($t(r.operator, i), r) : r;
   }
-  /** @returns {ed} */ function ur(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(200);
+  /** @returns {ed} */ function pr(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(200);
     return (
-      (_.objectType = s().parenthesizeNonArrayTypeOfPostfixType(r)),
-      (_.indexType = i),
-      (_.transformFlags = 1),
-      _
+      (o.objectType = s().parenthesizeNonArrayTypeOfPostfixType(r)),
+      (o.indexType = i),
+      (o.transformFlags = 1),
+      o
     );
   }
-  function as(r, i, _) {
-    return r.objectType !== i || r.indexType !== _ ? J(ur(i, _), r) : r;
+  function as(r, i, o) {
+    return r.objectType !== i || r.indexType !== o ? R(pr(i, o), r) : r;
   }
-  /** @returns {ed} */ function vt(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _, /** @type {ed | Sh | wh | kh | undefined} */ c, /** @type {ed | Sh | wh | kh | undefined} */ d, T) {
-    /** @type {ed | Sh | wh | kh} */ let F = ae(201);
+  /** @returns {ed} */ function xt(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o, /** @type {ed | wh | Eh | kh | undefined} */ c, /** @type {ed | wh | Eh | kh | undefined} */ d, T) {
+    /** @type {ed | wh | Eh | kh} */ let F = ae(201);
     return (
       (F.readonlyToken = r),
       (F.typeParameter = i),
-      (F.nameType = _),
+      (F.nameType = o),
       (F.questionToken = c),
       (F.type = d),
       (F.members = T && me(T)),
@@ -20185,25 +20185,25 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       F
     );
   }
-  function Bt(r, i, _, c, d, T, F) {
+  function qt(r, i, o, c, d, T, F) {
     return r.readonlyToken !== i ||
-      r.typeParameter !== _ ||
+      r.typeParameter !== o ||
       r.nameType !== c ||
       r.questionToken !== d ||
       r.type !== T ||
       r.members !== F
-      ? J(vt(i, _, c, d, T, F), r)
+      ? R(xt(i, o, c, d, T, F), r)
       : r;
   }
-  /** @returns {ed} */ function ti(/** @type {ed | Sh | wh | kh | undefined} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(202);
+  /** @returns {ed} */ function ni(/** @type {ed | wh | Eh | kh | undefined} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(202);
     return ((i.literal = r), (i.transformFlags = 1), i);
   }
-  function Sr(r, i) {
-    return r.literal !== i ? J(ti(i), r) : r;
+  function wr(r, i) {
+    return r.literal !== i ? R(ni(i), r) : r;
   }
-  /** @returns {ed} */ function L_(r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(207);
+  /** @returns {ed} */ function jo(r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(207);
     return (
       (i.elements = me(r)),
       (i.transformFlags |= Ce(i.elements) | 1024 | 524288),
@@ -20212,26 +20212,26 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
     );
   }
   function Kl(r, i) {
-    return r.elements !== i ? J(L_(i), r) : r;
+    return r.elements !== i ? R(jo(i), r) : r;
   }
-  /** @returns {ed} */ function Fr(r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(208);
+  /** @returns {ed} */ function zr(r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(208);
     return ((i.elements = me(r)), (i.transformFlags |= Ce(i.elements) | 1024 | 524288), i);
   }
   function Zl(r, i) {
-    return r.elements !== i ? J(Fr(i), r) : r;
+    return r.elements !== i ? R(zr(i), r) : r;
   }
-  /** @returns {ed} */ function pa(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _, /** @type {ed | wh | Sh | kh | undefined} */ c) {
-    /** @type {ed | Sh | wh | kh} */ let d = ae(209);
+  /** @returns {ed} */ function pa(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o, /** @type {ed | Eh | wh | kh | undefined} */ c) {
+    /** @type {ed | wh | Eh | kh} */ let d = ae(209);
     return (
       (d.dotDotDotToken = r),
-      (d.propertyName = nt(i)),
-      (d.name = nt(_)),
-      (d.initializer = Vi(c)),
+      (d.propertyName = rt(i)),
+      (d.name = rt(o)),
+      (d.initializer = Wi(c)),
       (d.transformFlags |=
         z(d.dotDotDotToken) |
-        Un(d.propertyName) |
-        Un(d.name) |
+        Bn(d.propertyName) |
+        Bn(d.name) |
         z(d.initializer) |
         (d.dotDotDotToken ? 32768 : 0) |
         1024),
@@ -20239,216 +20239,216 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       d
     );
   }
-  function ni(r, i, _, c, d) {
-    return r.propertyName !== _ || r.dotDotDotToken !== i || r.name !== c || r.initializer !== d
-      ? J(pa(i, _, c, d), r)
+  function ri(r, i, o, c, d) {
+    return r.propertyName !== o || r.dotDotDotToken !== i || r.name !== c || r.initializer !== d
+      ? R(pa(i, o, c, d), r)
       : r;
   }
   /** @returns {ed} */ function ss(r, i) {
-    let _ = O(210),
+    let o = O(210),
       c = r && za(r),
-      d = me(r, c && eh(c) ? !0 : void 0);
+      d = me(r, c && th(c) ? !0 : void 0);
     return (
-      (_.elements = s().parenthesizeExpressionsOfCommaDelimitedList(d)),
-      (_.multiLine = i),
-      (_.transformFlags |= Ce(_.elements)),
-      _
+      (o.elements = s().parenthesizeExpressionsOfCommaDelimitedList(d)),
+      (o.multiLine = i),
+      (o.transformFlags |= Ce(o.elements)),
+      o
     );
   }
-  function j_(r, i) {
-    return r.elements !== i ? J(ss(i, r.multiLine), r) : r;
+  function Ro(r, i) {
+    return r.elements !== i ? R(ss(i, r.multiLine), r) : r;
   }
-  /** @returns {ed} */ function Ci(r, i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = ae(211);
-    return ((_.properties = me(r)), (_.multiLine = i), (_.transformFlags |= Ce(_.properties)), (_.jsDoc = void 0), _);
+  /** @returns {ed} */ function Di(r, i) {
+    /** @type {ed | wh | Eh | kh} */ let o = ae(211);
+    return ((o.properties = me(r)), (o.multiLine = i), (o.transformFlags |= Ce(o.properties)), (o.jsDoc = void 0), o);
   }
   function eu(r, i) {
-    return r.properties !== i ? J(Ci(i, r.multiLine), r) : r;
+    return r.properties !== i ? R(Di(i, r.multiLine), r) : r;
   }
-  /** @returns {ed} */ function J_(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = ae(212);
+  /** @returns {ed} */ function Jo(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = ae(212);
     return (
       (c.expression = r),
       (c.questionDotToken = i),
-      (c.name = _),
-      (c.transformFlags = z(c.expression) | z(c.questionDotToken) | (et(c.name) ? Ba(c.name) : z(c.name) | 536870912)),
+      (c.name = o),
+      (c.transformFlags = z(c.expression) | z(c.questionDotToken) | (tt(c.name) ? Ba(c.name) : z(c.name) | 536870912)),
       (c.jsDoc = void 0),
       (c.flowNode = void 0),
       c
     );
   }
-  /** @returns {InstanceType<typeof ed>} */ function pr(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = J_(s().parenthesizeLeftSideOfAccess(r, !1), void 0, nt(i));
-    return (Mp(r) && (_.transformFlags |= 384), _);
+  /** @returns {InstanceType<typeof ed>} */ function fr(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = Jo(s().parenthesizeLeftSideOfAccess(r, !1), void 0, rt(i));
+    return (Mp(r) && (o.transformFlags |= 384), o);
   }
-  function tu(r, i, _) {
-    return Hg(r) ? fa(r, i, r.questionDotToken, Pr(_, et)) : r.expression !== i || r.name !== _ ? J(pr(i, _), r) : r;
+  function tu(r, i, o) {
+    return Xg(r) ? fa(r, i, r.questionDotToken, Nr(o, tt)) : r.expression !== i || r.name !== o ? R(fr(i, o), r) : r;
   }
-  /** @returns {InstanceType<typeof ed>} */ function Di(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = J_(s().parenthesizeLeftSideOfAccess(r, !0), i, nt(_));
+  /** @returns {InstanceType<typeof ed>} */ function Pi(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = Jo(s().parenthesizeLeftSideOfAccess(r, !0), i, rt(o));
     return ((c.flags |= 64), (c.transformFlags |= 32), c);
   }
-  function fa(r, i, _, c) {
+  function fa(r, i, o, c) {
     return (
       q.assert(
         !!(r.flags & 64),
         "Cannot update a PropertyAccessExpression using updatePropertyAccessChain. Use updatePropertyAccess instead.",
       ),
-      r.expression !== i || r.questionDotToken !== _ || r.name !== c ? J(Di(i, _, c), r) : r
+      r.expression !== i || r.questionDotToken !== o || r.name !== c ? R(Pi(i, o, c), r) : r
     );
   }
-  /** @returns {ed} */ function R_(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = ae(213);
+  /** @returns {ed} */ function Uo(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = ae(213);
     return (
       (c.expression = r),
       (c.questionDotToken = i),
-      (c.argumentExpression = _),
+      (c.argumentExpression = o),
       (c.transformFlags |= z(c.expression) | z(c.questionDotToken) | z(c.argumentExpression)),
       (c.jsDoc = void 0),
       (c.flowNode = void 0),
       c
     );
   }
-  /** @returns {ed} */ function Pi(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = R_(s().parenthesizeLeftSideOfAccess(r, !1), void 0, Cr(i));
-    return (Mp(r) && (_.transformFlags |= 384), _);
+  /** @returns {ed} */ function Ni(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = Uo(s().parenthesizeLeftSideOfAccess(r, !1), void 0, Dr(i));
+    return (Mp(r) && (o.transformFlags |= 384), o);
   }
-  function nu(r, i, _) {
-    return Xg(r)
-      ? _s(r, i, r.questionDotToken, _)
-      : r.expression !== i || r.argumentExpression !== _
-        ? J(Pi(i, _), r)
+  function nu(r, i, o) {
+    return $g(r)
+      ? os(r, i, r.questionDotToken, o)
+      : r.expression !== i || r.argumentExpression !== o
+        ? R(Ni(i, o), r)
         : r;
   }
-  /** @returns {InstanceType<typeof ed>} */ function U_(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh} */ i, /** @type {ed | Sh | wh | kh} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = R_(s().parenthesizeLeftSideOfAccess(r, !0), i, Cr(_));
+  /** @returns {InstanceType<typeof ed>} */ function Bo(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh} */ i, /** @type {ed | wh | Eh | kh} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = Uo(s().parenthesizeLeftSideOfAccess(r, !0), i, Dr(o));
     return ((c.flags |= 64), (c.transformFlags |= 32), c);
   }
-  function _s(r, i, _, c) {
+  function os(r, i, o, c) {
     return (
       q.assert(
         !!(r.flags & 64),
         "Cannot update a ElementAccessExpression using updateElementAccessChain. Use updateElementAccess instead.",
       ),
-      r.expression !== i || r.questionDotToken !== _ || r.argumentExpression !== c ? J(U_(i, _, c), r) : r
+      r.expression !== i || r.questionDotToken !== o || r.argumentExpression !== c ? R(Bo(i, o, c), r) : r
     );
   }
-  /** @returns {ed} */ function B_(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i, _, c) {
-    /** @type {ed | Sh | wh | kh} */ let d = ae(214);
+  /** @returns {ed} */ function qo(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i, o, c) {
+    /** @type {ed | wh | Eh | kh} */ let d = ae(214);
     return (
       (d.expression = r),
       (d.questionDotToken = i),
-      (d.typeArguments = _),
+      (d.typeArguments = o),
       (d.arguments = c),
       (d.transformFlags |= z(d.expression) | z(d.questionDotToken) | Ce(d.typeArguments) | Ce(d.arguments)),
       d.typeArguments && (d.transformFlags |= 1),
-      Gd(d.expression) && (d.transformFlags |= 16384),
+      Yd(d.expression) && (d.transformFlags |= 16384),
       d
     );
   }
-  /** @returns {InstanceType<typeof ed>} */ function Ni(/** @type {ed | Sh | wh | kh} */ r, i, _) {
-    /** @type {ed | Sh | wh | kh} */ let c = B_(
+  /** @returns {InstanceType<typeof ed>} */ function Ii(/** @type {ed | wh | Eh | kh} */ r, i, o) {
+    /** @type {ed | wh | Eh | kh} */ let c = qo(
       s().parenthesizeLeftSideOfAccess(r, !1),
       void 0,
       Ie(i),
-      s().parenthesizeExpressionsOfCommaDelimitedList(me(_)),
+      s().parenthesizeExpressionsOfCommaDelimitedList(me(o)),
     );
-    return (tv(c.expression) && (c.transformFlags |= 8388608), c);
+    return (nv(c.expression) && (c.transformFlags |= 8388608), c);
   }
-  function da(r, i, _, c) {
-    return Ud(r)
-      ? q_(r, i, r.questionDotToken, _, c)
-      : r.expression !== i || r.typeArguments !== _ || r.arguments !== c
-        ? J(Ni(i, _, c), r)
+  function da(r, i, o, c) {
+    return Bd(r)
+      ? Fo(r, i, r.questionDotToken, o, c)
+      : r.expression !== i || r.typeArguments !== o || r.arguments !== c
+        ? R(Ii(i, o, c), r)
         : r;
   }
-  /** @returns {ed} */ function os(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i, _, c) {
-    /** @type {ed | Sh | wh | kh} */ let d = B_(
+  /** @returns {ed} */ function _s(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i, o, c) {
+    /** @type {ed | wh | Eh | kh} */ let d = qo(
       s().parenthesizeLeftSideOfAccess(r, !0),
       i,
-      Ie(_),
+      Ie(o),
       s().parenthesizeExpressionsOfCommaDelimitedList(me(c)),
     );
     return ((d.flags |= 64), (d.transformFlags |= 32), d);
   }
-  function q_(r, i, _, c, d) {
+  function Fo(r, i, o, c, d) {
     return (
       q.assert(!!(r.flags & 64), "Cannot update a CallExpression using updateCallChain. Use updateCall instead."),
-      r.expression !== i || r.questionDotToken !== _ || r.typeArguments !== c || r.arguments !== d
-        ? J(os(i, _, c, d), r)
+      r.expression !== i || r.questionDotToken !== o || r.typeArguments !== c || r.arguments !== d
+        ? R(_s(i, o, c, d), r)
         : r
     );
   }
-  /** @returns {ed} */ function Tn(/** @type {ed | Sh | wh | kh} */ r, i, _) {
-    /** @type {ed | Sh | wh | kh} */ let c = ae(215);
+  /** @returns {ed} */ function Sn(/** @type {ed | wh | Eh | kh} */ r, i, o) {
+    /** @type {ed | wh | Eh | kh} */ let c = ae(215);
     return (
       (c.expression = s().parenthesizeExpressionOfNew(r)),
       (c.typeArguments = Ie(i)),
-      (c.arguments = _ ? s().parenthesizeExpressionsOfCommaDelimitedList(_) : void 0),
+      (c.arguments = o ? s().parenthesizeExpressionsOfCommaDelimitedList(o) : void 0),
       (c.transformFlags |= z(c.expression) | Ce(c.typeArguments) | Ce(c.arguments) | 32),
       c.typeArguments && (c.transformFlags |= 1),
       c
     );
   }
-  function cs(r, i, _, c) {
-    return r.expression !== i || r.typeArguments !== _ || r.arguments !== c ? J(Tn(i, _, c), r) : r;
+  function cs(r, i, o, c) {
+    return r.expression !== i || r.typeArguments !== o || r.arguments !== c ? R(Sn(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function ma(/** @type {ed | Sh | wh | kh} */ r, i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = O(216);
+  /** @returns {ed} */ function ma(/** @type {ed | wh | Eh | kh} */ r, i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = O(216);
     return (
       (c.tag = s().parenthesizeLeftSideOfAccess(r, !1)),
       (c.typeArguments = Ie(i)),
-      (c.template = _),
+      (c.template = o),
       (c.transformFlags |= z(c.tag) | Ce(c.typeArguments) | z(c.template) | 1024),
       c.typeArguments && (c.transformFlags |= 1),
-      Z2(c.template) && (c.transformFlags |= 128),
+      eb(c.template) && (c.transformFlags |= 128),
       c
     );
   }
-  function F_(r, i, _, c) {
-    return r.tag !== i || r.typeArguments !== _ || r.template !== c ? J(ma(i, _, c), r) : r;
+  function zo(r, i, o, c) {
+    return r.tag !== i || r.typeArguments !== o || r.template !== c ? R(ma(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function z_(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(217);
+  /** @returns {ed} */ function Vo(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(217);
     return (
-      (_.expression = s().parenthesizeOperandOfPrefixUnary(i)),
-      (_.type = r),
-      (_.transformFlags |= z(_.expression) | z(_.type) | 1),
-      _
+      (o.expression = s().parenthesizeOperandOfPrefixUnary(i)),
+      (o.type = r),
+      (o.transformFlags |= z(o.expression) | z(o.type) | 1),
+      o
     );
   }
-  function V_(r, i, _) {
-    return r.type !== i || r.expression !== _ ? J(z_(i, _), r) : r;
+  function Wo(r, i, o) {
+    return r.type !== i || r.expression !== o ? R(Vo(i, o), r) : r;
   }
-  /** @returns {ed} */ function ls(/** @type {ed | Sh | wh | kh} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(218);
+  /** @returns {ed} */ function ls(/** @type {ed | wh | Eh | kh} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(218);
     return ((i.expression = r), (i.transformFlags = z(i.expression)), (i.jsDoc = void 0), i);
   }
-  function W_(r, i) {
-    return r.expression !== i ? J(ls(i), r) : r;
+  function Go(r, i) {
+    return r.expression !== i ? R(ls(i), r) : r;
   }
-  /** @returns {ed} */ function us(r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _, c, d, /** @type {ed | Sh | wh | kh | undefined} */ T, /** @type {ed | Sh | wh | kh | undefined} */ F) {
-    /** @type {ed | Sh | wh | kh} */ let fe = ae(219);
+  /** @returns {ed} */ function us(r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o, c, d, /** @type {ed | wh | Eh | kh | undefined} */ T, /** @type {ed | wh | Eh | kh | undefined} */ F) {
+    /** @type {ed | wh | Eh | kh} */ let fe = ae(219);
     ((fe.modifiers = Ie(r)),
       (fe.asteriskToken = i),
-      (fe.name = nt(_)),
+      (fe.name = rt(o)),
       (fe.typeParameters = Ie(c)),
       (fe.parameters = me(d)),
       (fe.type = T),
       (fe.body = F));
-    let We = Bn(fe.modifiers) & 1024,
-      Mt = !!fe.asteriskToken,
-      hr = We && Mt;
+    let We = qn(fe.modifiers) & 1024,
+      Lt = !!fe.asteriskToken,
+      yr = We && Lt;
     return (
       (fe.transformFlags =
         Ce(fe.modifiers) |
         z(fe.asteriskToken) |
-        Un(fe.name) |
+        Bn(fe.name) |
         Ce(fe.typeParameters) |
         Ce(fe.parameters) |
         z(fe.type) |
         (z(fe.body) & -67108865) |
-        (hr ? 128 : We ? 256 : Mt ? 2048 : 0) |
+        (yr ? 128 : We ? 256 : Lt ? 2048 : 0) |
         (fe.typeParameters || fe.type ? 1 : 0) |
         4194304),
       (fe.typeArguments = void 0),
@@ -20461,26 +20461,26 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       fe
     );
   }
-  function G_(r, i, _, c, d, T, F, fe) {
+  function Yo(r, i, o, c, d, T, F, fe) {
     return r.name !== c ||
       r.modifiers !== i ||
-      r.asteriskToken !== _ ||
+      r.asteriskToken !== o ||
       r.typeParameters !== d ||
       r.parameters !== T ||
       r.type !== F ||
       r.body !== fe
-      ? Le(us(i, _, c, d, T, F, fe), r)
+      ? Le(us(i, o, c, d, T, F, fe), r)
       : r;
   }
-  /** @returns {ed} */ function ps(r, i, _, /** @type {ed | Sh | wh | kh | undefined} */ c, /** @type {ed | Sh | wh | kh | undefined} */ d, /** @type {ed | Sh | wh | kh | undefined} */ T) {
-    /** @type {ed | Sh | wh | kh} */ let F = ae(220);
+  /** @returns {ed} */ function ps(r, i, o, /** @type {ed | wh | Eh | kh | undefined} */ c, /** @type {ed | wh | Eh | kh | undefined} */ d, /** @type {ed | wh | Eh | kh | undefined} */ T) {
+    /** @type {ed | wh | Eh | kh} */ let F = ae(220);
     ((F.modifiers = Ie(r)),
       (F.typeParameters = Ie(i)),
-      (F.parameters = me(_)),
+      (F.parameters = me(o)),
       (F.type = c),
-      (F.equalsGreaterThanToken = d ?? ct(39)),
+      (F.equalsGreaterThanToken = d ?? lt(39)),
       (F.body = s().parenthesizeConciseBodyOfArrowFunction(T)));
-    let fe = Bn(F.modifiers) & 1024;
+    let fe = qn(F.modifiers) & 1024;
     return (
       (F.transformFlags =
         Ce(F.modifiers) |
@@ -20502,110 +20502,110 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       F
     );
   }
-  function Y_(r, i, _, c, d, T, F) {
+  function Ho(r, i, o, c, d, T, F) {
     return r.modifiers !== i ||
-      r.typeParameters !== _ ||
+      r.typeParameters !== o ||
       r.parameters !== c ||
       r.type !== d ||
       r.equalsGreaterThanToken !== T ||
       r.body !== F
-      ? Le(ps(i, _, c, d, T, F), r)
+      ? Le(ps(i, o, c, d, T, F), r)
       : r;
   }
-  /** @returns {ed} */ function H_(/** @type {ed | Sh | wh | kh} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(221);
+  /** @returns {ed} */ function Xo(/** @type {ed | wh | Eh | kh} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(221);
     return ((i.expression = s().parenthesizeOperandOfPrefixUnary(r)), (i.transformFlags |= z(i.expression)), i);
   }
-  function X_(r, i) {
-    return r.expression !== i ? J(H_(i), r) : r;
+  function $o(r, i) {
+    return r.expression !== i ? R(Xo(i), r) : r;
   }
-  /** @returns {InstanceType<typeof ed>} */ function ha(/** @type {ed | Sh | wh | kh} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(222);
+  /** @returns {InstanceType<typeof ed>} */ function ha(/** @type {ed | wh | Eh | kh} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(222);
     return ((i.expression = s().parenthesizeOperandOfPrefixUnary(r)), (i.transformFlags |= z(i.expression)), i);
   }
-  function dn(r, i) {
-    return r.expression !== i ? J(ha(i), r) : r;
+  function mn(r, i) {
+    return r.expression !== i ? R(ha(i), r) : r;
   }
-  /** @returns {InstanceType<typeof ed>} */ function fs(/** @type {ed | Sh | wh | kh} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(223);
+  /** @returns {InstanceType<typeof ed>} */ function fs(/** @type {ed | wh | Eh | kh} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(223);
     return ((i.expression = s().parenthesizeOperandOfPrefixUnary(r)), (i.transformFlags |= z(i.expression)), i);
   }
-  function fr(r, i) {
-    return r.expression !== i ? J(fs(i), r) : r;
+  function dr(r, i) {
+    return r.expression !== i ? R(fs(i), r) : r;
   }
-  /** @returns {ed} */ function $_(/** @type {ed | Sh | wh | kh} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(224);
+  /** @returns {ed} */ function Qo(/** @type {ed | wh | Eh | kh} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(224);
     return (
       (i.expression = s().parenthesizeOperandOfPrefixUnary(r)),
       (i.transformFlags |= z(i.expression) | 256 | 128 | 2097152),
       i
     );
   }
-  function zr(r, i) {
-    return r.expression !== i ? J($_(i), r) : r;
+  function Vr(r, i) {
+    return r.expression !== i ? R(Qo(i), r) : r;
   }
-  /** @returns {ed} */ function Vr(r, /** @type {ed | Sh | wh | kh | undefined} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(225);
+  /** @returns {ed} */ function Wr(r, /** @type {ed | wh | Eh | kh | undefined} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(225);
     return (
-      (_.operator = r),
-      (_.operand = s().parenthesizeOperandOfPrefixUnary(i)),
-      (_.transformFlags |= z(_.operand)),
-      (r === 46 || r === 47) && et(_.operand) && !Fa(_.operand) && !rm(_.operand) && (_.transformFlags |= 268435456),
-      _
+      (o.operator = r),
+      (o.operand = s().parenthesizeOperandOfPrefixUnary(i)),
+      (o.transformFlags |= z(o.operand)),
+      (r === 46 || r === 47) && tt(o.operand) && !Fa(o.operand) && !im(o.operand) && (o.transformFlags |= 268435456),
+      o
     );
   }
   function ru(r, i) {
-    return r.operand !== i ? J(Vr(r.operator, i), r) : r;
+    return r.operand !== i ? R(Wr(r.operator, i), r) : r;
   }
-  /** @returns {ed} */ function ri(/** @type {ed | Sh | wh | kh} */ r, i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(226);
+  /** @returns {ed} */ function ii(/** @type {ed | wh | Eh | kh} */ r, i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(226);
     return (
-      (_.operator = i),
-      (_.operand = s().parenthesizeOperandOfPostfixUnary(r)),
-      (_.transformFlags |= z(_.operand)),
-      et(_.operand) && !Fa(_.operand) && !rm(_.operand) && (_.transformFlags |= 268435456),
-      _
+      (o.operator = i),
+      (o.operand = s().parenthesizeOperandOfPostfixUnary(r)),
+      (o.transformFlags |= z(o.operand)),
+      tt(o.operand) && !Fa(o.operand) && !im(o.operand) && (o.transformFlags |= 268435456),
+      o
     );
   }
   function iu(r, i) {
-    return r.operand !== i ? J(ri(i, r.operator), r) : r;
+    return r.operand !== i ? R(ii(i, r.operator), r) : r;
   }
-  /** @returns {ed} */ function ya(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
+  /** @returns {ed} */ function ya(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
     let c = ae(227),
       d = Tp(i),
       T = d.kind;
     return (
       (c.left = s().parenthesizeLeftSideOfBinary(T, r)),
       (c.operatorToken = d),
-      (c.right = s().parenthesizeRightSideOfBinary(T, c.left, _)),
+      (c.right = s().parenthesizeRightSideOfBinary(T, c.left, o)),
       (c.transformFlags |= z(c.left) | z(c.operatorToken) | z(c.right)),
       T === 61
         ? (c.transformFlags |= 32)
         : T === 64
           ? Bf(c.left)
-            ? (c.transformFlags |= 5248 | Q_(c.left))
-            : $1(c.left) && (c.transformFlags |= 5120 | Q_(c.left))
+            ? (c.transformFlags |= 5248 | Ko(c.left))
+            : Q1(c.left) && (c.transformFlags |= 5120 | Ko(c.left))
           : T === 43 || T === 68
             ? (c.transformFlags |= 512)
-            : lb(T) && (c.transformFlags |= 16),
-      T === 103 && xi(c.left) && (c.transformFlags |= 536870912),
+            : ub(T) && (c.transformFlags |= 16),
+      T === 103 && Ti(c.left) && (c.transformFlags |= 536870912),
       (c.jsDoc = void 0),
       c
     );
   }
-  /** @returns {number} */ function Q_(/** @type {ed | Sh | wh | kh | undefined} */ r) {
-    return hh(r) ? 65536 : 0;
+  /** @returns {number} */ function Ko(/** @type {ed | wh | Eh | kh | undefined} */ r) {
+    return yh(r) ? 65536 : 0;
   }
-  function au(r, i, _, c) {
-    return r.left !== i || r.operatorToken !== _ || r.right !== c ? J(ya(i, _, c), r) : r;
+  function au(r, i, o, c) {
+    return r.left !== i || r.operatorToken !== o || r.right !== c ? R(ya(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function K_(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _, /** @type {ed | Sh | wh | kh | undefined} */ c, /** @type {ed | Sh | wh | kh | undefined} */ d) {
-    /** @type {ed | Sh | wh | kh} */ let T = O(228);
+  /** @returns {ed} */ function Zo(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o, /** @type {ed | wh | Eh | kh | undefined} */ c, /** @type {ed | wh | Eh | kh | undefined} */ d) {
+    /** @type {ed | wh | Eh | kh} */ let T = O(228);
     return (
       (T.condition = s().parenthesizeConditionOfConditionalExpression(r)),
-      (T.questionToken = i ?? ct(58)),
-      (T.whenTrue = s().parenthesizeBranchOfConditionalExpression(_)),
-      (T.colonToken = c ?? ct(59)),
+      (T.questionToken = i ?? lt(58)),
+      (T.whenTrue = s().parenthesizeBranchOfConditionalExpression(o)),
+      (T.colonToken = c ?? lt(59)),
       (T.whenFalse = s().parenthesizeBranchOfConditionalExpression(d)),
       (T.transformFlags |= z(T.condition) | z(T.questionToken) | z(T.whenTrue) | z(T.colonToken) | z(T.whenFalse)),
       (T.flowNodeWhenFalse = void 0),
@@ -20613,22 +20613,22 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       T
     );
   }
-  function Z_(r, i, _, c, d, T) {
-    return r.condition !== i || r.questionToken !== _ || r.whenTrue !== c || r.colonToken !== d || r.whenFalse !== T
-      ? J(K_(i, _, c, d, T), r)
+  function e_(r, i, o, c, d, T) {
+    return r.condition !== i || r.questionToken !== o || r.whenTrue !== c || r.colonToken !== d || r.whenFalse !== T
+      ? R(Zo(i, o, c, d, T), r)
       : r;
   }
-  /** @returns {ed} */ function eo(/** @type {ed | Sh | wh | kh} */ r, i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(229);
-    return ((_.head = r), (_.templateSpans = me(i)), (_.transformFlags |= z(_.head) | Ce(_.templateSpans) | 1024), _);
+  /** @returns {ed} */ function t_(/** @type {ed | wh | Eh | kh} */ r, i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(229);
+    return ((o.head = r), (o.templateSpans = me(i)), (o.transformFlags |= z(o.head) | Ce(o.templateSpans) | 1024), o);
   }
-  function Qn(r, i, _) {
-    return r.head !== i || r.templateSpans !== _ ? J(eo(i, _), r) : r;
+  function Kn(r, i, o) {
+    return r.head !== i || r.templateSpans !== o ? R(t_(i, o), r) : r;
   }
-  function Ii(r, i, _, c = 0) {
+  function Oi(r, i, o, c = 0) {
     q.assert(!(c & -7177), "Unsupported template flags.");
     let d;
-    if (_ !== void 0 && _ !== i && ((d = Gb(r, _)), typeof d == "object")) return q.fail("Invalid raw text");
+    if (o !== void 0 && o !== i && ((d = Yb(r, o)), typeof d == "object")) return q.fail("Invalid raw text");
     if (i === void 0) {
       if (d === void 0) return q.fail("Arguments 'text' and 'rawText' may not both be undefined.");
       i = d;
@@ -20640,48 +20640,48 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
         );
     return i;
   }
-  /** @returns {number} */ function to(r) {
+  /** @returns {number} */ function n_(r) {
     let i = 1024;
     return (r && (i |= 128), i);
   }
-  /** @returns {InstanceType<typeof Sh>} */ function su(/** @type {number} */ r, /** @type {string | undefined} */ i, /** @type {string | undefined} */ _, /** @type {number | undefined} */ c) {
-    /** @type {ed | Sh | wh | kh} */ let d = Zt(r);
-    return ((d.text = i), (d.rawText = _), (d.templateFlags = c & 7176), (d.transformFlags = to(d.templateFlags)), d);
+  /** @returns {InstanceType<typeof wh>} */ function su(/** @type {number} */ r, /** @type {string | undefined} */ i, /** @type {string | undefined} */ o, /** @type {number | undefined} */ c) {
+    /** @type {ed | wh | Eh | kh} */ let d = en(r);
+    return ((d.text = i), (d.rawText = o), (d.templateFlags = c & 7176), (d.transformFlags = n_(d.templateFlags)), d);
   }
-  /** @returns {InstanceType<typeof ed>} */ function ii(/** @type {number} */ r, /** @type {string | undefined} */ i, /** @type {string | undefined} */ _, c) {
-    /** @type {ed | Sh | wh | kh} */ let d = ae(r);
-    return ((d.text = i), (d.rawText = _), (d.templateFlags = c & 7176), (d.transformFlags = to(d.templateFlags)), d);
+  /** @returns {InstanceType<typeof ed>} */ function ai(/** @type {number} */ r, /** @type {string | undefined} */ i, /** @type {string | undefined} */ o, c) {
+    /** @type {ed | wh | Eh | kh} */ let d = ae(r);
+    return ((d.text = i), (d.rawText = o), (d.templateFlags = c & 7176), (d.transformFlags = n_(d.templateFlags)), d);
   }
-  /** @returns {ed | wh | Sh | kh} */ function ai(r, /** @type {string | undefined} */ i, /** @type {string | undefined} */ _, /** @type {number | undefined} */ c) {
-    return r === 15 ? ii(r, i, _, c) : su(r, i, _, c);
+  /** @returns {ed | Eh | wh | kh} */ function si(r, /** @type {string | undefined} */ i, /** @type {string | undefined} */ o, /** @type {number | undefined} */ c) {
+    return r === 15 ? ai(r, i, o, c) : su(r, i, o, c);
   }
-  function no(r, i, _) {
-    return ((r = Ii(16, r, i, _)), ai(16, r, i, _));
+  function r_(r, i, o) {
+    return ((r = Oi(16, r, i, o)), si(16, r, i, o));
   }
-  function ga(r, i, _) {
-    return ((r = Ii(16, r, i, _)), ai(17, r, i, _));
+  function ga(r, i, o) {
+    return ((r = Oi(16, r, i, o)), si(17, r, i, o));
   }
-  function ds(r, i, _) {
-    return ((r = Ii(16, r, i, _)), ai(18, r, i, _));
+  function ds(r, i, o) {
+    return ((r = Oi(16, r, i, o)), si(18, r, i, o));
   }
-  function _u(r, i, _) {
-    return ((r = Ii(16, r, i, _)), ii(15, r, i, _));
+  function ou(r, i, o) {
+    return ((r = Oi(16, r, i, o)), ai(15, r, i, o));
   }
-  /** @returns {InstanceType<typeof ed>} */ function ms(/** @type {ed | wh | Sh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i) {
+  /** @returns {InstanceType<typeof ed>} */ function ms(/** @type {ed | Eh | wh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i) {
     q.assert(!r || !!i, "A `YieldExpression` with an asteriskToken must have an expression.");
-    /** @type {ed | Sh | wh | kh} */ let _ = O(230);
+    /** @type {ed | wh | Eh | kh} */ let o = O(230);
     return (
-      (_.expression = i && s().parenthesizeExpressionForDisallowedComma(i)),
-      (_.asteriskToken = r),
-      (_.transformFlags |= z(_.expression) | z(_.asteriskToken) | 1024 | 128 | 1048576),
-      _
+      (o.expression = i && s().parenthesizeExpressionForDisallowedComma(i)),
+      (o.asteriskToken = r),
+      (o.transformFlags |= z(o.expression) | z(o.asteriskToken) | 1024 | 128 | 1048576),
+      o
     );
   }
-  function ou(r, i, _) {
-    return r.expression !== _ || r.asteriskToken !== i ? J(ms(i, _), r) : r;
+  function _u(r, i, o) {
+    return r.expression !== o || r.asteriskToken !== i ? R(ms(i, o), r) : r;
   }
-  /** @returns {ed} */ function ro(/** @type {ed | Sh | wh | kh | undefined} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(231);
+  /** @returns {ed} */ function i_(/** @type {ed | wh | Eh | kh | undefined} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(231);
     return (
       (i.expression = s().parenthesizeExpressionForDisallowedComma(r)),
       (i.transformFlags |= z(i.expression) | 1024 | 32768),
@@ -20689,19 +20689,19 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
     );
   }
   function cu(r, i) {
-    return r.expression !== i ? J(ro(i), r) : r;
+    return r.expression !== i ? R(i_(i), r) : r;
   }
-  /** @returns {ed} */ function io(r, /** @type {ed | Sh | wh | kh | undefined} */ i, _, c, d) {
-    /** @type {ed | Sh | wh | kh} */ let T = ae(232);
+  /** @returns {ed} */ function a_(r, /** @type {ed | wh | Eh | kh | undefined} */ i, o, c, d) {
+    /** @type {ed | wh | Eh | kh} */ let T = ae(232);
     return (
       (T.modifiers = Ie(r)),
-      (T.name = nt(i)),
-      (T.typeParameters = Ie(_)),
+      (T.name = rt(i)),
+      (T.typeParameters = Ie(o)),
       (T.heritageClauses = Ie(c)),
       (T.members = me(d)),
       (T.transformFlags |=
         Ce(T.modifiers) |
-        Un(T.name) |
+        Bn(T.name) |
         Ce(T.typeParameters) |
         Ce(T.heritageClauses) |
         Ce(T.members) |
@@ -20711,46 +20711,46 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       T
     );
   }
-  function hs(r, i, _, c, d, T) {
-    return r.modifiers !== i || r.name !== _ || r.typeParameters !== c || r.heritageClauses !== d || r.members !== T
-      ? J(io(i, _, c, d, T), r)
+  function hs(r, i, o, c, d, T) {
+    return r.modifiers !== i || r.name !== o || r.typeParameters !== c || r.heritageClauses !== d || r.members !== T
+      ? R(a_(i, o, c, d, T), r)
       : r;
   }
   /** @returns {ed} */ function ys() {
     return O(233);
   }
-  /** @returns {ed} */ function ao(/** @type {ed | Sh | wh | kh | undefined} */ r, i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(234);
+  /** @returns {ed} */ function s_(/** @type {ed | wh | Eh | kh | undefined} */ r, i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(234);
     return (
-      (_.expression = s().parenthesizeLeftSideOfAccess(r, !1)),
-      (_.typeArguments = i && s().parenthesizeTypeArguments(i)),
-      (_.transformFlags |= z(_.expression) | Ce(_.typeArguments) | 1024),
-      _
+      (o.expression = s().parenthesizeLeftSideOfAccess(r, !1)),
+      (o.typeArguments = i && s().parenthesizeTypeArguments(i)),
+      (o.transformFlags |= z(o.expression) | Ce(o.typeArguments) | 1024),
+      o
     );
   }
-  function so(r, i, _) {
-    return r.expression !== i || r.typeArguments !== _ ? J(ao(i, _), r) : r;
+  function o_(r, i, o) {
+    return r.expression !== i || r.typeArguments !== o ? R(s_(i, o), r) : r;
   }
-  /** @returns {ed} */ function mn(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(235);
-    return ((_.expression = r), (_.type = i), (_.transformFlags |= z(_.expression) | z(_.type) | 1), _);
+  /** @returns {ed} */ function hn(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(235);
+    return ((o.expression = r), (o.type = i), (o.transformFlags |= z(o.expression) | z(o.type) | 1), o);
   }
-  function ba(r, i, _) {
-    return r.expression !== i || r.type !== _ ? J(mn(i, _), r) : r;
+  function ba(r, i, o) {
+    return r.expression !== i || r.type !== o ? R(hn(i, o), r) : r;
   }
-  /** @returns {ed} */ function _o(/** @type {ed | Sh | wh | kh} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(236);
+  /** @returns {ed} */ function __(/** @type {ed | wh | Eh | kh} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(236);
     return ((i.expression = s().parenthesizeLeftSideOfAccess(r, !1)), (i.transformFlags |= z(i.expression) | 1), i);
   }
-  function oo(r, i) {
-    return $g(r) ? jn(r, i) : r.expression !== i ? J(_o(i), r) : r;
+  function c_(r, i) {
+    return Qg(r) ? Rn(r, i) : r.expression !== i ? R(__(i), r) : r;
   }
-  /** @returns {ed} */ function gs(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(239);
-    return ((_.expression = r), (_.type = i), (_.transformFlags |= z(_.expression) | z(_.type) | 1), _);
+  /** @returns {ed} */ function gs(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(239);
+    return ((o.expression = r), (o.type = i), (o.transformFlags |= z(o.expression) | z(o.type) | 1), o);
   }
-  function co(r, i, _) {
-    return r.expression !== i || r.type !== _ ? J(gs(i, _), r) : r;
+  function l_(r, i, o) {
+    return r.expression !== i || r.type !== o ? R(gs(i, o), r) : r;
   }
   function bs(r) {
     let i = O(236);
@@ -20761,79 +20761,79 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       i
     );
   }
-  function jn(r, i) {
+  function Rn(r, i) {
     return (
       q.assert(
         !!(r.flags & 64),
         "Cannot update a NonNullExpression using updateNonNullChain. Use updateNonNullExpression instead.",
       ),
-      r.expression !== i ? J(bs(i), r) : r
+      r.expression !== i ? R(bs(i), r) : r
     );
   }
-  function lo(r, /** @type {ed | Sh | wh | kh} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(237);
-    switch (((_.keywordToken = r), (_.name = i), (_.transformFlags |= z(_.name)), r)) {
+  function u_(r, /** @type {ed | wh | Eh | kh} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(237);
+    switch (((o.keywordToken = r), (o.name = i), (o.transformFlags |= z(o.name)), r)) {
       case 105:
-        _.transformFlags |= 1024;
+        o.transformFlags |= 1024;
         break;
       case 102:
-        _.transformFlags |= 32;
+        o.transformFlags |= 32;
         break;
       default:
         return q.assertNever(r);
     }
-    return ((_.flowNode = void 0), _);
+    return ((o.flowNode = void 0), o);
   }
   function vs(r, i) {
-    return r.name !== i ? J(lo(r.keywordToken, i), r) : r;
+    return r.name !== i ? R(u_(r.keywordToken, i), r) : r;
   }
-  /** @returns {ed} */ function Kn(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(240);
-    return ((_.expression = r), (_.literal = i), (_.transformFlags |= z(_.expression) | z(_.literal) | 1024), _);
+  /** @returns {ed} */ function Zn(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(240);
+    return ((o.expression = r), (o.literal = i), (o.transformFlags |= z(o.expression) | z(o.literal) | 1024), o);
   }
-  function va(r, i, _) {
-    return r.expression !== i || r.literal !== _ ? J(Kn(i, _), r) : r;
+  function va(r, i, o) {
+    return r.expression !== i || r.literal !== o ? R(Zn(i, o), r) : r;
   }
-  function uo() {
+  function p_() {
     let r = O(241);
     return ((r.transformFlags |= 1024), r);
   }
-  /** @returns {ed} */ function Wr(r, i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(242);
+  /** @returns {ed} */ function Gr(r, i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(242);
     return (
-      (_.statements = me(r)),
-      (_.multiLine = i),
-      (_.transformFlags |= Ce(_.statements)),
-      (_.jsDoc = void 0),
-      (_.locals = void 0),
-      (_.nextContainer = void 0),
-      _
+      (o.statements = me(r)),
+      (o.multiLine = i),
+      (o.transformFlags |= Ce(o.statements)),
+      (o.jsDoc = void 0),
+      (o.locals = void 0),
+      (o.nextContainer = void 0),
+      o
     );
   }
   function lu(r, i) {
-    return r.statements !== i ? J(Wr(i, r.multiLine), r) : r;
+    return r.statements !== i ? R(Gr(i, r.multiLine), r) : r;
   }
-  /** @returns {ed} */ function xs(r, /** @type {ed | Sh | wh | kh} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(244);
+  /** @returns {ed} */ function xs(r, /** @type {ed | wh | Eh | kh} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(244);
     return (
-      (_.modifiers = Ie(r)),
-      (_.declarationList = Zr(i) ? As(i) : i),
-      (_.transformFlags |= Ce(_.modifiers) | z(_.declarationList)),
-      Bn(_.modifiers) & 128 && (_.transformFlags = 1),
-      (_.jsDoc = void 0),
-      (_.flowNode = void 0),
-      _
+      (o.modifiers = Ie(r)),
+      (o.declarationList = ei(i) ? As(i) : i),
+      (o.transformFlags |= Ce(o.modifiers) | z(o.declarationList)),
+      qn(o.modifiers) & 128 && (o.transformFlags = 1),
+      (o.jsDoc = void 0),
+      (o.flowNode = void 0),
+      o
     );
   }
-  function po(r, i, _) {
-    return r.modifiers !== i || r.declarationList !== _ ? J(xs(i, _), r) : r;
+  function f_(r, i, o) {
+    return r.modifiers !== i || r.declarationList !== o ? R(xs(i, o), r) : r;
   }
-  /** @returns {ed} */ function fo() {
-    /** @type {ed | Sh | wh | kh} */ let r = O(243);
+  /** @returns {ed} */ function d_() {
+    /** @type {ed | wh | Eh | kh} */ let r = O(243);
     return ((r.jsDoc = void 0), r);
   }
-  /** @returns {ed} */ function Oi(/** @type {ed | Sh | wh | kh} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(245);
+  /** @returns {ed} */ function Mi(/** @type {ed | wh | Eh | kh} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(245);
     return (
       (i.expression = s().parenthesizeExpressionOfExpressionStatement(r)),
       (i.transformFlags |= z(i.expression)),
@@ -20842,59 +20842,59 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       i
     );
   }
-  function mo(r, i) {
-    return r.expression !== i ? J(Oi(i), r) : r;
+  function m_(r, i) {
+    return r.expression !== i ? R(Mi(i), r) : r;
   }
-  /** @returns {ed} */ function ho(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = O(246);
+  /** @returns {ed} */ function h_(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = O(246);
     return (
       (c.expression = r),
-      (c.thenStatement = Zn(i)),
-      (c.elseStatement = Zn(_)),
+      (c.thenStatement = er(i)),
+      (c.elseStatement = er(o)),
       (c.transformFlags |= z(c.expression) | z(c.thenStatement) | z(c.elseStatement)),
       (c.jsDoc = void 0),
       (c.flowNode = void 0),
       c
     );
   }
-  function yo(r, i, _, c) {
-    return r.expression !== i || r.thenStatement !== _ || r.elseStatement !== c ? J(ho(i, _, c), r) : r;
+  function y_(r, i, o, c) {
+    return r.expression !== i || r.thenStatement !== o || r.elseStatement !== c ? R(h_(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function go(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(247);
+  /** @returns {ed} */ function g_(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(247);
     return (
-      (_.statement = Zn(r)),
-      (_.expression = i),
-      (_.transformFlags |= z(_.statement) | z(_.expression)),
-      (_.jsDoc = void 0),
-      (_.flowNode = void 0),
-      _
+      (o.statement = er(r)),
+      (o.expression = i),
+      (o.transformFlags |= z(o.statement) | z(o.expression)),
+      (o.jsDoc = void 0),
+      (o.flowNode = void 0),
+      o
     );
   }
-  function bo(r, i, _) {
-    return r.statement !== i || r.expression !== _ ? J(go(i, _), r) : r;
+  function b_(r, i, o) {
+    return r.statement !== i || r.expression !== o ? R(g_(i, o), r) : r;
   }
-  /** @returns {ed} */ function vo(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(248);
+  /** @returns {ed} */ function v_(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(248);
     return (
-      (_.expression = r),
-      (_.statement = Zn(i)),
-      (_.transformFlags |= z(_.expression) | z(_.statement)),
-      (_.jsDoc = void 0),
-      (_.flowNode = void 0),
-      _
+      (o.expression = r),
+      (o.statement = er(i)),
+      (o.transformFlags |= z(o.expression) | z(o.statement)),
+      (o.jsDoc = void 0),
+      (o.flowNode = void 0),
+      o
     );
   }
-  function uu(r, i, _) {
-    return r.expression !== i || r.statement !== _ ? J(vo(i, _), r) : r;
+  function uu(r, i, o) {
+    return r.expression !== i || r.statement !== o ? R(v_(i, o), r) : r;
   }
-  /** @returns {ed} */ function xo(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _, /** @type {ed | Sh | wh | kh | undefined} */ c) {
-    /** @type {ed | Sh | wh | kh} */ let d = O(249);
+  /** @returns {ed} */ function x_(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o, /** @type {ed | wh | Eh | kh | undefined} */ c) {
+    /** @type {ed | wh | Eh | kh} */ let d = O(249);
     return (
       (d.initializer = r),
       (d.condition = i),
-      (d.incrementor = _),
-      (d.statement = Zn(c)),
+      (d.incrementor = o),
+      (d.statement = er(c)),
       (d.transformFlags |= z(d.initializer) | z(d.condition) | z(d.incrementor) | z(d.statement)),
       (d.jsDoc = void 0),
       (d.locals = void 0),
@@ -20903,17 +20903,17 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       d
     );
   }
-  function To(r, i, _, c, d) {
-    return r.initializer !== i || r.condition !== _ || r.incrementor !== c || r.statement !== d
-      ? J(xo(i, _, c, d), r)
+  function T_(r, i, o, c, d) {
+    return r.initializer !== i || r.condition !== o || r.incrementor !== c || r.statement !== d
+      ? R(x_(i, o, c, d), r)
       : r;
   }
-  /** @returns {ed} */ function Ts(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = O(250);
+  /** @returns {ed} */ function Ts(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = O(250);
     return (
       (c.initializer = r),
       (c.expression = i),
-      (c.statement = Zn(_)),
+      (c.statement = er(o)),
       (c.transformFlags |= z(c.initializer) | z(c.expression) | z(c.statement)),
       (c.jsDoc = void 0),
       (c.locals = void 0),
@@ -20922,16 +20922,16 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       c
     );
   }
-  function pu(r, i, _, c) {
-    return r.initializer !== i || r.expression !== _ || r.statement !== c ? J(Ts(i, _, c), r) : r;
+  function pu(r, i, o, c) {
+    return r.initializer !== i || r.expression !== o || r.statement !== c ? R(Ts(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function So(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh} */ i, /** @type {ed | Sh | wh | kh} */ _, /** @type {ed | Sh | wh | kh} */ c) {
-    /** @type {ed | Sh | wh | kh} */ let d = O(251);
+  /** @returns {ed} */ function S_(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh} */ i, /** @type {ed | wh | Eh | kh} */ o, /** @type {ed | wh | Eh | kh} */ c) {
+    /** @type {ed | wh | Eh | kh} */ let d = O(251);
     return (
       (d.awaitModifier = r),
       (d.initializer = i),
-      (d.expression = s().parenthesizeExpressionForDisallowedComma(_)),
-      (d.statement = Zn(c)),
+      (d.expression = s().parenthesizeExpressionForDisallowedComma(o)),
+      (d.statement = er(c)),
       (d.transformFlags |= z(d.awaitModifier) | z(d.initializer) | z(d.expression) | z(d.statement) | 1024),
       r && (d.transformFlags |= 128),
       (d.jsDoc = void 0),
@@ -20941,15 +20941,15 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       d
     );
   }
-  function fu(r, i, _, c, d) {
-    return r.awaitModifier !== i || r.initializer !== _ || r.expression !== c || r.statement !== d
-      ? J(So(i, _, c, d), r)
+  function fu(r, i, o, c, d) {
+    return r.awaitModifier !== i || r.initializer !== o || r.expression !== c || r.statement !== d
+      ? R(S_(i, o, c, d), r)
       : r;
   }
-  /** @returns {ed} */ function wo(/** @type {ed | wh | Sh | kh | undefined} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(252);
+  /** @returns {ed} */ function w_(/** @type {ed | Eh | wh | kh | undefined} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(252);
     return (
-      (i.label = nt(r)),
+      (i.label = rt(r)),
       (i.transformFlags |= z(i.label) | 4194304),
       (i.jsDoc = void 0),
       (i.flowNode = void 0),
@@ -20957,23 +20957,23 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
     );
   }
   function du(r, i) {
-    return r.label !== i ? J(wo(i), r) : r;
+    return r.label !== i ? R(w_(i), r) : r;
   }
-  /** @returns {InstanceType<typeof ed>} */ function Ss(/** @type {ed | wh | Sh | kh | undefined} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(253);
+  /** @returns {InstanceType<typeof ed>} */ function Ss(/** @type {ed | Eh | wh | kh | undefined} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(253);
     return (
-      (i.label = nt(r)),
+      (i.label = rt(r)),
       (i.transformFlags |= z(i.label) | 4194304),
       (i.jsDoc = void 0),
       (i.flowNode = void 0),
       i
     );
   }
-  function ko(r, i) {
-    return r.label !== i ? J(Ss(i), r) : r;
+  function E_(r, i) {
+    return r.label !== i ? R(Ss(i), r) : r;
   }
-  /** @returns {ed} */ function ws(/** @type {ed | Sh | wh | kh | undefined} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(254);
+  /** @returns {ed} */ function ws(/** @type {ed | wh | Eh | kh | undefined} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(254);
     return (
       (i.expression = r),
       (i.transformFlags |= z(i.expression) | 128 | 4194304),
@@ -20983,132 +20983,132 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
     );
   }
   function mu(r, i) {
-    return r.expression !== i ? J(ws(i), r) : r;
+    return r.expression !== i ? R(ws(i), r) : r;
   }
-  function ks(r, i) {
-    let _ = O(255);
+  function Es(r, i) {
+    let o = O(255);
     return (
-      (_.expression = r),
-      (_.statement = Zn(i)),
-      (_.transformFlags |= z(_.expression) | z(_.statement)),
-      (_.jsDoc = void 0),
-      (_.flowNode = void 0),
-      _
+      (o.expression = r),
+      (o.statement = er(i)),
+      (o.transformFlags |= z(o.expression) | z(o.statement)),
+      (o.jsDoc = void 0),
+      (o.flowNode = void 0),
+      o
     );
   }
-  function Eo(r, i, _) {
-    return r.expression !== i || r.statement !== _ ? J(ks(i, _), r) : r;
+  function k_(r, i, o) {
+    return r.expression !== i || r.statement !== o ? R(Es(i, o), r) : r;
   }
-  /** @returns {ed} */ function Es(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(256);
+  /** @returns {ed} */ function ks(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(256);
     return (
-      (_.expression = s().parenthesizeExpressionForDisallowedComma(r)),
-      (_.caseBlock = i),
-      (_.transformFlags |= z(_.expression) | z(_.caseBlock)),
-      (_.jsDoc = void 0),
-      (_.flowNode = void 0),
-      (_.possiblyExhaustive = !1),
-      _
+      (o.expression = s().parenthesizeExpressionForDisallowedComma(r)),
+      (o.caseBlock = i),
+      (o.transformFlags |= z(o.expression) | z(o.caseBlock)),
+      (o.jsDoc = void 0),
+      (o.flowNode = void 0),
+      (o.possiblyExhaustive = !1),
+      o
     );
   }
-  function si(r, i, _) {
-    return r.expression !== i || r.caseBlock !== _ ? J(Es(i, _), r) : r;
+  function oi(r, i, o) {
+    return r.expression !== i || r.caseBlock !== o ? R(ks(i, o), r) : r;
   }
-  /** @returns {ed} */ function Ao(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(257);
+  /** @returns {ed} */ function A_(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(257);
     return (
-      (_.label = nt(r)),
-      (_.statement = Zn(i)),
-      (_.transformFlags |= z(_.label) | z(_.statement)),
-      (_.jsDoc = void 0),
-      (_.flowNode = void 0),
-      _
+      (o.label = rt(r)),
+      (o.statement = er(i)),
+      (o.transformFlags |= z(o.label) | z(o.statement)),
+      (o.jsDoc = void 0),
+      (o.flowNode = void 0),
+      o
     );
   }
-  function Co(r, i, _) {
-    return r.label !== i || r.statement !== _ ? J(Ao(i, _), r) : r;
+  function C_(r, i, o) {
+    return r.label !== i || r.statement !== o ? R(A_(i, o), r) : r;
   }
-  /** @returns {ed} */ function Do(/** @type {ed | Sh | wh | kh} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(258);
+  /** @returns {ed} */ function D_(/** @type {ed | wh | Eh | kh} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(258);
     return ((i.expression = r), (i.transformFlags |= z(i.expression)), (i.jsDoc = void 0), (i.flowNode = void 0), i);
   }
   function hu(r, i) {
-    return r.expression !== i ? J(Do(i), r) : r;
+    return r.expression !== i ? R(D_(i), r) : r;
   }
-  /** @returns {ed} */ function Po(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = O(259);
+  /** @returns {ed} */ function P_(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = O(259);
     return (
       (c.tryBlock = r),
       (c.catchClause = i),
-      (c.finallyBlock = _),
+      (c.finallyBlock = o),
       (c.transformFlags |= z(c.tryBlock) | z(c.catchClause) | z(c.finallyBlock)),
       (c.jsDoc = void 0),
       (c.flowNode = void 0),
       c
     );
   }
-  function yu(r, i, _, c) {
-    return r.tryBlock !== i || r.catchClause !== _ || r.finallyBlock !== c ? J(Po(i, _, c), r) : r;
+  function yu(r, i, o, c) {
+    return r.tryBlock !== i || r.catchClause !== o || r.finallyBlock !== c ? R(P_(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function No() {
-    /** @type {ed | Sh | wh | kh} */ let r = O(260);
+  /** @returns {ed} */ function N_() {
+    /** @type {ed | wh | Eh | kh} */ let r = O(260);
     return ((r.jsDoc = void 0), (r.flowNode = void 0), r);
   }
-  /** @returns {ed} */ function xa(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _, /** @type {ed | Sh | wh | kh | undefined} */ c) {
-    /** @type {ed | Sh | wh | kh} */ let d = ae(261);
+  /** @returns {ed} */ function xa(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o, /** @type {ed | wh | Eh | kh | undefined} */ c) {
+    /** @type {ed | wh | Eh | kh} */ let d = ae(261);
     return (
-      (d.name = nt(r)),
+      (d.name = rt(r)),
       (d.exclamationToken = i),
-      (d.type = _),
-      (d.initializer = Vi(c)),
-      (d.transformFlags |= Un(d.name) | z(d.initializer) | ((d.exclamationToken ?? d.type) ? 1 : 0)),
+      (d.type = o),
+      (d.initializer = Wi(c)),
+      (d.transformFlags |= Bn(d.name) | z(d.initializer) | ((d.exclamationToken ?? d.type) ? 1 : 0)),
       (d.jsDoc = void 0),
       d
     );
   }
-  function Io(r, i, _, c, d) {
-    return r.name !== i || r.type !== c || r.exclamationToken !== _ || r.initializer !== d ? J(xa(i, _, c, d), r) : r;
+  function I_(r, i, o, c, d) {
+    return r.name !== i || r.type !== c || r.exclamationToken !== o || r.initializer !== d ? R(xa(i, o, c, d), r) : r;
   }
   /** @returns {ed} */ function As(r, i = 0) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(262);
+    /** @type {ed | wh | Eh | kh} */ let o = O(262);
     return (
-      (_.flags |= i & 7),
-      (_.declarations = me(r)),
-      (_.transformFlags |= Ce(_.declarations) | 4194304),
-      i & 7 && (_.transformFlags |= 263168),
-      i & 4 && (_.transformFlags |= 4),
-      _
+      (o.flags |= i & 7),
+      (o.declarations = me(r)),
+      (o.transformFlags |= Ce(o.declarations) | 4194304),
+      i & 7 && (o.transformFlags |= 263168),
+      i & 4 && (o.transformFlags |= 4),
+      o
     );
   }
   function gu(r, i) {
-    return r.declarations !== i ? J(As(i, r.flags), r) : r;
+    return r.declarations !== i ? R(As(i, r.flags), r) : r;
   }
-  /** @returns {ed} */ function Oo(r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _, c, d, /** @type {ed | Sh | wh | kh | undefined} */ T, /** @type {ed | Sh | wh | kh | undefined} */ F) {
-    /** @type {ed | Sh | wh | kh} */ let fe = ae(263);
+  /** @returns {ed} */ function O_(r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o, c, d, /** @type {ed | wh | Eh | kh | undefined} */ T, /** @type {ed | wh | Eh | kh | undefined} */ F) {
+    /** @type {ed | wh | Eh | kh} */ let fe = ae(263);
     if (
       ((fe.modifiers = Ie(r)),
       (fe.asteriskToken = i),
-      (fe.name = nt(_)),
+      (fe.name = rt(o)),
       (fe.typeParameters = Ie(c)),
       (fe.parameters = me(d)),
       (fe.type = T),
       (fe.body = F),
-      !fe.body || Bn(fe.modifiers) & 128)
+      !fe.body || qn(fe.modifiers) & 128)
     )
       fe.transformFlags = 1;
     else {
-      let We = Bn(fe.modifiers) & 1024,
-        Mt = !!fe.asteriskToken,
-        hr = We && Mt;
+      let We = qn(fe.modifiers) & 1024,
+        Lt = !!fe.asteriskToken,
+        yr = We && Lt;
       fe.transformFlags =
         Ce(fe.modifiers) |
         z(fe.asteriskToken) |
-        Un(fe.name) |
+        Bn(fe.name) |
         Ce(fe.typeParameters) |
         Ce(fe.parameters) |
         z(fe.type) |
         (z(fe.body) & -67108865) |
-        (hr ? 128 : We ? 256 : Mt ? 2048 : 0) |
+        (yr ? 128 : We ? 256 : Lt ? 2048 : 0) |
         (fe.typeParameters || fe.type ? 1 : 0) |
         4194304;
     }
@@ -21122,33 +21122,33 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       fe
     );
   }
-  function Cs(r, i, _, c, d, T, F, fe) {
+  function Cs(r, i, o, c, d, T, F, fe) {
     return r.modifiers !== i ||
-      r.asteriskToken !== _ ||
+      r.asteriskToken !== o ||
       r.name !== c ||
       r.typeParameters !== d ||
       r.parameters !== T ||
       r.type !== F ||
       r.body !== fe
-      ? bu(Oo(i, _, c, d, T, F, fe), r)
+      ? bu(O_(i, o, c, d, T, F, fe), r)
       : r;
   }
   function bu(r, i) {
     return (r !== i && r.modifiers === i.modifiers && (r.modifiers = i.modifiers), Le(r, i));
   }
-  /** @returns {ed} */ function Mo(r, /** @type {ed | Sh | wh | kh} */ i, _, c, d) {
-    /** @type {ed | Sh | wh | kh} */ let T = ae(264);
+  /** @returns {ed} */ function M_(r, /** @type {ed | wh | Eh | kh} */ i, o, c, d) {
+    /** @type {ed | wh | Eh | kh} */ let T = ae(264);
     return (
       (T.modifiers = Ie(r)),
-      (T.name = nt(i)),
-      (T.typeParameters = Ie(_)),
+      (T.name = rt(i)),
+      (T.typeParameters = Ie(o)),
       (T.heritageClauses = Ie(c)),
       (T.members = me(d)),
-      Bn(T.modifiers) & 128
+      qn(T.modifiers) & 128
         ? (T.transformFlags = 1)
         : ((T.transformFlags |=
             Ce(T.modifiers) |
-            Un(T.name) |
+            Bn(T.name) |
             Ce(T.typeParameters) |
             Ce(T.heritageClauses) |
             Ce(T.members) |
@@ -21159,17 +21159,17 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       T
     );
   }
-  function Ta(r, i, _, c, d, T) {
-    return r.modifiers !== i || r.name !== _ || r.typeParameters !== c || r.heritageClauses !== d || r.members !== T
-      ? J(Mo(i, _, c, d, T), r)
+  function Ta(r, i, o, c, d, T) {
+    return r.modifiers !== i || r.name !== o || r.typeParameters !== c || r.heritageClauses !== d || r.members !== T
+      ? R(M_(i, o, c, d, T), r)
       : r;
   }
-  /** @returns {ed} */ function Lo(r, /** @type {ed | Sh | wh | kh} */ i, _, c, d) {
-    /** @type {ed | Sh | wh | kh} */ let T = ae(265);
+  /** @returns {ed} */ function L_(r, /** @type {ed | wh | Eh | kh} */ i, o, c, d) {
+    /** @type {ed | wh | Eh | kh} */ let T = ae(265);
     return (
       (T.modifiers = Ie(r)),
-      (T.name = nt(i)),
-      (T.typeParameters = Ie(_)),
+      (T.name = rt(i)),
+      (T.typeParameters = Ie(o)),
       (T.heritageClauses = Ie(c)),
       (T.members = me(d)),
       (T.transformFlags = 1),
@@ -21177,17 +21177,17 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       T
     );
   }
-  function jo(r, i, _, c, d, T) {
-    return r.modifiers !== i || r.name !== _ || r.typeParameters !== c || r.heritageClauses !== d || r.members !== T
-      ? J(Lo(i, _, c, d, T), r)
+  function j_(r, i, o, c, d, T) {
+    return r.modifiers !== i || r.name !== o || r.typeParameters !== c || r.heritageClauses !== d || r.members !== T
+      ? R(L_(i, o, c, d, T), r)
       : r;
   }
-  /** @returns {ed} */ function ot(r, /** @type {ed | Sh | wh | kh | undefined} */ i, _, /** @type {ed | Sh | wh | kh | undefined} */ c) {
-    /** @type {ed | Sh | wh | kh} */ let d = ae(266);
+  /** @returns {ed} */ function ct(r, /** @type {ed | wh | Eh | kh | undefined} */ i, o, /** @type {ed | wh | Eh | kh | undefined} */ c) {
+    /** @type {ed | wh | Eh | kh} */ let d = ae(266);
     return (
       (d.modifiers = Ie(r)),
-      (d.name = nt(i)),
-      (d.typeParameters = Ie(_)),
+      (d.name = rt(i)),
+      (d.typeParameters = Ie(o)),
       (d.type = c),
       (d.transformFlags = 1),
       (d.jsDoc = void 0),
@@ -21196,32 +21196,32 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       d
     );
   }
-  function wr(r, i, _, c, d) {
-    return r.modifiers !== i || r.name !== _ || r.typeParameters !== c || r.type !== d ? J(ot(i, _, c, d), r) : r;
+  function Er(r, i, o, c, d) {
+    return r.modifiers !== i || r.name !== o || r.typeParameters !== c || r.type !== d ? R(ct(i, o, c, d), r) : r;
   }
-  /** @returns {ed} */ function Ds(r, /** @type {ed | Sh | wh | kh | undefined} */ i, _) {
-    /** @type {ed | Sh | wh | kh} */ let c = ae(267);
+  /** @returns {ed} */ function Ds(r, /** @type {ed | wh | Eh | kh | undefined} */ i, o) {
+    /** @type {ed | wh | Eh | kh} */ let c = ae(267);
     return (
       (c.modifiers = Ie(r)),
-      (c.name = nt(i)),
-      (c.members = me(_)),
+      (c.name = rt(i)),
+      (c.members = me(o)),
       (c.transformFlags |= Ce(c.modifiers) | z(c.name) | Ce(c.members) | 1),
       (c.transformFlags &= -67108865),
       (c.jsDoc = void 0),
       c
     );
   }
-  function kr(r, i, _, c) {
-    return r.modifiers !== i || r.name !== _ || r.members !== c ? J(Ds(i, _, c), r) : r;
+  function kr(r, i, o, c) {
+    return r.modifiers !== i || r.name !== o || r.members !== c ? R(Ds(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function Jo(r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _, c = 0) {
-    /** @type {ed | Sh | wh | kh} */ let d = ae(268);
+  /** @returns {ed} */ function R_(r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o, c = 0) {
+    /** @type {ed | wh | Eh | kh} */ let d = ae(268);
     return (
       (d.modifiers = Ie(r)),
       (d.flags |= c & 2088),
       (d.name = i),
-      (d.body = _),
-      Bn(d.modifiers) & 128
+      (d.body = o),
+      qn(d.modifiers) & 128
         ? (d.transformFlags = 1)
         : (d.transformFlags |= Ce(d.modifiers) | z(d.name) | z(d.body) | 1),
       (d.transformFlags &= -67108865),
@@ -21231,18 +21231,18 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       d
     );
   }
-  function At(r, i, _, c) {
-    return r.modifiers !== i || r.name !== _ || r.body !== c ? J(Jo(i, _, c, r.flags), r) : r;
+  function Ct(r, i, o, c) {
+    return r.modifiers !== i || r.name !== o || r.body !== c ? R(R_(i, o, c, r.flags), r) : r;
   }
-  /** @returns {ed} */ function Er(r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(269);
+  /** @returns {ed} */ function Ar(r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(269);
     return ((i.statements = me(r)), (i.transformFlags |= Ce(i.statements)), (i.jsDoc = void 0), i);
   }
-  function Vt(r, i) {
-    return r.statements !== i ? J(Er(i), r) : r;
+  function Wt(r, i) {
+    return r.statements !== i ? R(Ar(i), r) : r;
   }
-  /** @returns {ed} */ function Ro(r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(270);
+  /** @returns {ed} */ function J_(r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(270);
     return (
       (i.clauses = me(r)),
       (i.transformFlags |= Ce(i.clauses)),
@@ -21252,23 +21252,23 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
     );
   }
   function vu(r, i) {
-    return r.clauses !== i ? J(Ro(i), r) : r;
+    return r.clauses !== i ? R(J_(i), r) : r;
   }
-  function Uo(r) {
+  function U_(r) {
     let i = ae(271);
-    return ((i.name = nt(r)), (i.transformFlags |= Ba(i.name) | 1), (i.modifiers = void 0), (i.jsDoc = void 0), i);
+    return ((i.name = rt(r)), (i.transformFlags |= Ba(i.name) | 1), (i.modifiers = void 0), (i.jsDoc = void 0), i);
   }
-  function Bo(r, i) {
-    return r.name !== i ? xu(Uo(i), r) : r;
+  function B_(r, i) {
+    return r.name !== i ? xu(U_(i), r) : r;
   }
   function xu(r, i) {
-    return (r !== i && (r.modifiers = i.modifiers), J(r, i));
+    return (r !== i && (r.modifiers = i.modifiers), R(r, i));
   }
-  /** @returns {ed} */ function qo(r, i, /** @type {ed | Sh | wh | kh | undefined} */ _, /** @type {ed | Sh | wh | kh | undefined} */ c) {
-    /** @type {ed | Sh | wh | kh} */ let d = ae(272);
+  /** @returns {ed} */ function q_(r, i, /** @type {ed | wh | Eh | kh | undefined} */ o, /** @type {ed | wh | Eh | kh | undefined} */ c) {
+    /** @type {ed | wh | Eh | kh} */ let d = ae(272);
     return (
       (d.modifiers = Ie(r)),
-      (d.name = nt(_)),
+      (d.name = rt(o)),
       (d.isTypeOnly = i),
       (d.moduleReference = c),
       (d.transformFlags |= Ce(d.modifiers) | Ba(d.name) | z(d.moduleReference)),
@@ -21278,17 +21278,17 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       d
     );
   }
-  function Fo(r, i, _, c, d) {
-    return r.modifiers !== i || r.isTypeOnly !== _ || r.name !== c || r.moduleReference !== d
-      ? J(qo(i, _, c, d), r)
+  function F_(r, i, o, c, d) {
+    return r.modifiers !== i || r.isTypeOnly !== o || r.name !== c || r.moduleReference !== d
+      ? R(q_(i, o, c, d), r)
       : r;
   }
-  /** @returns {ed} */ function zo(r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _, /** @type {ed | Sh | wh | kh | undefined} */ c) {
-    /** @type {ed | Sh | wh | kh} */ let d = O(273);
+  /** @returns {ed} */ function z_(r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o, /** @type {ed | wh | Eh | kh | undefined} */ c) {
+    /** @type {ed | wh | Eh | kh} */ let d = O(273);
     return (
       (d.modifiers = Ie(r)),
       (d.importClause = i),
-      (d.moduleSpecifier = _),
+      (d.moduleSpecifier = o),
       (d.attributes = d.assertClause = c),
       (d.transformFlags |= z(d.importClause) | z(d.moduleSpecifier)),
       (d.transformFlags &= -67108865),
@@ -21296,124 +21296,124 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       d
     );
   }
-  function Vo(r, i, _, c, d) {
-    return r.modifiers !== i || r.importClause !== _ || r.moduleSpecifier !== c || r.attributes !== d
-      ? J(zo(i, _, c, d), r)
+  function V_(r, i, o, c, d) {
+    return r.modifiers !== i || r.importClause !== o || r.moduleSpecifier !== c || r.attributes !== d
+      ? R(z_(i, o, c, d), r)
       : r;
   }
-  /** @returns {ed} */ function Wo(r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = ae(274);
+  /** @returns {ed} */ function W_(r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = ae(274);
     return (
       typeof r == "boolean" && (r = r ? 156 : void 0),
       (c.isTypeOnly = r === 156),
       (c.phaseModifier = r),
       (c.name = i),
-      (c.namedBindings = _),
+      (c.namedBindings = o),
       (c.transformFlags |= z(c.name) | z(c.namedBindings)),
       r === 156 && (c.transformFlags |= 1),
       (c.transformFlags &= -67108865),
       c
     );
   }
-  function Go(r, i, _, c) {
+  function G_(r, i, o, c) {
     return (
       typeof i == "boolean" && (i = i ? 156 : void 0),
-      r.phaseModifier !== i || r.name !== _ || r.namedBindings !== c ? J(Wo(i, _, c), r) : r
+      r.phaseModifier !== i || r.name !== o || r.namedBindings !== c ? R(W_(i, o, c), r) : r
     );
   }
   function Ps(r, i) {
-    let _ = O(301);
-    return ((_.elements = me(r)), (_.multiLine = i), (_.token = 132), (_.transformFlags |= 4), _);
+    let o = O(301);
+    return ((o.elements = me(r)), (o.multiLine = i), (o.token = 132), (o.transformFlags |= 4), o);
   }
-  function Tu(r, i, _) {
-    return r.elements !== i || r.multiLine !== _ ? J(Ps(i, _), r) : r;
+  function Tu(r, i, o) {
+    return r.elements !== i || r.multiLine !== o ? R(Ps(i, o), r) : r;
   }
-  function Mi(r, i) {
-    let _ = O(302);
-    return ((_.name = r), (_.value = i), (_.transformFlags |= 4), _);
+  function Li(r, i) {
+    let o = O(302);
+    return ((o.name = r), (o.value = i), (o.transformFlags |= 4), o);
   }
-  function Yo(r, i, _) {
-    return r.name !== i || r.value !== _ ? J(Mi(i, _), r) : r;
+  function Y_(r, i, o) {
+    return r.name !== i || r.value !== o ? R(Li(i, o), r) : r;
   }
   function Ns(r, i) {
-    let _ = O(303);
-    return ((_.assertClause = r), (_.multiLine = i), _);
+    let o = O(303);
+    return ((o.assertClause = r), (o.multiLine = i), o);
   }
-  function Ho(r, i, _) {
-    return r.assertClause !== i || r.multiLine !== _ ? J(Ns(i, _), r) : r;
+  function H_(r, i, o) {
+    return r.assertClause !== i || r.multiLine !== o ? R(Ns(i, o), r) : r;
   }
-  /** @returns {ed} */ function Xo(r, i, _) {
-    /** @type {ed | Sh | wh | kh} */ let c = O(301);
-    return ((c.token = _ ?? 118), (c.elements = me(r)), (c.multiLine = i), (c.transformFlags |= 4), c);
+  /** @returns {ed} */ function X_(r, i, o) {
+    /** @type {ed | wh | Eh | kh} */ let c = O(301);
+    return ((c.token = o ?? 118), (c.elements = me(r)), (c.multiLine = i), (c.transformFlags |= 4), c);
   }
-  function Is(r, i, _) {
-    return r.elements !== i || r.multiLine !== _ ? J(Xo(i, _, r.token), r) : r;
+  function Is(r, i, o) {
+    return r.elements !== i || r.multiLine !== o ? R(X_(i, o, r.token), r) : r;
   }
-  /** @returns {ed} */ function $o(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(302);
-    return ((_.name = r), (_.value = i), (_.transformFlags |= 4), _);
+  /** @returns {ed} */ function $_(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(302);
+    return ((o.name = r), (o.value = i), (o.transformFlags |= 4), o);
   }
-  function Qo(r, i, _) {
-    return r.name !== i || r.value !== _ ? J($o(i, _), r) : r;
+  function Q_(r, i, o) {
+    return r.name !== i || r.value !== o ? R($_(i, o), r) : r;
   }
-  /** @returns {ed} */ function Ko(/** @type {ed | Sh | wh | kh | undefined} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = ae(275);
+  /** @returns {ed} */ function K_(/** @type {ed | wh | Eh | kh | undefined} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = ae(275);
     return ((i.name = r), (i.transformFlags |= z(i.name)), (i.transformFlags &= -67108865), i);
   }
   function Su(r, i) {
-    return r.name !== i ? J(Ko(i), r) : r;
+    return r.name !== i ? R(K_(i), r) : r;
   }
-  /** @returns {ed} */ function Zo(/** @type {ed | wh | Sh | kh} */ r) {
+  /** @returns {ed} */ function Z_(/** @type {ed | Eh | wh | kh} */ r) {
     let i = ae(281);
     return ((i.name = r), (i.transformFlags |= z(i.name) | 32), (i.transformFlags &= -67108865), i);
   }
   function wu(r, i) {
-    return r.name !== i ? J(Zo(i), r) : r;
+    return r.name !== i ? R(Z_(i), r) : r;
   }
   /** @returns {ed} */ function ec(r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(276);
+    /** @type {ed | wh | Eh | kh} */ let i = O(276);
     return ((i.elements = me(r)), (i.transformFlags |= Ce(i.elements)), (i.transformFlags &= -67108865), i);
   }
   function tc(r, i) {
-    return r.elements !== i ? J(ec(i), r) : r;
+    return r.elements !== i ? R(ec(i), r) : r;
   }
-  /** @returns {ed} */ function Ar(r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = ae(277);
+  /** @returns {ed} */ function Cr(r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = ae(277);
     return (
       (c.isTypeOnly = r),
       (c.propertyName = i),
-      (c.name = _),
+      (c.name = o),
       (c.transformFlags |= z(c.propertyName) | z(c.name)),
       (c.transformFlags &= -67108865),
       c
     );
   }
-  function ku(r, i, _, c) {
-    return r.isTypeOnly !== i || r.propertyName !== _ || r.name !== c ? J(Ar(i, _, c), r) : r;
+  function Eu(r, i, o, c) {
+    return r.isTypeOnly !== i || r.propertyName !== o || r.name !== c ? R(Cr(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function Sa(r, i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = ae(278);
+  /** @returns {ed} */ function Sa(r, i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = ae(278);
     return (
       (c.modifiers = Ie(r)),
       (c.isExportEquals = i),
       (c.expression = i
-        ? s().parenthesizeRightSideOfBinary(64, void 0, _)
-        : s().parenthesizeExpressionOfExportDefault(_)),
+        ? s().parenthesizeRightSideOfBinary(64, void 0, o)
+        : s().parenthesizeExpressionOfExportDefault(o)),
       (c.transformFlags |= Ce(c.modifiers) | z(c.expression)),
       (c.transformFlags &= -67108865),
       (c.jsDoc = void 0),
       c
     );
   }
-  function Li(r, i, _) {
-    return r.modifiers !== i || r.expression !== _ ? J(Sa(i, r.isExportEquals, _), r) : r;
+  function ji(r, i, o) {
+    return r.modifiers !== i || r.expression !== o ? R(Sa(i, r.isExportEquals, o), r) : r;
   }
-  /** @returns {ed} */ function wa(r, i, /** @type {ed | Sh | wh | kh | undefined} */ _, /** @type {ed | Sh | wh | kh | undefined} */ c, d) {
-    /** @type {ed | Sh | wh | kh} */ let T = ae(279);
+  /** @returns {ed} */ function wa(r, i, /** @type {ed | wh | Eh | kh | undefined} */ o, /** @type {ed | wh | Eh | kh | undefined} */ c, d) {
+    /** @type {ed | wh | Eh | kh} */ let T = ae(279);
     return (
       (T.modifiers = Ie(r)),
       (T.isTypeOnly = i),
-      (T.exportClause = _),
+      (T.exportClause = o),
       (T.moduleSpecifier = c),
       (T.attributes = T.assertClause = d),
       (T.transformFlags |= Ce(T.modifiers) | z(T.exportClause) | z(T.moduleSpecifier)),
@@ -21422,286 +21422,286 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       T
     );
   }
-  function nc(r, i, _, c, d, T) {
+  function nc(r, i, o, c, d, T) {
     return r.modifiers !== i ||
-      r.isTypeOnly !== _ ||
+      r.isTypeOnly !== o ||
       r.exportClause !== c ||
       r.moduleSpecifier !== d ||
       r.attributes !== T
-      ? ji(wa(i, _, c, d, T), r)
+      ? Ri(wa(i, o, c, d, T), r)
       : r;
   }
-  function ji(r, i) {
-    return (r !== i && r.modifiers === i.modifiers && (r.modifiers = i.modifiers), J(r, i));
+  function Ri(r, i) {
+    return (r !== i && r.modifiers === i.modifiers && (r.modifiers = i.modifiers), R(r, i));
   }
   /** @returns {ed} */ function Os(r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(280);
+    /** @type {ed | wh | Eh | kh} */ let i = O(280);
     return ((i.elements = me(r)), (i.transformFlags |= Ce(i.elements)), (i.transformFlags &= -67108865), i);
   }
-  function Eu(r, i) {
-    return r.elements !== i ? J(Os(i), r) : r;
+  function ku(r, i) {
+    return r.elements !== i ? R(Os(i), r) : r;
   }
-  /** @returns {ed} */ function ka(r, /** @type {ed | Sh | wh | kh | undefined} */ i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = O(282);
+  /** @returns {ed} */ function Ea(r, /** @type {ed | wh | Eh | kh | undefined} */ i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = O(282);
     return (
       (c.isTypeOnly = r),
-      (c.propertyName = nt(i)),
-      (c.name = nt(_)),
+      (c.propertyName = rt(i)),
+      (c.name = rt(o)),
       (c.transformFlags |= z(c.propertyName) | z(c.name)),
       (c.transformFlags &= -67108865),
       (c.jsDoc = void 0),
       c
     );
   }
-  function Au(r, i, _, c) {
-    return r.isTypeOnly !== i || r.propertyName !== _ || r.name !== c ? J(ka(i, _, c), r) : r;
+  function Au(r, i, o, c) {
+    return r.isTypeOnly !== i || r.propertyName !== o || r.name !== c ? R(Ea(i, o, c), r) : r;
   }
   /** @returns {ed} */ function Cu() {
-    /** @type {ed | Sh | wh | kh} */ let r = ae(283);
+    /** @type {ed | wh | Eh | kh} */ let r = ae(283);
     return ((r.jsDoc = void 0), r);
   }
-  /** @returns {ed} */ function Ms(/** @type {ed | Sh | wh | kh | undefined} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(284);
+  /** @returns {ed} */ function Ms(/** @type {ed | wh | Eh | kh | undefined} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(284);
     return ((i.expression = r), (i.transformFlags |= z(i.expression)), (i.transformFlags &= -67108865), i);
   }
   function Du(r, i) {
-    return r.expression !== i ? J(Ms(i), r) : r;
+    return r.expression !== i ? R(Ms(i), r) : r;
   }
   function rc(r) {
     return O(r);
   }
-  /** @returns {InstanceType<typeof ed>} */ function ic(/** @type {number} */ r, i, _ = !1) {
-    let c = Ls(r, _ ? i && s().parenthesizeNonArrayTypeOfPostfixType(i) : i);
-    return ((c.postfix = _), c);
+  /** @returns {InstanceType<typeof ed>} */ function ic(/** @type {number} */ r, i, o = !1) {
+    let c = Ls(r, o ? i && s().parenthesizeNonArrayTypeOfPostfixType(i) : i);
+    return ((c.postfix = o), c);
   }
   /** @returns {InstanceType<typeof ed>} */ function Ls(r, i) {
-    let _ = O(r);
-    return ((_.type = i), _);
+    let o = O(r);
+    return ((o.type = i), o);
   }
-  function Pu(r, i, _) {
-    return i.type !== _ ? J(ic(r, _, i.postfix), i) : i;
+  function Pu(r, i, o) {
+    return i.type !== o ? R(ic(r, o, i.postfix), i) : i;
   }
-  function Nu(r, i, _) {
-    return i.type !== _ ? J(Ls(r, _), i) : i;
+  function Nu(r, i, o) {
+    return i.type !== o ? R(Ls(r, o), i) : i;
   }
   function ac(r, i) {
-    let _ = ae(318);
+    let o = ae(318);
     return (
-      (_.parameters = Ie(r)),
-      (_.type = i),
-      (_.transformFlags = Ce(_.parameters) | (_.type ? 1 : 0)),
-      (_.jsDoc = void 0),
-      (_.locals = void 0),
-      (_.nextContainer = void 0),
-      (_.typeArguments = void 0),
-      _
+      (o.parameters = Ie(r)),
+      (o.type = i),
+      (o.transformFlags = Ce(o.parameters) | (o.type ? 1 : 0)),
+      (o.jsDoc = void 0),
+      (o.locals = void 0),
+      (o.nextContainer = void 0),
+      (o.typeArguments = void 0),
+      o
     );
   }
-  function Iu(r, i, _) {
-    return r.parameters !== i || r.type !== _ ? J(ac(i, _), r) : r;
+  function Iu(r, i, o) {
+    return r.parameters !== i || r.type !== o ? R(ac(i, o), r) : r;
   }
   function sc(r, i = !1) {
-    let _ = ae(323);
-    return ((_.jsDocPropertyTags = Ie(r)), (_.isArrayType = i), _);
+    let o = ae(323);
+    return ((o.jsDocPropertyTags = Ie(r)), (o.isArrayType = i), o);
   }
-  function Ou(r, i, _) {
-    return r.jsDocPropertyTags !== i || r.isArrayType !== _ ? J(sc(i, _), r) : r;
+  function Ou(r, i, o) {
+    return r.jsDocPropertyTags !== i || r.isArrayType !== o ? R(sc(i, o), r) : r;
   }
-  function _c(r) {
+  function oc(r) {
     let i = O(310);
     return ((i.type = r), i);
   }
   function js(r, i) {
-    return r.type !== i ? J(_c(i), r) : r;
+    return r.type !== i ? R(oc(i), r) : r;
   }
-  function oc(r, i, _) {
+  function _c(r, i, o) {
     let c = ae(324);
     return (
       (c.typeParameters = Ie(r)),
       (c.parameters = me(i)),
-      (c.type = _),
+      (c.type = o),
       (c.jsDoc = void 0),
       (c.locals = void 0),
       (c.nextContainer = void 0),
       c
     );
   }
-  function Mu(r, i, _, c) {
-    return r.typeParameters !== i || r.parameters !== _ || r.type !== c ? J(oc(i, _, c), r) : r;
+  function Mu(r, i, o, c) {
+    return r.typeParameters !== i || r.parameters !== o || r.type !== c ? R(_c(i, o, c), r) : r;
   }
-  function on(r) {
+  function cn(r) {
     let i = dl(r.kind);
-    return r.tagName.escapedText === Ra(i) ? r.tagName : He(i);
+    return r.tagName.escapedText === Ja(i) ? r.tagName : Xe(i);
   }
-  function Sn(r, i, _) {
+  function wn(r, i, o) {
     let c = O(r);
-    return ((c.tagName = i), (c.comment = _), c);
+    return ((c.tagName = i), (c.comment = o), c);
   }
-  function Gr(r, i, _) {
+  function Yr(r, i, o) {
     let c = ae(r);
-    return ((c.tagName = i), (c.comment = _), c);
+    return ((c.tagName = i), (c.comment = o), c);
   }
-  function Js(r, i, _, c) {
-    let d = Sn(346, r ?? He("template"), c);
-    return ((d.constraint = i), (d.typeParameters = me(_)), d);
+  function Rs(r, i, o, c) {
+    let d = wn(346, r ?? Xe("template"), c);
+    return ((d.constraint = i), (d.typeParameters = me(o)), d);
   }
-  function cc(r, i = on(r), _, c, d) {
-    return r.tagName !== i || r.constraint !== _ || r.typeParameters !== c || r.comment !== d
-      ? J(Js(i, _, c, d), r)
+  function cc(r, i = cn(r), o, c, d) {
+    return r.tagName !== i || r.constraint !== o || r.typeParameters !== c || r.comment !== d
+      ? R(Rs(i, o, c, d), r)
       : r;
   }
-  function Ea(r, i, _, c) {
-    let d = Gr(347, r ?? He("typedef"), c);
+  function ka(r, i, o, c) {
+    let d = Yr(347, r ?? Xe("typedef"), c);
     return (
       (d.typeExpression = i),
-      (d.fullName = _),
-      (d.name = im(_)),
+      (d.fullName = o),
+      (d.name = am(o)),
       (d.locals = void 0),
       (d.nextContainer = void 0),
       d
     );
   }
-  function Lu(r, i = on(r), _, c, d) {
-    return r.tagName !== i || r.typeExpression !== _ || r.fullName !== c || r.comment !== d ? J(Ea(i, _, c, d), r) : r;
+  function Lu(r, i = cn(r), o, c, d) {
+    return r.tagName !== i || r.typeExpression !== o || r.fullName !== c || r.comment !== d ? R(ka(i, o, c, d), r) : r;
   }
-  function Rs(r, i, _, c, d, T) {
-    let F = Gr(342, r ?? He("param"), T);
-    return ((F.typeExpression = c), (F.name = i), (F.isNameFirst = !!d), (F.isBracketed = _), F);
+  function Js(r, i, o, c, d, T) {
+    let F = Yr(342, r ?? Xe("param"), T);
+    return ((F.typeExpression = c), (F.name = i), (F.isNameFirst = !!d), (F.isBracketed = o), F);
   }
-  function ju(r, i = on(r), _, c, d, T, F) {
+  function ju(r, i = cn(r), o, c, d, T, F) {
     return r.tagName !== i ||
-      r.name !== _ ||
+      r.name !== o ||
       r.isBracketed !== c ||
       r.typeExpression !== d ||
       r.isNameFirst !== T ||
       r.comment !== F
-      ? J(Rs(i, _, c, d, T, F), r)
+      ? R(Js(i, o, c, d, T, F), r)
       : r;
   }
-  function lc(r, i, _, c, d, T) {
-    let F = Gr(349, r ?? He("prop"), T);
-    return ((F.typeExpression = c), (F.name = i), (F.isNameFirst = !!d), (F.isBracketed = _), F);
+  function lc(r, i, o, c, d, T) {
+    let F = Yr(349, r ?? Xe("prop"), T);
+    return ((F.typeExpression = c), (F.name = i), (F.isNameFirst = !!d), (F.isBracketed = o), F);
   }
-  function uc(r, i = on(r), _, c, d, T, F) {
+  function uc(r, i = cn(r), o, c, d, T, F) {
     return r.tagName !== i ||
-      r.name !== _ ||
+      r.name !== o ||
       r.isBracketed !== c ||
       r.typeExpression !== d ||
       r.isNameFirst !== T ||
       r.comment !== F
-      ? J(lc(i, _, c, d, T, F), r)
+      ? R(lc(i, o, c, d, T, F), r)
       : r;
   }
-  function pc(r, i, _, c) {
-    let d = Gr(339, r ?? He("callback"), c);
+  function pc(r, i, o, c) {
+    let d = Yr(339, r ?? Xe("callback"), c);
     return (
       (d.typeExpression = i),
-      (d.fullName = _),
-      (d.name = im(_)),
+      (d.fullName = o),
+      (d.name = am(o)),
       (d.locals = void 0),
       (d.nextContainer = void 0),
       d
     );
   }
-  function fc(r, i = on(r), _, c, d) {
-    return r.tagName !== i || r.typeExpression !== _ || r.fullName !== c || r.comment !== d ? J(pc(i, _, c, d), r) : r;
+  function fc(r, i = cn(r), o, c, d) {
+    return r.tagName !== i || r.typeExpression !== o || r.fullName !== c || r.comment !== d ? R(pc(i, o, c, d), r) : r;
   }
-  function dc(r, i, _) {
-    let c = Sn(340, r ?? He("overload"), _);
+  function dc(r, i, o) {
+    let c = wn(340, r ?? Xe("overload"), o);
     return ((c.typeExpression = i), c);
   }
-  function Us(r, i = on(r), _, c) {
-    return r.tagName !== i || r.typeExpression !== _ || r.comment !== c ? J(dc(i, _, c), r) : r;
+  function Us(r, i = cn(r), o, c) {
+    return r.tagName !== i || r.typeExpression !== o || r.comment !== c ? R(dc(i, o, c), r) : r;
   }
-  function Bs(r, i, _) {
-    let c = Sn(329, r ?? He("augments"), _);
+  function Bs(r, i, o) {
+    let c = wn(329, r ?? Xe("augments"), o);
     return ((c.class = i), c);
   }
-  function Ji(r, i = on(r), _, c) {
-    return r.tagName !== i || r.class !== _ || r.comment !== c ? J(Bs(i, _, c), r) : r;
+  function Ji(r, i = cn(r), o, c) {
+    return r.tagName !== i || r.class !== o || r.comment !== c ? R(Bs(i, o, c), r) : r;
   }
-  function mc(r, i, _) {
-    let c = Sn(330, r ?? He("implements"), _);
+  function mc(r, i, o) {
+    let c = wn(330, r ?? Xe("implements"), o);
     return ((c.class = i), c);
   }
-  function Yr(r, i, _) {
-    let c = Sn(348, r ?? He("see"), _);
+  function Hr(r, i, o) {
+    let c = wn(348, r ?? Xe("see"), o);
     return ((c.name = i), c);
   }
-  function Aa(r, i, _, c) {
-    return r.tagName !== i || r.name !== _ || r.comment !== c ? J(Yr(i, _, c), r) : r;
+  function Aa(r, i, o, c) {
+    return r.tagName !== i || r.name !== o || r.comment !== c ? R(Hr(i, o, c), r) : r;
   }
   function hc(r) {
     let i = O(311);
     return ((i.name = r), i);
   }
-  function Ju(r, i) {
-    return r.name !== i ? J(hc(i), r) : r;
+  function Ru(r, i) {
+    return r.name !== i ? R(hc(i), r) : r;
   }
   function yc(r, i) {
-    let _ = O(312);
-    return ((_.left = r), (_.right = i), (_.transformFlags |= z(_.left) | z(_.right)), _);
+    let o = O(312);
+    return ((o.left = r), (o.right = i), (o.transformFlags |= z(o.left) | z(o.right)), o);
   }
-  function Ru(r, i, _) {
-    return r.left !== i || r.right !== _ ? J(yc(i, _), r) : r;
+  function Ju(r, i, o) {
+    return r.left !== i || r.right !== o ? R(yc(i, o), r) : r;
   }
   function gc(r, i) {
-    let _ = O(325);
-    return ((_.name = r), (_.text = i), _);
+    let o = O(325);
+    return ((o.name = r), (o.text = i), o);
   }
-  function bc(r, i, _) {
-    return r.name !== i ? J(gc(i, _), r) : r;
+  function bc(r, i, o) {
+    return r.name !== i ? R(gc(i, o), r) : r;
   }
   function vc(r, i) {
-    let _ = O(326);
-    return ((_.name = r), (_.text = i), _);
+    let o = O(326);
+    return ((o.name = r), (o.text = i), o);
   }
-  function Uu(r, i, _) {
-    return r.name !== i ? J(vc(i, _), r) : r;
+  function Uu(r, i, o) {
+    return r.name !== i ? R(vc(i, o), r) : r;
   }
   function xc(r, i) {
-    let _ = O(327);
-    return ((_.name = r), (_.text = i), _);
+    let o = O(327);
+    return ((o.name = r), (o.text = i), o);
   }
-  function Bu(r, i, _) {
-    return r.name !== i ? J(xc(i, _), r) : r;
+  function Bu(r, i, o) {
+    return r.name !== i ? R(xc(i, o), r) : r;
   }
-  function qu(r, i = on(r), _, c) {
-    return r.tagName !== i || r.class !== _ || r.comment !== c ? J(mc(i, _, c), r) : r;
+  function qu(r, i = cn(r), o, c) {
+    return r.tagName !== i || r.class !== o || r.comment !== c ? R(mc(i, o, c), r) : r;
   }
-  function Tc(r, i, _) {
-    return Sn(r, i ?? He(dl(r)), _);
+  function Tc(r, i, o) {
+    return wn(r, i ?? Xe(dl(r)), o);
   }
-  function Fu(r, i, _ = on(i), c) {
-    return i.tagName !== _ || i.comment !== c ? J(Tc(r, _, c), i) : i;
+  function Fu(r, i, o = cn(i), c) {
+    return i.tagName !== o || i.comment !== c ? R(Tc(r, o, c), i) : i;
   }
-  function Sc(r, i, _, c) {
-    let d = Sn(r, i ?? He(dl(r)), c);
-    return ((d.typeExpression = _), d);
+  function Sc(r, i, o, c) {
+    let d = wn(r, i ?? Xe(dl(r)), c);
+    return ((d.typeExpression = o), d);
   }
-  function zu(r, i, _ = on(i), c, d) {
-    return i.tagName !== _ || i.typeExpression !== c || i.comment !== d ? J(Sc(r, _, c, d), i) : i;
+  function zu(r, i, o = cn(i), c, d) {
+    return i.tagName !== o || i.typeExpression !== c || i.comment !== d ? R(Sc(r, o, c, d), i) : i;
   }
   function wc(r, i) {
-    return Sn(328, r, i);
+    return wn(328, r, i);
   }
-  function Vu(r, i, _) {
-    return r.tagName !== i || r.comment !== _ ? J(wc(i, _), r) : r;
+  function Vu(r, i, o) {
+    return r.tagName !== i || r.comment !== o ? R(wc(i, o), r) : r;
   }
-  function kc(r, i, _) {
-    let c = Gr(341, r ?? He(dl(341)), _);
+  function Ec(r, i, o) {
+    let c = Yr(341, r ?? Xe(dl(341)), o);
     return ((c.typeExpression = i), (c.locals = void 0), (c.nextContainer = void 0), c);
   }
-  function qs(r, i = on(r), _, c) {
-    return r.tagName !== i || r.typeExpression !== _ || r.comment !== c ? J(kc(i, _, c), r) : r;
+  function qs(r, i = cn(r), o, c) {
+    return r.tagName !== i || r.typeExpression !== o || r.comment !== c ? R(Ec(i, o, c), r) : r;
   }
-  function Ec(r, i, _, c, d) {
-    let T = Sn(352, r ?? He("import"), d);
-    return ((T.importClause = i), (T.moduleSpecifier = _), (T.attributes = c), (T.comment = d), T);
+  function kc(r, i, o, c, d) {
+    let T = wn(352, r ?? Xe("import"), d);
+    return ((T.importClause = i), (T.moduleSpecifier = o), (T.attributes = c), (T.comment = d), T);
   }
-  function Ac(r, i, _, c, d, T) {
-    return r.tagName !== i || r.comment !== T || r.importClause !== _ || r.moduleSpecifier !== c || r.attributes !== d
-      ? J(Ec(i, _, c, d, T), r)
+  function Ac(r, i, o, c, d, T) {
+    return r.tagName !== i || r.comment !== T || r.importClause !== o || r.moduleSpecifier !== c || r.attributes !== d
+      ? R(kc(i, o, c, d, T), r)
       : r;
   }
   function Fs(r) {
@@ -21709,221 +21709,221 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
     return ((i.text = r), i);
   }
   function Wu(r, i) {
-    return r.text !== i ? J(Fs(i), r) : r;
+    return r.text !== i ? R(Fs(i), r) : r;
   }
-  function Ri(r, i) {
-    let _ = O(321);
-    return ((_.comment = r), (_.tags = Ie(i)), _);
+  function Ui(r, i) {
+    let o = O(321);
+    return ((o.comment = r), (o.tags = Ie(i)), o);
   }
-  function Cc(r, i, _) {
-    return r.comment !== i || r.tags !== _ ? J(Ri(i, _), r) : r;
+  function Cc(r, i, o) {
+    return r.comment !== i || r.tags !== o ? R(Ui(i, o), r) : r;
   }
-  /** @returns {ed} */ function Dc(/** @type {ed | Sh | wh | kh} */ r, i, /** @type {ed | Sh | wh | kh} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = O(285);
+  /** @returns {ed} */ function Dc(/** @type {ed | wh | Eh | kh} */ r, i, /** @type {ed | wh | Eh | kh} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = O(285);
     return (
       (c.openingElement = r),
       (c.children = me(i)),
-      (c.closingElement = _),
+      (c.closingElement = o),
       (c.transformFlags |= z(c.openingElement) | Ce(c.children) | z(c.closingElement) | 2),
       c
     );
   }
-  function Gu(r, i, _, c) {
-    return r.openingElement !== i || r.children !== _ || r.closingElement !== c ? J(Dc(i, _, c), r) : r;
+  function Gu(r, i, o, c) {
+    return r.openingElement !== i || r.children !== o || r.closingElement !== c ? R(Dc(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function Pc(/** @type {ed | Sh | wh | kh} */ r, i, /** @type {ed | Sh | wh | kh} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = O(286);
+  /** @returns {ed} */ function Pc(/** @type {ed | wh | Eh | kh} */ r, i, /** @type {ed | wh | Eh | kh} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = O(286);
     return (
       (c.tagName = r),
       (c.typeArguments = Ie(i)),
-      (c.attributes = _),
+      (c.attributes = o),
       (c.transformFlags |= z(c.tagName) | Ce(c.typeArguments) | z(c.attributes) | 2),
       c.typeArguments && (c.transformFlags |= 1),
       c
     );
   }
-  function Yu(r, i, _, c) {
-    return r.tagName !== i || r.typeArguments !== _ || r.attributes !== c ? J(Pc(i, _, c), r) : r;
+  function Yu(r, i, o, c) {
+    return r.tagName !== i || r.typeArguments !== o || r.attributes !== c ? R(Pc(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function Ca(/** @type {ed | Sh | wh | kh} */ r, i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = O(287);
+  /** @returns {ed} */ function Ca(/** @type {ed | wh | Eh | kh} */ r, i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = O(287);
     return (
       (c.tagName = r),
       (c.typeArguments = Ie(i)),
-      (c.attributes = _),
+      (c.attributes = o),
       (c.transformFlags |= z(c.tagName) | Ce(c.typeArguments) | z(c.attributes) | 2),
       i && (c.transformFlags |= 1),
       c
     );
   }
-  function Nc(r, i, _, c) {
-    return r.tagName !== i || r.typeArguments !== _ || r.attributes !== c ? J(Ca(i, _, c), r) : r;
+  function Nc(r, i, o, c) {
+    return r.tagName !== i || r.typeArguments !== o || r.attributes !== c ? R(Ca(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function zs(/** @type {ed | Sh | wh | kh} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(288);
+  /** @returns {ed} */ function zs(/** @type {ed | wh | Eh | kh} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = O(288);
     return ((i.tagName = r), (i.transformFlags |= z(i.tagName) | 2), i);
   }
   function Da(r, i) {
-    return r.tagName !== i ? J(zs(i), r) : r;
+    return r.tagName !== i ? R(zs(i), r) : r;
   }
-  /** @returns {ed} */ function Ht(/** @type {ed | Sh | wh | kh | undefined} */ r, i, /** @type {ed | Sh | wh | kh | undefined} */ _) {
-    /** @type {ed | Sh | wh | kh} */ let c = O(289);
+  /** @returns {ed} */ function Qt(/** @type {ed | wh | Eh | kh | undefined} */ r, i, /** @type {ed | wh | Eh | kh | undefined} */ o) {
+    /** @type {ed | wh | Eh | kh} */ let c = O(289);
     return (
       (c.openingFragment = r),
       (c.children = me(i)),
-      (c.closingFragment = _),
+      (c.closingFragment = o),
       (c.transformFlags |= z(c.openingFragment) | Ce(c.children) | z(c.closingFragment) | 2),
       c
     );
   }
-  function Ic(r, i, _, c) {
-    return r.openingFragment !== i || r.children !== _ || r.closingFragment !== c ? J(Ht(i, _, c), r) : r;
+  function Ic(r, i, o, c) {
+    return r.openingFragment !== i || r.children !== o || r.closingFragment !== c ? R(Qt(i, o, c), r) : r;
   }
-  /** @returns {ed} */ function Ui(/** @type {string} */ r, i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(12);
-    return ((_.text = r), (_.containsOnlyTriviaWhiteSpaces = !!i), (_.transformFlags |= 2), _);
+  /** @returns {ed} */ function Bi(/** @type {string} */ r, i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(12);
+    return ((o.text = r), (o.containsOnlyTriviaWhiteSpaces = !!i), (o.transformFlags |= 2), o);
   }
-  function Hu(r, i, _) {
-    return r.text !== i || r.containsOnlyTriviaWhiteSpaces !== _ ? J(Ui(i, _), r) : r;
+  function Hu(r, i, o) {
+    return r.text !== i || r.containsOnlyTriviaWhiteSpaces !== o ? R(Bi(i, o), r) : r;
   }
   /** @returns {ed} */ function Oc() {
-    /** @type {ed | Sh | wh | kh} */ let r = O(290);
+    /** @type {ed | wh | Eh | kh} */ let r = O(290);
     return ((r.transformFlags |= 2), r);
   }
   /** @returns {ed} */ function Mc() {
-    /** @type {ed | Sh | wh | kh} */ let r = O(291);
+    /** @type {ed | wh | Eh | kh} */ let r = O(291);
     return ((r.transformFlags |= 2), r);
   }
-  /** @returns {ed} */ function Lc(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = ae(292);
-    return ((_.name = r), (_.initializer = i), (_.transformFlags |= z(_.name) | z(_.initializer) | 2), _);
+  /** @returns {ed} */ function Lc(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = ae(292);
+    return ((o.name = r), (o.initializer = i), (o.transformFlags |= z(o.name) | z(o.initializer) | 2), o);
   }
-  function Xu(r, i, _) {
-    return r.name !== i || r.initializer !== _ ? J(Lc(i, _), r) : r;
+  function Xu(r, i, o) {
+    return r.name !== i || r.initializer !== o ? R(Lc(i, o), r) : r;
   }
-  /** @returns {ed} */ function Bi(r) {
-    /** @type {ed | Sh | wh | kh} */ let i = ae(293);
+  /** @returns {ed} */ function qi(r) {
+    /** @type {ed | wh | Eh | kh} */ let i = ae(293);
     return ((i.properties = me(r)), (i.transformFlags |= Ce(i.properties) | 2), i);
   }
   function $u(r, i) {
-    return r.properties !== i ? J(Bi(i), r) : r;
+    return r.properties !== i ? R(qi(i), r) : r;
   }
-  /** @returns {ed} */ function jc(/** @type {ed | wh | Sh | kh} */ r) {
+  /** @returns {ed} */ function jc(/** @type {ed | Eh | wh | kh} */ r) {
     let i = O(294);
     return ((i.expression = r), (i.transformFlags |= z(i.expression) | 2), i);
   }
   function Qu(r, i) {
-    return r.expression !== i ? J(jc(i), r) : r;
+    return r.expression !== i ? R(jc(i), r) : r;
   }
-  /** @returns {ed} */ function Jc(r, /** @type {ed | Sh | wh | kh | undefined} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(295);
+  /** @returns {ed} */ function Rc(r, /** @type {ed | wh | Eh | kh | undefined} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(295);
     return (
-      (_.dotDotDotToken = r),
-      (_.expression = i),
-      (_.transformFlags |= z(_.dotDotDotToken) | z(_.expression) | 2),
-      _
+      (o.dotDotDotToken = r),
+      (o.expression = i),
+      (o.transformFlags |= z(o.dotDotDotToken) | z(o.expression) | 2),
+      o
     );
   }
   function Vs(r, i) {
-    return r.expression !== i ? J(Jc(r.dotDotDotToken, i), r) : r;
+    return r.expression !== i ? R(Rc(r.dotDotDotToken, i), r) : r;
   }
-  /** @returns {ed} */ function _i(/** @type {ed | wh | Sh | kh} */ r, /** @type {ed | wh | Sh | kh} */ i) {
-    let _ = O(296);
-    return ((_.namespace = r), (_.name = i), (_.transformFlags |= z(_.namespace) | z(_.name) | 2), _);
+  /** @returns {ed} */ function _i(/** @type {ed | Eh | wh | kh} */ r, /** @type {ed | Eh | wh | kh} */ i) {
+    let o = O(296);
+    return ((o.namespace = r), (o.name = i), (o.transformFlags |= z(o.namespace) | z(o.name) | 2), o);
   }
-  function Ku(r, i, _) {
-    return r.namespace !== i || r.name !== _ ? J(_i(i, _), r) : r;
+  function Ku(r, i, o) {
+    return r.namespace !== i || r.name !== o ? R(_i(i, o), r) : r;
   }
-  /** @returns {ed} */ function Pa(/** @type {ed | Sh | wh | kh | undefined} */ r, i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(297);
+  /** @returns {ed} */ function Pa(/** @type {ed | wh | Eh | kh | undefined} */ r, i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(297);
     return (
-      (_.expression = s().parenthesizeExpressionForDisallowedComma(r)),
-      (_.statements = me(i)),
-      (_.transformFlags |= z(_.expression) | Ce(_.statements)),
-      (_.jsDoc = void 0),
-      _
+      (o.expression = s().parenthesizeExpressionForDisallowedComma(r)),
+      (o.statements = me(i)),
+      (o.transformFlags |= z(o.expression) | Ce(o.statements)),
+      (o.jsDoc = void 0),
+      o
     );
   }
-  function Rc(r, i, _) {
-    return r.expression !== i || r.statements !== _ ? J(Pa(i, _), r) : r;
+  function Jc(r, i, o) {
+    return r.expression !== i || r.statements !== o ? R(Pa(i, o), r) : r;
   }
   /** @returns {ed} */ function Uc(r) {
-    /** @type {ed | Sh | wh | kh} */ let i = O(298);
+    /** @type {ed | wh | Eh | kh} */ let i = O(298);
     return ((i.statements = me(r)), (i.transformFlags = Ce(i.statements)), i);
   }
-  function oi(r, i) {
-    return r.statements !== i ? J(Uc(i), r) : r;
+  function ci(r, i) {
+    return r.statements !== i ? R(Uc(i), r) : r;
   }
   function Ws(r, i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(299);
-    switch (((_.token = r), (_.types = me(i)), (_.transformFlags |= Ce(_.types)), r)) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(299);
+    switch (((o.token = r), (o.types = me(i)), (o.transformFlags |= Ce(o.types)), r)) {
       case 96:
-        _.transformFlags |= 1024;
+        o.transformFlags |= 1024;
         break;
       case 119:
-        _.transformFlags |= 1;
+        o.transformFlags |= 1;
         break;
       default:
         return q.assertNever(r);
     }
-    return _;
+    return o;
   }
   function Zu(r, i) {
-    return r.types !== i ? J(Ws(r.token, i), r) : r;
+    return r.types !== i ? R(Ws(r.token, i), r) : r;
   }
-  /** @returns {ed} */ function Bc(/** @type {ed | Sh | wh | kh | undefined} */ r, /** @type {ed | Sh | wh | kh} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = O(300);
+  /** @returns {ed} */ function Bc(/** @type {ed | wh | Eh | kh | undefined} */ r, /** @type {ed | wh | Eh | kh} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = O(300);
     return (
-      (_.variableDeclaration = wn(r)),
-      (_.block = i),
-      (_.transformFlags |= z(_.variableDeclaration) | z(_.block) | (r ? 0 : 64)),
-      (_.locals = void 0),
-      (_.nextContainer = void 0),
-      _
+      (o.variableDeclaration = En(r)),
+      (o.block = i),
+      (o.transformFlags |= z(o.variableDeclaration) | z(o.block) | (r ? 0 : 64)),
+      (o.locals = void 0),
+      (o.nextContainer = void 0),
+      o
     );
   }
-  function qc(r, i, _) {
-    return r.variableDeclaration !== i || r.block !== _ ? J(Bc(i, _), r) : r;
+  function qc(r, i, o) {
+    return r.variableDeclaration !== i || r.block !== o ? R(Bc(i, o), r) : r;
   }
-  /** @returns {ed} */ function Na(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = ae(304);
+  /** @returns {ed} */ function Na(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = ae(304);
     return (
-      (_.name = nt(r)),
-      (_.initializer = s().parenthesizeExpressionForDisallowedComma(i)),
-      (_.transformFlags |= Un(_.name) | z(_.initializer)),
-      (_.modifiers = void 0),
-      (_.questionToken = void 0),
-      (_.exclamationToken = void 0),
-      (_.jsDoc = void 0),
-      _
+      (o.name = rt(r)),
+      (o.initializer = s().parenthesizeExpressionForDisallowedComma(i)),
+      (o.transformFlags |= Bn(o.name) | z(o.initializer)),
+      (o.modifiers = void 0),
+      (o.questionToken = void 0),
+      (o.exclamationToken = void 0),
+      (o.jsDoc = void 0),
+      o
     );
   }
-  function Gs(r, i, _) {
-    return r.name !== i || r.initializer !== _ ? ci(Na(i, _), r) : r;
+  function Gs(r, i, o) {
+    return r.name !== i || r.initializer !== o ? li(Na(i, o), r) : r;
   }
-  function ci(r, i) {
+  function li(r, i) {
     return (
       r !== i &&
         ((r.modifiers = i.modifiers), (r.questionToken = i.questionToken), (r.exclamationToken = i.exclamationToken)),
-      J(r, i)
+      R(r, i)
     );
   }
-  /** @returns {ed} */ function Fc(/** @type {ed | Sh | wh | kh} */ r, i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = ae(305);
+  /** @returns {ed} */ function Fc(/** @type {ed | wh | Eh | kh} */ r, i) {
+    /** @type {ed | wh | Eh | kh} */ let o = ae(305);
     return (
-      (_.name = nt(r)),
-      (_.objectAssignmentInitializer = i && s().parenthesizeExpressionForDisallowedComma(i)),
-      (_.transformFlags |= Ba(_.name) | z(_.objectAssignmentInitializer) | 1024),
-      (_.equalsToken = void 0),
-      (_.modifiers = void 0),
-      (_.questionToken = void 0),
-      (_.exclamationToken = void 0),
-      (_.jsDoc = void 0),
-      _
+      (o.name = rt(r)),
+      (o.objectAssignmentInitializer = i && s().parenthesizeExpressionForDisallowedComma(i)),
+      (o.transformFlags |= Ba(o.name) | z(o.objectAssignmentInitializer) | 1024),
+      (o.equalsToken = void 0),
+      (o.modifiers = void 0),
+      (o.questionToken = void 0),
+      (o.exclamationToken = void 0),
+      (o.jsDoc = void 0),
+      o
     );
   }
-  function ep(r, i, _) {
-    return r.name !== i || r.objectAssignmentInitializer !== _ ? tp(Fc(i, _), r) : r;
+  function ep(r, i, o) {
+    return r.name !== i || r.objectAssignmentInitializer !== o ? tp(Fc(i, o), r) : r;
   }
   function tp(r, i) {
     return (
@@ -21932,11 +21932,11 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
         (r.questionToken = i.questionToken),
         (r.exclamationToken = i.exclamationToken),
         (r.equalsToken = i.equalsToken)),
-      J(r, i)
+      R(r, i)
     );
   }
-  /** @returns {ed} */ function zc(/** @type {ed | Sh | wh | kh} */ r) {
-    /** @type {ed | Sh | wh | kh} */ let i = ae(306);
+  /** @returns {ed} */ function zc(/** @type {ed | wh | Eh | kh} */ r) {
+    /** @type {ed | wh | Eh | kh} */ let i = ae(306);
     return (
       (i.expression = s().parenthesizeExpressionForDisallowedComma(r)),
       (i.transformFlags |= z(i.expression) | 128 | 65536),
@@ -21945,27 +21945,27 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
     );
   }
   function Vc(r, i) {
-    return r.expression !== i ? J(zc(i), r) : r;
+    return r.expression !== i ? R(zc(i), r) : r;
   }
-  /** @returns {ed} */ function Ys(/** @type {ed | Sh | wh | kh} */ r, /** @type {ed | Sh | wh | kh | undefined} */ i) {
-    /** @type {ed | Sh | wh | kh} */ let _ = ae(307);
+  /** @returns {ed} */ function Ys(/** @type {ed | wh | Eh | kh} */ r, /** @type {ed | wh | Eh | kh | undefined} */ i) {
+    /** @type {ed | wh | Eh | kh} */ let o = ae(307);
     return (
-      (_.name = nt(r)),
-      (_.initializer = i && s().parenthesizeExpressionForDisallowedComma(i)),
-      (_.transformFlags |= z(_.name) | z(_.initializer) | 1),
-      (_.jsDoc = void 0),
-      _
+      (o.name = rt(r)),
+      (o.initializer = i && s().parenthesizeExpressionForDisallowedComma(i)),
+      (o.transformFlags |= z(o.name) | z(o.initializer) | 1),
+      (o.jsDoc = void 0),
+      o
     );
   }
-  function Jn(r, i, _) {
-    return r.name !== i || r.initializer !== _ ? J(Ys(i, _), r) : r;
+  function Jn(r, i, o) {
+    return r.name !== i || r.initializer !== o ? R(Ys(i, o), r) : r;
   }
-  function Wc(r, /** @type {ed | Sh | wh | kh | undefined} */ i, _) {
+  function Wc(r, /** @type {ed | wh | Eh | kh | undefined} */ i, o) {
     let c = t.createBaseSourceFileNode(308);
     return (
       (c.statements = me(r)),
       (c.endOfFileToken = i),
-      (c.flags |= _),
+      (c.flags |= o),
       (c.text = ""),
       (c.fileName = ""),
       (c.path = ""),
@@ -22015,16 +22015,16 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
           get() {
             return this.redirectInfo.redirectTarget.id;
           },
-          set(_) {
-            this.redirectInfo.redirectTarget.id = _;
+          set(o) {
+            this.redirectInfo.redirectTarget.id = o;
           },
         },
         symbol: {
           get() {
             return this.redirectInfo.redirectTarget.symbol;
           },
-          set(_) {
-            this.redirectInfo.redirectTarget.symbol = _;
+          set(o) {
+            this.redirectInfo.redirectTarget.symbol = o;
           },
         },
       }),
@@ -22049,13 +22049,13 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
   function rp(r) {
     let i = t.createBaseSourceFileNode(308);
     i.flags |= r.flags & -17;
-    for (let _ in r)
-      if (!(Or(i, _) || !Or(r, _))) {
-        if (_ === "emitNode") {
+    for (let o in r)
+      if (!(Mr(i, o) || !Mr(r, o))) {
+        if (o === "emitNode") {
           i.emitNode = void 0;
           continue;
         }
-        i[_] = r[_];
+        i[o] = r[o];
       }
     return i;
   }
@@ -22063,11 +22063,11 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
     let i = r.redirectInfo ? np(r) : rp(r);
     return (a(i, r), i);
   }
-  function Xs(r, i, _, c, d, T, F) {
+  function Xs(r, i, o, c, d, T, F) {
     let fe = Hs(r);
     return (
       (fe.statements = me(i)),
-      (fe.isDeclarationFile = _),
+      (fe.isDeclarationFile = o),
       (fe.referencedFiles = c),
       (fe.typeReferenceDirectives = d),
       (fe.hasNoDefaultLib = T),
@@ -22079,18 +22079,18 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
   function ip(
     r,
     i,
-    _ = r.isDeclarationFile,
+    o = r.isDeclarationFile,
     c = r.referencedFiles,
     d = r.typeReferenceDirectives,
     T = !1,
     F = r.libReferenceDirectives,
   ) {
     return r.statements !== i ||
-      r.isDeclarationFile !== _ ||
+      r.isDeclarationFile !== o ||
       r.referencedFiles !== c ||
       r.typeReferenceDirectives !== d ||
       r.libReferenceDirectives !== F
-      ? J(Xs(r, i, _, c, d, !1, F), r)
+      ? R(Xs(r, i, o, c, d, !1, F), r)
       : r;
   }
   function Yc(r) {
@@ -22104,11 +22104,11 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
     );
   }
   function Hc(r, i) {
-    return r.sourceFiles !== i ? J(Yc(i), r) : r;
+    return r.sourceFiles !== i ? R(Yc(i), r) : r;
   }
-  function ap(r, i = !1, _) {
+  function ap(r, i = !1, o) {
     let c = O(238);
-    return ((c.type = r), (c.isSpread = i), (c.tupleNameSource = _), c);
+    return ((c.type = r), (c.isSpread = i), (c.tupleNameSource = o), c);
   }
   function sp(r) {
     let i = O(353);
@@ -22116,41 +22116,41 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
   }
   function Ia(r) {
     let i = O(354);
-    return ((i.original = r), yn(i, r), i);
+    return ((i.original = r), gn(i, r), i);
   }
   function $s(r, i) {
-    let _ = O(356);
-    return ((_.expression = r), (_.original = i), (_.transformFlags |= z(_.expression) | 1), yn(_, i), _);
+    let o = O(356);
+    return ((o.expression = r), (o.original = i), (o.transformFlags |= z(o.expression) | 1), gn(o, i), o);
   }
   function Xc(r, i) {
-    return r.expression !== i ? J($s(i, r.original), r) : r;
+    return r.expression !== i ? R($s(i, r.original), r) : r;
   }
-  function _p() {
+  function op() {
     return O(355);
   }
-  function op(r) {
+  function _p(r) {
     if (Ua(r) && !wl(r) && !r.original && !r.emitNode && !r.id) {
-      if (mv(r)) return r.elements;
-      if (ra(r) && Zb(r.operatorToken)) return [r.left, r.right];
+      if (hv(r)) return r.elements;
+      if (ia(r) && ev(r.operatorToken)) return [r.left, r.right];
     }
     return r;
   }
   function Qs(r) {
     let i = O(357);
-    return ((i.elements = me(Sy(r, op))), (i.transformFlags |= Ce(i.elements)), i);
+    return ((i.elements = me(wy(r, _p))), (i.transformFlags |= Ce(i.elements)), i);
   }
   function cp(r, i) {
-    return r.elements !== i ? J(Qs(i), r) : r;
+    return r.elements !== i ? R(Qs(i), r) : r;
   }
   function Ks(r, i) {
-    let _ = O(358);
-    return ((_.expression = r), (_.thisArg = i), (_.transformFlags |= z(_.expression) | z(_.thisArg)), _);
+    let o = O(358);
+    return ((o.expression = r), (o.thisArg = i), (o.transformFlags |= z(o.expression) | z(o.thisArg)), o);
   }
-  function $c(r, i, _) {
-    return r.expression !== i || r.thisArg !== _ ? J(Ks(i, _), r) : r;
+  function $c(r, i, o) {
+    return r.expression !== i || r.thisArg !== o ? R(Ks(i, o), r) : r;
   }
   function Qc(r) {
-    let i = bn(r.escapedText);
+    let i = vn(r.escapedText);
     return (
       (i.flags |= r.flags & -17),
       (i.transformFlags = r.transformFlags),
@@ -22160,18 +22160,18 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
     );
   }
   function lp(r) {
-    let i = bn(r.escapedText);
+    let i = vn(r.escapedText);
     ((i.flags |= r.flags & -17),
       (i.jsDoc = r.jsDoc),
       (i.flowNode = r.flowNode),
       (i.symbol = r.symbol),
       (i.transformFlags = r.transformFlags),
       a(i, r));
-    let _ = getIdentifierTypeArguments(r);
-    return (_ && setIdentifierTypeArguments(i, _), i);
+    let o = getIdentifierTypeArguments(r);
+    return (o && setIdentifierTypeArguments(i, o), i);
   }
   function up(r) {
-    let i = Mn(r.escapedText);
+    let i = Ln(r.escapedText);
     return (
       (i.flags |= r.flags & -17),
       (i.transformFlags = r.transformFlags),
@@ -22181,112 +22181,112 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
     );
   }
   function Kc(r) {
-    let i = Mn(r.escapedText);
+    let i = Ln(r.escapedText);
     return ((i.flags |= r.flags & -17), (i.transformFlags = r.transformFlags), a(i, r), i);
   }
   function Oa(r) {
     if (r === void 0) return r;
-    if (oh(r)) return Hs(r);
+    if (ch(r)) return Hs(r);
     if (Fa(r)) return Qc(r);
-    if (et(r)) return lp(r);
-    if (u1(r)) return up(r);
-    if (xi(r)) return Kc(r);
+    if (tt(r)) return lp(r);
+    if (p1(r)) return up(r);
+    if (Ti(r)) return Kc(r);
     let i = xf(r.kind) ? t.createBaseNode(r.kind) : t.createBaseTokenNode(r.kind);
     ((i.flags |= r.flags & -17), (i.transformFlags = r.transformFlags), a(i, r));
-    for (let _ in r) Or(i, _) || !Or(r, _) || (i[_] = r[_]);
+    for (let o in r) Mr(i, o) || !Mr(r, o) || (i[o] = r[o]);
     return i;
   }
-  function pp(r, i, _) {
-    return Ni(us(void 0, void 0, void 0, void 0, i ? [i] : [], void 0, Wr(r, !0)), void 0, _ ? [_] : []);
+  function pp(r, i, o) {
+    return Ii(us(void 0, void 0, void 0, void 0, i ? [i] : [], void 0, Gr(r, !0)), void 0, o ? [o] : []);
   }
-  function fp(r, i, _) {
-    return Ni(ps(void 0, void 0, i ? [i] : [], void 0, void 0, Wr(r, !0)), void 0, _ ? [_] : []);
+  function fp(r, i, o) {
+    return Ii(ps(void 0, void 0, i ? [i] : [], void 0, void 0, Gr(r, !0)), void 0, o ? [o] : []);
   }
-  function qi() {
+  function Fi() {
     return fs(V("0"));
   }
   function Zc(r) {
     return Sa(void 0, !1, r);
   }
   function el(r) {
-    return wa(void 0, !1, Os([ka(!1, void 0, r)]));
+    return wa(void 0, !1, Os([Ea(!1, void 0, r)]));
   }
   function dp(r, i) {
     return i === "null"
-      ? be.createStrictEquality(r, Rt())
+      ? be.createStrictEquality(r, Ut())
       : i === "undefined"
-        ? be.createStrictEquality(r, qi())
-        : be.createStrictEquality(ha(r), mt(i));
+        ? be.createStrictEquality(r, Fi())
+        : be.createStrictEquality(ha(r), ht(i));
   }
   function Zs(r, i) {
     return i === "null"
-      ? be.createStrictInequality(r, Rt())
+      ? be.createStrictInequality(r, Ut())
       : i === "undefined"
-        ? be.createStrictInequality(r, qi())
-        : be.createStrictInequality(ha(r), mt(i));
+        ? be.createStrictInequality(r, Fi())
+        : be.createStrictInequality(ha(r), ht(i));
   }
-  function Hr(r, i, _) {
-    return Ud(r) ? os(Di(r, void 0, i), void 0, void 0, _) : Ni(pr(r, i), void 0, _);
+  function Xr(r, i, o) {
+    return Bd(r) ? _s(Pi(r, void 0, i), void 0, void 0, o) : Ii(fr(r, i), void 0, o);
   }
-  function mp(r, i, _) {
-    return Hr(r, "bind", [i, ..._]);
+  function mp(r, i, o) {
+    return Xr(r, "bind", [i, ...o]);
   }
-  function hp(r, i, _) {
-    return Hr(r, "call", [i, ..._]);
+  function hp(r, i, o) {
+    return Xr(r, "call", [i, ...o]);
   }
-  function yp(r, i, _) {
-    return Hr(r, "apply", [i, _]);
+  function yp(r, i, o) {
+    return Xr(r, "apply", [i, o]);
   }
-  function Fi(r, i, _) {
-    return Hr(He(r), i, _);
+  function zi(r, i, o) {
+    return Xr(Xe(r), i, o);
   }
   function gp(r, i) {
-    return Hr(r, "slice", i === void 0 ? [] : [Cr(i)]);
+    return Xr(r, "slice", i === void 0 ? [] : [Dr(i)]);
   }
-  function zi(r, i) {
-    return Hr(r, "concat", i);
+  function Vi(r, i) {
+    return Xr(r, "concat", i);
   }
-  function bp(r, i, _) {
-    return Fi("Object", "defineProperty", [r, Cr(i), _]);
+  function bp(r, i, o) {
+    return zi("Object", "defineProperty", [r, Dr(i), o]);
   }
-  function e_(r, i) {
-    return Fi("Object", "getOwnPropertyDescriptor", [r, Cr(i)]);
+  function eo(r, i) {
+    return zi("Object", "getOwnPropertyDescriptor", [r, Dr(i)]);
   }
-  function li(r, i, _) {
-    return Fi("Reflect", "get", _ ? [r, i, _] : [r, i]);
+  function ui(r, i, o) {
+    return zi("Reflect", "get", o ? [r, i, o] : [r, i]);
   }
-  function tl(r, i, _, c) {
-    return Fi("Reflect", "set", c ? [r, i, _, c] : [r, i, _]);
+  function tl(r, i, o, c) {
+    return zi("Reflect", "set", c ? [r, i, o, c] : [r, i, o]);
   }
-  function ui(r, i, _) {
-    return _ ? (r.push(Na(i, _)), !0) : !1;
+  function pi(r, i, o) {
+    return o ? (r.push(Na(i, o)), !0) : !1;
   }
   function vp(r, i) {
-    let _ = [];
-    (ui(_, "enumerable", Cr(r.enumerable)), ui(_, "configurable", Cr(r.configurable)));
-    let c = ui(_, "writable", Cr(r.writable));
-    c = ui(_, "value", r.value) || c;
-    let d = ui(_, "get", r.get);
+    let o = [];
+    (pi(o, "enumerable", Dr(r.enumerable)), pi(o, "configurable", Dr(r.configurable)));
+    let c = pi(o, "writable", Dr(r.writable));
+    c = pi(o, "value", r.value) || c;
+    let d = pi(o, "get", r.get);
     return (
-      (d = ui(_, "set", r.set) || d),
+      (d = pi(o, "set", r.set) || d),
       q.assert(!(c && d), "A PropertyDescriptor may not be both an accessor descriptor and a data descriptor."),
-      Ci(_, !i)
+      Di(o, !i)
     );
   }
   function nl(r, i) {
     switch (r.kind) {
       case 218:
-        return W_(r, i);
+        return Go(r, i);
       case 217:
-        return V_(r, r.type, i);
+        return Wo(r, r.type, i);
       case 235:
         return ba(r, i, r.type);
       case 239:
-        return co(r, i, r.type);
+        return l_(r, i, r.type);
       case 236:
-        return oo(r, i);
+        return c_(r, i);
       case 234:
-        return so(r, i, r.typeArguments);
+        return o_(r, i, r.typeArguments);
       case 356:
         return Xc(r, i);
     }
@@ -22297,21 +22297,21 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       Ua(r) &&
       Ua(getSourceMapRange(r)) &&
       Ua(getCommentRange(r)) &&
-      !nn(getSyntheticLeadingComments(r)) &&
-      !nn(getSyntheticTrailingComments(r))
+      !rn(getSyntheticLeadingComments(r)) &&
+      !rn(getSyntheticTrailingComments(r))
     );
   }
-  function rl(r, i, _ = 63) {
-    return r && mh(r, _) && !xp(r) ? nl(r, rl(r.expression, i)) : i;
+  function rl(r, i, o = 63) {
+    return r && hh(r, o) && !xp(r) ? nl(r, rl(r.expression, i)) : i;
   }
-  function il(r, i, _) {
+  function il(r, i, o) {
     if (!i) return r;
-    let c = Co(i, i.label, nh(i.statement) ? il(r, i.statement) : r);
-    return (_ && _(i), c);
+    let c = C_(i, i.label, rh(i.statement) ? il(r, i.statement) : r);
+    return (o && o(i), c);
   }
-  function t_(r, i) {
-    let _ = Cf(r);
-    switch (_.kind) {
+  function to(r, i) {
+    let o = Cf(r);
+    switch (o.kind) {
       case 80:
         return i;
       case 110:
@@ -22320,185 +22320,185 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
       case 11:
         return !1;
       case 210:
-        return _.elements.length !== 0;
+        return o.elements.length !== 0;
       case 211:
-        return _.properties.length > 0;
+        return o.properties.length > 0;
       default:
         return !0;
     }
   }
-  function al(r, i, _, c = !1) {
+  function al(r, i, o, c = !1) {
     let d = Kf(r, 63),
       T,
       F;
     return (
-      Gd(d)
-        ? ((T = qt()), (F = d))
+      Yd(d)
+        ? ((T = Ft()), (F = d))
         : Mp(d)
-          ? ((T = qt()), (F = _ !== void 0 && _ < 2 ? yn(He("_super"), d) : d))
+          ? ((T = Ft()), (F = o !== void 0 && o < 2 ? gn(Xe("_super"), d) : d))
           : Ga(d) & 8192
-            ? ((T = qi()), (F = s().parenthesizeLeftSideOfAccess(d, !1)))
-            : yr(d)
-              ? t_(d.expression, c)
-                ? ((T = _r(i)), (F = pr(yn(be.createAssignment(T, d.expression), d.expression), d.name)), yn(F, d))
+            ? ((T = Fi()), (F = s().parenthesizeLeftSideOfAccess(d, !1)))
+            : gr(d)
+              ? to(d.expression, c)
+                ? ((T = _r(i)), (F = fr(gn(be.createAssignment(T, d.expression), d.expression), d.name)), gn(F, d))
                 : ((T = d.expression), (F = d))
               : Ka(d)
-                ? t_(d.expression, c)
+                ? to(d.expression, c)
                   ? ((T = _r(i)),
-                    (F = Pi(yn(be.createAssignment(T, d.expression), d.expression), d.argumentExpression)),
-                    yn(F, d))
+                    (F = Ni(gn(be.createAssignment(T, d.expression), d.expression), d.argumentExpression)),
+                    gn(F, d))
                   : ((T = d.expression), (F = d))
-                : ((T = qi()), (F = s().parenthesizeLeftSideOfAccess(r, !1))),
+                : ((T = Fi()), (F = s().parenthesizeLeftSideOfAccess(r, !1))),
       { target: F, thisArg: T }
     );
   }
   function sl(r, i) {
-    return pr(ls(Ci([U(void 0, "value", [br(void 0, void 0, r, void 0, void 0, void 0)], Wr([Oi(i)]))])), "value");
+    return fr(ls(Di([U(void 0, "value", [vr(void 0, void 0, r, void 0, void 0, void 0)], Gr([Mi(i)]))])), "value");
   }
-  function o(r) {
-    return r.length > 10 ? Qs(r) : Oy(r, be.createComma);
+  function _(r) {
+    return r.length > 10 ? Qs(r) : My(r, be.createComma);
   }
-  function p(r, i, _, c = 0, d) {
-    let T = d ? r && yf(r) : a1(r);
-    if (T && et(T) && !Fa(T)) {
-      let F = Nf(yn(Oa(T), T), T.parent);
-      return ((c |= Ga(T)), _ || (c |= 96), i || (c |= 3072), c && setEmitFlags(F, c), F);
+  function p(r, i, o, c = 0, d) {
+    let T = d ? r && yf(r) : s1(r);
+    if (T && tt(T) && !Fa(T)) {
+      let F = Nf(gn(Oa(T), T), T.parent);
+      return ((c |= Ga(T)), o || (c |= 96), i || (c |= 3072), c && setEmitFlags(F, c), F);
     }
-    return zn(r);
+    return Vn(r);
   }
-  function m(r, i, _) {
-    return p(r, i, _, 98304);
+  function m(r, i, o) {
+    return p(r, i, o, 98304);
   }
-  function g(r, i, _, c) {
-    return p(r, i, _, 32768, c);
+  function g(r, i, o, c) {
+    return p(r, i, o, 32768, c);
   }
-  function x(r, i, _) {
-    return p(r, i, _, 16384);
+  function x(r, i, o) {
+    return p(r, i, o, 16384);
   }
-  function P(r, i, _) {
-    return p(r, i, _);
+  function P(r, i, o) {
+    return p(r, i, o);
   }
-  function Q(r, i, _, c) {
-    let d = pr(r, Ua(i) ? i : Oa(i));
-    yn(d, i);
+  function Q(r, i, o, c) {
+    let d = fr(r, Ua(i) ? i : Oa(i));
+    gn(d, i);
     let T = 0;
-    return (c || (T |= 96), _ || (T |= 3072), T && setEmitFlags(d, T), d);
+    return (c || (T |= 96), o || (T |= 3072), T && setEmitFlags(d, T), d);
   }
-  function _e(r, i, _, c) {
-    return r && E_(i, 32) ? Q(r, p(i), _, c) : x(i, _, c);
+  function oe(r, i, o, c) {
+    return r && Ao(i, 32) ? Q(r, p(i), o, c) : x(i, o, c);
   }
-  function ee(r, i, _, c) {
-    let d = Ue(r, i, 0, _);
-    return Re(r, i, d, c);
+  function ee(r, i, o, c) {
+    let d = Ue(r, i, 0, o);
+    return Je(r, i, d, c);
   }
   function te(r) {
-    return Lr(r.expression) && r.expression.text === "use strict";
+    return jr(r.expression) && r.expression.text === "use strict";
   }
   function ce() {
-    return jv(Oi(mt("use strict")));
+    return Rv(Mi(ht("use strict")));
   }
-  function Ue(r, i, _ = 0, c) {
+  function Ue(r, i, o = 0, c) {
     q.assert(i.length === 0, "Prologue directives should be at the first statement in the target statements array");
     let d = !1,
       T = r.length;
-    for (; _ < T;) {
-      let F = r[_];
+    for (; o < T;) {
+      let F = r[o];
       if (gl(F)) (te(F) && (d = !0), i.push(F));
       else break;
-      _++;
+      o++;
     }
-    return (c && !d && i.push(ce()), _);
+    return (c && !d && i.push(ce()), o);
   }
-  function Re(r, i, _, c, d = Uy) {
+  function Je(r, i, o, c, d = By) {
     let T = r.length;
-    for (; _ !== void 0 && _ < T;) {
-      let F = r[_];
-      if (Ga(F) & 2097152 && d(F)) An(i, c ? visitNode(F, c, p2) : F);
+    for (; o !== void 0 && o < T;) {
+      let F = r[o];
+      if (Ga(F) & 2097152 && d(F)) Cn(i, c ? visitNode(F, c, f2) : F);
       else break;
-      _++;
+      o++;
     }
-    return _;
+    return o;
   }
   function Ne(r) {
-    return Mv(r) ? r : yn(me([ce(), ...r]), r);
+    return Lv(r) ? r : gn(me([ce(), ...r]), r);
   }
-  function Xt(r) {
-    return (q.assert(Zp(r, d2), "Cannot lift nodes to a Block."), Py(r) || Wr(r));
+  function Kt(r) {
+    return (q.assert(Zp(r, m2), "Cannot lift nodes to a Block."), Ny(r) || Gr(r));
   }
-  function Ot(r, i, _) {
-    let c = _;
+  function Mt(r, i, o) {
+    let c = o;
     for (; c < r.length && i(r[c]);) c++;
     return c;
   }
-  function dr(r, i) {
-    if (!nn(i)) return r;
-    let _ = Ot(r, gl, 0),
-      c = Ot(r, Vd, _),
-      d = Ot(r, Wd, c),
-      T = Ot(i, gl, 0),
-      F = Ot(i, Vd, T),
-      fe = Ot(i, Wd, F),
-      We = Ot(i, wf, fe);
+  function mr(r, i) {
+    if (!rn(i)) return r;
+    let o = Mt(r, gl, 0),
+      c = Mt(r, Wd, o),
+      d = Mt(r, Gd, c),
+      T = Mt(i, gl, 0),
+      F = Mt(i, Wd, T),
+      fe = Mt(i, Gd, F),
+      We = Mt(i, wf, fe);
     q.assert(We === i.length, "Expected declarations to be valid standard or custom prologues");
-    let Mt = gi(r) ? r.slice() : r;
+    let Lt = bi(r) ? r.slice() : r;
     if (
-      (We > fe && Mt.splice(d, 0, ...i.slice(fe, We)),
-      fe > F && Mt.splice(c, 0, ...i.slice(F, fe)),
-      F > T && Mt.splice(_, 0, ...i.slice(T, F)),
+      (We > fe && Lt.splice(d, 0, ...i.slice(fe, We)),
+      fe > F && Lt.splice(c, 0, ...i.slice(F, fe)),
+      F > T && Lt.splice(o, 0, ...i.slice(T, F)),
       T > 0)
     )
-      if (_ === 0) Mt.splice(0, 0, ...i.slice(0, T));
+      if (o === 0) Lt.splice(0, 0, ...i.slice(0, T));
       else {
-        let hr = new Map();
-        for (let kn = 0; kn < _; kn++) {
-          let Wi = r[kn];
-          hr.set(Wi.expression.text, !0);
+        let yr = new Map();
+        for (let kn = 0; kn < o; kn++) {
+          let Gi = r[kn];
+          yr.set(Gi.expression.text, !0);
         }
         for (let kn = T - 1; kn >= 0; kn--) {
-          let Wi = i[kn];
-          hr.has(Wi.expression.text) || Mt.unshift(Wi);
+          let Gi = i[kn];
+          yr.has(Gi.expression.text) || Lt.unshift(Gi);
         }
       }
-    return gi(r) ? yn(me(Mt, r.hasTrailingComma), r) : r;
+    return bi(r) ? gn(me(Lt, r.hasTrailingComma), r) : r;
   }
-  function mr(r, i) {
-    let _;
+  function hr(r, i) {
+    let o;
     return (
-      typeof i == "number" ? (_ = vn(i)) : (_ = i),
+      typeof i == "number" ? (o = xn(i)) : (o = i),
       Mf(r)
-        ? cr(r, _, r.name, r.constraint, r.default)
-        : x_(r)
-          ? vr(r, _, r.dotDotDotToken, r.name, r.questionToken, r.type, r.initializer)
+        ? lr(r, o, r.name, r.constraint, r.default)
+        : To(r)
+          ? xr(r, o, r.dotDotDotToken, r.name, r.questionToken, r.type, r.initializer)
           : Uf(r)
-            ? Ge(r, _, r.typeParameters, r.parameters, r.type)
+            ? Ye(r, o, r.typeParameters, r.parameters, r.type)
             : J1(r)
-              ? Yn(r, _, r.name, r.questionToken, r.type)
+              ? Hn(r, o, r.name, r.questionToken, r.type)
               : Ha(r)
-                ? L(r, _, r.name, r.questionToken ?? r.exclamationToken, r.type, r.initializer)
-                : R1(r)
-                  ? de(r, _, r.name, r.questionToken, r.typeParameters, r.parameters, r.type)
-                  : T_(r)
-                    ? $e(r, _, r.asteriskToken, r.name, r.questionToken, r.typeParameters, r.parameters, r.type, r.body)
+                ? L(r, o, r.name, r.questionToken ?? r.exclamationToken, r.type, r.initializer)
+                : U1(r)
+                  ? de(r, o, r.name, r.questionToken, r.typeParameters, r.parameters, r.type)
+                  : So(r)
+                    ? Qe(r, o, r.asteriskToken, r.name, r.questionToken, r.typeParameters, r.parameters, r.type, r.body)
                     : Lf(r)
-                      ? Ur(r, _, r.parameters, r.body)
+                      ? Br(r, o, r.parameters, r.body)
                       : Al(r)
-                        ? Hn(r, _, r.name, r.parameters, r.type, r.body)
-                        : S_(r)
-                          ? K(r, _, r.name, r.parameters, r.body)
+                        ? Xn(r, o, r.name, r.parameters, r.type, r.body)
+                        : wo(r)
+                          ? K(r, o, r.name, r.parameters, r.body)
                           : jf(r)
-                            ? tt(r, _, r.parameters, r.type)
+                            ? nt(r, o, r.parameters, r.type)
                             : Ff(r)
-                              ? G_(r, _, r.asteriskToken, r.name, r.typeParameters, r.parameters, r.type, r.body)
+                              ? Yo(r, o, r.asteriskToken, r.name, r.typeParameters, r.parameters, r.type, r.body)
                               : zf(r)
-                                ? Y_(r, _, r.typeParameters, r.parameters, r.type, r.equalsGreaterThanToken, r.body)
+                                ? Ho(r, o, r.typeParameters, r.parameters, r.type, r.equalsGreaterThanToken, r.body)
                                 : Cl(r)
-                                  ? hs(r, _, r.name, r.typeParameters, r.heritageClauses, r.members)
+                                  ? hs(r, o, r.name, r.typeParameters, r.heritageClauses, r.members)
                                   : Za(r)
-                                    ? po(r, _, r.declarationList)
+                                    ? f_(r, o, r.declarationList)
                                     : Wf(r)
                                       ? Cs(
                                           r,
-                                          _,
+                                          o,
                                           r.asteriskToken,
                                           r.name,
                                           r.typeParameters,
@@ -22507,25 +22507,25 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
                                           r.body,
                                         )
                                       : Xa(r)
-                                        ? Ta(r, _, r.name, r.typeParameters, r.heritageClauses, r.members)
-                                        : A_(r)
-                                          ? jo(r, _, r.name, r.typeParameters, r.heritageClauses, r.members)
+                                        ? Ta(r, o, r.name, r.typeParameters, r.heritageClauses, r.members)
+                                        : Co(r)
+                                          ? j_(r, o, r.name, r.typeParameters, r.heritageClauses, r.members)
                                           : jl(r)
-                                            ? wr(r, _, r.name, r.typeParameters, r.type)
-                                            : ih(r)
-                                              ? kr(r, _, r.name, r.members)
-                                              : Si(r)
-                                                ? At(r, _, r.name, r.body)
+                                            ? Er(r, o, r.name, r.typeParameters, r.type)
+                                            : ah(r)
+                                              ? kr(r, o, r.name, r.members)
+                                              : wi(r)
+                                                ? Ct(r, o, r.name, r.body)
                                                 : Gf(r)
-                                                  ? Fo(r, _, r.isTypeOnly, r.name, r.moduleReference)
+                                                  ? F_(r, o, r.isTypeOnly, r.name, r.moduleReference)
                                                   : Yf(r)
-                                                    ? Vo(r, _, r.importClause, r.moduleSpecifier, r.attributes)
+                                                    ? V_(r, o, r.importClause, r.moduleSpecifier, r.attributes)
                                                     : Hf(r)
-                                                      ? Li(r, _, r.expression)
+                                                      ? ji(r, o, r.expression)
                                                       : Xf(r)
                                                         ? nc(
                                                             r,
-                                                            _,
+                                                            o,
                                                             r.isTypeOnly,
                                                             r.exportClause,
                                                             r.moduleSpecifier,
@@ -22534,16 +22534,16 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
                                                         : q.assertNever(r)
     );
   }
-  function Rn(r, i) {
-    return x_(r)
-      ? vr(r, i, r.dotDotDotToken, r.name, r.questionToken, r.type, r.initializer)
+  function Un(r, i) {
+    return To(r)
+      ? xr(r, i, r.dotDotDotToken, r.name, r.questionToken, r.type, r.initializer)
       : Ha(r)
         ? L(r, i, r.name, r.questionToken ?? r.exclamationToken, r.type, r.initializer)
-        : T_(r)
-          ? $e(r, i, r.asteriskToken, r.name, r.questionToken, r.typeParameters, r.parameters, r.type, r.body)
+        : So(r)
+          ? Qe(r, i, r.asteriskToken, r.name, r.questionToken, r.typeParameters, r.parameters, r.type, r.body)
           : Al(r)
-            ? Hn(r, i, r.name, r.parameters, r.type, r.body)
-            : S_(r)
+            ? Xn(r, i, r.name, r.parameters, r.type, r.body)
+            : wo(r)
               ? K(r, i, r.name, r.parameters, r.body)
               : Cl(r)
                 ? hs(r, i, r.name, r.typeParameters, r.heritageClauses, r.members)
@@ -22551,20 +22551,20 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
                   ? Ta(r, i, r.name, r.typeParameters, r.heritageClauses, r.members)
                   : q.assertNever(r);
   }
-  function Xr(r, i) {
+  function $r(r, i) {
     switch (r.kind) {
       case 178:
-        return Hn(r, r.modifiers, i, r.parameters, r.type, r.body);
+        return Xn(r, r.modifiers, i, r.parameters, r.type, r.body);
       case 179:
         return K(r, r.modifiers, i, r.parameters, r.body);
       case 175:
-        return $e(r, r.modifiers, r.asteriskToken, i, r.questionToken, r.typeParameters, r.parameters, r.type, r.body);
+        return Qe(r, r.modifiers, r.asteriskToken, i, r.questionToken, r.typeParameters, r.parameters, r.type, r.body);
       case 174:
         return de(r, r.modifiers, i, r.questionToken, r.typeParameters, r.parameters, r.type);
       case 173:
         return L(r, r.modifiers, i, r.questionToken ?? r.exclamationToken, r.type, r.initializer);
       case 172:
-        return Yn(r, r.modifiers, i, r.questionToken, r.type);
+        return Hn(r, r.modifiers, i, r.questionToken, r.type);
       case 304:
         return Gs(r, i, r.initializer);
     }
@@ -22572,26 +22572,26 @@ function If(/** @type {number} */ e, /** @type {{ createBaseSourceFileNode: (kin
   function Ie(r) {
     return r ? me(r) : void 0;
   }
-  /** @returns {ed | wh | Sh | kh | undefined} */ function nt(/** @type {ed | Sh | wh | kh | undefined} */ r) {
-    return typeof r == "string" ? He(r) : r;
+  /** @returns {ed | Eh | wh | kh | undefined} */ function rt(/** @type {ed | wh | Eh | kh | undefined} */ r) {
+    return typeof r == "string" ? Xe(r) : r;
   }
-  /** @returns {ed | wh | Sh | kh} */ function Cr(/** @type {ed | wh | Sh | kh} */ r) {
-    return typeof r == "string" ? mt(r) : typeof r == "number" ? V(r) : typeof r == "boolean" ? (r ? lt() : or()) : r;
+  /** @returns {ed | Eh | wh | kh} */ function Dr(/** @type {ed | Eh | wh | kh} */ r) {
+    return typeof r == "string" ? ht(r) : typeof r == "number" ? V(r) : typeof r == "boolean" ? (r ? ut() : cr()) : r;
   }
-  /** @returns {ed | wh | Sh | kh | undefined} */ function Vi(/** @type {ed | wh | Sh | kh | undefined} */ r) {
+  /** @returns {ed | Eh | wh | kh | undefined} */ function Wi(/** @type {ed | Eh | wh | kh | undefined} */ r) {
     return r && s().parenthesizeExpressionForDisallowedComma(r);
   }
-  /** @returns {InstanceType<typeof Sh>} */ function Tp(/** @type {ed | Sh | wh | kh} */ r) {
-    return typeof r == "number" ? ct(r) : r;
+  /** @returns {InstanceType<typeof wh>} */ function Tp(/** @type {ed | wh | Eh | kh} */ r) {
+    return typeof r == "number" ? lt(r) : r;
   }
-  /** @returns {InstanceType<typeof ed> | undefined} */ function Zn(/** @type {InstanceType<typeof ed> | undefined} */ r) {
-    return r && hv(r) ? yn(a(fo(), r), r) : r;
+  /** @returns {InstanceType<typeof ed> | undefined} */ function er(/** @type {InstanceType<typeof ed> | undefined} */ r) {
+    return r && yv(r) ? gn(a(d_(), r), r) : r;
   }
-  /** @returns {InstanceType<typeof ed> | undefined} */ function wn(/** @type {InstanceType<typeof ed> | undefined} */ r) {
+  /** @returns {InstanceType<typeof ed> | undefined} */ function En(/** @type {InstanceType<typeof ed> | undefined} */ r) {
     return typeof r == "string" || (r && !Vf(r)) ? xa(r, void 0, void 0, void 0) : r;
   }
-  function J(r, i) {
-    return (r !== i && (a(r, i), yn(r, i)), r);
+  function R(r, i) {
+    return (r !== i && (a(r, i), gn(r, i)), r);
   }
 }
 function dl(e) {
@@ -22640,59 +22640,59 @@ function dl(e) {
       return q.fail(`Unsupported kind: ${q.formatSyntaxKind(e)}`);
   }
 }
-var En,
-  Kd = {};
-function Gb(e, t) {
-  switch ((En || (En = ff(99, !1, 0)), e)) {
+var An,
+  Zd = {};
+function Yb(e, t) {
+  switch ((An || (An = ff(99, !1, 0)), e)) {
     case 15:
-      En.setText("`" + t + "`");
+      An.setText("`" + t + "`");
       break;
     case 16:
-      En.setText("`" + t + "${");
+      An.setText("`" + t + "${");
       break;
     case 17:
-      En.setText("}" + t + "${");
+      An.setText("}" + t + "${");
       break;
     case 18:
-      En.setText("}" + t + "`");
+      An.setText("}" + t + "`");
       break;
   }
-  let a = En.scan();
-  if ((a === 20 && (a = En.reScanTemplateToken(!1)), En.isUnterminated())) return (En.setText(void 0), Kd);
+  let a = An.scan();
+  if ((a === 20 && (a = An.reScanTemplateToken(!1)), An.isUnterminated())) return (An.setText(void 0), Zd);
   let s;
   switch (a) {
     case 15:
     case 16:
     case 17:
     case 18:
-      s = En.getTokenValue();
+      s = An.getTokenValue();
       break;
   }
-  return s === void 0 || En.scan() !== 1 ? (En.setText(void 0), Kd) : (En.setText(void 0), s);
+  return s === void 0 || An.scan() !== 1 ? (An.setText(void 0), Zd) : (An.setText(void 0), s);
 }
-/** @returns {number} */ function Un(/** @type {ed | wh | Sh | kh | undefined} */ e) {
-  return e && et(e) ? Ba(e) : z(e);
+/** @returns {number} */ function Bn(/** @type {ed | Eh | wh | kh | undefined} */ e) {
+  return e && tt(e) ? Ba(e) : z(e);
 }
-/** @returns {number} */ function Ba(/** @type {InstanceType<typeof wh>} */ e) {
+/** @returns {number} */ function Ba(/** @type {InstanceType<typeof Eh>} */ e) {
   return z(e) & -67108865;
 }
-/** @returns {number} */ function Yb(/** @type {ed | wh | Sh | kh} */ e, /** @type {number} */ t) {
+/** @returns {number} */ function Hb(/** @type {ed | Eh | wh | kh} */ e, /** @type {number} */ t) {
   return t | (e.transformFlags & 134234112);
 }
-/** @returns {number} */ function z(/** @type {ed | wh | Sh | kh | undefined} */ e) {
+/** @returns {number} */ function z(/** @type {ed | Eh | wh | kh | undefined} */ e) {
   if (!e) return 0;
-  let t = e.transformFlags & ~Hb(e.kind);
-  return Ig(e) && p1(e.name) ? Yb(e.name, t) : t;
+  let t = e.transformFlags & ~Xb(e.kind);
+  return Og(e) && f1(e.name) ? Hb(e.name, t) : t;
 }
 /** @returns {number} */ function Ce(/** @type {any} */ e) {
   return e ? e.transformFlags : 0;
 }
-function Zd(/** @type {any[]} */ e) {
+function em(/** @type {any[]} */ e) {
   let t = 0;
   for (let a of e) t |= z(a);
   e.transformFlags = t;
 }
-/** @returns {number} */ function Hb(/** @type {number} */ e) {
+/** @returns {number} */ function Xb(/** @type {number} */ e) {
   if (e >= 183 && e <= 206) return -2;
   switch (e) {
     case 214:
@@ -22760,131 +22760,131 @@ function Zd(/** @type {any[]} */ e) {
       return -2147483648;
   }
 }
-var i_ = zb();
-function a_(e) {
+var io = Vb();
+function ao(e) {
   return ((e.flags |= 16), e);
 }
-var Xb = {
-    createBaseSourceFileNode: (e) => a_(i_.createBaseSourceFileNode(e)),
-    createBaseIdentifierNode: (e) => a_(i_.createBaseIdentifierNode(e)),
-    createBasePrivateIdentifierNode: (e) => a_(i_.createBasePrivateIdentifierNode(e)),
-    createBaseTokenNode: (e) => a_(i_.createBaseTokenNode(e)),
-    createBaseNode: (e) => a_(i_.createBaseNode(e)),
+var $b = {
+    createBaseSourceFileNode: (e) => ao(io.createBaseSourceFileNode(e)),
+    createBaseIdentifierNode: (e) => ao(io.createBaseIdentifierNode(e)),
+    createBasePrivateIdentifierNode: (e) => ao(io.createBasePrivateIdentifierNode(e)),
+    createBaseTokenNode: (e) => ao(io.createBaseTokenNode(e)),
+    createBaseNode: (e) => ao(io.createBaseNode(e)),
   },
-  Z3 = If(4, Xb);
-function $b(e, t) {
+  eT = If(4, $b);
+function Qb(e, t) {
   if (e.original !== t && ((e.original = t), t)) {
     let a = t.emitNode;
-    a && (e.emitNode = Qb(a, e.emitNode));
+    a && (e.emitNode = Kb(a, e.emitNode));
   }
   return e;
 }
-function Qb(e, t) {
+function Kb(e, t) {
   let {
     flags: a,
     internalFlags: s,
     leadingComments: f,
     trailingComments: h,
-    commentRange: b,
-    sourceMapRange: v,
+    commentRange: v,
+    sourceMapRange: b,
     tokenSourceMapRanges: l,
     constantValue: W,
     helpers: y,
     startsOnNewLine: G,
-    snippetElement: k,
+    snippetElement: E,
     classThis: A,
-    assignedName: R,
+    assignedName: J,
   } = e;
   if (
     (t || (t = {}),
     a && (t.flags = a),
     s && (t.internalFlags = s & -9),
-    f && (t.leadingComments = Dn(f.slice(), t.leadingComments)),
-    h && (t.trailingComments = Dn(h.slice(), t.trailingComments)),
-    b && (t.commentRange = b),
-    v && (t.sourceMapRange = v),
-    l && (t.tokenSourceMapRanges = Kb(l, t.tokenSourceMapRanges)),
+    f && (t.leadingComments = Pn(f.slice(), t.leadingComments)),
+    h && (t.trailingComments = Pn(h.slice(), t.trailingComments)),
+    v && (t.commentRange = v),
+    b && (t.sourceMapRange = b),
+    l && (t.tokenSourceMapRanges = Zb(l, t.tokenSourceMapRanges)),
     W !== void 0 && (t.constantValue = W),
     y)
   )
-    for (let pe of y) t.helpers = Ay(t.helpers, pe);
+    for (let pe of y) t.helpers = Cy(t.helpers, pe);
   return (
     G !== void 0 && (t.startsOnNewLine = G),
-    k !== void 0 && (t.snippetElement = k),
+    E !== void 0 && (t.snippetElement = E),
     A && (t.classThis = A),
-    R && (t.assignedName = R),
+    J && (t.assignedName = J),
     t
   );
 }
-function Kb(e, t) {
+function Zb(e, t) {
   t || (t = []);
   for (let a in e) t[a] = e[a];
   return t;
 }
-/** @returns {boolean} */ function sa(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function oa(/** @type {ed | Eh | wh | kh} */ e) {
   return e.kind === 9;
 }
-function M1(e) {
+function L1(e) {
   return e.kind === 10;
 }
-/** @returns {boolean} */ function Lr(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function jr(/** @type {ed | Eh | wh | kh} */ e) {
   return e.kind === 11;
 }
-/** @returns {boolean} */ function L1(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function j1(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 15;
 }
-function Zb(e) {
+function ev(e) {
   return e.kind === 28;
 }
-/** @returns {boolean} */ function em(/** @type {InstanceType<typeof Sh>} */ e) {
+/** @returns {boolean} */ function tm(/** @type {InstanceType<typeof wh>} */ e) {
   return e.kind === 54;
 }
-/** @returns {boolean} */ function tm(/** @type {InstanceType<typeof Sh>} */ e) {
+/** @returns {boolean} */ function nm(/** @type {InstanceType<typeof wh>} */ e) {
   return e.kind === 58;
 }
-/** @returns {boolean} */ function et(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function tt(/** @type {ed | Eh | wh | kh} */ e) {
   return e.kind === 80;
 }
-/** @returns {boolean} */ function xi(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function Ti(/** @type {ed | Eh | wh | kh} */ e) {
   return e.kind === 81;
 }
-/** @returns {boolean} */ function ev(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function tv(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 95;
 }
-/** @returns {boolean} */ function ml(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function ml(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 134;
 }
-/** @returns {boolean} */ function Mp(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function Mp(/** @type {ed | Eh | wh | kh} */ e) {
   return e.kind === 108;
 }
-/** @returns {boolean} */ function tv(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function nv(/** @type {ed | Eh | wh | kh} */ e) {
   return e.kind === 102;
 }
-/** @returns {boolean} */ function j1(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function R1(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 167;
 }
-/** @returns {boolean} */ function Of(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function Of(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 168;
 }
 function Mf(e) {
   return e.kind === 169;
 }
-/** @returns {boolean} */ function x_(e) {
+/** @returns {boolean} */ function To(e) {
   return e.kind === 170;
 }
-/** @returns {boolean} */ function Qa(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function Qa(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 171;
 }
 function J1(e) {
   return e.kind === 172;
 }
-/** @returns {boolean} */ function Ha(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function Ha(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 173;
 }
-function R1(e) {
+function U1(e) {
   return e.kind === 174;
 }
-function T_(e) {
+function So(e) {
   return e.kind === 175;
 }
 function Lf(e) {
@@ -22893,94 +22893,94 @@ function Lf(e) {
 /** @returns {boolean} */ function Al(/** @type {InstanceType<typeof ed>} */ e) {
   return e.kind === 178;
 }
-/** @returns {boolean} */ function S_(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function wo(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 179;
 }
-function U1(e) {
+function B1(e) {
   return e.kind === 180;
 }
-function B1(e) {
+function q1(e) {
   return e.kind === 181;
 }
 function jf(e) {
   return e.kind === 182;
 }
-function q1(e) {
+function F1(e) {
   return e.kind === 183;
 }
-function Jf(e) {
+function Rf(e) {
   return e.kind === 184;
 }
-function Rf(e) {
+function Jf(e) {
   return e.kind === 185;
 }
 function Uf(e) {
   return e.kind === 186;
 }
-function nv(e) {
+function rv(e) {
   return e.kind === 187;
 }
-function F1(e) {
+function z1(e) {
   return e.kind === 188;
 }
-function rv(e) {
+function iv(e) {
   return e.kind === 189;
 }
-function iv(e) {
+function av(e) {
   return e.kind === 190;
 }
-function z1(e) {
+function V1(e) {
   return e.kind === 203;
 }
-function av(e) {
+function sv(e) {
   return e.kind === 191;
 }
-function sv(e) {
+function ov(e) {
   return e.kind === 192;
 }
-function V1(e) {
+function W1(e) {
   return e.kind === 193;
 }
-function W1(e) {
+function G1(e) {
   return e.kind === 194;
 }
 function _v(e) {
   return e.kind === 195;
 }
-function ov(e) {
+function cv(e) {
   return e.kind === 196;
 }
-function G1(e) {
+function Y1(e) {
   return e.kind === 197;
 }
-function cv(e) {
+function lv(e) {
   return e.kind === 198;
 }
-function Y1(e) {
+function H1(e) {
   return e.kind === 199;
 }
-function lv(e) {
+function uv(e) {
   return e.kind === 200;
 }
-function H1(e) {
+function X1(e) {
   return e.kind === 201;
 }
-function uv(e) {
+function pv(e) {
   return e.kind === 202;
 }
-function pv(e) {
+function fv(e) {
   return e.kind === 206;
 }
-/** @returns {boolean} */ function X1(/** @type {InstanceType<typeof wh> | InstanceType<typeof ed>} */ e) {
+/** @returns {boolean} */ function $1(/** @type {InstanceType<typeof Eh> | InstanceType<typeof ed>} */ e) {
   return e.kind === 209;
 }
-/** @returns {boolean} */ function $1(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function Q1(/** @type {ed | Eh | wh | kh} */ e) {
   return e.kind === 210;
 }
-/** @returns {boolean} */ function Bf(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function Bf(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 211;
 }
-/** @returns {boolean} */ function yr(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function gr(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 212;
 }
 function Ka(e) {
@@ -22989,7 +22989,7 @@ function Ka(e) {
 function qf(e) {
   return e.kind === 214;
 }
-/** @returns {boolean} */ function Q1(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function K1(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 216;
 }
 function Ml(e) {
@@ -23001,207 +23001,207 @@ function Ff(e) {
 function zf(e) {
   return e.kind === 220;
 }
-function fv(e) {
+function dv(e) {
   return e.kind === 223;
 }
-function K1(e) {
+function Z1(e) {
   return e.kind === 225;
 }
-function ra(e) {
+function ia(e) {
   return e.kind === 227;
 }
-function Z1(e) {
+function eh(e) {
   return e.kind === 231;
 }
-/** @returns {boolean} */ function Cl(/** @type {InstanceType<typeof ed> | InstanceType<typeof Sh> | InstanceType<typeof wh>} */ e) {
+/** @returns {boolean} */ function Cl(/** @type {InstanceType<typeof ed> | InstanceType<typeof wh> | InstanceType<typeof Eh>} */ e) {
   return e.kind === 232;
 }
-/** @returns {boolean} */ function eh(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function th(/** @type {ed | Eh | wh | kh} */ e) {
   return e.kind === 233;
 }
-/** @returns {boolean} */ function th(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function nh(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 234;
 }
-/** @returns {boolean} */ function bl(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function bl(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 236;
 }
-function dv(e) {
+function mv(e) {
   return e.kind === 237;
 }
-function mv(e) {
+function hv(e) {
   return e.kind === 357;
 }
 /** @returns {boolean} */ function Za(/** @type {InstanceType<typeof ed>} */ e) {
   return e.kind === 244;
 }
-/** @returns {boolean} */ function Ll(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function Ll(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 245;
 }
-function nh(e) {
+function rh(e) {
   return e.kind === 257;
 }
-/** @returns {boolean} */ function Vf(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function Vf(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 261;
 }
-/** @returns {boolean} */ function rh(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function ih(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 262;
 }
 function Wf(e) {
   return e.kind === 263;
 }
-/** @returns {boolean} */ function Xa(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function Xa(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 264;
 }
-function A_(e) {
+function Co(e) {
   return e.kind === 265;
 }
 function jl(e) {
   return e.kind === 266;
 }
-/** @returns {boolean} */ function ih(/** @type {InstanceType<typeof ed> | InstanceType<typeof d6>} */ e) {
+/** @returns {boolean} */ function ah(/** @type {InstanceType<typeof ed> | InstanceType<typeof m6>} */ e) {
   return e.kind === 267;
 }
-/** @returns {boolean} */ function Si(/** @type {ed | d6} */ e) {
+/** @returns {boolean} */ function wi(/** @type {ed | m6} */ e) {
   return e.kind === 268;
 }
 /** @returns {boolean} */ function Gf(/** @type {InstanceType<typeof ed>} */ e) {
   return e.kind === 272;
 }
-/** @returns {boolean} */ function Yf(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function Yf(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 273;
 }
-/** @returns {boolean} */ function Hf(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function Hf(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 278;
 }
-/** @returns {boolean} */ function Xf(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function Xf(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 279;
 }
-function ah(e) {
+function sh(e) {
   return e.kind === 280;
 }
-/** @returns {boolean} */ function hv(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function yv(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 354;
 }
-/** @returns {boolean} */ function $f(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function $f(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 284;
 }
-/** @returns {boolean} */ function Xp(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function Xp(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 287;
 }
-function yv(e) {
+function gv(e) {
   return e.kind === 290;
 }
-/** @returns {boolean} */ function sh(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function oh(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 296;
 }
-function gv(e) {
+function bv(e) {
   return e.kind === 298;
 }
 function _h(e) {
   return e.kind === 304;
 }
-function oh(e) {
+function ch(e) {
   return e.kind === 308;
 }
-function ch(e) {
+function lh(e) {
   return e.kind === 310;
 }
-/** @returns {boolean} */ function lh(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function uh(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 315;
 }
-/** @returns {boolean} */ function uh(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function ph(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === 318;
 }
-function ph(e) {
+function fh(e) {
   return e.kind === 321;
 }
-/** @returns {boolean} */ function bv(/** @type {d6 | ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function vv(/** @type {m6 | ed | Eh | wh | kh} */ e) {
   return e.kind === 323;
 }
-/** @returns {boolean} */ function Jl(/** @type {ed | d6} */ e) {
+/** @returns {boolean} */ function Rl(/** @type {ed | m6} */ e) {
   return e.kind === 324;
 }
-function vv(e) {
+function xv(e) {
   return e.kind === 329;
 }
-function xv(e) {
+function Tv(e) {
   return e.kind === 334;
 }
-function Tv(e) {
+function Sv(e) {
   return e.kind === 335;
 }
-function Sv(e) {
+function wv(e) {
   return e.kind === 336;
 }
-function wv(e) {
+function Ev(e) {
   return e.kind === 337;
 }
 function kv(e) {
   return e.kind === 338;
 }
-function Ev(e) {
+function Av(e) {
   return e.kind === 340;
 }
-function Av(e) {
+function Cv(e) {
   return e.kind === 332;
 }
 function $p(e) {
   return e.kind === 342;
 }
-function Cv(e) {
+function Dv(e) {
   return e.kind === 343;
 }
 function Qf(e) {
   return e.kind === 345;
 }
-function fh(e) {
+function dh(e) {
   return e.kind === 346;
 }
-function Dv(e) {
+function Pv(e) {
   return e.kind === 330;
 }
-function Pv(e) {
+function Nv(e) {
   return e.kind === 351;
 }
-/** @type {WeakMap<object, WeakMap<object, any>>} */ var ta = new WeakMap();
-function dh(/** @type {InstanceType<typeof d6> | InstanceType<typeof ed>} */ e, /** @type {InstanceType<typeof d6>} */ t) {
+/** @type {WeakMap<object, WeakMap<object, any>>} */ var na = new WeakMap();
+function mh(/** @type {InstanceType<typeof m6> | InstanceType<typeof ed>} */ e, /** @type {InstanceType<typeof m6>} */ t) {
   /** @type {WeakMap<object, any> | undefined} */ var a;
   let s = e.kind;
-  return xf(s) ? (s === 353 ? e._children : (a = ta.get(t)) == null ? void 0 : a.get(e)) : Tt;
+  return xf(s) ? (s === 353 ? e._children : (a = na.get(t)) == null ? void 0 : a.get(e)) : St;
 }
-function Nv(/** @type {ed | d6} */ e, /** @type {d6} */ t, a) {
+function Iv(/** @type {ed | m6} */ e, /** @type {m6} */ t, a) {
   e.kind === 353 && q.fail("Should not need to re-set the children of a SyntaxList.");
-  let s = ta.get(t);
-  return (s === void 0 && ((s = new WeakMap()), ta.set(t, s)), s.set(e, a), a);
+  let s = na.get(t);
+  return (s === void 0 && ((s = new WeakMap()), na.set(t, s)), s.set(e, a), a);
 }
-function nm(e, t) {
+function rm(e, t) {
   var a;
   (e.kind === 353 && q.fail("Did not expect to unset the children of a SyntaxList."),
-    (a = ta.get(t)) == null || a.delete(e));
+    (a = na.get(t)) == null || a.delete(e));
 }
-function Iv(e, t) {
-  let a = ta.get(e);
-  a !== void 0 && (ta.delete(e), ta.set(t, a));
+function Ov(e, t) {
+  let a = na.get(e);
+  a !== void 0 && (na.delete(e), na.set(t, a));
 }
-/** @returns {boolean} */ function rm(/** @type {InstanceType<typeof wh>} */ e) {
+/** @returns {boolean} */ function im(/** @type {InstanceType<typeof Eh>} */ e) {
   return (Ga(e) & 32768) !== 0;
 }
-function Ov(e) {
-  return Lr(e.expression) && e.expression.text === "use strict";
-}
 function Mv(e) {
-  for (let t of e)
-    if (gl(t)) {
-      if (Ov(t)) return t;
-    } else break;
+  return jr(e.expression) && e.expression.text === "use strict";
 }
 function Lv(e) {
-  return Ml(e) && aa(e) && !!Gg(e);
+  for (let t of e)
+    if (gl(t)) {
+      if (Mv(t)) return t;
+    } else break;
 }
-/** @returns {boolean} */ function mh(/** @type {ed | Sh | wh | kh} */ e, t = 63) {
+function jv(e) {
+  return Ml(e) && sa(e) && !!Yg(e);
+}
+/** @returns {boolean} */ function hh(/** @type {ed | wh | Eh | kh} */ e, t = 63) {
   switch (e.kind) {
     case 218:
-      return t & -2147483648 && Lv(e) ? !1 : (t & 1) !== 0;
+      return t & -2147483648 && jv(e) ? !1 : (t & 1) !== 0;
     case 217:
     case 235:
       return (t & 2) !== 0;
@@ -23216,27 +23216,27 @@ function Lv(e) {
   }
   return !1;
 }
-/** @returns {Sh | ed | wh} */ function Kf(/** @type {ed | Sh | wh | kh} */ e, t = 63) {
-  for (; mh(e, t);) e = e.expression;
+/** @returns {wh | ed | Eh} */ function Kf(/** @type {ed | wh | Eh | kh} */ e, t = 63) {
+  for (; hh(e, t);) e = e.expression;
   return e;
 }
-function jv(e) {
+function Rv(e) {
   return setStartsOnNewLine(e, !0);
 }
-function l_(e) {
-  if (o2(e)) return e.name;
-  if (a2(e)) {
+function lo(e) {
+  if (c2(e)) return e.name;
+  if (s2(e)) {
     switch (e.kind) {
       case 304:
-        return l_(e.initializer);
+        return lo(e.initializer);
       case 305:
         return e.name;
       case 306:
-        return l_(e.expression);
+        return lo(e.expression);
     }
     return;
   }
-  return El(e, !0) ? l_(e.left) : Z1(e) ? l_(e.expression) : e;
+  return kl(e, !0) ? lo(e.left) : eh(e) ? lo(e.expression) : e;
 }
 function Jv(e) {
   switch (e.kind) {
@@ -23248,61 +23248,61 @@ function Jv(e) {
       return e.properties;
   }
 }
-function im(e) {
+function am(e) {
   if (e) {
     let t = e;
     for (;;) {
-      if (et(t) || !t.body) return et(t) ? t : t.name;
+      if (tt(t) || !t.body) return tt(t) ? t : t.name;
       t = t.body;
     }
   }
 }
-var am;
+var sm;
 ((e) => {
-  function t(y, G, k, A, R, pe, xe) {
-    let be = G > 0 ? R[G - 1] : void 0;
-    return (q.assertEqual(k[G], t), (R[G] = y.onEnter(A[G], be, xe)), (k[G] = v(y, t)), G);
+  function t(y, G, E, A, J, pe, xe) {
+    let be = G > 0 ? J[G - 1] : void 0;
+    return (q.assertEqual(E[G], t), (J[G] = y.onEnter(A[G], be, xe)), (E[G] = b(y, t)), G);
   }
   e.enter = t;
-  function a(y, G, k, A, R, pe, xe) {
-    (q.assertEqual(k[G], a), q.assertIsDefined(y.onLeft), (k[G] = v(y, a)));
-    let be = y.onLeft(A[G].left, R[G], A[G]);
-    return be ? (W(G, A, be), l(G, k, A, R, be)) : G;
+  function a(y, G, E, A, J, pe, xe) {
+    (q.assertEqual(E[G], a), q.assertIsDefined(y.onLeft), (E[G] = b(y, a)));
+    let be = y.onLeft(A[G].left, J[G], A[G]);
+    return be ? (W(G, A, be), l(G, E, A, J, be)) : G;
   }
   e.left = a;
-  function s(y, G, k, A, R, pe, xe) {
+  function s(y, G, E, A, J, pe, xe) {
     return (
-      q.assertEqual(k[G], s),
+      q.assertEqual(E[G], s),
       q.assertIsDefined(y.onOperator),
-      (k[G] = v(y, s)),
-      y.onOperator(A[G].operatorToken, R[G], A[G]),
+      (E[G] = b(y, s)),
+      y.onOperator(A[G].operatorToken, J[G], A[G]),
       G
     );
   }
   e.operator = s;
-  function f(y, G, k, A, R, pe, xe) {
-    (q.assertEqual(k[G], f), q.assertIsDefined(y.onRight), (k[G] = v(y, f)));
-    let be = y.onRight(A[G].right, R[G], A[G]);
-    return be ? (W(G, A, be), l(G, k, A, R, be)) : G;
+  function f(y, G, E, A, J, pe, xe) {
+    (q.assertEqual(E[G], f), q.assertIsDefined(y.onRight), (E[G] = b(y, f)));
+    let be = y.onRight(A[G].right, J[G], A[G]);
+    return be ? (W(G, A, be), l(G, E, A, J, be)) : G;
   }
   e.right = f;
-  function h(y, G, k, A, R, pe, xe) {
-    (q.assertEqual(k[G], h), (k[G] = v(y, h)));
-    let be = y.onExit(A[G], R[G]);
+  function h(y, G, E, A, J, pe, xe) {
+    (q.assertEqual(E[G], h), (E[G] = b(y, h)));
+    let be = y.onExit(A[G], J[G]);
     if (G > 0) {
       if ((G--, y.foldState)) {
-        let me = k[G] === h ? "right" : "left";
-        R[G] = y.foldState(R[G], be, me);
+        let me = E[G] === h ? "right" : "left";
+        J[G] = y.foldState(J[G], be, me);
       }
     } else pe.value = be;
     return G;
   }
   e.exit = h;
-  function b(y, G, k, A, R, pe, xe) {
-    return (q.assertEqual(k[G], b), G);
+  function v(y, G, E, A, J, pe, xe) {
+    return (q.assertEqual(E[G], v), G);
   }
-  e.done = b;
-  function v(y, G) {
+  e.done = v;
+  function b(y, G) {
     switch (G) {
       case t:
         if (y.onLeft) return a;
@@ -23313,22 +23313,22 @@ var am;
       case f:
         return h;
       case h:
-        return b;
-      case b:
-        return b;
+        return v;
+      case v:
+        return v;
       default:
         q.fail("Invalid state");
     }
   }
-  e.nextState = v;
-  function l(y, G, k, A, R) {
-    return (y++, (G[y] = t), (k[y] = R), (A[y] = void 0), y);
+  e.nextState = b;
+  function l(y, G, E, A, J) {
+    return (y++, (G[y] = t), (E[y] = J), (A[y] = void 0), y);
   }
-  function W(y, G, k) {
-    if (q.shouldAssert(2)) for (; y >= 0;) (q.assert(G[y] !== k, "Circular traversal detected."), y--);
+  function W(y, G, E) {
+    if (q.shouldAssert(2)) for (; y >= 0;) (q.assert(G[y] !== E, "Circular traversal detected."), y--);
   }
-})(am || (am = {}));
-function sm(e, t) {
+})(sm || (sm = {}));
+function om(e, t) {
   return typeof e == "object"
     ? Qp(!1, e.prefix, e.node, e.suffix, t)
     : typeof e == "string"
@@ -23337,28 +23337,28 @@ function sm(e, t) {
         : e
       : "";
 }
-function Rv(e, t) {
-  return typeof e == "string" ? e : Uv(e, q.checkDefined(t));
-}
 function Uv(e, t) {
-  return u1(e) ? t(e).slice(1) : Fa(e) ? t(e) : xi(e) ? e.escapedText.slice(1) : Pn(e);
+  return typeof e == "string" ? e : Bv(e, q.checkDefined(t));
+}
+function Bv(e, t) {
+  return p1(e) ? t(e).slice(1) : Fa(e) ? t(e) : Ti(e) ? e.escapedText.slice(1) : Nn(e);
 }
 function Qp(e, t, a, s, f) {
-  return ((t = sm(t, f)), (s = sm(s, f)), (a = Rv(a, f)), `${e ? "#" : ""}${t}${a}${s}`);
+  return ((t = om(t, f)), (s = om(s, f)), (a = Uv(a, f)), `${e ? "#" : ""}${t}${a}${s}`);
 }
-/** @returns {boolean} */ function hh(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function yh(/** @type {ed | wh | Eh | kh} */ e) {
   if (e.transformFlags & 65536) return !0;
   if (e.transformFlags & 128)
     for (let t of Jv(e)) {
-      let a = l_(t);
-      if (a && _2(a) && (a.transformFlags & 65536 || (a.transformFlags & 128 && hh(a)))) return !0;
+      let a = lo(t);
+      if (a && _2(a) && (a.transformFlags & 65536 || (a.transformFlags & 128 && yh(a)))) return !0;
     }
   return !1;
 }
-function yn(e, t) {
-  return t ? vi(e, t.pos, t.end) : e;
+function gn(e, t) {
+  return t ? xi(e, t.pos, t.end) : e;
 }
-/** @returns {boolean} */ function Rl(/** @type {d6 | ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function Jl(/** @type {m6 | ed | Eh | wh | kh} */ e) {
   let t = e.kind;
   return (
     t === 169 ||
@@ -23388,24 +23388,24 @@ function yn(e, t) {
     t === 279
   );
 }
-/** @returns {boolean} */ function Zf(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function Zf(/** @type {ed | Eh | wh | kh} */ e) {
   let t = e.kind;
   return t === 170 || t === 173 || t === 175 || t === 178 || t === 179 || t === 232 || t === 264;
 }
 var _m,
-  om,
   cm,
   lm,
   um,
-  Bv = {
-    createBaseSourceFileNode: (e) => new (um || (um = Ct.getSourceFileConstructor()))(e, -1, -1),
-    createBaseIdentifierNode: (e) => new (cm || (cm = Ct.getIdentifierConstructor()))(e, -1, -1),
-    createBasePrivateIdentifierNode: (e) => new (lm || (lm = Ct.getPrivateIdentifierConstructor()))(e, -1, -1),
-    createBaseTokenNode: (e) => new (om || (om = Ct.getTokenConstructor()))(e, -1, -1),
-    createBaseNode: (e) => new (_m || (_m = Ct.getNodeConstructor()))(e, -1, -1),
+  pm,
+  qv = {
+    createBaseSourceFileNode: (e) => new (pm || (pm = Dt.getSourceFileConstructor()))(e, -1, -1),
+    createBaseIdentifierNode: (e) => new (lm || (lm = Dt.getIdentifierConstructor()))(e, -1, -1),
+    createBasePrivateIdentifierNode: (e) => new (um || (um = Dt.getPrivateIdentifierConstructor()))(e, -1, -1),
+    createBaseTokenNode: (e) => new (cm || (cm = Dt.getTokenConstructor()))(e, -1, -1),
+    createBaseNode: (e) => new (_m || (_m = Dt.getNodeConstructor()))(e, -1, -1),
   },
-  ex = If(1, Bv);
-function S(/** @type {TsNodeVisitor} */ e, /** @type {ed | wh | Sh | kh | undefined} */ t) {
+  tT = If(1, qv);
+function S(/** @type {TsNodeVisitor} */ e, /** @type {ed | Eh | wh | kh | undefined} */ t) {
   return t && e(t);
 }
 function ie(/** @type {TsNodeVisitor} */ e, /** @type {TsNodesVisitor | undefined} */ t, a) {
@@ -23417,29 +23417,29 @@ function ie(/** @type {TsNodeVisitor} */ e, /** @type {TsNodesVisitor | undefine
     }
   }
 }
-function qv(e, t) {
+function Fv(e, t) {
   return e.charCodeAt(t + 1) === 42 && e.charCodeAt(t + 2) === 42 && e.charCodeAt(t + 3) !== 47;
 }
-/** @returns {InstanceType<typeof ed>} */ function Fv(/** @type {InstanceType<typeof d6>} */ e) {
-  return qn(e.statements, zv) || Vv(e);
+/** @returns {InstanceType<typeof ed>} */ function zv(/** @type {InstanceType<typeof m6>} */ e) {
+  return Fn(e.statements, Vv) || Wv(e);
 }
-/** @returns {InstanceType<typeof ed> | undefined} */ function zv(/** @type {ed | Sh | wh | kh} */ e) {
-  return (Rl(e) && Wv(e, 95)) || (Gf(e) && $f(e.moduleReference)) || Yf(e) || Hf(e) || Xf(e) ? e : void 0;
+/** @returns {InstanceType<typeof ed> | undefined} */ function Vv(/** @type {ed | wh | Eh | kh} */ e) {
+  return (Jl(e) && Gv(e, 95)) || (Gf(e) && $f(e.moduleReference)) || Yf(e) || Hf(e) || Xf(e) ? e : void 0;
 }
-function Vv(/** @type {d6} */ e) {
-  return e.flags & 8388608 ? yh(e) : void 0;
+function Wv(/** @type {m6} */ e) {
+  return e.flags & 8388608 ? gh(e) : void 0;
 }
-function yh(e) {
-  return Gv(e) ? e : $t(e, yh);
+function gh(e) {
+  return Yv(e) ? e : Zt(e, gh);
 }
-/** @returns {boolean} */ function Wv(/** @type {InstanceType<typeof ed>} */ e, /** @type {number} */ t) {
-  return nn(e.modifiers, /** @returns {boolean} */ (/** @type {ed | Sh} */ a) => a.kind === t);
+/** @returns {boolean} */ function Gv(/** @type {InstanceType<typeof ed>} */ e, /** @type {number} */ t) {
+  return rn(e.modifiers, /** @returns {boolean} */ (/** @type {ed | wh} */ a) => a.kind === t);
 }
-function Gv(e) {
-  return dv(e) && e.keywordToken === 102 && e.name.escapedText === "meta";
+function Yv(e) {
+  return mv(e) && e.keywordToken === 102 && e.name.escapedText === "meta";
 }
 /** @type {Record<number, (node: ed, cbNode: TsNodeVisitor, cbNodes: TsNodesVisitor | undefined) => unknown>} */
-var Yv = {
+var Hv = {
   167: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.left) || S(a, t.right);
   },
@@ -23502,8 +23502,8 @@ var Yv = {
   185: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return ie(a, s, t.modifiers) || ie(a, s, t.typeParameters) || ie(a, s, t.parameters) || S(a, t.type);
   },
-  180: pm,
-  181: pm,
+  180: fm,
+  181: fm,
   175: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return (
       ie(a, s, t.modifiers) ||
@@ -23610,8 +23610,8 @@ var Yv = {
   190: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return ie(a, s, t.elements);
   },
-  193: fm,
-  194: fm,
+  193: dm,
+  194: dm,
   195: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.checkType) || S(a, t.extendsType) || S(a, t.trueType) || S(a, t.falseType);
   },
@@ -23624,8 +23624,8 @@ var Yv = {
   303: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.assertClause);
   },
-  197: dm,
-  199: dm,
+  197: mm,
+  199: mm,
   200: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.objectType) || S(a, t.indexType);
   },
@@ -23645,8 +23645,8 @@ var Yv = {
   203: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.dotDotDotToken) || S(a, t.name) || S(a, t.questionToken) || S(a, t.type);
   },
-  207: mm,
-  208: mm,
+  207: hm,
+  208: hm,
   210: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return ie(a, s, t.elements);
   },
@@ -23659,8 +23659,8 @@ var Yv = {
   213: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.expression) || S(a, t.questionDotToken) || S(a, t.argumentExpression);
   },
-  214: hm,
-  215: hm,
+  214: ym,
+  215: ym,
   216: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.tag) || S(a, t.questionDotToken) || ie(a, s, t.typeArguments) || S(a, t.template);
   },
@@ -23712,8 +23712,8 @@ var Yv = {
   231: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.expression);
   },
-  242: ym,
-  269: ym,
+  242: gm,
+  269: gm,
   308: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return ie(a, s, t.statements) || S(a, t.endOfFileToken);
   },
@@ -23744,8 +23744,8 @@ var Yv = {
   251: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.awaitModifier) || S(a, t.initializer) || S(a, t.expression) || S(a, t.statement);
   },
-  252: gm,
-  253: gm,
+  252: bm,
+  253: bm,
   254: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.expression);
   },
@@ -23779,8 +23779,8 @@ var Yv = {
   171: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.expression);
   },
-  264: bm,
-  232: bm,
+  264: vm,
+  232: vm,
   265: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return (
       ie(a, s, t.modifiers) ||
@@ -23826,13 +23826,13 @@ var Yv = {
   281: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.name);
   },
-  276: vm,
-  280: vm,
+  276: xm,
+  280: xm,
   279: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return ie(a, s, t.modifiers) || S(a, t.exportClause) || S(a, t.moduleSpecifier) || S(a, t.attributes);
   },
-  277: xm,
-  282: xm,
+  277: Tm,
+  282: Tm,
   278: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return ie(a, s, t.modifiers) || S(a, t.expression);
   },
@@ -23872,8 +23872,8 @@ var Yv = {
   289: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.openingFragment) || ie(a, s, t.children) || S(a, t.closingFragment);
   },
-  286: Tm,
-  287: Tm,
+  286: Sm,
+  287: Sm,
   293: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return ie(a, s, t.properties);
   },
@@ -23892,13 +23892,13 @@ var Yv = {
   296: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.namespace) || S(a, t.name);
   },
-  191: Xi,
-  192: Xi,
-  310: Xi,
-  316: Xi,
-  315: Xi,
-  317: Xi,
-  319: Xi,
+  191: $i,
+  192: $i,
+  310: $i,
+  316: $i,
+  315: $i,
+  317: $i,
+  319: $i,
   318: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return ie(a, s, t.parameters) || S(a, t.type);
   },
@@ -23914,8 +23914,8 @@ var Yv = {
   312: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.left) || S(a, t.right);
   },
-  342: Sm,
-  349: Sm,
+  342: wm,
+  349: wm,
   331: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
     return S(a, t.tagName) || (typeof t.comment == "string" ? void 0 : ie(a, s, t.comment));
   },
@@ -23949,55 +23949,55 @@ var Yv = {
       (typeof t.comment == "string" ? void 0 : ie(a, s, t.comment))
     );
   },
-  343: $i,
-  345: $i,
-  344: $i,
-  341: $i,
-  351: $i,
-  350: $i,
-  340: $i,
+  343: Qi,
+  345: Qi,
+  344: Qi,
+  341: Qi,
+  351: Qi,
+  350: Qi,
+  340: Qi,
   324: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
-    return qn(t.typeParameters, a) || qn(t.parameters, a) || S(a, t.type);
+    return Fn(t.typeParameters, a) || Fn(t.parameters, a) || S(a, t.type);
   },
   325: Lp,
   326: Lp,
   327: Lp,
   323: function (/** @type {ed} */ t, /** @type {TsNodeVisitor} */ a, /** @type {TsNodesVisitor | undefined} */ s) {
-    return qn(t.jsDocPropertyTags, a);
+    return Fn(t.jsDocPropertyTags, a);
   },
-  328: di,
-  333: di,
-  334: di,
-  335: di,
-  336: di,
-  337: di,
-  332: di,
-  338: di,
-  352: Hv,
-  356: Xv,
+  328: mi,
+  333: mi,
+  334: mi,
+  335: mi,
+  336: mi,
+  337: mi,
+  332: mi,
+  338: mi,
+  352: Xv,
+  356: $v,
 };
-function pm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function fm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return ie(t, a, e.typeParameters) || ie(t, a, e.parameters) || S(t, e.type);
 }
-function fm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function dm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return ie(t, a, e.types);
 }
-function dm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function mm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return S(t, e.type);
 }
-function mm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function hm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return ie(t, a, e.elements);
 }
-function hm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function ym(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return S(t, e.expression) || S(t, e.questionDotToken) || ie(t, a, e.typeArguments) || ie(t, a, e.arguments);
 }
-function ym(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function gm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return ie(t, a, e.statements);
 }
-function gm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function bm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return S(t, e.label);
 }
-function bm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function vm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return (
     ie(t, a, e.modifiers) ||
     S(t, e.name) ||
@@ -24006,35 +24006,35 @@ function bm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNo
     ie(t, a, e.members)
   );
 }
-function vm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function xm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return ie(t, a, e.elements);
 }
-function xm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function Tm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return S(t, e.propertyName) || S(t, e.name);
 }
-function Tm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function Sm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return S(t, e.tagName) || ie(t, a, e.typeArguments) || S(t, e.attributes);
 }
-function Xi(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function $i(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return S(t, e.type);
 }
-function Sm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function wm(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return (
     S(t, e.tagName) ||
     (e.isNameFirst ? S(t, e.name) || S(t, e.typeExpression) : S(t, e.typeExpression) || S(t, e.name)) ||
     (typeof e.comment == "string" ? void 0 : ie(t, a, e.comment))
   );
 }
-function $i(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function Qi(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return S(t, e.tagName) || S(t, e.typeExpression) || (typeof e.comment == "string" ? void 0 : ie(t, a, e.comment));
 }
 function Lp(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return S(t, e.name);
 }
-function di(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function mi(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return S(t, e.tagName) || (typeof e.comment == "string" ? void 0 : ie(t, a, e.comment));
 }
-function Hv(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function Xv(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return (
     S(t, e.tagName) ||
     S(t, e.importClause) ||
@@ -24043,99 +24043,99 @@ function Hv(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNo
     (typeof e.comment == "string" ? void 0 : ie(t, a, e.comment))
   );
 }
-function Xv(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function $v(/** @type {ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   return S(t, e.expression);
 }
-function $t(/** @type {d6 | ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
+function Zt(/** @type {m6 | ed} */ e, /** @type {TsNodeVisitor} */ t, /** @type {TsNodesVisitor | undefined} */ a) {
   if (e === void 0 || e.kind <= 166) return;
-  let s = Yv[e.kind];
+  let s = Hv[e.kind];
   return s === void 0 ? void 0 : s(e, t, a);
 }
-function wm(/** @type {InstanceType<typeof d6>} */ e, /** @type {(node: any, parent: any) => any} */ t, /** @type {((nodes: any, parent: any) => any) | undefined} */ a) {
+function Em(/** @type {InstanceType<typeof m6>} */ e, /** @type {(node: any, parent: any) => any} */ t, /** @type {((nodes: any, parent: any) => any) | undefined} */ a) {
   let s = km(e),
     f = [];
   for (; f.length < s.length;) f.push(e);
   for (; s.length !== 0;) {
     let h = s.pop(),
-      b = f.pop();
-    if (Zr(h)) {
+      v = f.pop();
+    if (ei(h)) {
       if (a) {
-        let v = a(h, b);
-        if (v) {
-          if (v === "skip") continue;
-          return v;
+        let b = a(h, v);
+        if (b) {
+          if (b === "skip") continue;
+          return b;
         }
       }
-      for (let v = h.length - 1; v >= 0; --v) (s.push(h[v]), f.push(b));
+      for (let b = h.length - 1; b >= 0; --b) (s.push(h[b]), f.push(v));
     } else {
-      let v = t(h, b);
-      if (v) {
-        if (v === "skip") continue;
-        return v;
+      let b = t(h, v);
+      if (b) {
+        if (b === "skip") continue;
+        return b;
       }
       if (h.kind >= 167) for (let l of km(h)) (s.push(l), f.push(h));
     }
   }
 }
-/** @returns {any[]} */ function km(/** @type {d6 | ed | wh | Sh | kh} */ e) {
+/** @returns {any[]} */ function km(/** @type {m6 | ed | Eh | wh | kh} */ e) {
   let t = [];
-  return ($t(e, a, a), t);
+  return (Zt(e, a, a), t);
   function a(s) {
     t.unshift(s);
   }
 }
-function gh(/** @type {InstanceType<typeof d6>} */ e) {
-  e.externalModuleIndicator = Fv(e);
+function bh(/** @type {InstanceType<typeof m6>} */ e) {
+  e.externalModuleIndicator = zv(e);
 }
-/** @returns {InstanceType<typeof d6>} */ function bh(/** @type {string} */ e, /** @type {string} */ t, a, s = !1, /** @type {number} */ f) {
-  var h, b;
-  ((h = hl) == null || h.push(hl.Phase.Parse, "createSourceFile", { path: e }, !0), Dd("beforeParse"));
-  let v,
+/** @returns {InstanceType<typeof m6>} */ function vh(/** @type {string} */ e, /** @type {string} */ t, a, s = !1, /** @type {number} */ f) {
+  var h, v;
+  ((h = hl) == null || h.push(hl.Phase.Parse, "createSourceFile", { path: e }, !0), Pd("beforeParse"));
+  let b,
     {
       languageVersion: l,
       setExternalModuleIndicator: W,
       impliedNodeFormat: y,
       jsDocParsingMode: G,
     } = typeof a == "object" ? a : { languageVersion: a };
-  if (l === 100) v = na.parseSourceFile(e, t, l, void 0, s, 6, Ya, G);
+  if (l === 100) b = ra.parseSourceFile(e, t, l, void 0, s, 6, Ya, G);
   else {
-    let k = y === void 0 ? W : (A) => ((A.impliedNodeFormat = y), (W || gh)(A));
-    v = na.parseSourceFile(e, t, l, void 0, s, f, k, G);
+    let E = y === void 0 ? W : (A) => ((A.impliedNodeFormat = y), (W || bh)(A));
+    b = ra.parseSourceFile(e, t, l, void 0, s, f, E, G);
   }
-  return (Dd("afterParse"), Hy("Parse", "beforeParse", "afterParse"), (b = hl) == null || b.pop(), v);
+  return (Pd("afterParse"), Xy("Parse", "beforeParse", "afterParse"), (v = hl) == null || v.pop(), b);
 }
-/** @returns {boolean} */ function vh(/** @type {InstanceType<typeof d6>} */ e) {
+/** @returns {boolean} */ function xh(/** @type {InstanceType<typeof m6>} */ e) {
   return e.externalModuleIndicator !== void 0;
 }
-function $v(e, t, a, s = !1) {
+function Qv(e, t, a, s = !1) {
   let f = Dl.updateSourceFile(e, t, a, s);
   return ((f.flags |= e.flags & 12582912), f);
 }
-var na;
+var ra;
 ((e) => {
   var t = ff(99, !0),
     a = 40960,
     /** @type {typeof ed} */ s,
-    /** @type {typeof Sh} */ f,
-    /** @type {typeof wh} */ h,
-    /** @type {typeof kh} */ b,
-    /** @type {typeof d6} */ v;
-  /** @returns {wh | Sh | ed | d6 | kh} */ function l(/** @type {wh | Sh | ed | d6 | kh} */ o) {
-    return (or++, o);
+    /** @type {typeof wh} */ f,
+    /** @type {typeof Eh} */ h,
+    /** @type {typeof kh} */ v,
+    /** @type {typeof m6} */ b;
+  /** @returns {Eh | wh | ed | m6 | kh} */ function l(/** @type {Eh | wh | ed | m6 | kh} */ _) {
+    return (cr++, _);
   }
   var W = {
-      createBaseSourceFileNode: /** @returns {InstanceType<typeof d6>} */ (/** @type {number} */ o) => l(new v(o, 0, 0)),
-      createBaseIdentifierNode: /** @returns {InstanceType<typeof wh>} */ (/** @type {number} */ o) => l(new h(o, 0, 0)),
-      createBasePrivateIdentifierNode: /** @returns {InstanceType<typeof kh>} */ (/** @type {number} */ o) => l(new b(o, 0, 0)),
-      createBaseTokenNode: /** @returns {InstanceType<typeof Sh>} */ (/** @type {number} */ o) => l(new f(o, 0, 0)),
-      createBaseNode: /** @returns {InstanceType<typeof ed>} */ (/** @type {number} */ o) => l(new s(o, 0, 0)),
+      createBaseSourceFileNode: /** @returns {InstanceType<typeof m6>} */ (/** @type {number} */ _) => l(new b(_, 0, 0)),
+      createBaseIdentifierNode: /** @returns {InstanceType<typeof Eh>} */ (/** @type {number} */ _) => l(new h(_, 0, 0)),
+      createBasePrivateIdentifierNode: /** @returns {InstanceType<typeof kh>} */ (/** @type {number} */ _) => l(new v(_, 0, 0)),
+      createBaseTokenNode: /** @returns {InstanceType<typeof wh>} */ (/** @type {number} */ _) => l(new f(_, 0, 0)),
+      createBaseNode: /** @returns {InstanceType<typeof ed>} */ (/** @type {number} */ _) => l(new s(_, 0, 0)),
     },
     y = If(11, W),
     {
       createNodeArray: G,
-      createNumericLiteral: k,
+      createNumericLiteral: E,
       createStringLiteral: A,
-      createLiteralLikeNode: R,
+      createLiteralLikeNode: J,
       createIdentifier: pe,
       createPrivateIdentifier: xe,
       createToken: be,
@@ -24144,72 +24144,72 @@ var na;
       createPropertyAccessExpression: ae,
       createPropertyAccessChain: Le,
       createElementAccessExpression: V,
-      createElementAccessChain: oe,
+      createElementAccessChain: _e,
       createCallExpression: Y,
-      createCallChain: mt,
-      createNewExpression: ar,
-      createParenthesizedExpression: gn,
-      createBlock: sr,
-      createVariableStatement: bn,
-      createExpressionStatement: On,
-      createIfStatement: He,
+      createCallChain: ht,
+      createNewExpression: sr,
+      createParenthesizedExpression: bn,
+      createBlock: or,
+      createVariableStatement: vn,
+      createExpressionStatement: Mn,
+      createIfStatement: Xe,
       createWhileStatement: _r,
       createForStatement: Jr,
-      createForOfStatement: jt,
-      createVariableDeclaration: zn,
-      createVariableDeclarationList: Mn,
+      createForOfStatement: Rt,
+      createVariableDeclaration: Vn,
+      createVariableDeclarationList: Ln,
     } = y,
     Jt,
-    /** @type {number} */ gt,
-    /** @type {string | undefined} */ Ke,
-    /** @type {number | undefined} */ Vn,
-    Zt,
-    ct,
-    /** @type {any[]} */ st,
-    qt,
-    Rt,
-    /** @type {int} */ lt,
-    /** @type {int} */ or,
-    /** @type {Map<string, string>} */ ht,
-    /** @type {int} */ vn,
-    /** @type {int} */ bt,
-    ln,
-    /** @type {int} */ it,
-    Ft = !0,
-    sn = !1;
-  /** @returns {InstanceType<typeof d6>} */ function cr(/** @type {string} */ o, /** @type {string} */ p, /** @type {number} */ m, g, x = !1, P, Q, _e = 0) {
+    /** @type {number} */ bt,
+    /** @type {string | undefined} */ Ze,
+    /** @type {number | undefined} */ Wn,
+    en,
+    lt,
+    /** @type {any[]} */ ot,
+    Ft,
+    Ut,
+    /** @type {int} */ ut,
+    /** @type {int} */ cr,
+    /** @type {Map<string, string>} */ yt,
+    /** @type {int} */ xn,
+    /** @type {int} */ vt,
+    un,
+    /** @type {int} */ at,
+    zt = !0,
+    on = !1;
+  /** @returns {InstanceType<typeof m6>} */ function lr(/** @type {string} */ _, /** @type {string} */ p, /** @type {number} */ m, g, x = !1, P, Q, oe = 0) {
     var ee;
-    if (((P = Pb(o, P)), P === 6)) {
-      let ce = vr(o, p, m, g, x);
+    if (((P = Nb(_, P)), P === 6)) {
+      let ce = xr(_, p, m, g, x);
       return (
         convertToJson(ce, (ee = ce.statements[0]) == null ? void 0 : ee.expression, ce.parseDiagnostics, !1, void 0),
-        (ce.referencedFiles = Tt),
-        (ce.typeReferenceDirectives = Tt),
-        (ce.libReferenceDirectives = Tt),
-        (ce.amdDependencies = Tt),
+        (ce.referencedFiles = St),
+        (ce.typeReferenceDirectives = St),
+        (ce.libReferenceDirectives = St),
+        (ce.amdDependencies = St),
         (ce.hasNoDefaultLib = !1),
-        (ce.pragmas = vy),
+        (ce.pragmas = xy),
         ce
       );
     }
-    Wn(o, p, m, g, P, _e);
-    /** @type {d6} */ let te = Rr(m, x, P, Q || gh, _e);
-    return (Gn(), te);
+    Gn(_, p, m, g, P, oe);
+    /** @type {m6} */ let te = Ur(m, x, P, Q || bh, oe);
+    return (Yn(), te);
   }
-  e.parseSourceFile = cr;
-  function br(o, p) {
-    (Wn("", o, p, void 0, 1, 0), B());
-    let m = Vr(!0),
-      g = u() === 1 && !st.length;
-    return (Gn(), g ? m : void 0);
+  e.parseSourceFile = lr;
+  function vr(_, p) {
+    (Gn("", _, p, void 0, 1, 0), B());
+    let m = Wr(!0),
+      g = u() === 1 && !ot.length;
+    return (Yn(), g ? m : void 0);
   }
-  e.parseIsolatedEntityName = br;
-  function vr(o, p, m = 2, g, x = !1) {
-    (Wn(o, p, m, g, 6, 0), (gt = it), B());
+  e.parseIsolatedEntityName = vr;
+  function xr(_, p, m = 2, g, x = !1) {
+    (Gn(_, p, m, g, 6, 0), (bt = at), B());
     let P = M(),
       Q,
-      _e;
-    if (u() === 1) ((Q = Dt([], P, P)), (_e = Gt()));
+      oe;
+    if (u() === 1) ((Q = Pt([], P, P)), (oe = Xt()));
     else {
       let ce;
       for (; u() !== 1;) {
@@ -24221,225 +24221,225 @@ var na;
           case 112:
           case 97:
           case 106:
-            Ne = Gt();
+            Ne = Xt();
             break;
           case 41:
-            H(() => B() === 9 && B() !== 59) ? (Ne = Qo()) : (Ne = Us());
+            H(() => B() === 9 && B() !== 59) ? (Ne = Q_()) : (Ne = Us());
             break;
           case 9:
           case 11:
             if (H(() => B() !== 59)) {
-              Ne = Qn();
+              Ne = Kn();
               break;
             }
           default:
             Ne = Us();
             break;
         }
-        ce && Zr(ce) ? ce.push(Ne) : ce ? (ce = [ce, Ne]) : ((ce = Ne), u() !== 1 && De(E.Unexpected_token));
+        ce && ei(ce) ? ce.push(Ne) : ce ? (ce = [ce, Ne]) : ((ce = Ne), u() !== 1 && De(k.Unexpected_token));
       }
-      let Ue = Zr(ce) ? D(me(ce), P) : q.checkDefined(ce),
-        Re = On(Ue);
-      (D(Re, P), (Q = Dt([Re], P)), (_e = $n(1, E.Unexpected_token)));
+      let Ue = ei(ce) ? D(me(ce), P) : q.checkDefined(ce),
+        Je = Mn(Ue);
+      (D(Je, P), (Q = Pt([Je], P)), (oe = Qn(1, k.Unexpected_token)));
     }
-    let ee = se(o, 2, 6, !1, Q, _e, gt, Ya);
+    let ee = se(_, 2, 6, !1, Q, oe, bt, Ya);
     (x && L(ee),
-      (ee.nodeCount = or),
-      (ee.identifierCount = vn),
-      (ee.identifiers = ht),
-      (ee.parseDiagnostics = Hi(st, ee)),
-      qt && (ee.jsDocDiagnostics = Hi(qt, ee)));
+      (ee.nodeCount = cr),
+      (ee.identifierCount = xn),
+      (ee.identifiers = yt),
+      (ee.parseDiagnostics = Xi(ot, ee)),
+      Ft && (ee.jsDocDiagnostics = Xi(Ft, ee)));
     let te = ee;
-    return (Gn(), te);
+    return (Yn(), te);
   }
-  e.parseJsonText = vr;
-  function Wn(/** @type {string} */ o, /** @type {string | undefined} */ p, m, g, x, P) {
+  e.parseJsonText = xr;
+  function Gn(/** @type {string} */ _, /** @type {string | undefined} */ p, m, g, x, P) {
     switch (
-      ((s = Ct.getNodeConstructor()),
-      (f = Ct.getTokenConstructor()),
-      (h = Ct.getIdentifierConstructor()),
-      (b = Ct.getPrivateIdentifierConstructor()),
-      (v = Ct.getSourceFileConstructor()),
-      (Jt = ig(o)),
-      (Ke = p),
-      (Vn = m),
-      (Rt = g),
-      (Zt = x),
-      (ct = Xd(x)),
-      (st = []),
+      ((s = Dt.getNodeConstructor()),
+      (f = Dt.getTokenConstructor()),
+      (h = Dt.getIdentifierConstructor()),
+      (v = Dt.getPrivateIdentifierConstructor()),
+      (b = Dt.getSourceFileConstructor()),
+      (Jt = ag(_)),
+      (Ze = p),
+      (Wn = m),
+      (Ut = g),
+      (en = x),
+      (lt = $d(x)),
+      (ot = []),
+      (vt = 0),
+      (yt = new Map()),
+      (xn = 0),
+      (cr = 0),
       (bt = 0),
-      (ht = new Map()),
-      (vn = 0),
-      (or = 0),
-      (gt = 0),
-      (Ft = !0),
-      Zt)
+      (zt = !0),
+      en)
     ) {
       case 1:
       case 2:
-        it = 524288;
+        at = 524288;
         break;
       case 6:
-        it = 134742016;
+        at = 134742016;
         break;
       default:
-        it = 0;
+        at = 0;
         break;
     }
-    ((sn = !1),
-      t.setText(Ke),
-      t.setOnError(ei),
-      t.setScriptTarget(Vn),
-      t.setLanguageVariant(ct),
-      t.setScriptKind(Zt),
+    ((on = !1),
+      t.setText(Ze),
+      t.setOnError(ti),
+      t.setScriptTarget(Wn),
+      t.setLanguageVariant(lt),
+      t.setScriptKind(en),
       t.setJSDocParsingMode(P));
   }
-  function Gn() {
+  function Yn() {
     (t.clearCommentDirectives(),
       t.setText(""),
       t.setOnError(void 0),
       t.setScriptKind(0),
       t.setJSDocParsingMode(0),
-      (Ke = void 0),
-      (Vn = void 0),
-      (Rt = void 0),
-      (Zt = void 0),
-      (ct = void 0),
-      (gt = 0),
-      (st = void 0),
-      (qt = void 0),
+      (Ze = void 0),
+      (Wn = void 0),
+      (Ut = void 0),
+      (en = void 0),
+      (lt = void 0),
       (bt = 0),
-      (ht = void 0),
-      (ln = void 0),
-      (Ft = !0));
+      (ot = void 0),
+      (Ft = void 0),
+      (vt = 0),
+      (yt = void 0),
+      (un = void 0),
+      (zt = !0));
   }
-  /** @returns {InstanceType<typeof d6>} */ function Rr(/** @type {number} */ o, /** @type {boolean} */ p, /** @type {number} */ m, g, x) {
-    let P = Zv(Jt);
-    (P && (it |= 33554432), (gt = it), B());
-    let Q = Tn(0, Ht);
+  /** @returns {InstanceType<typeof m6>} */ function Ur(/** @type {number} */ _, /** @type {boolean} */ p, /** @type {number} */ m, g, x) {
+    let P = e6(Jt);
+    (P && (at |= 33554432), (bt = at), B());
+    let Q = Sn(0, Qt);
     q.assert(u() === 1);
-    let _e = qe(),
-      ee = Pe(Gt(), _e),
-      te = se(Jt, o, m, P, Q, ee, gt, g);
+    let oe = qe(),
+      ee = Pe(Xt(), oe),
+      te = se(Jt, _, m, P, Q, ee, bt, g);
     return (
-      n6(te, Ke),
-      r6(te, ce),
+      r6(te, Ze),
+      i6(te, ce),
       (te.commentDirectives = t.getCommentDirectives()),
-      (te.nodeCount = or),
-      (te.identifierCount = vn),
-      (te.identifiers = ht),
-      (te.parseDiagnostics = Hi(st, te)),
+      (te.nodeCount = cr),
+      (te.identifierCount = xn),
+      (te.identifiers = yt),
+      (te.parseDiagnostics = Xi(ot, te)),
       (te.jsDocParsingMode = x),
-      qt && (te.jsDocDiagnostics = Hi(qt, te)),
+      Ft && (te.jsDocDiagnostics = Xi(Ft, te)),
       p && L(te),
       te
     );
-    function ce(Ue, Re, Ne) {
-      st.push(ja(Jt, Ke, Ue, Re, Ne));
+    function ce(Ue, Je, Ne) {
+      ot.push(ja(Jt, Ze, Ue, Je, Ne));
     }
   }
-  let Yn = !1;
-  /** @returns {ed | wh | Sh | kh} */ function Pe(/** @type {ed | Sh | wh | kh} */ o, /** @type {boolean} */ p) {
-    if (!p) return o;
-    q.assert(!o.jsDoc);
-    let m = wy(E2(o, Ke), (g) => sl.parseJSDocComment(o, g.pos, g.end - g.pos));
-    return (m.length && (o.jsDoc = m), Yn && ((Yn = !1), (o.flags |= 536870912)), o);
+  let Hn = !1;
+  /** @returns {ed | Eh | wh | kh} */ function Pe(/** @type {ed | wh | Eh | kh} */ _, /** @type {boolean} */ p) {
+    if (!p) return _;
+    q.assert(!_.jsDoc);
+    let m = Ey(A2(_, Ze), (g) => sl.parseJSDocComment(_, g.pos, g.end - g.pos));
+    return (m.length && (_.jsDoc = m), Hn && ((Hn = !1), (_.flags |= 536870912)), _);
   }
-  function xr(o) {
-    let p = Rt,
-      m = Dl.createSyntaxCursor(o);
-    Rt = { currentNode: ce };
+  function Tr(_) {
+    let p = Ut,
+      m = Dl.createSyntaxCursor(_);
+    Ut = { currentNode: ce };
     let g = [],
-      x = st;
-    st = [];
+      x = ot;
+    ot = [];
     let P = 0,
-      Q = ee(o.statements, 0);
+      Q = ee(_.statements, 0);
     for (; Q !== -1;) {
-      let Ue = o.statements[P],
-        Re = o.statements[Q];
-      (Dn(g, o.statements, P, Q), (P = te(o.statements, Q)));
-      let Ne = kp(x, (Ot) => Ot.start >= Ue.pos),
-        Xt = Ne >= 0 ? kp(x, (Ot) => Ot.start >= Re.pos, Ne) : -1;
-      (Ne >= 0 && Dn(st, x, Ne, Xt >= 0 ? Xt : void 0),
-        pn(() => {
-          let Ot = it;
-          for (it |= 65536, t.resetTokenState(Re.pos), B(); u() !== 1;) {
-            let dr = t.getTokenFullStart(),
-              mr = cs(0, Ht);
-            if ((g.push(mr), dr === t.getTokenFullStart() && B(), P >= 0)) {
-              let Rn = o.statements[P];
-              if (mr.end === Rn.pos) break;
-              mr.end > Rn.pos && (P = te(o.statements, P + 1));
+      let Ue = _.statements[P],
+        Je = _.statements[Q];
+      (Pn(g, _.statements, P, Q), (P = te(_.statements, Q)));
+      let Ne = Ep(x, (Mt) => Mt.start >= Ue.pos),
+        Kt = Ne >= 0 ? Ep(x, (Mt) => Mt.start >= Je.pos, Ne) : -1;
+      (Ne >= 0 && Pn(ot, x, Ne, Kt >= 0 ? Kt : void 0),
+        fn(() => {
+          let Mt = at;
+          for (at |= 65536, t.resetTokenState(Je.pos), B(); u() !== 1;) {
+            let mr = t.getTokenFullStart(),
+              hr = cs(0, Qt);
+            if ((g.push(hr), mr === t.getTokenFullStart() && B(), P >= 0)) {
+              let Un = _.statements[P];
+              if (hr.end === Un.pos) break;
+              hr.end > Un.pos && (P = te(_.statements, P + 1));
             }
           }
-          it = Ot;
+          at = Mt;
         }, 2),
-        (Q = P >= 0 ? ee(o.statements, P) : -1));
+        (Q = P >= 0 ? ee(_.statements, P) : -1));
     }
     if (P >= 0) {
-      let Ue = o.statements[P];
-      Dn(g, o.statements, P);
-      let Re = kp(x, (Ne) => Ne.start >= Ue.pos);
-      Re >= 0 && Dn(st, x, Re);
+      let Ue = _.statements[P];
+      Pn(g, _.statements, P);
+      let Je = Ep(x, (Ne) => Ne.start >= Ue.pos);
+      Je >= 0 && Pn(ot, x, Je);
     }
-    return ((Rt = p), y.updateSourceFile(o, yn(G(g), o.statements)));
-    function _e(Ue) {
+    return ((Ut = p), y.updateSourceFile(_, gn(G(g), _.statements)));
+    function oe(Ue) {
       return !(Ue.flags & 65536) && !!(Ue.transformFlags & 67108864);
     }
-    function ee(Ue, Re) {
-      for (let Ne = Re; Ne < Ue.length; Ne++) if (_e(Ue[Ne])) return Ne;
+    function ee(Ue, Je) {
+      for (let Ne = Je; Ne < Ue.length; Ne++) if (oe(Ue[Ne])) return Ne;
       return -1;
     }
-    function te(Ue, Re) {
-      for (let Ne = Re; Ne < Ue.length; Ne++) if (!_e(Ue[Ne])) return Ne;
+    function te(Ue, Je) {
+      for (let Ne = Je; Ne < Ue.length; Ne++) if (!oe(Ue[Ne])) return Ne;
       return -1;
     }
     function ce(Ue) {
-      let Re = m.currentNode(Ue);
-      return (Ft && Re && _e(Re) && Kp(Re), Re);
+      let Je = m.currentNode(Ue);
+      return (zt && Je && oe(Je) && Kp(Je), Je);
     }
   }
-  function L(/** @type {d6 | undefined} */ o) {
-    Rb(o, !0);
+  function L(/** @type {m6 | undefined} */ _) {
+    Ub(_, !0);
   }
   e.fixupParentReferences = L;
-  /** @returns {InstanceType<typeof d6>} */ function se(/** @type {string} */ o, p, m, g, x, /** @type {ed | Sh | wh | kh | undefined} */ P, Q, _e) {
+  /** @returns {InstanceType<typeof m6>} */ function se(/** @type {string} */ _, p, m, g, x, /** @type {ed | wh | Eh | kh | undefined} */ P, Q, oe) {
     let ee = y.createSourceFile(x, P, Q);
-    if ((Qd(ee, 0, Ke.length), te(ee), !g && vh(ee) && ee.transformFlags & 67108864)) {
+    if ((Kd(ee, 0, Ze.length), te(ee), !g && xh(ee) && ee.transformFlags & 67108864)) {
       let ce = ee;
-      ((ee = xr(ee)), ce !== ee && te(ee));
+      ((ee = Tr(ee)), ce !== ee && te(ee));
     }
     return ee;
-    function te(/** @type {d6} */ ce) {
-      ((ce.text = Ke),
+    function te(/** @type {m6} */ ce) {
+      ((ce.text = Ze),
         (ce.bindDiagnostics = []),
         (ce.bindSuggestionDiagnostics = void 0),
         (ce.languageVersion = p),
-        (ce.fileName = o),
-        (ce.languageVariant = Xd(m)),
+        (ce.fileName = _),
+        (ce.languageVariant = $d(m)),
         (ce.isDeclarationFile = g),
         (ce.scriptKind = m),
-        _e(ce),
-        (ce.setExternalModuleIndicator = _e));
+        oe(ce),
+        (ce.setExternalModuleIndicator = oe));
     }
   }
-  function de(o, p) {
-    o ? (it |= p) : (it &= ~p);
+  function de(_, p) {
+    _ ? (at |= p) : (at &= ~p);
   }
-  function Se(o) {
-    de(o, 8192);
+  function Se(_) {
+    de(_, 8192);
   }
-  function $e(/** @type {boolean} */ o) {
-    de(o, 16384);
+  function Qe(/** @type {boolean} */ _) {
+    de(_, 16384);
   }
-  function Ze(/** @type {boolean} */ o) {
-    de(o, 32768);
+  function et(/** @type {boolean} */ _) {
+    de(_, 32768);
   }
-  function _t(/** @type {boolean} */ o) {
-    de(o, 65536);
+  function _t(/** @type {boolean} */ _) {
+    de(_, 65536);
   }
-  function Pt(/** @type {number} */ o, p) {
-    let m = o & it;
+  function Nt(/** @type {number} */ _, p) {
+    let m = _ & at;
     if (m) {
       de(!1, m);
       let g = p();
@@ -24447,8 +24447,8 @@ var na;
     }
     return p();
   }
-  /** @returns {any} */ function St(/** @type {number} */ o, p) {
-    let m = o & ~it;
+  /** @returns {any} */ function wt(/** @type {number} */ _, p) {
+    let m = _ & ~at;
     if (m) {
       de(!0, m);
       let g = p();
@@ -24456,70 +24456,70 @@ var na;
     }
     return p();
   }
-  function ut(o) {
-    return Pt(8192, o);
+  function pt(_) {
+    return Nt(8192, _);
   }
-  /** @returns {wh | ed} */ function Ur(o) {
-    return St(8192, o);
+  /** @returns {Eh | ed} */ function Br(_) {
+    return wt(8192, _);
   }
-  /** @returns {ed | wh | Sh | kh} */ function Tr(o) {
-    return Pt(131072, o);
+  /** @returns {ed | Eh | wh | kh} */ function Sr(_) {
+    return Nt(131072, _);
   }
-  /** @returns {ed | wh | Sh | kh} */ function Ln(o) {
-    return St(131072, o);
+  /** @returns {ed | Eh | wh | kh} */ function jn(_) {
+    return wt(131072, _);
   }
-  function Hn(o) {
-    return St(16384, o);
+  function Xn(_) {
+    return wt(16384, _);
   }
-  /** @returns {ed | wh} */ function Ei(o) {
-    return St(32768, o);
+  /** @returns {ed | Eh} */ function Ai(_) {
+    return wt(32768, _);
   }
-  function U(o) {
-    return St(65536, o);
+  function U(_) {
+    return wt(65536, _);
   }
-  function K(o) {
-    return Pt(65536, o);
+  function K(_) {
+    return Nt(65536, _);
   }
-  function Z(o) {
-    return St(81920, o);
+  function Z(_) {
+    return wt(81920, _);
   }
-  function we(o) {
-    return Pt(81920, o);
+  function we(_) {
+    return Nt(81920, _);
   }
-  /** @returns {boolean} */ function ke(/** @type {number} */ o) {
-    return (it & o) !== 0;
+  /** @returns {boolean} */ function Ee(/** @type {number} */ _) {
+    return (at & _) !== 0;
   }
-  /** @returns {boolean} */ function Ee() {
-    return ke(16384);
+  /** @returns {boolean} */ function ke() {
+    return Ee(16384);
   }
   /** @returns {boolean} */ function ge() {
-    return ke(8192);
+    return Ee(8192);
   }
-  /** @returns {boolean} */ function Ye() {
-    return ke(131072);
+  /** @returns {boolean} */ function He() {
+    return Ee(131072);
   }
-  /** @returns {boolean} */ function tt() {
-    return ke(32768);
+  /** @returns {boolean} */ function nt() {
+    return Ee(32768);
   }
-  /** @returns {boolean} */ function Xe() {
-    return ke(65536);
+  /** @returns {boolean} */ function $e() {
+    return Ee(65536);
   }
-  function De(o, ...p) {
-    return at(t.getTokenStart(), t.getTokenEnd(), o, ...p);
+  function De(_, ...p) {
+    return st(t.getTokenStart(), t.getTokenEnd(), _, ...p);
   }
-  function xn(/** @type {number} */ o, p, m, ...g) {
-    let x = za(st),
+  function Tn(/** @type {number} */ _, p, m, ...g) {
+    let x = za(ot),
       P;
-    return ((!x || o !== x.start) && ((P = ja(Jt, Ke, o, p, m, ...g)), st.push(P)), (sn = !0), P);
+    return ((!x || _ !== x.start) && ((P = ja(Jt, Ze, _, p, m, ...g)), ot.push(P)), (on = !0), P);
   }
-  function at(/** @type {number} */ o, p, m, ...g) {
-    return xn(o, p - o, m, ...g);
+  function st(/** @type {number} */ _, p, m, ...g) {
+    return Tn(_, p - _, m, ...g);
   }
-  function un(o, p, ...m) {
-    at(o.pos, o.end, p, ...m);
+  function pn(_, p, ...m) {
+    st(_.pos, _.end, p, ...m);
   }
-  function ei(o, p, m) {
-    xn(t.getTokenEnd(), p, o, m);
+  function ti(_, p, m) {
+    Tn(t.getTokenEnd(), p, _, m);
   }
   /** @returns {number} */ function M() {
     return t.getTokenFullStart();
@@ -24528,293 +24528,293 @@ var na;
     return t.hasPrecedingJSDocComment();
   }
   /** @returns {number} */ function u() {
-    return lt;
+    return ut;
   }
   /** @returns {number} */ function Me() {
-    return (lt = t.scan());
+    return (ut = t.scan());
   }
-  /** @returns {wh | ed | Sh} */ function je(o) {
-    return (B(), o());
+  /** @returns {Eh | ed | wh} */ function je(_) {
+    return (B(), _());
   }
   /** @returns {number} */ function B() {
     return (
-      yi(lt) &&
+      gi(ut) &&
         (t.hasUnicodeEscape() || t.hasExtendedUnicodeEscape()) &&
-        at(t.getTokenStart(), t.getTokenEnd(), E.Keywords_cannot_contain_escape_characters),
+        st(t.getTokenStart(), t.getTokenEnd(), k.Keywords_cannot_contain_escape_characters),
       Me()
     );
   }
   function ze() {
-    return (lt = t.scanJsDocToken());
+    return (ut = t.scanJsDocToken());
   }
-  function _n(o) {
-    return (lt = t.scanJSDocCommentTextToken(o));
+  function _n(_) {
+    return (ut = t.scanJSDocCommentTextToken(_));
   }
-  /** @returns {number} */ function Ge() {
-    return (lt = t.reScanGreaterToken());
+  /** @returns {number} */ function Ye() {
+    return (ut = t.reScanGreaterToken());
   }
-  /** @returns {number} */ function Qe() {
-    return (lt = t.reScanSlashToken());
+  /** @returns {number} */ function Ke() {
+    return (ut = t.reScanSlashToken());
   }
-  /** @returns {number} */ function Nt(o) {
-    return (lt = t.reScanTemplateToken(o));
+  /** @returns {number} */ function It(_) {
+    return (ut = t.reScanTemplateToken(_));
   }
-  /** @returns {number} */ function Et() {
-    return (lt = t.reScanLessThanToken());
+  /** @returns {number} */ function At() {
+    return (ut = t.reScanLessThanToken());
   }
-  function It() {
-    return (lt = t.reScanHashToken());
+  function Ot() {
+    return (ut = t.reScanHashToken());
   }
-  /** @returns {number} */ function zt() {
-    return (lt = t.scanJsxIdentifier());
+  /** @returns {number} */ function Vt() {
+    return (ut = t.scanJsxIdentifier());
   }
-  /** @returns {number} */ function Xn() {
-    return (lt = t.scanJsxToken());
+  /** @returns {number} */ function $n() {
+    return (ut = t.scanJsxToken());
   }
-  /** @returns {number} */ function Ai() {
-    return (lt = t.scanJsxAttributeValue());
+  /** @returns {number} */ function Ci() {
+    return (ut = t.scanJsxAttributeValue());
   }
-  function pn(o, p) {
-    let m = lt,
-      g = st.length,
-      x = sn,
-      P = it,
-      Q = p !== 0 ? t.lookAhead(o) : t.tryScan(o);
-    return (q.assert(P === it), (!Q || p !== 0) && ((lt = m), p !== 2 && (st.length = g), (sn = x)), Q);
+  function fn(_, p) {
+    let m = ut,
+      g = ot.length,
+      x = on,
+      P = at,
+      Q = p !== 0 ? t.lookAhead(_) : t.tryScan(_);
+    return (q.assert(P === at), (!Q || p !== 0) && ((ut = m), p !== 2 && (ot.length = g), (on = x)), Q);
   }
-  function H(o) {
-    return pn(o, 1);
+  function H(_) {
+    return fn(_, 1);
   }
-  function ue(o) {
-    return pn(o, 0);
+  function ue(_) {
+    return fn(_, 0);
   }
   /** @returns {boolean} */ function Ve() {
     return u() === 80 ? !0 : u() > 118;
   }
   /** @returns {boolean} */ function Te() {
-    return u() === 80 ? !0 : (u() === 127 && Ee()) || (u() === 135 && Xe()) ? !1 : u() > 118;
+    return u() === 80 ? !0 : (u() === 127 && ke()) || (u() === 135 && $e()) ? !1 : u() > 118;
   }
-  /** @returns {boolean} */ function j(/** @type {number} */ o, p, m = !0) {
-    return u() === o ? (m && B(), !0) : (p ? De(p) : De(E._0_expected, rt(o)), !1);
+  /** @returns {boolean} */ function j(/** @type {number} */ _, p, m = !0) {
+    return u() === _ ? (m && B(), !0) : (p ? De(p) : De(k._0_expected, it(_)), !1);
   }
-  let yt = Object.keys(cf).filter(/** @returns {boolean} */ (o) => o.length > 2);
-  function wt(/** @type {ed | Sh | wh | kh} */ o) {
-    if (Q1(o)) {
-      at(Ir(Ke, o.template.pos), o.template.end, E.Module_declaration_names_may_only_use_or_quoted_strings);
+  let gt = Object.keys(cf).filter(/** @returns {boolean} */ (_) => _.length > 2);
+  function Et(/** @type {ed | wh | Eh | kh} */ _) {
+    if (K1(_)) {
+      st(Or(Ze, _.template.pos), _.template.end, k.Module_declaration_names_may_only_use_or_quoted_strings);
       return;
     }
-    let p = et(o) ? Pn(o) : void 0;
-    if (!p || !wg(p, Vn)) {
-      De(E._0_expected, rt(27));
+    let p = tt(_) ? Nn(_) : void 0;
+    if (!p || !Eg(p, Wn)) {
+      De(k._0_expected, it(27));
       return;
     }
-    let m = Ir(Ke, o.pos);
+    let m = Or(Ze, _.pos);
     switch (p) {
       case "const":
       case "let":
       case "var":
-        at(m, o.end, E.Variable_declaration_not_allowed_at_this_location);
+        st(m, _.end, k.Variable_declaration_not_allowed_at_this_location);
         return;
       case "declare":
         return;
       case "interface":
-        Ut(E.Interface_name_cannot_be_0, E.Interface_must_be_given_a_name, 19);
+        Bt(k.Interface_name_cannot_be_0, k.Interface_must_be_given_a_name, 19);
         return;
       case "is":
-        at(m, t.getTokenStart(), E.A_type_predicate_is_only_allowed_in_return_type_position_for_functions_and_methods);
+        st(m, t.getTokenStart(), k.A_type_predicate_is_only_allowed_in_return_type_position_for_functions_and_methods);
         return;
       case "module":
       case "namespace":
-        Ut(E.Namespace_name_cannot_be_0, E.Namespace_must_be_given_a_name, 19);
+        Bt(k.Namespace_name_cannot_be_0, k.Namespace_must_be_given_a_name, 19);
         return;
       case "type":
-        Ut(E.Type_alias_name_cannot_be_0, E.Type_alias_must_be_given_a_name, 64);
+        Bt(k.Type_alias_name_cannot_be_0, k.Type_alias_must_be_given_a_name, 64);
         return;
     }
-    let g = __(p, yt, xt) ?? fn(p);
+    let g = oo(p, gt, Tt) ?? dn(p);
     if (g) {
-      at(m, o.end, E.Unknown_keyword_or_identifier_Did_you_mean_0, g);
+      st(m, _.end, k.Unknown_keyword_or_identifier_Did_you_mean_0, g);
       return;
     }
-    u() !== 0 && at(m, o.end, E.Unexpected_keyword_or_identifier);
+    u() !== 0 && st(m, _.end, k.Unexpected_keyword_or_identifier);
   }
-  function Ut(o, p, /** @type {number} */ m) {
-    u() === m ? De(p) : De(o, t.getTokenValue());
+  function Bt(_, p, /** @type {number} */ m) {
+    u() === m ? De(p) : De(_, t.getTokenValue());
   }
-  function fn(/** @type {string | undefined} */ o) {
-    for (let p of yt) if (o.length > p.length + 2 && xl(o, p)) return `${p} ${o.slice(p.length)}`;
+  function dn(/** @type {string | undefined} */ _) {
+    for (let p of gt) if (_.length > p.length + 2 && xl(_, p)) return `${p} ${_.slice(p.length)}`;
   }
-  function Hl(/** @type {ed | Sh | wh | kh} */ o, /** @type {ed | Sh | wh | kh | undefined} */ p, /** @type {ed | Sh | wh | kh | undefined} */ m) {
+  function Hl(/** @type {ed | wh | Eh | kh} */ _, /** @type {ed | wh | Eh | kh | undefined} */ p, /** @type {ed | wh | Eh | kh | undefined} */ m) {
     if (u() === 60 && !t.hasPrecedingLineBreak()) {
-      De(E.Decorators_must_precede_the_name_and_all_keywords_of_property_declarations);
+      De(k.Decorators_must_precede_the_name_and_all_keywords_of_property_declarations);
       return;
     }
     if (u() === 21) {
-      (De(E.Cannot_start_a_function_call_in_a_type_annotation), B());
+      (De(k.Cannot_start_a_function_call_in_a_type_annotation), B());
       return;
     }
-    if (p && !lr()) {
-      m ? De(E._0_expected, rt(27)) : De(E.Expected_for_property_initializer);
+    if (p && !ur()) {
+      m ? De(k._0_expected, it(27)) : De(k.Expected_for_property_initializer);
       return;
     }
     if (!ua()) {
       if (m) {
-        De(E._0_expected, rt(27));
+        De(k._0_expected, it(27));
         return;
       }
-      wt(o);
+      Et(_);
     }
   }
-  function M_(o) {
-    return u() === o ? (ze(), !0) : (q.assert(Dp(o)), De(E._0_expected, rt(o)), !1);
+  function Lo(_) {
+    return u() === _ ? (ze(), !0) : (q.assert(Dp(_)), De(k._0_expected, it(_)), !1);
   }
-  function Br(/** @type {number} */ o, /** @type {number} */ p, /** @type {boolean} */ m, /** @type {number} */ g) {
+  function qr(/** @type {number} */ _, /** @type {number} */ p, /** @type {boolean} */ m, /** @type {number} */ g) {
     if (u() === p) {
       B();
       return;
     }
-    let x = De(E._0_expected, rt(p));
-    m && x && pl(x, ja(Jt, Ke, g, 1, E.The_parser_expected_to_find_a_1_to_match_the_0_token_here, rt(o), rt(p)));
+    let x = De(k._0_expected, it(p));
+    m && x && pl(x, ja(Jt, Ze, g, 1, k.The_parser_expected_to_find_a_1_to_match_the_0_token_here, it(_), it(p)));
   }
-  /** @returns {boolean} */ function Je(/** @type {number} */ o) {
-    return u() === o ? (B(), !0) : !1;
+  /** @returns {boolean} */ function Re(/** @type {number} */ _) {
+    return u() === _ ? (B(), !0) : !1;
   }
-  /** @returns {InstanceType<typeof Sh> | undefined} */ function ft(/** @type {number} */ o) {
-    if (u() === o) return Gt();
+  /** @returns {InstanceType<typeof wh> | undefined} */ function dt(/** @type {number} */ _) {
+    if (u() === _) return Xt();
   }
-  function Xl(o) {
-    if (u() === o) return Ql();
+  function Xl(_) {
+    if (u() === _) return Ql();
   }
-  /** @returns {InstanceType<typeof Sh>} */ function $n(/** @type {number} */ o, p, /** @type {string | undefined} */ m) {
-    return ft(o) || Yt(o, !1, p || E._0_expected, m || rt(o));
+  /** @returns {InstanceType<typeof wh>} */ function Qn(/** @type {number} */ _, p, /** @type {string | undefined} */ m) {
+    return dt(_) || $t(_, !1, p || k._0_expected, m || it(_));
   }
-  function $l(o) {
-    let p = Xl(o);
-    return p || (q.assert(Dp(o)), Yt(o, !1, E._0_expected, rt(o)));
+  function $l(_) {
+    let p = Xl(_);
+    return p || (q.assert(Dp(_)), $t(_, !1, k._0_expected, it(_)));
   }
-  /** @returns {InstanceType<typeof Sh>} */ function Gt() {
-    let o = M(),
+  /** @returns {InstanceType<typeof wh>} */ function Xt() {
+    let _ = M(),
       p = u();
-    return (B(), D(be(p), o));
+    return (B(), D(be(p), _));
   }
   function Ql() {
-    let o = M(),
+    let _ = M(),
       p = u();
-    return (ze(), D(be(p), o));
+    return (ze(), D(be(p), _));
   }
-  /** @returns {boolean} */ function lr() {
+  /** @returns {boolean} */ function ur() {
     return u() === 27 ? !0 : u() === 20 || u() === 1 || t.hasPrecedingLineBreak();
   }
   /** @returns {boolean} */ function ua() {
-    return lr() ? (u() === 27 && B(), !0) : !1;
+    return ur() ? (u() === 27 && B(), !0) : !1;
   }
-  /** @returns {boolean} */ function en() {
+  /** @returns {boolean} */ function tn() {
     return ua() || j(27);
   }
-  function Dt(o, /** @type {number} */ p, /** @type {number | undefined} */ m, /** @type {boolean | undefined} */ g) {
-    let x = G(o, g);
-    return (vi(x, p, m ?? t.getTokenFullStart()), x);
+  function Pt(_, /** @type {number} */ p, /** @type {number | undefined} */ m, /** @type {boolean | undefined} */ g) {
+    let x = G(_, g);
+    return (xi(x, p, m ?? t.getTokenFullStart()), x);
   }
-  /** @returns {wh | Sh | ed | kh} */ function D(/** @type {wh | Sh | ed | kh} */ o, /** @type {number} */ p, m) {
-    return (vi(o, p, m ?? t.getTokenFullStart()), it && (o.flags |= it), sn && ((sn = !1), (o.flags |= 262144)), o);
+  /** @returns {Eh | wh | ed | kh} */ function D(/** @type {Eh | wh | ed | kh} */ _, /** @type {number} */ p, m) {
+    return (xi(_, p, m ?? t.getTokenFullStart()), at && (_.flags |= at), on && ((on = !1), (_.flags |= 262144)), _);
   }
-  /** @returns {wh | ed | Sh} */ function Yt(/** @type {number} */ o, /** @type {boolean} */ p, m, ...g) {
-    p ? xn(t.getTokenFullStart(), 0, m, ...g) : m && De(m, ...g);
+  /** @returns {Eh | ed | wh} */ function $t(/** @type {number} */ _, /** @type {boolean} */ p, m, ...g) {
+    p ? Tn(t.getTokenFullStart(), 0, m, ...g) : m && De(m, ...g);
     let x = M(),
       P =
-        o === 80
+        _ === 80
           ? pe("", void 0)
-          : Bd(o)
-            ? y.createTemplateLiteralLikeNode(o, "", "", void 0)
-            : o === 9
-              ? k("", void 0)
-              : o === 11
+          : qd(_)
+            ? y.createTemplateLiteralLikeNode(_, "", "", void 0)
+            : _ === 9
+              ? E("", void 0)
+              : _ === 11
                 ? A("", void 0)
-                : o === 283
+                : _ === 283
                   ? y.createMissingDeclaration()
-                  : be(o);
+                  : be(_);
     return D(P, x);
   }
-  /** @returns {string} */ function qr(/** @type {string} */ o) {
-    let p = ht.get(o);
-    return (p === void 0 && ht.set(o, (p = o)), p);
+  /** @returns {string} */ function Fr(/** @type {string} */ _) {
+    let p = yt.get(_);
+    return (p === void 0 && yt.set(_, (p = _)), p);
   }
-  /** @returns {InstanceType<typeof wh>} */ function ur(/** @type {boolean} */ o, p, m) {
-    if (o) {
-      vn++;
-      let _e = t.hasPrecedingJSDocLeadingAsterisks() ? t.getTokenStart() : M(),
+  /** @returns {InstanceType<typeof Eh>} */ function pr(/** @type {boolean} */ _, p, m) {
+    if (_) {
+      xn++;
+      let oe = t.hasPrecedingJSDocLeadingAsterisks() ? t.getTokenStart() : M(),
         ee = u(),
-        te = qr(t.getTokenValue()),
+        te = Fr(t.getTokenValue()),
         ce = t.hasExtendedUnicodeEscape();
-      return (Me(), D(pe(te, ee, ce), _e));
+      return (Me(), D(pe(te, ee, ce), oe));
     }
-    if (u() === 81) return (De(m || E.Private_identifiers_are_not_allowed_outside_class_bodies), ur(!0));
-    if (u() === 0 && t.tryScan(() => t.reScanInvalidIdentifier() === 80)) return ur(!0);
-    vn++;
+    if (u() === 81) return (De(m || k.Private_identifiers_are_not_allowed_outside_class_bodies), pr(!0));
+    if (u() === 0 && t.tryScan(() => t.reScanInvalidIdentifier() === 80)) return pr(!0);
+    xn++;
     let g = u() === 1,
       x = t.isReservedWord(),
       P = t.getTokenText(),
-      Q = x ? E.Identifier_expected_0_is_a_reserved_word_that_cannot_be_used_here : E.Identifier_expected;
-    return Yt(80, g, p || Q, P);
+      Q = x ? k.Identifier_expected_0_is_a_reserved_word_that_cannot_be_used_here : k.Identifier_expected;
+    return $t(80, g, p || Q, P);
   }
-  /** @returns {InstanceType<typeof wh>} */ function as(o) {
-    return ur(Ve(), void 0, o);
+  /** @returns {InstanceType<typeof Eh>} */ function as(_) {
+    return pr(Ve(), void 0, _);
   }
-  /** @returns {InstanceType<typeof wh>} */ function vt(o, p) {
-    return ur(Te(), o, p);
+  /** @returns {InstanceType<typeof Eh>} */ function xt(_, p) {
+    return pr(Te(), _, p);
   }
-  /** @returns {InstanceType<typeof wh>} */ function Bt(o) {
-    return ur(kt(u()), o);
+  /** @returns {InstanceType<typeof Eh>} */ function qt(_) {
+    return pr(kt(u()), _);
   }
-  /** @returns {InstanceType<typeof wh>} */ function ti() {
+  /** @returns {InstanceType<typeof Eh>} */ function ni() {
     return (
-      (t.hasUnicodeEscape() || t.hasExtendedUnicodeEscape()) && De(E.Unicode_escape_sequence_cannot_appear_here),
-      ur(kt(u()))
+      (t.hasUnicodeEscape() || t.hasExtendedUnicodeEscape()) && De(k.Unicode_escape_sequence_cannot_appear_here),
+      pr(kt(u()))
     );
   }
-  /** @returns {boolean} */ function Sr() {
+  /** @returns {boolean} */ function wr() {
     return kt(u()) || u() === 11 || u() === 9 || u() === 10;
   }
-  /** @returns {boolean} */ function L_() {
+  /** @returns {boolean} */ function jo() {
     return kt(u()) || u() === 11;
   }
-  /** @returns {ed | wh | Sh | kh} */ function Kl(/** @type {boolean} */ o) {
+  /** @returns {ed | Eh | wh | kh} */ function Kl(/** @type {boolean} */ _) {
     if (u() === 11 || u() === 9 || u() === 10) {
-      let p = Qn();
-      return ((p.text = qr(p.text)), p);
+      let p = Kn();
+      return ((p.text = Fr(p.text)), p);
     }
-    return o && u() === 23 ? Zl() : u() === 81 ? pa() : Bt();
+    return _ && u() === 23 ? Zl() : u() === 81 ? pa() : qt();
   }
-  /** @returns {ed | wh | Sh | kh} */ function Fr() {
+  /** @returns {ed | Eh | wh | kh} */ function zr() {
     return Kl(!0);
   }
   /** @returns {InstanceType<typeof ed>} */ function Zl() {
-    let o = M();
+    let _ = M();
     j(23);
-    let p = ut(At);
-    return (j(24), D(y.createComputedPropertyName(p), o));
+    let p = pt(Ct);
+    return (j(24), D(y.createComputedPropertyName(p), _));
   }
   function pa() {
-    let o = M(),
-      p = xe(qr(t.getTokenValue()));
-    return (B(), D(p, o));
+    let _ = M(),
+      p = xe(Fr(t.getTokenValue()));
+    return (B(), D(p, _));
   }
-  /** @returns {boolean} */ function ni(/** @type {number} */ o) {
-    return u() === o && ue(j_);
+  /** @returns {boolean} */ function ri(/** @type {number} */ _) {
+    return u() === _ && ue(Ro);
   }
   /** @returns {boolean} */ function ss() {
-    return (B(), t.hasPrecedingLineBreak() ? !1 : pr());
+    return (B(), t.hasPrecedingLineBreak() ? !1 : fr());
   }
-  /** @returns {boolean} */ function j_() {
+  /** @returns {boolean} */ function Ro() {
     switch (u()) {
       case 87:
         return B() === 94;
       case 95:
-        return (B(), u() === 90 ? H(Di) : u() === 156 ? H(eu) : Ci());
+        return (B(), u() === 90 ? H(Pi) : u() === 156 ? H(eu) : Di());
       case 90:
-        return Di();
+        return Pi();
       case 126:
-        return (B(), pr());
+        return (B(), fr());
       case 139:
       case 153:
         return (B(), tu());
@@ -24822,30 +24822,30 @@ var na;
         return ss();
     }
   }
-  /** @returns {boolean} */ function Ci() {
-    return u() === 60 || (u() !== 42 && u() !== 130 && u() !== 19 && pr());
+  /** @returns {boolean} */ function Di() {
+    return u() === 60 || (u() !== 42 && u() !== 130 && u() !== 19 && fr());
   }
   /** @returns {boolean} */ function eu() {
-    return (B(), Ci());
+    return (B(), Di());
   }
-  /** @returns {boolean} */ function J_() {
-    return $r(u()) && ue(j_);
+  /** @returns {boolean} */ function Jo() {
+    return Qr(u()) && ue(Ro);
   }
-  /** @returns {boolean} */ function pr() {
-    return u() === 23 || u() === 19 || u() === 42 || u() === 26 || Sr();
+  /** @returns {boolean} */ function fr() {
+    return u() === 23 || u() === 19 || u() === 42 || u() === 26 || wr();
   }
   /** @returns {boolean} */ function tu() {
-    return u() === 23 || Sr();
+    return u() === 23 || wr();
   }
-  /** @returns {boolean} */ function Di() {
+  /** @returns {boolean} */ function Pi() {
     return (
       B(),
-      u() === 86 || u() === 100 || u() === 120 || u() === 60 || (u() === 128 && H(Ec)) || (u() === 134 && H(Ac))
+      u() === 86 || u() === 100 || u() === 120 || u() === 60 || (u() === 128 && H(kc)) || (u() === 134 && H(Ac))
     );
   }
-  /** @returns {boolean} */ function fa(/** @type {number} */ o, /** @type {boolean} */ p) {
-    if (ma(o)) return !0;
-    switch (o) {
+  /** @returns {boolean} */ function fa(/** @type {number} */ _, /** @type {boolean} */ p) {
+    if (ma(_)) return !0;
+    switch (_) {
       case 0:
       case 1:
       case 3:
@@ -24853,11 +24853,11 @@ var na;
       case 2:
         return u() === 84 || u() === 90;
       case 4:
-        return H(fo);
+        return H(d_);
       case 5:
         return H(Fc) || (u() === 27 && !p);
       case 6:
-        return u() === 23 || Sr();
+        return u() === 23 || wr();
       case 12:
         switch (u()) {
           case 23:
@@ -24866,16 +24866,16 @@ var na;
           case 25:
             return !0;
           default:
-            return Sr();
+            return wr();
         }
       case 18:
-        return Sr();
+        return wr();
       case 9:
-        return u() === 23 || u() === 26 || Sr();
+        return u() === 23 || u() === 26 || wr();
       case 24:
-        return L_();
+        return jo();
       case 7:
-        return u() === 19 ? H(R_) : p ? Te() && !_s() : Ds() && !_s();
+        return u() === 19 ? H(Uo) : p ? Te() && !os() : Ds() && !os();
       case 8:
         return Vs();
       case 10:
@@ -24896,7 +24896,7 @@ var na;
         return ba(!0);
       case 20:
       case 21:
-        return u() === 28 || si();
+        return u() === 28 || oi();
       case 22:
         return $s();
       case 23:
@@ -24910,37 +24910,37 @@ var na;
       case 26:
         return q.fail("ParsingContext.Count used as a context");
       default:
-        q.assertNever(o, "Non-exhaustive case in 'isListElement'.");
+        q.assertNever(_, "Non-exhaustive case in 'isListElement'.");
     }
   }
-  /** @returns {boolean} */ function R_() {
+  /** @returns {boolean} */ function Uo() {
     if ((q.assert(u() === 19), B() === 20)) {
-      let o = B();
-      return o === 28 || o === 19 || o === 96 || o === 119;
+      let _ = B();
+      return _ === 28 || _ === 19 || _ === 96 || _ === 119;
     }
     return !0;
   }
-  /** @returns {boolean} */ function Pi() {
+  /** @returns {boolean} */ function Ni() {
     return (B(), Te());
   }
   function nu() {
     return (B(), kt(u()));
   }
-  /** @returns {boolean} */ function U_() {
-    return (B(), ag(u()));
+  /** @returns {boolean} */ function Bo() {
+    return (B(), sg(u()));
   }
-  /** @returns {boolean} */ function _s() {
-    return u() === 119 || u() === 96 ? H(B_) : !1;
+  /** @returns {boolean} */ function os() {
+    return u() === 119 || u() === 96 ? H(qo) : !1;
   }
-  function B_() {
+  function qo() {
     return (B(), kr());
   }
-  /** @returns {boolean} */ function Ni() {
-    return (B(), si());
+  /** @returns {boolean} */ function Ii() {
+    return (B(), oi());
   }
-  /** @returns {boolean} */ function da(/** @type {number} */ o) {
+  /** @returns {boolean} */ function da(/** @type {number} */ _) {
     if (u() === 1) return !0;
-    switch (o) {
+    switch (_) {
       case 1:
       case 2:
       case 4:
@@ -24956,7 +24956,7 @@ var na;
       case 7:
         return u() === 19 || u() === 96 || u() === 119;
       case 8:
-        return os();
+        return _s();
       case 19:
         return u() === 32 || u() === 21 || u() === 19 || u() === 96 || u() === 119;
       case 11:
@@ -24981,44 +24981,44 @@ var na;
         return !1;
     }
   }
-  /** @returns {boolean} */ function os() {
-    return !!(lr() || Yo(u()) || u() === 39);
+  /** @returns {boolean} */ function _s() {
+    return !!(ur() || Y_(u()) || u() === 39);
   }
-  /** @returns {boolean} */ function q_() {
-    q.assert(bt, "Missing parsing context");
-    for (let o = 0; o < 26; o++) if (bt & (1 << o) && (fa(o, !0) || da(o))) return !0;
+  /** @returns {boolean} */ function Fo() {
+    q.assert(vt, "Missing parsing context");
+    for (let _ = 0; _ < 26; _++) if (vt & (1 << _) && (fa(_, !0) || da(_))) return !0;
     return !1;
   }
-  function Tn(/** @type {number} */ o, p) {
-    let m = bt;
-    bt |= 1 << o;
+  function Sn(/** @type {number} */ _, p) {
+    let m = vt;
+    vt |= 1 << _;
     let g = [],
       x = M();
-    for (; !da(o);) {
-      if (fa(o, !1)) {
-        g.push(cs(o, p));
+    for (; !da(_);) {
+      if (fa(_, !1)) {
+        g.push(cs(_, p));
         continue;
       }
-      if (X_(o)) break;
+      if ($o(_)) break;
     }
-    return ((bt = m), Dt(g, x));
+    return ((vt = m), Pt(g, x));
   }
-  /** @returns {ed | wh | Sh | kh | undefined} */ function cs(/** @type {number} */ o, p) {
-    let m = ma(o);
-    return m ? F_(m) : p();
+  /** @returns {ed | Eh | wh | kh | undefined} */ function cs(/** @type {number} */ _, p) {
+    let m = ma(_);
+    return m ? zo(m) : p();
   }
-  function ma(/** @type {number} */ o, /** @type {number | undefined} */ p) {
+  function ma(/** @type {number} */ _, /** @type {number | undefined} */ p) {
     /** @type {ed[] | undefined} */ var m;
-    if (!Rt || !z_(o) || sn) return;
-    let g = Rt.currentNode(p ?? t.getTokenFullStart());
-    if (!(ea(g) || Kv(g) || v1(g) || (g.flags & 101441536) !== it) && V_(g, o))
+    if (!Ut || !Vo(_) || on) return;
+    let g = Ut.currentNode(p ?? t.getTokenFullStart());
+    if (!(ta(g) || Zv(g) || x1(g) || (g.flags & 101441536) !== at) && Wo(g, _))
       return (Af(g) && (m = g.jsDoc) != null && m.jsDocCache && (g.jsDoc.jsDocCache = void 0), g);
   }
-  function F_(o) {
-    return (t.resetTokenState(o.end), B(), o);
+  function zo(_) {
+    return (t.resetTokenState(_.end), B(), _);
   }
-  function z_(o) {
-    switch (o) {
+  function Vo(_) {
+    switch (_) {
       case 5:
       case 2:
       case 0:
@@ -25033,31 +25033,31 @@ var na;
     }
     return !1;
   }
-  function V_(o, p) {
+  function Wo(_, p) {
     switch (p) {
       case 5:
-        return ls(o);
+        return ls(_);
       case 2:
-        return W_(o);
+        return Go(_);
       case 0:
       case 1:
       case 3:
-        return us(o);
+        return us(_);
       case 6:
-        return G_(o);
+        return Yo(_);
       case 4:
-        return ps(o);
+        return ps(_);
       case 8:
-        return Y_(o);
+        return Ho(_);
       case 17:
       case 16:
-        return H_(o);
+        return Xo(_);
     }
     return !1;
   }
-  function ls(o) {
-    if (o)
-      switch (o.kind) {
+  function ls(_) {
+    if (_)
+      switch (_.kind) {
         case 177:
         case 182:
         case 178:
@@ -25066,23 +25066,23 @@ var na;
         case 241:
           return !0;
         case 175:
-          let p = o;
+          let p = _;
           return !(p.name.kind === 80 && p.name.escapedText === "constructor");
       }
     return !1;
   }
-  function W_(o) {
-    if (o)
-      switch (o.kind) {
+  function Go(_) {
+    if (_)
+      switch (_.kind) {
         case 297:
         case 298:
           return !0;
       }
     return !1;
   }
-  function us(o) {
-    if (o)
-      switch (o.kind) {
+  function us(_) {
+    if (_)
+      switch (_.kind) {
         case 263:
         case 244:
         case 242:
@@ -25116,12 +25116,12 @@ var na;
       }
     return !1;
   }
-  function G_(o) {
-    return o.kind === 307;
+  function Yo(_) {
+    return _.kind === 307;
   }
-  function ps(o) {
-    if (o)
-      switch (o.kind) {
+  function ps(_) {
+    if (_)
+      switch (_.kind) {
         case 181:
         case 174:
         case 182:
@@ -25131,195 +25131,195 @@ var na;
       }
     return !1;
   }
-  function Y_(o) {
-    return o.kind !== 261 ? !1 : o.initializer === void 0;
+  function Ho(_) {
+    return _.kind !== 261 ? !1 : _.initializer === void 0;
   }
-  function H_(o) {
-    return o.kind !== 170 ? !1 : o.initializer === void 0;
+  function Xo(_) {
+    return _.kind !== 170 ? !1 : _.initializer === void 0;
   }
-  /** @returns {boolean} */ function X_(/** @type {number} */ o) {
-    return (ha(o), q_() ? !0 : (B(), !1));
+  /** @returns {boolean} */ function $o(/** @type {number} */ _) {
+    return (ha(_), Fo() ? !0 : (B(), !1));
   }
-  function ha(/** @type {number} */ o) {
-    switch (o) {
+  function ha(/** @type {number} */ _) {
+    switch (_) {
       case 0:
-        return u() === 90 ? De(E._0_expected, rt(95)) : De(E.Declaration_or_statement_expected);
+        return u() === 90 ? De(k._0_expected, it(95)) : De(k.Declaration_or_statement_expected);
       case 1:
-        return De(E.Declaration_or_statement_expected);
+        return De(k.Declaration_or_statement_expected);
       case 2:
-        return De(E.case_or_default_expected);
+        return De(k.case_or_default_expected);
       case 3:
-        return De(E.Statement_expected);
+        return De(k.Statement_expected);
       case 18:
       case 4:
-        return De(E.Property_or_signature_expected);
+        return De(k.Property_or_signature_expected);
       case 5:
-        return De(E.Unexpected_token_A_constructor_method_accessor_or_property_was_expected);
+        return De(k.Unexpected_token_A_constructor_method_accessor_or_property_was_expected);
       case 6:
-        return De(E.Enum_member_expected);
+        return De(k.Enum_member_expected);
       case 7:
-        return De(E.Expression_expected);
+        return De(k.Expression_expected);
       case 8:
-        return yi(u())
-          ? De(E._0_is_not_allowed_as_a_variable_declaration_name, rt(u()))
-          : De(E.Variable_declaration_expected);
+        return gi(u())
+          ? De(k._0_is_not_allowed_as_a_variable_declaration_name, it(u()))
+          : De(k.Variable_declaration_expected);
       case 9:
-        return De(E.Property_destructuring_pattern_expected);
+        return De(k.Property_destructuring_pattern_expected);
       case 10:
-        return De(E.Array_element_destructuring_pattern_expected);
+        return De(k.Array_element_destructuring_pattern_expected);
       case 11:
-        return De(E.Argument_expression_expected);
+        return De(k.Argument_expression_expected);
       case 12:
-        return De(E.Property_assignment_expected);
+        return De(k.Property_assignment_expected);
       case 15:
-        return De(E.Expression_or_comma_expected);
+        return De(k.Expression_or_comma_expected);
       case 17:
-        return De(E.Parameter_declaration_expected);
+        return De(k.Parameter_declaration_expected);
       case 16:
-        return yi(u()) ? De(E._0_is_not_allowed_as_a_parameter_name, rt(u())) : De(E.Parameter_declaration_expected);
+        return gi(u()) ? De(k._0_is_not_allowed_as_a_parameter_name, it(u())) : De(k.Parameter_declaration_expected);
       case 19:
-        return De(E.Type_parameter_declaration_expected);
+        return De(k.Type_parameter_declaration_expected);
       case 20:
-        return De(E.Type_argument_expected);
+        return De(k.Type_argument_expected);
       case 21:
-        return De(E.Type_expected);
+        return De(k.Type_expected);
       case 22:
-        return De(E.Unexpected_token_expected);
+        return De(k.Unexpected_token_expected);
       case 23:
-        return u() === 161 ? De(E._0_expected, "}") : De(E.Identifier_expected);
+        return u() === 161 ? De(k._0_expected, "}") : De(k.Identifier_expected);
       case 13:
-        return De(E.Identifier_expected);
+        return De(k.Identifier_expected);
       case 14:
-        return De(E.Identifier_expected);
+        return De(k.Identifier_expected);
       case 24:
-        return De(E.Identifier_or_string_literal_expected);
+        return De(k.Identifier_or_string_literal_expected);
       case 25:
-        return De(E.Identifier_expected);
+        return De(k.Identifier_expected);
       case 26:
         return q.fail("ParsingContext.Count used as a context");
       default:
-        q.assertNever(o);
+        q.assertNever(_);
     }
   }
-  function dn(/** @type {number} */ o, p, /** @type {boolean | undefined} */ m) {
-    let g = bt;
-    bt |= 1 << o;
+  function mn(/** @type {number} */ _, p, /** @type {boolean | undefined} */ m) {
+    let g = vt;
+    vt |= 1 << _;
     let x = [],
       P = M(),
       Q = -1;
     for (;;) {
-      if (fa(o, !1)) {
-        let _e = t.getTokenFullStart(),
-          ee = cs(o, p);
+      if (fa(_, !1)) {
+        let oe = t.getTokenFullStart(),
+          ee = cs(_, p);
         if (!ee) {
-          bt = g;
+          vt = g;
           return;
         }
-        if ((x.push(ee), (Q = t.getTokenStart()), Je(28))) continue;
-        if (((Q = -1), da(o))) break;
-        (j(28, fs(o)), m && u() === 27 && !t.hasPrecedingLineBreak() && B(), _e === t.getTokenFullStart() && B());
+        if ((x.push(ee), (Q = t.getTokenStart()), Re(28))) continue;
+        if (((Q = -1), da(_))) break;
+        (j(28, fs(_)), m && u() === 27 && !t.hasPrecedingLineBreak() && B(), oe === t.getTokenFullStart() && B());
         continue;
       }
-      if (da(o) || X_(o)) break;
+      if (da(_) || $o(_)) break;
     }
-    return ((bt = g), Dt(x, P, void 0, Q >= 0));
+    return ((vt = g), Pt(x, P, void 0, Q >= 0));
   }
-  function fs(/** @type {number} */ o) {
-    return o === 6 ? E.An_enum_member_name_must_be_followed_by_a_or : void 0;
+  function fs(/** @type {number} */ _) {
+    return _ === 6 ? k.An_enum_member_name_must_be_followed_by_a_or : void 0;
   }
-  function fr() {
-    let o = Dt([], M());
-    return ((o.isMissingList = !0), o);
+  function dr() {
+    let _ = Pt([], M());
+    return ((_.isMissingList = !0), _);
   }
-  /** @returns {boolean} */ function $_(o) {
-    return !!o.isMissingList;
+  /** @returns {boolean} */ function Qo(_) {
+    return !!_.isMissingList;
   }
-  function zr(/** @type {number} */ o, p, /** @type {number} */ m, /** @type {number} */ g) {
+  function Vr(/** @type {number} */ _, p, /** @type {number} */ m, /** @type {number} */ g) {
     if (j(m)) {
-      let x = dn(o, p);
+      let x = mn(_, p);
       return (j(g), x);
     }
-    return fr();
+    return dr();
   }
-  /** @returns {ed | wh | Sh | kh} */ function Vr(/** @type {boolean} */ o, p) {
+  /** @returns {ed | Eh | wh | kh} */ function Wr(/** @type {boolean} */ _, p) {
     let m = M(),
-      g = o ? Bt(p) : vt(p);
-    for (; Je(25) && u() !== 30;) g = D(y.createQualifiedName(g, ri(o, !1, !0)), m);
+      g = _ ? qt(p) : xt(p);
+    for (; Re(25) && u() !== 30;) g = D(y.createQualifiedName(g, ii(_, !1, !0)), m);
     return g;
   }
-  function ru(o, p) {
-    return D(y.createQualifiedName(o, p), o.pos);
+  function ru(_, p) {
+    return D(y.createQualifiedName(_, p), _.pos);
   }
-  /** @returns {wh | kh} */ function ri(/** @type {boolean} */ o, /** @type {boolean} */ p, m) {
-    if (t.hasPrecedingLineBreak() && kt(u()) && H(qs)) return Yt(80, !0, E.Identifier_expected);
+  /** @returns {Eh | kh} */ function ii(/** @type {boolean} */ _, /** @type {boolean} */ p, m) {
+    if (t.hasPrecedingLineBreak() && kt(u()) && H(qs)) return $t(80, !0, k.Identifier_expected);
     if (u() === 81) {
       let g = pa();
-      return p ? g : Yt(80, !0, E.Identifier_expected);
+      return p ? g : $t(80, !0, k.Identifier_expected);
     }
-    return o ? (m ? Bt() : ti()) : vt();
+    return _ ? (m ? qt() : ni()) : xt();
   }
-  function iu(/** @type {boolean} */ o) {
+  function iu(/** @type {boolean} */ _) {
     let p = M(),
       m = [],
       g;
-    do ((g = eo(o)), m.push(g));
+    do ((g = t_(_)), m.push(g));
     while (g.literal.kind === 17);
-    return Dt(m, p);
+    return Pt(m, p);
   }
-  /** @returns {InstanceType<typeof ed>} */ function ya(/** @type {boolean} */ o) {
+  /** @returns {InstanceType<typeof ed>} */ function ya(/** @type {boolean} */ _) {
     let p = M();
-    return D(y.createTemplateExpression(Ii(o), iu(o)), p);
+    return D(y.createTemplateExpression(Oi(_), iu(_)), p);
   }
-  /** @returns {InstanceType<typeof ed>} */ function Q_() {
-    let o = M();
-    return D(y.createTemplateLiteralType(Ii(!1), au()), o);
+  /** @returns {InstanceType<typeof ed>} */ function Ko() {
+    let _ = M();
+    return D(y.createTemplateLiteralType(Oi(!1), au()), _);
   }
   function au() {
-    let o = M(),
+    let _ = M(),
       p = [],
       m;
-    do ((m = K_()), p.push(m));
+    do ((m = Zo()), p.push(m));
     while (m.literal.kind === 17);
-    return Dt(p, o);
+    return Pt(p, _);
   }
-  /** @returns {InstanceType<typeof ed>} */ function K_() {
-    let o = M();
-    return D(y.createTemplateLiteralTypeSpan(ot(), Z_(!1)), o);
+  /** @returns {InstanceType<typeof ed>} */ function Zo() {
+    let _ = M();
+    return D(y.createTemplateLiteralTypeSpan(ct(), e_(!1)), _);
   }
-  /** @returns {InstanceType<typeof Sh>} */ function Z_(/** @type {boolean} */ o) {
-    return u() === 20 ? (Nt(o), to()) : $n(18, E._0_expected, rt(20));
+  /** @returns {InstanceType<typeof wh>} */ function e_(/** @type {boolean} */ _) {
+    return u() === 20 ? (It(_), n_()) : Qn(18, k._0_expected, it(20));
   }
-  /** @returns {InstanceType<typeof ed>} */ function eo(/** @type {boolean} */ o) {
+  /** @returns {InstanceType<typeof ed>} */ function t_(/** @type {boolean} */ _) {
     let p = M();
-    return D(y.createTemplateSpan(ut(At), Z_(o)), p);
+    return D(y.createTemplateSpan(pt(Ct), e_(_)), p);
   }
-  /** @returns {ed | wh | Sh | kh} */ function Qn() {
-    return ii(u());
+  /** @returns {ed | Eh | wh | kh} */ function Kn() {
+    return ai(u());
   }
-  /** @returns {InstanceType<typeof Sh>} */ function Ii(/** @type {boolean} */ o) {
-    !o && t.getTokenFlags() & 26656 && Nt(!1);
-    let p = ii(u());
+  /** @returns {InstanceType<typeof wh>} */ function Oi(/** @type {boolean} */ _) {
+    !_ && t.getTokenFlags() & 26656 && It(!1);
+    let p = ai(u());
     return (q.assert(p.kind === 16, "Template head has wrong token kind"), p);
   }
-  /** @returns {InstanceType<typeof Sh>} */ function to() {
-    let o = ii(u());
-    return (q.assert(o.kind === 17 || o.kind === 18, "Template fragment has wrong token kind"), o);
+  /** @returns {InstanceType<typeof wh>} */ function n_() {
+    let _ = ai(u());
+    return (q.assert(_.kind === 17 || _.kind === 18, "Template fragment has wrong token kind"), _);
   }
-  /** @returns {string} */ function su(/** @type {number} */ o) {
-    let p = o === 15 || o === 18,
+  /** @returns {string} */ function su(/** @type {number} */ _) {
+    let p = _ === 15 || _ === 18,
       m = t.getTokenText();
     return m.substring(1, m.length - (t.isUnterminated() ? 0 : p ? 1 : 2));
   }
-  /** @returns {ed | wh | Sh | kh} */ function ii(/** @type {number} */ o) {
+  /** @returns {ed | Eh | wh | kh} */ function ai(/** @type {number} */ _) {
     let p = M(),
-      m = Bd(o)
-        ? y.createTemplateLiteralLikeNode(o, t.getTokenValue(), su(o), t.getTokenFlags() & 7176)
-        : o === 9
-          ? k(t.getTokenValue(), t.getNumericLiteralFlags())
-          : o === 11
+      m = qd(_)
+        ? y.createTemplateLiteralLikeNode(_, t.getTokenValue(), su(_), t.getTokenFlags() & 7176)
+        : _ === 9
+          ? E(t.getTokenValue(), t.getNumericLiteralFlags())
+          : _ === 11
             ? A(t.getTokenValue(), void 0, t.hasExtendedUnicodeEscape())
-            : Qg(o)
-              ? R(o, t.getTokenValue())
+            : Kg(_)
+              ? J(_, t.getTokenValue())
               : q.fail();
     return (
       t.hasExtendedUnicodeEscape() && (m.hasExtendedUnicodeEscape = !0),
@@ -25328,77 +25328,77 @@ var na;
       D(m, p)
     );
   }
-  /** @returns {ed | wh | Sh | kh} */ function ai() {
-    return Vr(!0, E.Type_expected);
+  /** @returns {ed | Eh | wh | kh} */ function si() {
+    return Wr(!0, k.Type_expected);
   }
-  function no() {
-    if (!t.hasPrecedingLineBreak() && Et() === 30) return zr(20, ot, 30, 32);
+  function r_() {
+    if (!t.hasPrecedingLineBreak() && At() === 30) return Vr(20, ct, 30, 32);
   }
   /** @returns {InstanceType<typeof ed>} */ function ga() {
-    let o = M();
-    return D(y.createTypeReferenceNode(ai(), no()), o);
+    let _ = M();
+    return D(y.createTypeReferenceNode(si(), r_()), _);
   }
-  /** @returns {boolean} */ function ds(/** @type {ed | Sh | wh | kh} */ o) {
-    switch (o.kind) {
+  /** @returns {boolean} */ function ds(/** @type {ed | wh | Eh | kh} */ _) {
+    switch (_.kind) {
       case 184:
-        return ea(o.typeName);
+        return ta(_.typeName);
       case 185:
       case 186: {
-        let { parameters: p, type: m } = o;
-        return $_(p) || ds(m);
+        let { parameters: p, type: m } = _;
+        return Qo(p) || ds(m);
       }
       case 197:
-        return ds(o.type);
+        return ds(_.type);
       default:
         return !1;
     }
   }
-  function _u(o) {
-    return (B(), D(y.createTypePredicateNode(void 0, o, ot()), o.pos));
+  function ou(_) {
+    return (B(), D(y.createTypePredicateNode(void 0, _, ct()), _.pos));
   }
   /** @returns {InstanceType<typeof ed>} */ function ms() {
-    let o = M();
-    return (B(), D(y.createThisTypeNode(), o));
+    let _ = M();
+    return (B(), D(y.createThisTypeNode(), _));
   }
-  function ou() {
-    let o = M();
-    return (B(), D(y.createJSDocAllType(), o));
+  function _u() {
+    let _ = M();
+    return (B(), D(y.createJSDocAllType(), _));
   }
-  function ro() {
-    let o = M();
-    return (B(), D(y.createJSDocNonNullableType(Es(), !1), o));
+  function i_() {
+    let _ = M();
+    return (B(), D(y.createJSDocNonNullableType(ks(), !1), _));
   }
   function cu() {
-    let o = M();
+    let _ = M();
     return (
       B(),
       u() === 28 || u() === 20 || u() === 22 || u() === 32 || u() === 64 || u() === 52
-        ? D(y.createJSDocUnknownType(), o)
-        : D(y.createJSDocNullableType(ot(), !1), o)
+        ? D(y.createJSDocUnknownType(), _)
+        : D(y.createJSDocNullableType(ct(), !1), _)
     );
   }
-  function io() {
-    let o = M(),
+  function a_() {
+    let _ = M(),
       p = qe();
     if (ue(Kc)) {
-      let m = Kn(36),
-        g = jn(59, !1);
-      return Pe(D(y.createJSDocFunctionType(m, g), o), p);
+      let m = Zn(36),
+        g = Rn(59, !1);
+      return Pe(D(y.createJSDocFunctionType(m, g), _), p);
     }
-    return D(y.createTypeReferenceNode(Bt(), void 0), o);
+    return D(y.createTypeReferenceNode(qt(), void 0), _);
   }
   function hs() {
-    let o = M(),
+    let _ = M(),
       p;
     return (
-      (u() === 110 || u() === 105) && ((p = Bt()), j(59)),
-      D(y.createParameterDeclaration(void 0, void 0, p, void 0, ys(), void 0), o)
+      (u() === 110 || u() === 105) && ((p = qt()), j(59)),
+      D(y.createParameterDeclaration(void 0, void 0, p, void 0, ys(), void 0), _)
     );
   }
   function ys() {
     t.setSkipJsDocLeadingAsterisks(!0);
-    let o = M();
-    if (Je(144)) {
+    let _ = M();
+    if (Re(144)) {
       let g = y.createJSDocNamepathType(void 0);
       e: for (;;)
         switch (u()) {
@@ -25410,157 +25410,157 @@ var na;
           default:
             ze();
         }
-      return (t.setSkipJsDocLeadingAsterisks(!1), D(g, o));
+      return (t.setSkipJsDocLeadingAsterisks(!1), D(g, _));
     }
-    let p = Je(26),
+    let p = Re(26),
       m = Ta();
     return (
       t.setSkipJsDocLeadingAsterisks(!1),
-      p && (m = D(y.createJSDocVariadicType(m), o)),
-      u() === 64 ? (B(), D(y.createJSDocOptionalType(m), o)) : m
+      p && (m = D(y.createJSDocVariadicType(m), _)),
+      u() === 64 ? (B(), D(y.createJSDocOptionalType(m), _)) : m
     );
   }
-  /** @returns {InstanceType<typeof ed>} */ function ao() {
-    let o = M();
+  /** @returns {InstanceType<typeof ed>} */ function s_() {
+    let _ = M();
     j(114);
-    let p = Vr(!0),
+    let p = Wr(!0),
       m = t.hasPrecedingLineBreak() ? void 0 : Ia();
-    return D(y.createTypeQueryNode(p, m), o);
+    return D(y.createTypeQueryNode(p, m), _);
   }
-  /** @returns {InstanceType<typeof ed>} */ function so() {
-    let o = M(),
+  /** @returns {InstanceType<typeof ed>} */ function o_() {
+    let _ = M(),
       p = Jn(!1, !0),
-      m = vt(),
+      m = xt(),
       g,
       x;
-    Je(96) && (si() || !kr() ? (g = ot()) : (x = tc()));
-    let P = Je(64) ? ot() : void 0,
+    Re(96) && (oi() || !kr() ? (g = ct()) : (x = tc()));
+    let P = Re(64) ? ct() : void 0,
       Q = y.createTypeParameterDeclaration(p, m, g, P);
-    return ((Q.expression = x), D(Q, o));
+    return ((Q.expression = x), D(Q, _));
   }
-  function mn() {
-    if (u() === 30) return zr(19, so, 30, 32);
+  function hn() {
+    if (u() === 30) return Vr(19, o_, 30, 32);
   }
-  /** @returns {boolean} */ function ba(/** @type {boolean} */ o) {
-    return u() === 26 || Vs() || $r(u()) || u() === 60 || si(!o);
+  /** @returns {boolean} */ function ba(/** @type {boolean} */ _) {
+    return u() === 26 || Vs() || Qr(u()) || u() === 60 || oi(!_);
   }
-  /** @returns {ed | wh | Sh | kh} */ function _o(o) {
-    let p = _i(E.Private_identifiers_cannot_be_used_as_parameters);
-    return (x2(p) === 0 && !nn(o) && $r(u()) && B(), p);
+  /** @returns {ed | Eh | wh | kh} */ function __(_) {
+    let p = _i(k.Private_identifiers_cannot_be_used_as_parameters);
+    return (T2(p) === 0 && !rn(_) && Qr(u()) && B(), p);
   }
-  /** @returns {boolean} */ function oo() {
+  /** @returns {boolean} */ function c_() {
     return Ve() || u() === 23 || u() === 19;
   }
-  /** @returns {InstanceType<typeof ed>} */ function gs(/** @type {boolean} */ o) {
-    return bs(o);
+  /** @returns {InstanceType<typeof ed>} */ function gs(/** @type {boolean} */ _) {
+    return bs(_);
   }
-  /** @returns {InstanceType<typeof ed> | undefined} */ function co(/** @type {boolean} */ o) {
-    return bs(o, !1);
+  /** @returns {InstanceType<typeof ed> | undefined} */ function l_(/** @type {boolean} */ _) {
+    return bs(_, !1);
   }
-  /** @returns {InstanceType<typeof ed> | undefined} */ function bs(/** @type {boolean} */ o, p = !0) {
+  /** @returns {InstanceType<typeof ed> | undefined} */ function bs(/** @type {boolean} */ _, p = !0) {
     let m = M(),
       g = qe(),
-      x = o ? U(() => Jn(!0)) : K(() => Jn(!0));
+      x = _ ? U(() => Jn(!0)) : K(() => Jn(!0));
     if (u() === 110) {
-      let ee = y.createParameterDeclaration(x, void 0, ur(!0), void 0, wr(), void 0),
+      let ee = y.createParameterDeclaration(x, void 0, pr(!0), void 0, Er(), void 0),
         te = tf(x);
-      return (te && un(te, E.Neither_decorators_nor_modifiers_may_be_applied_to_this_parameters), Pe(D(ee, m), g));
+      return (te && pn(te, k.Neither_decorators_nor_modifiers_may_be_applied_to_this_parameters), Pe(D(ee, m), g));
     }
-    let P = Ft;
-    Ft = !1;
-    /** @type {Sh | undefined} */ let Q = ft(26);
-    if (!p && !oo()) return;
-    let _e = Pe(D(y.createParameterDeclaration(x, Q, _o(x), ft(58), wr(), Er()), m), g);
-    return ((Ft = P), _e);
+    let P = zt;
+    zt = !1;
+    /** @type {wh | undefined} */ let Q = dt(26);
+    if (!p && !c_()) return;
+    let oe = Pe(D(y.createParameterDeclaration(x, Q, __(x), dt(58), Er(), Ar()), m), g);
+    return ((zt = P), oe);
   }
-  /** @returns {ed | wh | Sh | kh | undefined} */ function jn(/** @type {number} */ o, /** @type {boolean} */ p) {
-    if (lo(o, p)) return Tr(Ta);
+  /** @returns {ed | Eh | wh | kh | undefined} */ function Rn(/** @type {number} */ _, /** @type {boolean} */ p) {
+    if (u_(_, p)) return Sr(Ta);
   }
-  /** @returns {boolean} */ function lo(/** @type {number} */ o, /** @type {boolean} */ p) {
-    return o === 39 ? (j(o), !0) : Je(59) ? !0 : p && u() === 39 ? (De(E._0_expected, rt(59)), B(), !0) : !1;
+  /** @returns {boolean} */ function u_(/** @type {number} */ _, /** @type {boolean} */ p) {
+    return _ === 39 ? (j(_), !0) : Re(59) ? !0 : p && u() === 39 ? (De(k._0_expected, it(59)), B(), !0) : !1;
   }
-  function vs(/** @type {number} */ o, /** @type {boolean} */ p) {
-    let m = Ee(),
-      g = Xe();
-    ($e(!!(o & 1)), _t(!!(o & 2)));
-    let x = o & 32 ? dn(17, hs) : dn(16, /** @returns {ed | undefined} */ () => (p ? gs(g) : co(g)));
-    return ($e(m), _t(g), x);
+  function vs(/** @type {number} */ _, /** @type {boolean} */ p) {
+    let m = ke(),
+      g = $e();
+    (Qe(!!(_ & 1)), _t(!!(_ & 2)));
+    let x = _ & 32 ? mn(17, hs) : mn(16, /** @returns {ed | undefined} */ () => (p ? gs(g) : l_(g)));
+    return (Qe(m), _t(g), x);
   }
-  function Kn(/** @type {number} */ o) {
-    if (!j(21)) return fr();
-    let p = vs(o, !0);
+  function Zn(/** @type {number} */ _) {
+    if (!j(21)) return dr();
+    let p = vs(_, !0);
     return (j(22), p);
   }
   function va() {
-    Je(28) || en();
+    Re(28) || tn();
   }
-  /** @returns {InstanceType<typeof ed>} */ function uo(/** @type {number} */ o) {
+  /** @returns {InstanceType<typeof ed>} */ function p_(/** @type {number} */ _) {
     let p = M(),
       m = qe();
-    o === 181 && j(105);
-    let g = mn(),
-      x = Kn(4),
-      P = jn(59, !0);
+    _ === 181 && j(105);
+    let g = hn(),
+      x = Zn(4),
+      P = Rn(59, !0);
     va();
-    /** @type {ed} */ let Q = o === 180 ? y.createCallSignature(g, x, P) : y.createConstructSignature(g, x, P);
+    /** @type {ed} */ let Q = _ === 180 ? y.createCallSignature(g, x, P) : y.createConstructSignature(g, x, P);
     return Pe(D(Q, p), m);
   }
-  /** @returns {boolean} */ function Wr() {
+  /** @returns {boolean} */ function Gr() {
     return u() === 23 && H(lu);
   }
   /** @returns {boolean} */ function lu() {
     if ((B(), u() === 26 || u() === 24)) return !0;
-    if ($r(u())) {
+    if (Qr(u())) {
       if ((B(), Te())) return !0;
     } else if (Te()) B();
     else return !1;
     return u() === 59 || u() === 28 ? !0 : u() !== 58 ? !1 : (B(), u() === 59 || u() === 28 || u() === 24);
   }
-  /** @returns {InstanceType<typeof ed>} */ function xs(/** @type {number} */ o, /** @type {boolean} */ p, m) {
-    let g = zr(16, /** @returns {ed} */ () => gs(!1), 23, 24),
-      x = wr();
+  /** @returns {InstanceType<typeof ed>} */ function xs(/** @type {number} */ _, /** @type {boolean} */ p, m) {
+    let g = Vr(16, /** @returns {ed} */ () => gs(!1), 23, 24),
+      x = Er();
     va();
     /** @type {ed} */ let P = y.createIndexSignature(m, g, x);
-    return Pe(D(P, o), p);
+    return Pe(D(P, _), p);
   }
-  /** @returns {InstanceType<typeof ed>} */ function po(/** @type {number} */ o, /** @type {boolean} */ p, m) {
-    let g = Fr(),
-      x = ft(58),
+  /** @returns {InstanceType<typeof ed>} */ function f_(/** @type {number} */ _, /** @type {boolean} */ p, m) {
+    let g = zr(),
+      x = dt(58),
       P;
     if (u() === 21 || u() === 30) {
-      let Q = mn(),
-        _e = Kn(4),
-        ee = jn(59, !0);
-      P = y.createMethodSignature(m, g, x, Q, _e, ee);
+      let Q = hn(),
+        oe = Zn(4),
+        ee = Rn(59, !0);
+      P = y.createMethodSignature(m, g, x, Q, oe, ee);
     } else {
-      let Q = wr();
-      ((P = y.createPropertySignature(m, g, x, Q)), u() === 64 && (P.initializer = Er()));
+      let Q = Er();
+      ((P = y.createPropertySignature(m, g, x, Q)), u() === 64 && (P.initializer = Ar()));
     }
-    return (va(), Pe(D(P, o), p));
+    return (va(), Pe(D(P, _), p));
   }
-  /** @returns {boolean} */ function fo() {
+  /** @returns {boolean} */ function d_() {
     if (u() === 21 || u() === 30 || u() === 139 || u() === 153) return !0;
-    let o = !1;
-    for (; $r(u());) ((o = !0), B());
+    let _ = !1;
+    for (; Qr(u());) ((_ = !0), B());
     return u() === 23
       ? !0
-      : (Sr() && ((o = !0), B()), o ? u() === 21 || u() === 30 || u() === 58 || u() === 59 || u() === 28 || lr() : !1);
+      : (wr() && ((_ = !0), B()), _ ? u() === 21 || u() === 30 || u() === 58 || u() === 59 || u() === 28 || ur() : !1);
   }
-  /** @returns {ed} */ function Oi() {
-    if (u() === 21 || u() === 30) return uo(180);
-    if (u() === 105 && H(mo)) return uo(181);
-    let o = M(),
+  /** @returns {ed} */ function Mi() {
+    if (u() === 21 || u() === 30) return p_(180);
+    if (u() === 105 && H(m_)) return p_(181);
+    let _ = M(),
       p = qe(),
       m = Jn(!1);
-    return ni(139) ? ci(o, p, m, 178, 4) : ni(153) ? ci(o, p, m, 179, 4) : Wr() ? xs(o, p, m) : po(o, p, m);
+    return ri(139) ? li(_, p, m, 178, 4) : ri(153) ? li(_, p, m, 179, 4) : Gr() ? xs(_, p, m) : f_(_, p, m);
   }
-  /** @returns {boolean} */ function mo() {
+  /** @returns {boolean} */ function m_() {
     return (B(), u() === 21 || u() === 30);
   }
-  /** @returns {boolean} */ function ho() {
+  /** @returns {boolean} */ function h_() {
     return B() === 25;
   }
-  /** @returns {boolean} */ function yo() {
+  /** @returns {boolean} */ function y_() {
     switch (B()) {
       case 21:
       case 30:
@@ -25569,46 +25569,46 @@ var na;
     }
     return !1;
   }
-  /** @returns {InstanceType<typeof ed>} */ function go() {
-    let o = M();
-    return D(y.createTypeLiteralNode(bo()), o);
+  /** @returns {InstanceType<typeof ed>} */ function g_() {
+    let _ = M();
+    return D(y.createTypeLiteralNode(b_()), _);
   }
-  function bo() {
-    let o;
-    return (j(19) ? ((o = Tn(4, Oi)), j(20)) : (o = fr()), o);
+  function b_() {
+    let _;
+    return (j(19) ? ((_ = Sn(4, Mi)), j(20)) : (_ = dr()), _);
   }
-  /** @returns {boolean} */ function vo() {
-    return (B(), u() === 40 || u() === 41 ? B() === 148 : (u() === 148 && B(), u() === 23 && Pi() && B() === 103));
+  /** @returns {boolean} */ function v_() {
+    return (B(), u() === 40 || u() === 41 ? B() === 148 : (u() === 148 && B(), u() === 23 && Ni() && B() === 103));
   }
   /** @returns {InstanceType<typeof ed>} */ function uu() {
-    let o = M(),
-      p = Bt();
+    let _ = M(),
+      p = qt();
     j(103);
-    let m = ot();
-    return D(y.createTypeParameterDeclaration(void 0, p, m, void 0), o);
+    let m = ct();
+    return D(y.createTypeParameterDeclaration(void 0, p, m, void 0), _);
   }
-  /** @returns {InstanceType<typeof ed>} */ function xo() {
-    let o = M();
+  /** @returns {InstanceType<typeof ed>} */ function x_() {
+    let _ = M();
     j(19);
-    /** @type {Sh | undefined} */ let p;
-    ((u() === 148 || u() === 40 || u() === 41) && ((p = Gt()), p.kind !== 148 && j(148)), j(23));
+    /** @type {wh | undefined} */ let p;
+    ((u() === 148 || u() === 40 || u() === 41) && ((p = Xt()), p.kind !== 148 && j(148)), j(23));
     let m = uu(),
-      g = Je(130) ? ot() : void 0;
+      g = Re(130) ? ct() : void 0;
     j(24);
-    /** @type {Sh | undefined} */ let x;
-    (u() === 58 || u() === 40 || u() === 41) && ((x = Gt()), x.kind !== 58 && j(58));
-    let P = wr();
-    en();
-    let Q = Tn(4, Oi);
-    return (j(20), D(y.createMappedTypeNode(p, m, g, x, P, Q), o));
+    /** @type {wh | undefined} */ let x;
+    (u() === 58 || u() === 40 || u() === 41) && ((x = Xt()), x.kind !== 58 && j(58));
+    let P = Er();
+    tn();
+    let Q = Sn(4, Mi);
+    return (j(20), D(y.createMappedTypeNode(p, m, g, x, P, Q), _));
   }
-  /** @returns {ed | wh | Sh | kh} */ function To() {
-    let o = M();
-    if (Je(26)) return D(y.createRestTypeNode(ot()), o);
-    let p = ot();
-    if (lh(p) && p.pos === p.type.pos) {
+  /** @returns {ed | Eh | wh | kh} */ function T_() {
+    let _ = M();
+    if (Re(26)) return D(y.createRestTypeNode(ct()), _);
+    let p = ct();
+    if (uh(p) && p.pos === p.type.pos) {
       let m = y.createOptionalTypeNode(p.type);
-      return (yn(m, p), (m.flags = p.flags), m);
+      return (gn(m, p), (m.flags = p.flags), m);
     }
     return p;
   }
@@ -25618,92 +25618,92 @@ var na;
   /** @returns {boolean} */ function pu() {
     return u() === 26 ? kt(B()) && Ts() : kt(u()) && Ts();
   }
-  /** @returns {ed | wh | Sh | kh} */ function So() {
+  /** @returns {ed | Eh | wh | kh} */ function S_() {
     if (H(pu)) {
-      let o = M(),
+      let _ = M(),
         p = qe(),
-        m = ft(26),
-        g = Bt(),
-        x = ft(58);
+        m = dt(26),
+        g = qt(),
+        x = dt(58);
       j(59);
-      let P = To(),
+      let P = T_(),
         Q = y.createNamedTupleMember(m, g, x, P);
-      return Pe(D(Q, o), p);
+      return Pe(D(Q, _), p);
     }
-    return To();
+    return T_();
   }
   /** @returns {InstanceType<typeof ed>} */ function fu() {
-    let o = M();
-    return D(y.createTupleTypeNode(zr(21, So, 23, 24)), o);
+    let _ = M();
+    return D(y.createTupleTypeNode(Vr(21, S_, 23, 24)), _);
   }
-  /** @returns {InstanceType<typeof ed>} */ function wo() {
-    let o = M();
+  /** @returns {InstanceType<typeof ed>} */ function w_() {
+    let _ = M();
     j(21);
-    let p = ot();
-    return (j(22), D(y.createParenthesizedType(p), o));
+    let p = ct();
+    return (j(22), D(y.createParenthesizedType(p), _));
   }
   function du() {
-    let o;
+    let _;
     if (u() === 128) {
       let p = M();
       B();
       let m = D(be(128), p);
-      o = Dt([m], p);
+      _ = Pt([m], p);
     }
-    return o;
+    return _;
   }
   /** @returns {InstanceType<typeof ed>} */ function Ss() {
-    let o = M(),
+    let _ = M(),
       p = qe(),
       m = du(),
-      g = Je(105);
+      g = Re(105);
     q.assert(!m || g, "Per isStartOfFunctionOrConstructorType, a function type cannot have modifiers.");
-    let x = mn(),
-      P = Kn(4),
-      Q = jn(39, !1),
-      _e = g ? y.createConstructorTypeNode(m, x, P, Q) : y.createFunctionTypeNode(x, P, Q);
-    return Pe(D(_e, o), p);
+    let x = hn(),
+      P = Zn(4),
+      Q = Rn(39, !1),
+      oe = g ? y.createConstructorTypeNode(m, x, P, Q) : y.createFunctionTypeNode(x, P, Q);
+    return Pe(D(oe, _), p);
   }
-  /** @returns {InstanceType<typeof Sh> | undefined} */ function ko() {
-    /** @type {Sh} */ let o = Gt();
-    return u() === 25 ? void 0 : o;
+  /** @returns {InstanceType<typeof wh> | undefined} */ function E_() {
+    /** @type {wh} */ let _ = Xt();
+    return u() === 25 ? void 0 : _;
   }
-  /** @returns {InstanceType<typeof ed>} */ function ws(/** @type {boolean | undefined} */ o) {
+  /** @returns {InstanceType<typeof ed>} */ function ws(/** @type {boolean | undefined} */ _) {
     let p = M();
-    o && B();
-    let m = u() === 112 || u() === 97 || u() === 106 ? Gt() : ii(u());
-    return (o && (m = D(y.createPrefixUnaryExpression(41, m), p)), D(y.createLiteralTypeNode(m), p));
+    _ && B();
+    let m = u() === 112 || u() === 97 || u() === 106 ? Xt() : ai(u());
+    return (_ && (m = D(y.createPrefixUnaryExpression(41, m), p)), D(y.createLiteralTypeNode(m), p));
   }
   /** @returns {boolean} */ function mu() {
     return (B(), u() === 102);
   }
-  /** @returns {InstanceType<typeof ed>} */ function ks() {
-    gt |= 4194304;
-    let o = M(),
-      p = Je(114);
+  /** @returns {InstanceType<typeof ed>} */ function Es() {
+    bt |= 4194304;
+    let _ = M(),
+      p = Re(114);
     (j(102), j(21));
-    let m = ot(),
+    let m = ct(),
       g;
-    if (Je(28)) {
+    if (Re(28)) {
       let Q = t.getTokenStart();
       j(19);
-      let _e = u();
-      if ((_e === 118 || _e === 132 ? B() : De(E._0_expected, rt(118)), j(59), (g = Zs(_e, !0)), Je(28), !j(20))) {
-        let ee = za(st);
+      let oe = u();
+      if ((oe === 118 || oe === 132 ? B() : De(k._0_expected, it(118)), j(59), (g = Zs(oe, !0)), Re(28), !j(20))) {
+        let ee = za(ot);
         ee &&
-          ee.code === E._0_expected.code &&
-          pl(ee, ja(Jt, Ke, Q, 1, E.The_parser_expected_to_find_a_1_to_match_the_0_token_here, "{", "}"));
+          ee.code === k._0_expected.code &&
+          pl(ee, ja(Jt, Ze, Q, 1, k.The_parser_expected_to_find_a_1_to_match_the_0_token_here, "{", "}"));
       }
     }
     j(22);
-    let x = Je(25) ? ai() : void 0,
-      P = no();
-    return D(y.createImportTypeNode(m, g, x, P, p), o);
+    let x = Re(25) ? si() : void 0,
+      P = r_();
+    return D(y.createImportTypeNode(m, g, x, P, p), _);
   }
-  /** @returns {boolean} */ function Eo() {
+  /** @returns {boolean} */ function k_() {
     return (B(), u() === 9 || u() === 10);
   }
-  /** @returns {ed | wh | Sh | kh} */ function Es() {
+  /** @returns {ed | Eh | wh | kh} */ function ks() {
     switch (u()) {
       case 133:
       case 159:
@@ -25715,19 +25715,19 @@ var na;
       case 157:
       case 146:
       case 151:
-        return ue(ko) || ga();
+        return ue(E_) || ga();
       case 67:
         t.reScanAsteriskEqualsToken();
       case 42:
-        return ou();
+        return _u();
       case 61:
         t.reScanQuestionToken();
       case 58:
         return cu();
       case 100:
-        return io();
+        return a_();
       case 54:
-        return ro();
+        return i_();
       case 15:
       case 11:
       case 9:
@@ -25737,32 +25737,32 @@ var na;
       case 106:
         return ws();
       case 41:
-        return H(Eo) ? ws(!0) : ga();
+        return H(k_) ? ws(!0) : ga();
       case 116:
-        return Gt();
+        return Xt();
       case 110: {
-        /** @type {ed} */ let o = ms();
-        return u() === 142 && !t.hasPrecedingLineBreak() ? _u(o) : o;
+        /** @type {ed} */ let _ = ms();
+        return u() === 142 && !t.hasPrecedingLineBreak() ? ou(_) : _;
       }
       case 114:
-        return H(mu) ? ks() : ao();
+        return H(mu) ? Es() : s_();
       case 19:
-        return H(vo) ? xo() : go();
+        return H(v_) ? x_() : g_();
       case 23:
         return fu();
       case 21:
-        return wo();
+        return w_();
       case 102:
-        return ks();
+        return Es();
       case 131:
-        return H(qs) ? jo() : ga();
+        return H(qs) ? j_() : ga();
       case 16:
-        return Q_();
+        return Ko();
       default:
         return ga();
     }
   }
-  /** @returns {boolean} */ function si(/** @type {boolean | undefined} */ o) {
+  /** @returns {boolean} */ function oi(/** @type {boolean | undefined} */ _) {
     switch (u()) {
       case 133:
       case 159:
@@ -25802,124 +25802,124 @@ var na;
       case 16:
         return !0;
       case 100:
-        return !o;
+        return !_;
       case 41:
-        return !o && H(Eo);
+        return !_ && H(k_);
       case 21:
-        return !o && H(Ao);
+        return !_ && H(A_);
       default:
         return Te();
     }
   }
-  /** @returns {boolean} */ function Ao() {
-    return (B(), u() === 22 || ba(!1) || si());
+  /** @returns {boolean} */ function A_() {
+    return (B(), u() === 22 || ba(!1) || oi());
   }
-  /** @returns {ed | wh | Sh | kh} */ function Co() {
-    let o = M(),
-      p = Es();
+  /** @returns {ed | Eh | wh | kh} */ function C_() {
+    let _ = M(),
+      p = ks();
     for (; !t.hasPrecedingLineBreak();)
       switch (u()) {
         case 54:
-          (B(), (p = D(y.createJSDocNonNullableType(p, !0), o)));
+          (B(), (p = D(y.createJSDocNonNullableType(p, !0), _)));
           break;
         case 58:
-          if (H(Ni)) return p;
-          (B(), (p = D(y.createJSDocNullableType(p, !0), o)));
+          if (H(Ii)) return p;
+          (B(), (p = D(y.createJSDocNullableType(p, !0), _)));
           break;
         case 23:
-          if ((j(23), si())) {
-            let m = ot();
-            (j(24), (p = D(y.createIndexedAccessTypeNode(p, m), o)));
-          } else (j(24), (p = D(y.createArrayTypeNode(p), o)));
+          if ((j(23), oi())) {
+            let m = ct();
+            (j(24), (p = D(y.createIndexedAccessTypeNode(p, m), _)));
+          } else (j(24), (p = D(y.createArrayTypeNode(p), _)));
           break;
         default:
           return p;
       }
     return p;
   }
-  /** @returns {InstanceType<typeof ed>} */ function Do(/** @type {number} */ o) {
+  /** @returns {InstanceType<typeof ed>} */ function D_(/** @type {number} */ _) {
     let p = M();
-    return (j(o), D(y.createTypeOperatorNode(o, No()), p));
+    return (j(_), D(y.createTypeOperatorNode(_, N_()), p));
   }
   function hu() {
-    if (Je(96)) {
-      let o = Ln(ot);
-      if (Ye() || u() !== 58) return o;
+    if (Re(96)) {
+      let _ = jn(ct);
+      if (He() || u() !== 58) return _;
     }
   }
-  /** @returns {InstanceType<typeof ed>} */ function Po() {
-    let o = M(),
-      p = vt(),
+  /** @returns {InstanceType<typeof ed>} */ function P_() {
+    let _ = M(),
+      p = xt(),
       m = ue(hu),
       g = y.createTypeParameterDeclaration(void 0, p, m);
-    return D(g, o);
+    return D(g, _);
   }
   /** @returns {InstanceType<typeof ed>} */ function yu() {
-    let o = M();
-    return (j(140), D(y.createInferTypeNode(Po()), o));
+    let _ = M();
+    return (j(140), D(y.createInferTypeNode(P_()), _));
   }
-  /** @returns {ed | wh | Sh | kh} */ function No() {
-    let o = u();
-    switch (o) {
+  /** @returns {ed | Eh | wh | kh} */ function N_() {
+    let _ = u();
+    switch (_) {
       case 143:
       case 158:
       case 148:
-        return Do(o);
+        return D_(_);
       case 140:
         return yu();
     }
-    return Tr(Co);
+    return Sr(C_);
   }
-  function xa(/** @type {boolean} */ o) {
+  function xa(/** @type {boolean} */ _) {
     if (Cs()) {
       let p = Ss(),
         m;
       return (
-        Rf(p)
-          ? (m = o
-              ? E.Function_type_notation_must_be_parenthesized_when_used_in_a_union_type
-              : E.Function_type_notation_must_be_parenthesized_when_used_in_an_intersection_type)
-          : (m = o
-              ? E.Constructor_type_notation_must_be_parenthesized_when_used_in_a_union_type
-              : E.Constructor_type_notation_must_be_parenthesized_when_used_in_an_intersection_type),
-        un(p, m),
+        Jf(p)
+          ? (m = _
+              ? k.Function_type_notation_must_be_parenthesized_when_used_in_a_union_type
+              : k.Function_type_notation_must_be_parenthesized_when_used_in_an_intersection_type)
+          : (m = _
+              ? k.Constructor_type_notation_must_be_parenthesized_when_used_in_a_union_type
+              : k.Constructor_type_notation_must_be_parenthesized_when_used_in_an_intersection_type),
+        pn(p, m),
         p
       );
     }
   }
-  /** @returns {ed | wh | Sh | kh} */ function Io(/** @type {number} */ o, p, m) {
+  /** @returns {ed | Eh | wh | kh} */ function I_(/** @type {number} */ _, p, m) {
     let g = M(),
-      x = o === 52,
-      P = Je(o),
+      x = _ === 52,
+      P = Re(_),
       Q = (P && xa(x)) || p();
-    if (u() === o || P) {
-      let _e = [Q];
-      for (; Je(o);) _e.push(xa(x) || p());
-      Q = D(m(Dt(_e, g)), g);
+    if (u() === _ || P) {
+      let oe = [Q];
+      for (; Re(_);) oe.push(xa(x) || p());
+      Q = D(m(Pt(oe, g)), g);
     }
     return Q;
   }
-  /** @returns {ed | wh | Sh | kh} */ function As() {
-    return Io(51, No, y.createIntersectionTypeNode);
+  /** @returns {ed | Eh | wh | kh} */ function As() {
+    return I_(51, N_, y.createIntersectionTypeNode);
   }
-  /** @returns {ed | wh | Sh | kh} */ function gu() {
-    return Io(52, As, y.createUnionTypeNode);
+  /** @returns {ed | Eh | wh | kh} */ function gu() {
+    return I_(52, As, y.createUnionTypeNode);
   }
-  /** @returns {boolean} */ function Oo() {
+  /** @returns {boolean} */ function O_() {
     return (B(), u() === 105);
   }
   /** @returns {boolean} */ function Cs() {
-    return u() === 30 || (u() === 21 && H(Mo)) ? !0 : u() === 105 || (u() === 128 && H(Oo));
+    return u() === 30 || (u() === 21 && H(M_)) ? !0 : u() === 105 || (u() === 128 && H(O_));
   }
   /** @returns {boolean} */ function bu() {
-    if (($r(u()) && Jn(!1), Te() || u() === 110)) return (B(), !0);
+    if ((Qr(u()) && Jn(!1), Te() || u() === 110)) return (B(), !0);
     if (u() === 23 || u() === 19) {
-      let o = st.length;
-      return (_i(), o === st.length);
+      let _ = ot.length;
+      return (_i(), _ === ot.length);
     }
     return !1;
   }
-  /** @returns {boolean} */ function Mo() {
+  /** @returns {boolean} */ function M_() {
     return (
       B(),
       !!(
@@ -25929,40 +25929,40 @@ var na;
       )
     );
   }
-  /** @returns {ed | wh | Sh | kh} */ function Ta() {
-    let o = M(),
-      p = Te() && ue(Lo),
-      m = ot();
-    return p ? D(y.createTypePredicateNode(void 0, p, m), o) : m;
+  /** @returns {ed | Eh | wh | kh} */ function Ta() {
+    let _ = M(),
+      p = Te() && ue(L_),
+      m = ct();
+    return p ? D(y.createTypePredicateNode(void 0, p, m), _) : m;
   }
-  /** @returns {InstanceType<typeof wh> | undefined} */ function Lo() {
-    /** @type {wh} */ let o = vt();
-    if (u() === 142 && !t.hasPrecedingLineBreak()) return (B(), o);
+  /** @returns {InstanceType<typeof Eh> | undefined} */ function L_() {
+    /** @type {Eh} */ let _ = xt();
+    if (u() === 142 && !t.hasPrecedingLineBreak()) return (B(), _);
   }
-  /** @returns {InstanceType<typeof ed>} */ function jo() {
-    let o = M(),
-      p = $n(131),
-      m = u() === 110 ? ms() : vt(),
-      g = Je(142) ? ot() : void 0;
-    return D(y.createTypePredicateNode(p, m, g), o);
+  /** @returns {InstanceType<typeof ed>} */ function j_() {
+    let _ = M(),
+      p = Qn(131),
+      m = u() === 110 ? ms() : xt(),
+      g = Re(142) ? ct() : void 0;
+    return D(y.createTypePredicateNode(p, m, g), _);
   }
-  /** @returns {ed | wh | Sh | kh} */ function ot() {
-    if (it & 81920) return Pt(81920, ot);
+  /** @returns {ed | Eh | wh | kh} */ function ct() {
+    if (at & 81920) return Nt(81920, ct);
     if (Cs()) return Ss();
-    let o = M(),
+    let _ = M(),
       p = gu();
-    if (!Ye() && !t.hasPrecedingLineBreak() && Je(96)) {
-      let m = Ln(ot);
+    if (!He() && !t.hasPrecedingLineBreak() && Re(96)) {
+      let m = jn(ct);
       j(58);
-      let g = Tr(ot);
+      let g = Sr(ct);
       j(59);
-      let x = Tr(ot);
-      return D(y.createConditionalTypeNode(p, m, g, x), o);
+      let x = Sr(ct);
+      return D(y.createConditionalTypeNode(p, m, g, x), _);
     }
     return p;
   }
-  /** @returns {ed | wh | Sh | kh | undefined} */ function wr() {
-    return Je(59) ? ot() : void 0;
+  /** @returns {ed | Eh | wh | kh | undefined} */ function Er() {
+    return Re(59) ? ct() : void 0;
   }
   /** @returns {boolean} */ function Ds() {
     switch (u()) {
@@ -25987,7 +25987,7 @@ var na;
       case 80:
         return !0;
       case 102:
-        return H(yo);
+        return H(y_);
       default:
         return Te();
     }
@@ -26011,74 +26011,74 @@ var na;
       case 60:
         return !0;
       default:
-        return Ho() ? !0 : Te();
+        return H_() ? !0 : Te();
     }
   }
-  /** @returns {boolean} */ function Jo() {
+  /** @returns {boolean} */ function R_() {
     return u() !== 19 && u() !== 100 && u() !== 86 && u() !== 60 && kr();
   }
-  /** @returns {ed | wh | Sh | kh} */ function At() {
-    let o = tt();
-    o && Ze(!1);
+  /** @returns {ed | Eh | wh | kh} */ function Ct() {
+    let _ = nt();
+    _ && et(!1);
     let p = M(),
-      m = Vt(!0);
-    /** @type {Sh | undefined} */ let g;
-    for (; (g = ft(28));) m = Is(m, g, Vt(!0), p);
-    return (o && Ze(!0), m);
+      m = Wt(!0);
+    /** @type {wh | undefined} */ let g;
+    for (; (g = dt(28));) m = Is(m, g, Wt(!0), p);
+    return (_ && et(!0), m);
   }
-  /** @returns {ed | wh | Sh | kh | undefined} */ function Er() {
-    return Je(64) ? Vt(!0) : void 0;
+  /** @returns {ed | Eh | wh | kh | undefined} */ function Ar() {
+    return Re(64) ? Wt(!0) : void 0;
   }
-  /** @returns {ed | wh | Sh | kh} */ function Vt(/** @type {boolean} */ o) {
-    if (Ro()) return Uo();
-    let p = xu(o) || Vo(o);
+  /** @returns {ed | Eh | wh | kh} */ function Wt(/** @type {boolean} */ _) {
+    if (J_()) return U_();
+    let p = xu(_) || V_(_);
     if (p) return p;
     let m = M(),
       g = qe(),
-      x = Mi(0);
+      x = Li(0);
     return x.kind === 80 && u() === 39
-      ? Bo(m, x, o, g, void 0)
-      : Wa(x) && C1(Ge())
-        ? Is(x, Gt(), Vt(o), m)
-        : Tu(x, m, o);
+      ? B_(m, x, _, g, void 0)
+      : Wa(x) && D1(Ye())
+        ? Is(x, Xt(), Wt(_), m)
+        : Tu(x, m, _);
   }
-  /** @returns {boolean} */ function Ro() {
-    return u() === 127 ? (Ee() ? !0 : H(Fs)) : !1;
+  /** @returns {boolean} */ function J_() {
+    return u() === 127 ? (ke() ? !0 : H(Fs)) : !1;
   }
   /** @returns {boolean} */ function vu() {
     return (B(), !t.hasPrecedingLineBreak() && Te());
   }
-  /** @returns {InstanceType<typeof ed>} */ function Uo() {
-    let o = M();
+  /** @returns {InstanceType<typeof ed>} */ function U_() {
+    let _ = M();
     return (
       B(),
       !t.hasPrecedingLineBreak() && (u() === 42 || kr())
-        ? D(y.createYieldExpression(ft(42), Vt(!0)), o)
-        : D(y.createYieldExpression(void 0, void 0), o)
+        ? D(y.createYieldExpression(dt(42), Wt(!0)), _)
+        : D(y.createYieldExpression(void 0, void 0), _)
     );
   }
-  function Bo(/** @type {number} */ o, /** @type {ed | Sh | wh | kh} */ p, /** @type {boolean} */ m, /** @type {boolean} */ g, x) {
+  function B_(/** @type {number} */ _, /** @type {ed | wh | Eh | kh} */ p, /** @type {boolean} */ m, /** @type {boolean} */ g, x) {
     q.assert(u() === 39, "parseSimpleArrowFunctionExpression should only have been called if we had a =>");
     /** @type {ed} */ let P = y.createParameterDeclaration(void 0, void 0, p, void 0, void 0, void 0);
     D(P, p.pos);
-    let Q = Dt([P], P.pos, P.end),
-      _e = $n(39),
+    let Q = Pt([P], P.pos, P.end),
+      oe = Qn(39),
       ee = Ps(!!x, m),
-      te = y.createArrowFunction(x, void 0, Q, void 0, _e, ee);
-    return Pe(D(te, o), g);
+      te = y.createArrowFunction(x, void 0, Q, void 0, oe, ee);
+    return Pe(D(te, _), g);
   }
-  /** @returns {InstanceType<typeof ed> | undefined} */ function xu(/** @type {boolean} */ o) {
-    let p = qo();
-    if (p !== 0) return p === 1 ? Go(!0, !0) : ue(/** @returns {ed | undefined} */ () => zo(o));
+  /** @returns {InstanceType<typeof ed> | undefined} */ function xu(/** @type {boolean} */ _) {
+    let p = q_();
+    if (p !== 0) return p === 1 ? G_(!0, !0) : ue(/** @returns {ed | undefined} */ () => z_(_));
   }
-  /** @returns {number} */ function qo() {
-    return u() === 21 || u() === 30 || u() === 134 ? H(Fo) : u() === 39 ? 1 : 0;
+  /** @returns {number} */ function q_() {
+    return u() === 21 || u() === 30 || u() === 134 ? H(F_) : u() === 39 ? 1 : 0;
   }
-  /** @returns {number} */ function Fo() {
+  /** @returns {number} */ function F_() {
     if (u() === 134 && (B(), t.hasPrecedingLineBreak() || (u() !== 21 && u() !== 30))) return 0;
-    let o = u(),
+    let _ = u(),
       p = B();
-    if (o === 21) {
+    if (_ === 21) {
       if (p === 22)
         switch (B()) {
           case 39:
@@ -26090,7 +26090,7 @@ var na;
         }
       if (p === 23 || p === 19) return 2;
       if (p === 26) return 1;
-      if ($r(p) && p !== 134 && H(Pi)) return B() === 130 ? 0 : 1;
+      if (Qr(p) && p !== 134 && H(Ni)) return B() === 130 ? 0 : 1;
       if (!Te() && p !== 110) return 0;
       switch (B()) {
         case 59:
@@ -26105,12 +26105,12 @@ var na;
       return 0;
     } else
       return (
-        q.assert(o === 30),
+        q.assert(_ === 30),
         !Te() && u() !== 87
           ? 0
-          : ct === 1
+          : lt === 1
             ? H(/** @returns {boolean} */ () => {
-                Je(87);
+                Re(87);
                 let g = B();
                 if (g === 96)
                   switch (B()) {
@@ -26129,194 +26129,194 @@ var na;
             : 2
       );
   }
-  /** @returns {InstanceType<typeof ed> | undefined} */ function zo(/** @type {boolean} */ o) {
+  /** @returns {InstanceType<typeof ed> | undefined} */ function z_(/** @type {boolean} */ _) {
     let p = t.getTokenStart();
-    if (ln?.has(p)) return;
-    /** @type {ed | undefined} */ let m = Go(!1, o);
-    return (m || (ln || (ln = new Set())).add(p), m);
+    if (un?.has(p)) return;
+    /** @type {ed | undefined} */ let m = G_(!1, _);
+    return (m || (un || (un = new Set())).add(p), m);
   }
-  function Vo(/** @type {boolean} */ o) {
-    if (u() === 134 && H(Wo) === 1) {
+  function V_(/** @type {boolean} */ _) {
+    if (u() === 134 && H(W_) === 1) {
       let p = M(),
         m = qe(),
         g = Wc(),
-        x = Mi(0);
-      return Bo(p, x, o, m, g);
+        x = Li(0);
+      return B_(p, x, _, m, g);
     }
   }
-  /** @returns {number} */ function Wo() {
+  /** @returns {number} */ function W_() {
     if (u() === 134) {
       if ((B(), t.hasPrecedingLineBreak() || u() === 39)) return 0;
-      let o = Mi(0);
-      if (!t.hasPrecedingLineBreak() && o.kind === 80 && u() === 39) return 1;
+      let _ = Li(0);
+      if (!t.hasPrecedingLineBreak() && _.kind === 80 && u() === 39) return 1;
     }
     return 0;
   }
-  /** @returns {InstanceType<typeof ed> | undefined} */ function Go(/** @type {boolean} */ o, /** @type {boolean} */ p) {
+  /** @returns {InstanceType<typeof ed> | undefined} */ function G_(/** @type {boolean} */ _, /** @type {boolean} */ p) {
     let m = M(),
       g = qe(),
       x = Wc(),
-      P = nn(x, ml) ? 2 : 0,
-      Q = mn(),
-      _e;
+      P = rn(x, ml) ? 2 : 0,
+      Q = hn(),
+      oe;
     if (j(21)) {
-      if (o) _e = vs(P, o);
+      if (_) oe = vs(P, _);
       else {
-        let dr = vs(P, o);
-        if (!dr) return;
-        _e = dr;
+        let mr = vs(P, _);
+        if (!mr) return;
+        oe = mr;
       }
-      if (!j(22) && !o) return;
+      if (!j(22) && !_) return;
     } else {
-      if (!o) return;
-      _e = fr();
+      if (!_) return;
+      oe = dr();
     }
     let ee = u() === 59,
-      te = jn(59, !1);
-    if (te && !o && ds(te)) return;
+      te = Rn(59, !1);
+    if (te && !_ && ds(te)) return;
     let ce = te;
     for (; ce?.kind === 197;) ce = ce.type;
-    let Ue = ce && uh(ce);
-    if (!o && u() !== 39 && (Ue || u() !== 19)) return;
-    let Re = u(),
-      Ne = $n(39),
-      Xt = Re === 39 || Re === 19 ? Ps(nn(x, ml), p) : vt();
+    let Ue = ce && ph(ce);
+    if (!_ && u() !== 39 && (Ue || u() !== 19)) return;
+    let Je = u(),
+      Ne = Qn(39),
+      Kt = Je === 39 || Je === 19 ? Ps(rn(x, ml), p) : xt();
     if (!p && ee && u() !== 59) return;
-    /** @type {ed} */ let Ot = y.createArrowFunction(x, Q, _e, te, Ne, Xt);
-    return Pe(D(Ot, m), g);
+    /** @type {ed} */ let Mt = y.createArrowFunction(x, Q, oe, te, Ne, Kt);
+    return Pe(D(Mt, m), g);
   }
-  /** @returns {ed | wh | Sh | kh} */ function Ps(/** @type {boolean} */ o, /** @type {boolean} */ p) {
-    if (u() === 19) return Aa(o ? 2 : 0);
-    if (u() !== 27 && u() !== 100 && u() !== 86 && Cc() && !Jo()) return Aa(16 | (o ? 2 : 0));
-    let m = Ee();
-    $e(!1);
-    let g = Ft;
-    Ft = !1;
-    let x = o ? U(/** @returns {ed | wh | Sh} */ () => Vt(p)) : K(/** @returns {ed | wh | Sh} */ () => Vt(p));
-    return ((Ft = g), $e(m), x);
+  /** @returns {ed | Eh | wh | kh} */ function Ps(/** @type {boolean} */ _, /** @type {boolean} */ p) {
+    if (u() === 19) return Aa(_ ? 2 : 0);
+    if (u() !== 27 && u() !== 100 && u() !== 86 && Cc() && !R_()) return Aa(16 | (_ ? 2 : 0));
+    let m = ke();
+    Qe(!1);
+    let g = zt;
+    zt = !1;
+    let x = _ ? U(/** @returns {ed | Eh | wh} */ () => Wt(p)) : K(/** @returns {ed | Eh | wh} */ () => Wt(p));
+    return ((zt = g), Qe(m), x);
   }
-  /** @returns {ed | wh | Sh | kh} */ function Tu(/** @type {ed | Sh | wh | kh} */ o, /** @type {number} */ p, /** @type {boolean} */ m) {
-    /** @type {Sh | undefined} */ let g = ft(58);
-    if (!g) return o;
-    /** @type {Sh | undefined} */ let x;
+  /** @returns {ed | Eh | wh | kh} */ function Tu(/** @type {ed | wh | Eh | kh} */ _, /** @type {number} */ p, /** @type {boolean} */ m) {
+    /** @type {wh | undefined} */ let g = dt(58);
+    if (!g) return _;
+    /** @type {wh | undefined} */ let x;
     return D(
       y.createConditionalExpression(
-        o,
+        _,
         g,
-        Pt(a, /** @returns {ed | wh | Sh} */ () => Vt(!1)),
-        (x = $n(59)),
-        Wp(x) ? Vt(m) : Yt(80, !1, E._0_expected, rt(59)),
+        Nt(a, /** @returns {ed | Eh | wh} */ () => Wt(!1)),
+        (x = Qn(59)),
+        Wp(x) ? Wt(m) : $t(80, !1, k._0_expected, it(59)),
       ),
       p,
     );
   }
-  /** @returns {ed | wh | Sh | kh} */ function Mi(/** @type {number} */ o) {
+  /** @returns {ed | Eh | wh | kh} */ function Li(/** @type {number} */ _) {
     let p = M(),
       m = tc();
-    return Ns(o, m, p);
+    return Ns(_, m, p);
   }
-  /** @returns {boolean} */ function Yo(/** @type {number} */ o) {
-    return o === 103 || o === 165;
+  /** @returns {boolean} */ function Y_(/** @type {number} */ _) {
+    return _ === 103 || _ === 165;
   }
-  /** @returns {ed | wh | Sh | kh} */ function Ns(/** @type {number} */ o, /** @type {ed | Sh | wh | kh} */ p, m) {
+  /** @returns {ed | Eh | wh | kh} */ function Ns(/** @type {number} */ _, /** @type {ed | wh | Eh | kh} */ p, m) {
     for (;;) {
-      Ge();
+      Ye();
       let g = Pp(u());
-      if (!(u() === 43 ? g >= o : g > o) || (u() === 103 && ge())) break;
+      if (!(u() === 43 ? g >= _ : g > _) || (u() === 103 && ge())) break;
       if (u() === 130 || u() === 152) {
         if (t.hasPrecedingLineBreak()) break;
         {
           let P = u();
-          (B(), (p = P === 152 ? Xo(p, ot()) : $o(p, ot())));
+          (B(), (p = P === 152 ? X_(p, ct()) : $_(p, ct())));
         }
-      } else p = Is(p, Gt(), Mi(g), m);
+      } else p = Is(p, Xt(), Li(g), m);
     }
     return p;
   }
-  /** @returns {boolean} */ function Ho() {
+  /** @returns {boolean} */ function H_() {
     return ge() && u() === 103 ? !1 : Pp(u()) > 0;
   }
-  /** @returns {InstanceType<typeof ed>} */ function Xo(/** @type {ed | Sh | wh | kh} */ o, /** @type {ed | Sh | wh | kh} */ p) {
-    return D(y.createSatisfiesExpression(o, p), o.pos);
+  /** @returns {InstanceType<typeof ed>} */ function X_(/** @type {ed | wh | Eh | kh} */ _, /** @type {ed | wh | Eh | kh} */ p) {
+    return D(y.createSatisfiesExpression(_, p), _.pos);
   }
-  /** @returns {InstanceType<typeof ed>} */ function Is(/** @type {ed | Sh | wh | kh} */ o, /** @type {ed | Sh | wh | kh} */ p, /** @type {ed | Sh | wh | kh} */ m, /** @type {number} */ g) {
-    return D(y.createBinaryExpression(o, p, m), g);
+  /** @returns {InstanceType<typeof ed>} */ function Is(/** @type {ed | wh | Eh | kh} */ _, /** @type {ed | wh | Eh | kh} */ p, /** @type {ed | wh | Eh | kh} */ m, /** @type {number} */ g) {
+    return D(y.createBinaryExpression(_, p, m), g);
   }
-  /** @returns {InstanceType<typeof ed>} */ function $o(/** @type {ed | Sh | wh | kh} */ o, /** @type {ed | Sh | wh | kh} */ p) {
-    return D(y.createAsExpression(o, p), o.pos);
+  /** @returns {InstanceType<typeof ed>} */ function $_(/** @type {ed | wh | Eh | kh} */ _, /** @type {ed | wh | Eh | kh} */ p) {
+    return D(y.createAsExpression(_, p), _.pos);
   }
-  /** @returns {InstanceType<typeof ed>} */ function Qo() {
-    let o = M();
-    return D(y.createPrefixUnaryExpression(u(), je(Ar)), o);
+  /** @returns {InstanceType<typeof ed>} */ function Q_() {
+    let _ = M();
+    return D(y.createPrefixUnaryExpression(u(), je(Cr)), _);
   }
-  /** @returns {InstanceType<typeof ed>} */ function Ko() {
-    let o = M();
-    return D(y.createDeleteExpression(je(Ar)), o);
+  /** @returns {InstanceType<typeof ed>} */ function K_() {
+    let _ = M();
+    return D(y.createDeleteExpression(je(Cr)), _);
   }
   /** @returns {InstanceType<typeof ed>} */ function Su() {
-    let o = M();
-    return D(y.createTypeOfExpression(je(Ar)), o);
+    let _ = M();
+    return D(y.createTypeOfExpression(je(Cr)), _);
   }
-  /** @returns {InstanceType<typeof ed>} */ function Zo() {
-    let o = M();
-    return D(y.createVoidExpression(je(Ar)), o);
+  /** @returns {InstanceType<typeof ed>} */ function Z_() {
+    let _ = M();
+    return D(y.createVoidExpression(je(Cr)), _);
   }
   /** @returns {boolean} */ function wu() {
-    return u() === 135 ? (Xe() ? !0 : H(Fs)) : !1;
+    return u() === 135 ? ($e() ? !0 : H(Fs)) : !1;
   }
   /** @returns {InstanceType<typeof ed>} */ function ec() {
-    let o = M();
-    return D(y.createAwaitExpression(je(Ar)), o);
+    let _ = M();
+    return D(y.createAwaitExpression(je(Cr)), _);
   }
-  /** @returns {ed | wh | Sh | kh} */ function tc() {
-    if (ku()) {
+  /** @returns {ed | Eh | wh | kh} */ function tc() {
+    if (Eu()) {
       let m = M(),
         g = Sa();
       return u() === 43 ? Ns(Pp(u()), g, m) : g;
     }
-    let o = u(),
-      p = Ar();
+    let _ = u(),
+      p = Cr();
     if (u() === 43) {
-      let m = Ir(Ke, p.pos),
+      let m = Or(Ze, p.pos),
         { end: g } = p;
       p.kind === 217
-        ? at(
+        ? st(
             m,
             g,
-            E.A_type_assertion_expression_is_not_allowed_in_the_left_hand_side_of_an_exponentiation_expression_Consider_enclosing_the_expression_in_parentheses,
+            k.A_type_assertion_expression_is_not_allowed_in_the_left_hand_side_of_an_exponentiation_expression_Consider_enclosing_the_expression_in_parentheses,
           )
-        : (q.assert(Dp(o)),
-          at(
+        : (q.assert(Dp(_)),
+          st(
             m,
             g,
-            E.An_unary_expression_with_the_0_operator_is_not_allowed_in_the_left_hand_side_of_an_exponentiation_expression_Consider_enclosing_the_expression_in_parentheses,
-            rt(o),
+            k.An_unary_expression_with_the_0_operator_is_not_allowed_in_the_left_hand_side_of_an_exponentiation_expression_Consider_enclosing_the_expression_in_parentheses,
+            it(_),
           ));
     }
     return p;
   }
-  /** @returns {ed | wh | Sh | kh} */ function Ar() {
+  /** @returns {ed | Eh | wh | kh} */ function Cr() {
     switch (u()) {
       case 40:
       case 41:
       case 55:
       case 54:
-        return Qo();
+        return Q_();
       case 91:
-        return Ko();
+        return K_();
       case 114:
         return Su();
       case 116:
-        return Zo();
+        return Z_();
       case 30:
-        return ct === 1 ? ji(!0, void 0, void 0, !0) : sc();
+        return lt === 1 ? Ri(!0, void 0, void 0, !0) : sc();
       case 135:
         if (wu()) return ec();
       default:
         return Sa();
     }
   }
-  /** @returns {boolean} */ function ku() {
+  /** @returns {boolean} */ function Eu() {
     switch (u()) {
       case 40:
       case 41:
@@ -26328,70 +26328,70 @@ var na;
       case 135:
         return !1;
       case 30:
-        if (ct !== 1) return !1;
+        if (lt !== 1) return !1;
       default:
         return !0;
     }
   }
-  /** @returns {ed | wh | Sh | kh} */ function Sa() {
+  /** @returns {ed | Eh | wh | kh} */ function Sa() {
     if (u() === 46 || u() === 47) {
       let p = M();
-      return D(y.createPrefixUnaryExpression(u(), je(Li)), p);
-    } else if (ct === 1 && u() === 30 && H(U_)) return ji(!0);
-    let o = Li();
-    if ((q.assert(Wa(o)), (u() === 46 || u() === 47) && !t.hasPrecedingLineBreak())) {
+      return D(y.createPrefixUnaryExpression(u(), je(ji)), p);
+    } else if (lt === 1 && u() === 30 && H(Bo)) return Ri(!0);
+    let _ = ji();
+    if ((q.assert(Wa(_)), (u() === 46 || u() === 47) && !t.hasPrecedingLineBreak())) {
       let p = u();
-      return (B(), D(y.createPostfixUnaryExpression(o, p), o.pos));
+      return (B(), D(y.createPostfixUnaryExpression(_, p), _.pos));
     }
-    return o;
+    return _;
   }
-  /** @returns {ed | wh | Sh | kh} */ function Li() {
-    let o = M();
-    /** @type {ed | wh | Sh | kh} */ let p;
+  /** @returns {ed | Eh | wh | kh} */ function ji() {
+    let _ = M();
+    /** @type {ed | Eh | wh | kh} */ let p;
     return (
       u() === 102
-        ? H(mo)
-          ? ((gt |= 4194304), (p = Gt()))
-          : H(ho)
+        ? H(m_)
+          ? ((bt |= 4194304), (p = Xt()))
+          : H(h_)
             ? (B(),
               B(),
-              (p = D(y.createMetaProperty(102, Bt()), o)),
-              p.name.escapedText === "defer" ? (u() === 21 || u() === 30) && (gt |= 4194304) : (gt |= 8388608))
+              (p = D(y.createMetaProperty(102, qt()), _)),
+              p.name.escapedText === "defer" ? (u() === 21 || u() === 30) && (bt |= 4194304) : (bt |= 8388608))
             : (p = wa())
         : (p = u() === 108 ? nc() : wa()),
-      Js(o, p)
+      Rs(_, p)
     );
   }
-  /** @returns {ed | wh | Sh | kh} */ function wa() {
-    let o = M(),
-      p = Rs();
-    return on(o, p, !0);
+  /** @returns {ed | Eh | wh | kh} */ function wa() {
+    let _ = M(),
+      p = Js();
+    return cn(_, p, !0);
   }
-  /** @returns {InstanceType<typeof Sh>} */ function nc() {
-    let o = M(),
-      p = Gt();
+  /** @returns {InstanceType<typeof wh>} */ function nc() {
+    let _ = M(),
+      p = Xt();
     if (u() === 30) {
       let m = M(),
-        g = ue(Ea);
+        g = ue(ka);
       g !== void 0 &&
-        (at(m, M(), E.super_may_not_use_type_arguments), Sn() || (p = y.createExpressionWithTypeArguments(p, g)));
+        (st(m, M(), k.super_may_not_use_type_arguments), wn() || (p = y.createExpressionWithTypeArguments(p, g)));
     }
     return u() === 21 || u() === 25 || u() === 23
       ? p
-      : ($n(25, E.super_must_be_followed_by_an_argument_list_or_member_access), D(ae(p, ri(!0, !0, !0)), o));
+      : (Qn(25, k.super_must_be_followed_by_an_argument_list_or_member_access), D(ae(p, ii(!0, !0, !0)), _));
   }
-  /** @returns {InstanceType<typeof ed>} */ function ji(/** @type {boolean} */ o, p, /** @type {InstanceType<typeof ed> | undefined} */ m, g = !1) {
+  /** @returns {InstanceType<typeof ed>} */ function Ri(/** @type {boolean} */ _, p, /** @type {InstanceType<typeof ed> | undefined} */ m, g = !1) {
     let x = M(),
-      P = Cu(o),
+      P = Cu(_),
       Q;
     if (P.kind === 287) {
-      let _e = ka(P),
+      let oe = Ea(P),
         ee,
-        te = _e[_e.length - 1];
+        te = oe[oe.length - 1];
       if (
         te?.kind === 285 &&
-        !mi(te.openingElement.tagName, te.closingElement.tagName) &&
-        mi(P.tagName, te.closingElement.tagName)
+        !hi(te.openingElement.tagName, te.closingElement.tagName) &&
+        hi(P.tagName, te.closingElement.tagName)
       ) {
         let ce = te.children.end,
           Ue = D(
@@ -26399,23 +26399,23 @@ var na;
             te.openingElement.pos,
             ce,
           );
-        ((_e = Dt([..._e.slice(0, _e.length - 1), Ue], _e.pos, ce)), (ee = te.closingElement));
+        ((oe = Pt([...oe.slice(0, oe.length - 1), Ue], oe.pos, ce)), (ee = te.closingElement));
       } else
-        ((ee = ac(P, o)),
-          mi(P.tagName, ee.tagName) ||
-            (m && Xp(m) && mi(ee.tagName, m.tagName)
-              ? un(P.tagName, E.JSX_element_0_has_no_corresponding_closing_tag, c_(Ke, P.tagName))
-              : un(ee.tagName, E.Expected_corresponding_JSX_closing_tag_for_0, c_(Ke, P.tagName))));
-      Q = D(y.createJsxElement(P, _e, ee), x);
-    } else P.kind === 290 ? (Q = D(y.createJsxFragment(P, ka(P), Iu(o)), x)) : (q.assert(P.kind === 286), (Q = P));
-    if (!g && o && u() === 30) {
-      let _e = typeof p > "u" ? Q.pos : p,
-        ee = ue(() => ji(!0, _e));
+        ((ee = ac(P, _)),
+          hi(P.tagName, ee.tagName) ||
+            (m && Xp(m) && hi(ee.tagName, m.tagName)
+              ? pn(P.tagName, k.JSX_element_0_has_no_corresponding_closing_tag, co(Ze, P.tagName))
+              : pn(ee.tagName, k.Expected_corresponding_JSX_closing_tag_for_0, co(Ze, P.tagName))));
+      Q = D(y.createJsxElement(P, oe, ee), x);
+    } else P.kind === 290 ? (Q = D(y.createJsxFragment(P, Ea(P), Iu(_)), x)) : (q.assert(P.kind === 286), (Q = P));
+    if (!g && _ && u() === 30) {
+      let oe = typeof p > "u" ? Q.pos : p,
+        ee = ue(() => Ri(!0, oe));
       if (ee) {
-        let te = Yt(28, !1);
+        let te = $t(28, !1);
         return (
-          Qd(te, ee.pos, 0),
-          at(Ir(Ke, _e), ee.end, E.JSX_expressions_must_have_one_parent_element),
+          Kd(te, ee.pos, 0),
+          st(Or(Ze, oe), ee.end, k.JSX_expressions_must_have_one_parent_element),
           D(y.createBinaryExpression(Q, te, ee), x)
         );
       }
@@ -26423,18 +26423,18 @@ var na;
     return Q;
   }
   /** @returns {InstanceType<typeof ed>} */ function Os() {
-    let o = M(),
-      p = y.createJsxText(t.getTokenValue(), lt === 13);
-    return ((lt = t.scanJsxToken()), D(p, o));
+    let _ = M(),
+      p = y.createJsxText(t.getTokenValue(), ut === 13);
+    return ((ut = t.scanJsxToken()), D(p, _));
   }
-  /** @returns {InstanceType<typeof ed> | undefined} */ function Eu(/** @type {ed | Sh | wh | kh} */ o, /** @type {number} */ p) {
+  /** @returns {InstanceType<typeof ed> | undefined} */ function ku(/** @type {ed | wh | Eh | kh} */ _, /** @type {number} */ p) {
     switch (p) {
       case 1:
-        if (yv(o)) un(o, E.JSX_fragment_has_no_corresponding_closing_tag);
+        if (gv(_)) pn(_, k.JSX_fragment_has_no_corresponding_closing_tag);
         else {
-          let m = o.tagName,
-            g = Math.min(Ir(Ke, m.pos), m.end);
-          at(g, m.end, E.JSX_element_0_has_no_corresponding_closing_tag, c_(Ke, o.tagName));
+          let m = _.tagName,
+            g = Math.min(Or(Ze, m.pos), m.end);
+          st(g, m.end, k.JSX_element_0_has_no_corresponding_closing_tag, co(Ze, _.tagName));
         }
         return;
       case 31:
@@ -26446,221 +26446,221 @@ var na;
       case 19:
         return rc(!1);
       case 30:
-        return ji(!1, void 0, o);
+        return Ri(!1, void 0, _);
       default:
         return q.assertNever(p);
     }
   }
-  function ka(/** @type {ed | Sh | wh | kh} */ o) {
+  function Ea(/** @type {ed | wh | Eh | kh} */ _) {
     let p = [],
       m = M(),
-      g = bt;
-    for (bt |= 16384; ;) {
-      /** @type {ed | undefined} */ let x = Eu(o, (lt = t.reScanJsxToken()));
+      g = vt;
+    for (vt |= 16384; ;) {
+      /** @type {ed | undefined} */ let x = ku(_, (ut = t.reScanJsxToken()));
       if (
         !x ||
         (p.push(x),
-        Xp(o) &&
+        Xp(_) &&
           x?.kind === 285 &&
-          !mi(x.openingElement.tagName, x.closingElement.tagName) &&
-          mi(o.tagName, x.closingElement.tagName))
+          !hi(x.openingElement.tagName, x.closingElement.tagName) &&
+          hi(_.tagName, x.closingElement.tagName))
       )
         break;
     }
-    return ((bt = g), Dt(p, m));
+    return ((vt = g), Pt(p, m));
   }
   /** @returns {InstanceType<typeof ed>} */ function Au() {
-    let o = M();
-    return D(y.createJsxAttributes(Tn(13, ic)), o);
+    let _ = M();
+    return D(y.createJsxAttributes(Sn(13, ic)), _);
   }
-  /** @returns {InstanceType<typeof ed>} */ function Cu(/** @type {boolean} */ o) {
+  /** @returns {InstanceType<typeof ed>} */ function Cu(/** @type {boolean} */ _) {
     let p = M();
-    if ((j(30), u() === 32)) return (Xn(), D(y.createJsxOpeningFragment(), p));
+    if ((j(30), u() === 32)) return ($n(), D(y.createJsxOpeningFragment(), p));
     let m = Ms(),
-      g = (it & 524288) === 0 ? Ia() : void 0,
+      g = (at & 524288) === 0 ? Ia() : void 0,
       x = Au(),
       P;
     return (
       u() === 32
-        ? (Xn(), (P = y.createJsxOpeningElement(m, g, x)))
-        : (j(44), j(32, void 0, !1) && (o ? B() : Xn()), (P = y.createJsxSelfClosingElement(m, g, x))),
+        ? ($n(), (P = y.createJsxOpeningElement(m, g, x)))
+        : (j(44), j(32, void 0, !1) && (_ ? B() : $n()), (P = y.createJsxSelfClosingElement(m, g, x))),
       D(P, p)
     );
   }
-  /** @returns {ed | wh | Sh | kh} */ function Ms() {
-    let o = M(),
+  /** @returns {ed | Eh | wh | kh} */ function Ms() {
+    let _ = M(),
       p = Du();
-    if (sh(p)) return p;
+    if (oh(p)) return p;
     let m = p;
-    for (; Je(25);) m = D(ae(m, ri(!0, !1, !1)), o);
+    for (; Re(25);) m = D(ae(m, ii(!0, !1, !1)), _);
     return m;
   }
   function Du() {
-    let o = M();
-    zt();
+    let _ = M();
+    Vt();
     let p = u() === 110,
-      m = ti();
-    return Je(59) ? (zt(), D(y.createJsxNamespacedName(m, ti()), o)) : p ? D(y.createToken(110), o) : m;
+      m = ni();
+    return Re(59) ? (Vt(), D(y.createJsxNamespacedName(m, ni()), _)) : p ? D(y.createToken(110), _) : m;
   }
-  /** @returns {InstanceType<typeof ed> | undefined} */ function rc(/** @type {boolean} */ o) {
+  /** @returns {InstanceType<typeof ed> | undefined} */ function rc(/** @type {boolean} */ _) {
     let p = M();
     if (!j(19)) return;
     let m, g;
     return (
-      u() !== 20 && (o || (m = ft(26)), (g = At())),
-      o ? j(20) : j(20, void 0, !1) && Xn(),
+      u() !== 20 && (_ || (m = dt(26)), (g = Ct())),
+      _ ? j(20) : j(20, void 0, !1) && $n(),
       D(y.createJsxExpression(m, g), p)
     );
   }
   /** @returns {InstanceType<typeof ed>} */ function ic() {
     if (u() === 19) return Nu();
-    let o = M();
-    return D(y.createJsxAttribute(Pu(), Ls()), o);
+    let _ = M();
+    return D(y.createJsxAttribute(Pu(), Ls()), _);
   }
   /** @returns {InstanceType<typeof ed> | undefined} */ function Ls() {
     if (u() === 64) {
-      if (Ai() === 11) return Qn();
+      if (Ci() === 11) return Kn();
       if (u() === 19) return rc(!0);
-      if (u() === 30) return ji(!0);
-      De(E.or_JSX_element_expected);
+      if (u() === 30) return Ri(!0);
+      De(k.or_JSX_element_expected);
     }
   }
-  /** @returns {InstanceType<typeof ed> | InstanceType<typeof wh>} */ function Pu() {
-    let o = M();
-    zt();
-    /** @type {wh} */ let p = ti();
-    return Je(59) ? (zt(), D(y.createJsxNamespacedName(p, ti()), o)) : p;
+  /** @returns {InstanceType<typeof ed> | InstanceType<typeof Eh>} */ function Pu() {
+    let _ = M();
+    Vt();
+    /** @type {Eh} */ let p = ni();
+    return Re(59) ? (Vt(), D(y.createJsxNamespacedName(p, ni()), _)) : p;
   }
   /** @returns {InstanceType<typeof ed>} */ function Nu() {
-    let o = M();
+    let _ = M();
     (j(19), j(26));
-    let p = At();
-    return (j(20), D(y.createJsxSpreadAttribute(p), o));
+    let p = Ct();
+    return (j(20), D(y.createJsxSpreadAttribute(p), _));
   }
-  /** @returns {InstanceType<typeof ed>} */ function ac(/** @type {ed | Sh | wh | kh} */ o, /** @type {boolean} */ p) {
+  /** @returns {InstanceType<typeof ed>} */ function ac(/** @type {ed | wh | Eh | kh} */ _, /** @type {boolean} */ p) {
     let m = M();
     j(31);
     let g = Ms();
-    return (j(32, void 0, !1) && (p || !mi(o.tagName, g) ? B() : Xn()), D(y.createJsxClosingElement(g), m));
+    return (j(32, void 0, !1) && (p || !hi(_.tagName, g) ? B() : $n()), D(y.createJsxClosingElement(g), m));
   }
-  /** @returns {InstanceType<typeof ed>} */ function Iu(/** @type {boolean} */ o) {
+  /** @returns {InstanceType<typeof ed>} */ function Iu(/** @type {boolean} */ _) {
     let p = M();
     return (
       j(31),
-      j(32, E.Expected_corresponding_closing_tag_for_JSX_fragment, !1) && (o ? B() : Xn()),
+      j(32, k.Expected_corresponding_closing_tag_for_JSX_fragment, !1) && (_ ? B() : $n()),
       D(y.createJsxJsxClosingFragment(), p)
     );
   }
   /** @returns {InstanceType<typeof ed>} */ function sc() {
     q.assert(
-      ct !== 1,
+      lt !== 1,
       "Type assertions should never be parsed in JSX; they should be parsed as comparisons or JSX elements/fragments.",
     );
-    let o = M();
+    let _ = M();
     j(30);
-    let p = ot();
+    let p = ct();
     j(32);
-    let m = Ar();
-    return D(y.createTypeAssertion(p, m), o);
+    let m = Cr();
+    return D(y.createTypeAssertion(p, m), _);
   }
   /** @returns {boolean} */ function Ou() {
-    return (B(), kt(u()) || u() === 23 || Sn());
+    return (B(), kt(u()) || u() === 23 || wn());
   }
-  /** @returns {boolean} */ function _c() {
+  /** @returns {boolean} */ function oc() {
     return u() === 29 && H(Ou);
   }
-  /** @returns {boolean} */ function js(/** @type {ed | wh | Sh | kh} */ o) {
-    if (o.flags & 64) return !0;
-    if (bl(o)) {
-      let p = o.expression;
+  /** @returns {boolean} */ function js(/** @type {ed | Eh | wh | kh} */ _) {
+    if (_.flags & 64) return !0;
+    if (bl(_)) {
+      let p = _.expression;
       for (; bl(p) && !(p.flags & 64);) p = p.expression;
       if (p.flags & 64) {
-        for (; bl(o);) ((o.flags |= 64), (o = o.expression));
+        for (; bl(_);) ((_.flags |= 64), (_ = _.expression));
         return !0;
       }
     }
     return !1;
   }
-  /** @returns {InstanceType<typeof ed>} */ function oc(/** @type {number} */ o, /** @type {ed | Sh | wh | kh} */ p, /** @type {ed | Sh | wh | kh | undefined} */ m) {
-    let g = ri(!0, !0, !0),
+  /** @returns {InstanceType<typeof ed>} */ function _c(/** @type {number} */ _, /** @type {ed | wh | Eh | kh} */ p, /** @type {ed | wh | Eh | kh | undefined} */ m) {
+    let g = ii(!0, !0, !0),
       x = m || js(p),
       P = x ? Le(p, m, g) : ae(p, g);
     if (
-      (x && xi(P.name) && un(P.name, E.An_optional_chain_cannot_contain_private_identifiers), th(p) && p.typeArguments)
+      (x && Ti(P.name) && pn(P.name, k.An_optional_chain_cannot_contain_private_identifiers), nh(p) && p.typeArguments)
     ) {
       let Q = p.typeArguments.pos - 1,
-        _e = Ir(Ke, p.typeArguments.end) + 1;
-      at(Q, _e, E.An_instantiation_expression_cannot_be_followed_by_a_property_access);
+        oe = Or(Ze, p.typeArguments.end) + 1;
+      st(Q, oe, k.An_instantiation_expression_cannot_be_followed_by_a_property_access);
     }
-    return D(P, o);
+    return D(P, _);
   }
-  /** @returns {InstanceType<typeof ed>} */ function Mu(/** @type {number} */ o, /** @type {ed | Sh | wh | kh} */ p, /** @type {ed | Sh | wh | kh | undefined} */ m) {
+  /** @returns {InstanceType<typeof ed>} */ function Mu(/** @type {number} */ _, /** @type {ed | wh | Eh | kh} */ p, /** @type {ed | wh | Eh | kh | undefined} */ m) {
     let g;
-    if (u() === 24) g = Yt(80, !0, E.An_element_access_expression_should_take_an_argument);
+    if (u() === 24) g = $t(80, !0, k.An_element_access_expression_should_take_an_argument);
     else {
-      let P = ut(At);
-      (Ol(P) && (P.text = qr(P.text)), (g = P));
+      let P = pt(Ct);
+      (Ol(P) && (P.text = Fr(P.text)), (g = P));
     }
     j(24);
-    /** @type {ed} */ let x = m || js(p) ? oe(p, m, g) : V(p, g);
-    return D(x, o);
+    /** @type {ed} */ let x = m || js(p) ? _e(p, m, g) : V(p, g);
+    return D(x, _);
   }
-  /** @returns {ed | wh | Sh | kh} */ function on(/** @type {number} */ o, /** @type {ed | Sh | wh | kh | undefined} */ p, m) {
+  /** @returns {ed | Eh | wh | kh} */ function cn(/** @type {number} */ _, /** @type {ed | wh | Eh | kh | undefined} */ p, m) {
     for (;;) {
-      /** @type {Sh | undefined} */ let g;
+      /** @type {wh | undefined} */ let g;
       let x = !1;
-      if ((m && _c() ? ((g = $n(29)), (x = kt(u()))) : (x = Je(25)), x)) {
-        p = oc(o, p, g);
+      if ((m && oc() ? ((g = Qn(29)), (x = kt(u()))) : (x = Re(25)), x)) {
+        p = _c(_, p, g);
         continue;
       }
-      if ((g || !tt()) && Je(23)) {
-        p = Mu(o, p, g);
+      if ((g || !nt()) && Re(23)) {
+        p = Mu(_, p, g);
         continue;
       }
-      if (Sn()) {
-        p = !g && p.kind === 234 ? Gr(o, p.expression, g, p.typeArguments) : Gr(o, p, g, void 0);
+      if (wn()) {
+        p = !g && p.kind === 234 ? Yr(_, p.expression, g, p.typeArguments) : Yr(_, p, g, void 0);
         continue;
       }
       if (!g) {
         if (u() === 54 && !t.hasPrecedingLineBreak()) {
-          (B(), (p = D(y.createNonNullExpression(p), o)));
+          (B(), (p = D(y.createNonNullExpression(p), _)));
           continue;
         }
-        let P = ue(Ea);
+        let P = ue(ka);
         if (P) {
-          p = D(y.createExpressionWithTypeArguments(p, P), o);
+          p = D(y.createExpressionWithTypeArguments(p, P), _);
           continue;
         }
       }
       return p;
     }
   }
-  /** @returns {boolean} */ function Sn() {
+  /** @returns {boolean} */ function wn() {
     return u() === 15 || u() === 16;
   }
-  function Gr(/** @type {number} */ o, /** @type {ed | Sh | wh | kh} */ p, m, g) {
-    /** @type {ed} */ let x = y.createTaggedTemplateExpression(p, g, u() === 15 ? (Nt(!0), Qn()) : ya(!0));
-    return ((m || p.flags & 64) && (x.flags |= 64), (x.questionDotToken = m), D(x, o));
+  function Yr(/** @type {number} */ _, /** @type {ed | wh | Eh | kh} */ p, m, g) {
+    /** @type {ed} */ let x = y.createTaggedTemplateExpression(p, g, u() === 15 ? (It(!0), Kn()) : ya(!0));
+    return ((m || p.flags & 64) && (x.flags |= 64), (x.questionDotToken = m), D(x, _));
   }
-  /** @returns {ed | wh | Sh | kh} */ function Js(/** @type {number} */ o, /** @type {ed | Sh | wh | kh} */ p) {
+  /** @returns {ed | Eh | wh | kh} */ function Rs(/** @type {number} */ _, /** @type {ed | wh | Eh | kh} */ p) {
     for (;;) {
-      p = on(o, p, !0);
-      /** @type {(ed | Sh | wh | kh)[] | undefined} */ let m;
-      let g = ft(29);
-      if (g && ((m = ue(Ea)), Sn())) {
-        p = Gr(o, p, g, m);
+      p = cn(_, p, !0);
+      /** @type {(ed | wh | Eh | kh)[] | undefined} */ let m;
+      let g = dt(29);
+      if (g && ((m = ue(ka)), wn())) {
+        p = Yr(_, p, g, m);
         continue;
       }
       if (m || u() === 21) {
         !g && p.kind === 234 && ((m = p.typeArguments), (p = p.expression));
         let x = cc(),
-          P = g || js(p) ? mt(p, g, m, x) : Y(p, m, x);
-        p = D(P, o);
+          P = g || js(p) ? ht(p, g, m, x) : Y(p, m, x);
+        p = D(P, _);
         continue;
       }
       if (g) {
-        let x = Yt(80, !1, E.Identifier_expected);
-        p = D(Le(p, g, x), o);
+        let x = $t(80, !1, k.Identifier_expected);
+        p = D(Le(p, g, x), _);
       }
       break;
     }
@@ -26668,14 +26668,14 @@ var na;
   }
   function cc() {
     j(21);
-    let o = dn(11, pc);
-    return (j(22), o);
+    let _ = mn(11, pc);
+    return (j(22), _);
   }
-  function Ea() {
-    if ((it & 524288) !== 0 || Et() !== 30) return;
+  function ka() {
+    if ((at & 524288) !== 0 || At() !== 30) return;
     B();
-    let o = dn(20, ot);
-    if (Ge() === 32) return (B(), o && Lu() ? o : void 0);
+    let _ = mn(20, ct);
+    if (Ye() === 32) return (B(), _ && Lu() ? _ : void 0);
   }
   /** @returns {boolean} */ function Lu() {
     switch (u()) {
@@ -26689,22 +26689,22 @@ var na;
       case 41:
         return !1;
     }
-    return t.hasPrecedingLineBreak() || Ho() || !kr();
+    return t.hasPrecedingLineBreak() || H_() || !kr();
   }
-  /** @returns {ed | wh | Sh | kh} */ function Rs() {
+  /** @returns {ed | Eh | wh | kh} */ function Js() {
     switch (u()) {
       case 15:
-        t.getTokenFlags() & 26656 && Nt(!1);
+        t.getTokenFlags() & 26656 && It(!1);
       case 9:
       case 10:
       case 11:
-        return Qn();
+        return Kn();
       case 110:
       case 108:
       case 106:
       case 112:
       case 97:
-        return Gt();
+        return Xt();
       case 21:
         return ju();
       case 23:
@@ -26724,322 +26724,322 @@ var na;
         return mc();
       case 44:
       case 69:
-        if (Qe() === 14) return Qn();
+        if (Ke() === 14) return Kn();
         break;
       case 16:
         return ya(!1);
       case 81:
         return pa();
     }
-    return vt(E.Expression_expected);
+    return xt(k.Expression_expected);
   }
   /** @returns {InstanceType<typeof ed>} */ function ju() {
-    let o = M(),
+    let _ = M(),
       p = qe();
     j(21);
-    let m = ut(At);
-    return (j(22), Pe(D(gn(m), o), p));
+    let m = pt(Ct);
+    return (j(22), Pe(D(bn(m), _), p));
   }
   /** @returns {InstanceType<typeof ed>} */ function lc() {
-    let o = M();
+    let _ = M();
     j(26);
-    let p = Vt(!0);
-    return D(y.createSpreadElement(p), o);
+    let p = Wt(!0);
+    return D(y.createSpreadElement(p), _);
   }
-  /** @returns {ed | wh | Sh | kh} */ function uc() {
-    return u() === 26 ? lc() : u() === 28 ? D(y.createOmittedExpression(), M()) : Vt(!0);
+  /** @returns {ed | Eh | wh | kh} */ function uc() {
+    return u() === 26 ? lc() : u() === 28 ? D(y.createOmittedExpression(), M()) : Wt(!0);
   }
-  /** @returns {ed | wh | Sh | kh} */ function pc() {
-    return Pt(a, uc);
+  /** @returns {ed | Eh | wh | kh} */ function pc() {
+    return Nt(a, uc);
   }
   /** @returns {InstanceType<typeof ed>} */ function fc() {
-    let o = M(),
+    let _ = M(),
       p = t.getTokenStart(),
       m = j(23),
       g = t.hasPrecedingLineBreak(),
-      x = dn(15, uc);
-    return (Br(23, 24, m, p), D(me(x, g), o));
+      x = mn(15, uc);
+    return (qr(23, 24, m, p), D(me(x, g), _));
   }
   /** @returns {InstanceType<typeof ed>} */ function dc() {
-    let o = M(),
+    let _ = M(),
       p = qe();
-    if (ft(26)) {
-      let ce = Vt(!0);
-      return Pe(D(y.createSpreadAssignment(ce), o), p);
+    if (dt(26)) {
+      let ce = Wt(!0);
+      return Pe(D(y.createSpreadAssignment(ce), _), p);
     }
     let m = Jn(!0);
-    if (ni(139)) return ci(o, p, m, 178, 0);
-    if (ni(153)) return ci(o, p, m, 179, 0);
-    let g = ft(42),
+    if (ri(139)) return li(_, p, m, 178, 0);
+    if (ri(153)) return li(_, p, m, 179, 0);
+    let g = dt(42),
       x = Te(),
-      P = Fr(),
-      Q = ft(58),
-      _e = ft(54);
-    if (g || u() === 21 || u() === 30) return qc(o, p, m, g, P, Q, _e);
+      P = zr(),
+      Q = dt(58),
+      oe = dt(54);
+    if (g || u() === 21 || u() === 30) return qc(_, p, m, g, P, Q, oe);
     /** @type {ed | undefined} */ let ee;
     if (x && u() !== 59) {
-      let ce = ft(64),
-        Ue = ce ? ut(() => Vt(!0)) : void 0;
+      let ce = dt(64),
+        Ue = ce ? pt(() => Wt(!0)) : void 0;
       ((ee = y.createShorthandPropertyAssignment(P, Ue)), (ee.equalsToken = ce));
     } else {
       j(59);
-      let ce = ut(/** @returns {ed | Sh | wh} */ () => Vt(!0));
+      let ce = pt(/** @returns {ed | wh | Eh} */ () => Wt(!0));
       ee = y.createPropertyAssignment(P, ce);
     }
-    return ((ee.modifiers = m), (ee.questionToken = Q), (ee.exclamationToken = _e), Pe(D(ee, o), p));
+    return ((ee.modifiers = m), (ee.questionToken = Q), (ee.exclamationToken = oe), Pe(D(ee, _), p));
   }
   /** @returns {InstanceType<typeof ed>} */ function Us() {
-    let o = M(),
+    let _ = M(),
       p = t.getTokenStart(),
       m = j(19),
       g = t.hasPrecedingLineBreak(),
-      x = dn(12, dc, !0);
-    return (Br(19, 20, m, p), D(O(x, g), o));
+      x = mn(12, dc, !0);
+    return (qr(19, 20, m, p), D(O(x, g), _));
   }
   /** @returns {InstanceType<typeof ed>} */ function Bs() {
-    let o = tt();
-    Ze(!1);
+    let _ = nt();
+    et(!1);
     let p = M(),
       m = qe(),
       g = Jn(!1);
     j(100);
-    let x = ft(42),
+    let x = dt(42),
       P = x ? 1 : 0,
-      Q = nn(g, ml) ? 2 : 0,
-      _e = P && Q ? Z(Ji) : P ? Hn(Ji) : Q ? U(Ji) : Ji(),
-      ee = mn(),
-      te = Kn(P | Q),
-      ce = jn(59, !1),
+      Q = rn(g, ml) ? 2 : 0,
+      oe = P && Q ? Z(Ji) : P ? Xn(Ji) : Q ? U(Ji) : Ji(),
+      ee = hn(),
+      te = Zn(P | Q),
+      ce = Rn(59, !1),
       Ue = Aa(P | Q);
-    Ze(o);
-    /** @type {ed} */ let Re = y.createFunctionExpression(g, x, _e, ee, te, ce, Ue);
-    return Pe(D(Re, p), m);
+    et(_);
+    /** @type {ed} */ let Je = y.createFunctionExpression(g, x, oe, ee, te, ce, Ue);
+    return Pe(D(Je, p), m);
   }
-  /** @returns {InstanceType<typeof wh> | undefined} */ function Ji() {
+  /** @returns {InstanceType<typeof Eh> | undefined} */ function Ji() {
     return Ve() ? as() : void 0;
   }
   /** @returns {InstanceType<typeof ed>} */ function mc() {
-    let o = M();
-    if ((j(105), Je(25))) {
-      let P = Bt();
-      return D(y.createMetaProperty(105, P), o);
+    let _ = M();
+    if ((j(105), Re(25))) {
+      let P = qt();
+      return D(y.createMetaProperty(105, P), _);
     }
     let p = M(),
-      m = on(p, Rs(), !1),
+      m = cn(p, Js(), !1),
       g;
     (m.kind === 234 && ((g = m.typeArguments), (m = m.expression)),
-      u() === 29 && De(E.Invalid_optional_chain_from_new_expression_Did_you_mean_to_call_0, c_(Ke, m)));
+      u() === 29 && De(k.Invalid_optional_chain_from_new_expression_Did_you_mean_to_call_0, co(Ze, m)));
     let x = u() === 21 ? cc() : void 0;
-    return D(ar(m, g, x), o);
+    return D(sr(m, g, x), _);
   }
-  /** @returns {InstanceType<typeof ed>} */ function Yr(/** @type {boolean} */ o, p) {
+  /** @returns {InstanceType<typeof ed>} */ function Hr(/** @type {boolean} */ _, p) {
     let m = M(),
       g = qe(),
       x = t.getTokenStart(),
       P = j(19, p);
-    if (P || o) {
+    if (P || _) {
       let Q = t.hasPrecedingLineBreak(),
-        _e = Tn(1, Ht);
-      Br(19, 20, P, x);
-      let ee = Pe(D(sr(_e, Q), m), g);
+        oe = Sn(1, Qt);
+      qr(19, 20, P, x);
+      let ee = Pe(D(or(oe, Q), m), g);
       return (
         u() === 64 &&
           (De(
-            E.Declaration_or_statement_expected_This_follows_a_block_of_statements_so_if_you_intended_to_write_a_destructuring_assignment_you_might_need_to_wrap_the_whole_assignment_in_parentheses,
+            k.Declaration_or_statement_expected_This_follows_a_block_of_statements_so_if_you_intended_to_write_a_destructuring_assignment_you_might_need_to_wrap_the_whole_assignment_in_parentheses,
           ),
           B()),
         ee
       );
     } else {
-      let Q = fr();
-      return Pe(D(sr(Q, void 0), m), g);
+      let Q = dr();
+      return Pe(D(or(Q, void 0), m), g);
     }
   }
-  /** @returns {InstanceType<typeof ed>} */ function Aa(/** @type {number} */ o, p) {
-    let m = Ee();
-    $e(!!(o & 1));
-    let g = Xe();
-    _t(!!(o & 2));
-    let x = Ft;
-    Ft = !1;
-    let P = tt();
-    P && Ze(!1);
-    /** @type {ed} */ let Q = Yr(!!(o & 16), p);
-    return (P && Ze(!0), (Ft = x), $e(m), _t(g), Q);
+  /** @returns {InstanceType<typeof ed>} */ function Aa(/** @type {number} */ _, p) {
+    let m = ke();
+    Qe(!!(_ & 1));
+    let g = $e();
+    _t(!!(_ & 2));
+    let x = zt;
+    zt = !1;
+    let P = nt();
+    P && et(!1);
+    /** @type {ed} */ let Q = Hr(!!(_ & 16), p);
+    return (P && et(!0), (zt = x), Qe(m), _t(g), Q);
   }
   function hc() {
-    let o = M(),
+    let _ = M(),
       p = qe();
-    return (j(27), Pe(D(y.createEmptyStatement(), o), p));
+    return (j(27), Pe(D(y.createEmptyStatement(), _), p));
   }
-  /** @returns {InstanceType<typeof ed>} */ function Ju() {
-    let o = M(),
+  /** @returns {InstanceType<typeof ed>} */ function Ru() {
+    let _ = M(),
       p = qe();
     j(101);
     let m = t.getTokenStart(),
       g = j(21),
-      x = ut(At);
-    Br(21, 22, g, m);
-    let P = Ht(),
-      Q = Je(93) ? Ht() : void 0;
-    return Pe(D(He(x, P, Q), o), p);
+      x = pt(Ct);
+    qr(21, 22, g, m);
+    let P = Qt(),
+      Q = Re(93) ? Qt() : void 0;
+    return Pe(D(Xe(x, P, Q), _), p);
   }
   function yc() {
-    let o = M(),
+    let _ = M(),
       p = qe();
     j(92);
-    /** @type {ed} */ let m = Ht();
+    /** @type {ed} */ let m = Qt();
     j(117);
     let g = t.getTokenStart(),
       x = j(21),
-      P = ut(At);
-    return (Br(21, 22, x, g), Je(27), Pe(D(y.createDoStatement(m, P), o), p));
+      P = pt(Ct);
+    return (qr(21, 22, x, g), Re(27), Pe(D(y.createDoStatement(m, P), _), p));
   }
-  /** @returns {InstanceType<typeof ed>} */ function Ru() {
-    let o = M(),
+  /** @returns {InstanceType<typeof ed>} */ function Ju() {
+    let _ = M(),
       p = qe();
     j(117);
     let m = t.getTokenStart(),
       g = j(21),
-      x = ut(At);
-    Br(21, 22, g, m);
-    /** @type {ed} */ let P = Ht();
-    return Pe(D(_r(x, P), o), p);
+      x = pt(Ct);
+    qr(21, 22, g, m);
+    /** @type {ed} */ let P = Qt();
+    return Pe(D(_r(x, P), _), p);
   }
   /** @returns {InstanceType<typeof ed>} */ function gc() {
-    let o = M(),
+    let _ = M(),
       p = qe();
     j(99);
-    /** @type {Sh | undefined} */ let m = ft(135);
+    /** @type {wh | undefined} */ let m = dt(135);
     j(21);
-    /** @type {ed | wh | undefined} */ let g;
+    /** @type {ed | Eh | undefined} */ let g;
     u() !== 27 &&
       (u() === 115 || u() === 121 || u() === 87 || (u() === 160 && H(Pc)) || (u() === 135 && H(zs))
-        ? (g = Rc(!0))
-        : (g = Ur(At)));
+        ? (g = Jc(!0))
+        : (g = Br(Ct)));
     /** @type {ed | undefined} */ let x;
-    if (m ? j(165) : Je(165)) {
-      let P = ut(/** @returns {wh | ed} */ () => Vt(!0));
-      (j(22), (x = jt(m, g, P, Ht())));
-    } else if (Je(103)) {
-      let P = ut(At);
-      (j(22), (x = y.createForInStatement(g, P, Ht())));
+    if (m ? j(165) : Re(165)) {
+      let P = pt(/** @returns {Eh | ed} */ () => Wt(!0));
+      (j(22), (x = Rt(m, g, P, Qt())));
+    } else if (Re(103)) {
+      let P = pt(Ct);
+      (j(22), (x = y.createForInStatement(g, P, Qt())));
     } else {
       j(27);
-      let P = u() !== 27 && u() !== 22 ? ut(At) : void 0;
+      let P = u() !== 27 && u() !== 22 ? pt(Ct) : void 0;
       j(27);
-      let Q = u() !== 22 ? ut(At) : void 0;
-      (j(22), (x = Jr(g, P, Q, Ht())));
+      let Q = u() !== 22 ? pt(Ct) : void 0;
+      (j(22), (x = Jr(g, P, Q, Qt())));
     }
-    return Pe(D(x, o), p);
+    return Pe(D(x, _), p);
   }
-  /** @returns {InstanceType<typeof ed>} */ function bc(/** @type {number} */ o) {
+  /** @returns {InstanceType<typeof ed>} */ function bc(/** @type {number} */ _) {
     let p = M(),
       m = qe();
-    j(o === 253 ? 83 : 88);
-    let g = lr() ? void 0 : vt();
-    en();
-    /** @type {ed} */ let x = o === 253 ? y.createBreakStatement(g) : y.createContinueStatement(g);
+    j(_ === 253 ? 83 : 88);
+    let g = ur() ? void 0 : xt();
+    tn();
+    /** @type {ed} */ let x = _ === 253 ? y.createBreakStatement(g) : y.createContinueStatement(g);
     return Pe(D(x, p), m);
   }
   /** @returns {InstanceType<typeof ed>} */ function vc() {
-    let o = M(),
+    let _ = M(),
       p = qe();
     j(107);
-    let m = lr() ? void 0 : ut(At);
-    return (en(), Pe(D(y.createReturnStatement(m), o), p));
+    let m = ur() ? void 0 : pt(Ct);
+    return (tn(), Pe(D(y.createReturnStatement(m), _), p));
   }
   function Uu() {
-    let o = M(),
+    let _ = M(),
       p = qe();
     j(118);
     let m = t.getTokenStart(),
       g = j(21),
-      x = ut(At);
-    Br(21, 22, g, m);
-    let P = St(67108864, Ht);
-    return Pe(D(y.createWithStatement(x, P), o), p);
+      x = pt(Ct);
+    qr(21, 22, g, m);
+    let P = wt(67108864, Qt);
+    return Pe(D(y.createWithStatement(x, P), _), p);
   }
   /** @returns {InstanceType<typeof ed>} */ function xc() {
-    let o = M(),
+    let _ = M(),
       p = qe();
     j(84);
-    let m = ut(At);
+    let m = pt(Ct);
     j(59);
-    let g = Tn(3, Ht);
-    return Pe(D(y.createCaseClause(m, g), o), p);
+    let g = Sn(3, Qt);
+    return Pe(D(y.createCaseClause(m, g), _), p);
   }
   /** @returns {InstanceType<typeof ed>} */ function Bu() {
-    let o = M();
+    let _ = M();
     (j(90), j(59));
-    let p = Tn(3, Ht);
-    return D(y.createDefaultClause(p), o);
+    let p = Sn(3, Qt);
+    return D(y.createDefaultClause(p), _);
   }
   /** @returns {InstanceType<typeof ed>} */ function qu() {
     return u() === 84 ? xc() : Bu();
   }
   /** @returns {InstanceType<typeof ed>} */ function Tc() {
-    let o = M();
+    let _ = M();
     j(19);
-    let p = Tn(2, qu);
-    return (j(20), D(y.createCaseBlock(p), o));
+    let p = Sn(2, qu);
+    return (j(20), D(y.createCaseBlock(p), _));
   }
   /** @returns {InstanceType<typeof ed>} */ function Fu() {
-    let o = M(),
+    let _ = M(),
       p = qe();
     (j(109), j(21));
-    let m = ut(At);
+    let m = pt(Ct);
     j(22);
     /** @type {ed} */ let g = Tc();
-    return Pe(D(y.createSwitchStatement(m, g), o), p);
+    return Pe(D(y.createSwitchStatement(m, g), _), p);
   }
   /** @returns {InstanceType<typeof ed>} */ function Sc() {
-    let o = M(),
+    let _ = M(),
       p = qe();
     j(111);
-    let m = t.hasPrecedingLineBreak() ? void 0 : ut(At);
-    return (m === void 0 && (vn++, (m = D(pe(""), M()))), ua() || wt(m), Pe(D(y.createThrowStatement(m), o), p));
+    let m = t.hasPrecedingLineBreak() ? void 0 : pt(Ct);
+    return (m === void 0 && (xn++, (m = D(pe(""), M()))), ua() || Et(m), Pe(D(y.createThrowStatement(m), _), p));
   }
   /** @returns {InstanceType<typeof ed>} */ function zu() {
-    let o = M(),
+    let _ = M(),
       p = qe();
     j(113);
-    let m = Yr(!1),
+    let m = Hr(!1),
       g = u() === 85 ? wc() : void 0,
       x;
     return (
-      (!g || u() === 98) && (j(98, E.catch_or_finally_expected), (x = Yr(!1))),
-      Pe(D(y.createTryStatement(m, g, x), o), p)
+      (!g || u() === 98) && (j(98, k.catch_or_finally_expected), (x = Hr(!1))),
+      Pe(D(y.createTryStatement(m, g, x), _), p)
     );
   }
   /** @returns {InstanceType<typeof ed>} */ function wc() {
-    let o = M();
+    let _ = M();
     j(85);
     /** @type {ed | undefined} */ let p;
-    Je(21) ? ((p = Pa()), j(22)) : (p = void 0);
-    /** @type {ed} */ let m = Yr(!1);
-    return D(y.createCatchClause(p, m), o);
+    Re(21) ? ((p = Pa()), j(22)) : (p = void 0);
+    /** @type {ed} */ let m = Hr(!1);
+    return D(y.createCatchClause(p, m), _);
   }
   function Vu() {
-    let o = M(),
+    let _ = M(),
       p = qe();
-    return (j(89), en(), Pe(D(y.createDebuggerStatement(), o), p));
+    return (j(89), tn(), Pe(D(y.createDebuggerStatement(), _), p));
   }
-  /** @returns {InstanceType<typeof ed>} */ function kc() {
-    let o = M(),
+  /** @returns {InstanceType<typeof ed>} */ function Ec() {
+    let _ = M(),
       p = qe(),
       m,
       g = u() === 21,
-      x = ut(At);
+      x = pt(Ct);
     return (
-      et(x) && Je(59) ? (m = y.createLabeledStatement(x, Ht())) : (ua() || wt(x), (m = On(x)), g && (p = !1)),
-      Pe(D(m, o), p)
+      tt(x) && Re(59) ? (m = y.createLabeledStatement(x, Qt())) : (ua() || Et(x), (m = Mn(x)), g && (p = !1)),
+      Pe(D(m, _), p)
     );
   }
   /** @returns {boolean} */ function qs() {
     return (B(), kt(u()) && !t.hasPrecedingLineBreak());
   }
-  function Ec() {
+  function kc() {
     return (B(), u() === 86 && !t.hasPrecedingLineBreak());
   }
   /** @returns {boolean} */ function Ac() {
@@ -27077,9 +27077,9 @@ var na;
         case 124:
         case 125:
         case 148:
-          let o = u();
+          let _ = u();
           if ((B(), t.hasPrecedingLineBreak())) return !1;
-          if (o === 138 && u() === 156) return !0;
+          if (_ === 138 && u() === 156) return !0;
           continue;
         case 162:
           return (B(), u() === 19 || u() === 80 || u() === 95);
@@ -27097,7 +27097,7 @@ var na;
           return !1;
       }
   }
-  /** @returns {boolean} */ function Ri() {
+  /** @returns {boolean} */ function Ui() {
     return H(Wu);
   }
   /** @returns {boolean} */ function Cc() {
@@ -27127,10 +27127,10 @@ var na;
       case 98:
         return !0;
       case 102:
-        return Ri() || H(yo);
+        return Ui() || H(y_);
       case 87:
       case 95:
-        return Ri();
+        return Ui();
       case 134:
       case 138:
       case 120:
@@ -27146,7 +27146,7 @@ var na;
       case 124:
       case 126:
       case 148:
-        return Ri() || !H(qs);
+        return Ui() || !H(qs);
       default:
         return kr();
     }
@@ -27163,45 +27163,45 @@ var na;
   function Yu() {
     return (B(), u() === 64 || u() === 27 || u() === 59);
   }
-  function Ca(o) {
-    return (B(), o && u() === 165 ? H(Yu) : (Ve() || u() === 19) && !t.hasPrecedingLineBreak());
+  function Ca(_) {
+    return (B(), _ && u() === 165 ? H(Yu) : (Ve() || u() === 19) && !t.hasPrecedingLineBreak());
   }
   /** @returns {boolean} */ function Nc() {
     return H(Ca);
   }
-  /** @returns {boolean} */ function zs(o) {
-    return B() === 160 ? Ca(o) : !1;
+  /** @returns {boolean} */ function zs(_) {
+    return B() === 160 ? Ca(_) : !1;
   }
   /** @returns {boolean} */ function Da() {
     return H(zs);
   }
-  /** @returns {InstanceType<typeof ed>} */ function Ht() {
+  /** @returns {InstanceType<typeof ed>} */ function Qt() {
     switch (u()) {
       case 27:
         return hc();
       case 19:
-        return Yr(!1);
+        return Hr(!1);
       case 115:
-        return oi(M(), qe(), void 0);
+        return ci(M(), qe(), void 0);
       case 121:
-        if (Gu()) return oi(M(), qe(), void 0);
+        if (Gu()) return ci(M(), qe(), void 0);
         break;
       case 135:
-        if (Da()) return oi(M(), qe(), void 0);
+        if (Da()) return ci(M(), qe(), void 0);
         break;
       case 160:
-        if (Nc()) return oi(M(), qe(), void 0);
+        if (Nc()) return ci(M(), qe(), void 0);
         break;
       case 100:
         return Ws(M(), qe(), void 0);
       case 86:
         return Hs(M(), qe(), void 0);
       case 101:
-        return Ju();
+        return Ru();
       case 92:
         return yc();
       case 117:
-        return Ru();
+        return Ju();
       case 99:
         return gc();
       case 88:
@@ -27223,7 +27223,7 @@ var na;
       case 89:
         return Vu();
       case 60:
-        return Ui();
+        return Bi();
       case 134:
       case 120:
       case 156:
@@ -27242,71 +27242,71 @@ var na;
       case 126:
       case 148:
       case 162:
-        if (Ri()) return Ui();
+        if (Ui()) return Bi();
         break;
     }
-    return kc();
+    return Ec();
   }
-  /** @returns {boolean} */ function Ic(/** @type {ed | Sh | wh | kh} */ o) {
-    return o.kind === 138;
+  /** @returns {boolean} */ function Ic(/** @type {ed | wh | Eh | kh} */ _) {
+    return _.kind === 138;
   }
-  /** @returns {InstanceType<typeof ed>} */ function Ui() {
-    let o = M(),
+  /** @returns {InstanceType<typeof ed>} */ function Bi() {
+    let _ = M(),
       p = qe(),
       m = Jn(!0);
-    if (nn(m, Ic)) {
-      let x = Hu(o);
+    if (rn(m, Ic)) {
+      let x = Hu(_);
       if (x) return x;
       for (let P of m) P.flags |= 33554432;
-      return St(33554432, () => Oc(o, p, m));
-    } else return Oc(o, p, m);
+      return wt(33554432, () => Oc(_, p, m));
+    } else return Oc(_, p, m);
   }
-  function Hu(/** @type {number} */ o) {
-    return St(33554432, () => {
-      let p = ma(bt, o);
-      if (p) return F_(p);
+  function Hu(/** @type {number} */ _) {
+    return wt(33554432, () => {
+      let p = ma(vt, _);
+      if (p) return zo(p);
     });
   }
-  function Oc(/** @type {number} */ o, /** @type {boolean} */ p, m) {
+  function Oc(/** @type {number} */ _, /** @type {boolean} */ p, m) {
     switch (u()) {
       case 115:
       case 121:
       case 87:
       case 160:
-        return oi(o, p, m);
+        return ci(_, p, m);
       case 135:
         if (!Da()) break;
-        return oi(o, p, m);
+        return ci(_, p, m);
       case 100:
-        return Ws(o, p, m);
+        return Ws(_, p, m);
       case 86:
-        return Hs(o, p, m);
+        return Hs(_, p, m);
       case 120:
-        return _p(o, p, m);
+        return op(_, p, m);
       case 156:
-        return op(o, p, m);
+        return _p(_, p, m);
       case 94:
-        return cp(o, p, m);
+        return cp(_, p, m);
       case 162:
       case 144:
       case 145:
-        return lp(o, p, m);
+        return lp(_, p, m);
       case 102:
-        return qi(o, p, m);
+        return Fi(_, p, m);
       case 95:
         switch ((B(), u())) {
           case 90:
           case 64:
-            return il(o, p, m);
+            return il(_, p, m);
           case 130:
-            return fp(o, p, m);
+            return fp(_, p, m);
           default:
-            return rl(o, p, m);
+            return rl(_, p, m);
         }
     }
     if (m) {
-      let g = Yt(283, !0, E.Declaration_expected);
-      return (Yp(g, o), (g.modifiers = m), g);
+      let g = $t(283, !0, k.Declaration_expected);
+      return (Yp(g, _), (g.modifiers = m), g);
     }
   }
   function Mc() {
@@ -27318,70 +27318,70 @@ var na;
   /** @returns {boolean} */ function Xu() {
     return (B(), !t.hasPrecedingLineBreak() && (Te() || u() === 11));
   }
-  /** @returns {InstanceType<typeof ed> | undefined} */ function Bi(/** @type {number} */ o, p) {
+  /** @returns {InstanceType<typeof ed> | undefined} */ function qi(/** @type {number} */ _, p) {
     if (u() !== 19) {
-      if (o & 4) {
+      if (_ & 4) {
         va();
         return;
       }
-      if (lr()) {
-        en();
+      if (ur()) {
+        tn();
         return;
       }
     }
-    return Aa(o, p);
+    return Aa(_, p);
   }
   /** @returns {InstanceType<typeof ed>} */ function $u() {
-    let o = M();
-    if (u() === 28) return D(y.createOmittedExpression(), o);
-    let p = ft(26),
+    let _ = M();
+    if (u() === 28) return D(y.createOmittedExpression(), _);
+    let p = dt(26),
       m = _i(),
-      g = Er();
-    return D(y.createBindingElement(p, void 0, m, g), o);
+      g = Ar();
+    return D(y.createBindingElement(p, void 0, m, g), _);
   }
   /** @returns {InstanceType<typeof ed>} */ function jc() {
-    let o = M(),
-      p = ft(26),
+    let _ = M(),
+      p = dt(26),
       m = Ve(),
-      g = Fr(),
+      g = zr(),
       x;
     m && u() !== 59 ? ((x = g), (g = void 0)) : (j(59), (x = _i()));
-    let P = Er();
-    return D(y.createBindingElement(p, g, x, P), o);
+    let P = Ar();
+    return D(y.createBindingElement(p, g, x, P), _);
   }
   /** @returns {InstanceType<typeof ed>} */ function Qu() {
-    let o = M();
+    let _ = M();
     j(19);
-    let p = ut(() => dn(9, jc));
-    return (j(20), D(y.createObjectBindingPattern(p), o));
+    let p = pt(() => mn(9, jc));
+    return (j(20), D(y.createObjectBindingPattern(p), _));
   }
-  /** @returns {InstanceType<typeof ed>} */ function Jc() {
-    let o = M();
+  /** @returns {InstanceType<typeof ed>} */ function Rc() {
+    let _ = M();
     j(23);
-    let p = ut(() => dn(10, $u));
-    return (j(24), D(y.createArrayBindingPattern(p), o));
+    let p = pt(() => mn(10, $u));
+    return (j(24), D(y.createArrayBindingPattern(p), _));
   }
   /** @returns {boolean} */ function Vs() {
     return u() === 19 || u() === 23 || u() === 81 || Ve();
   }
-  /** @returns {ed | wh | Sh | kh} */ function _i(o) {
-    return u() === 23 ? Jc() : u() === 19 ? Qu() : as(o);
+  /** @returns {ed | Eh | wh | kh} */ function _i(_) {
+    return u() === 23 ? Rc() : u() === 19 ? Qu() : as(_);
   }
   /** @returns {InstanceType<typeof ed>} */ function Ku() {
     return Pa(!0);
   }
-  /** @returns {InstanceType<typeof ed>} */ function Pa(/** @type {boolean | undefined} */ o) {
+  /** @returns {InstanceType<typeof ed>} */ function Pa(/** @type {boolean | undefined} */ _) {
     let p = M(),
       m = qe(),
-      g = _i(E.Private_identifiers_are_not_allowed_in_variable_declarations);
-    /** @type {Sh | undefined} */ let x;
-    o && g.kind === 80 && u() === 54 && !t.hasPrecedingLineBreak() && (x = Gt());
-    let P = wr(),
-      Q = Yo(u()) ? void 0 : Er(),
-      _e = zn(g, x, P, Q);
-    return Pe(D(_e, p), m);
+      g = _i(k.Private_identifiers_are_not_allowed_in_variable_declarations);
+    /** @type {wh | undefined} */ let x;
+    _ && g.kind === 80 && u() === 54 && !t.hasPrecedingLineBreak() && (x = Xt());
+    let P = Er(),
+      Q = Y_(u()) ? void 0 : Ar(),
+      oe = Vn(g, x, P, Q);
+    return Pe(D(oe, p), m);
   }
-  /** @returns {InstanceType<typeof ed>} */ function Rc(/** @type {boolean} */ o) {
+  /** @returns {InstanceType<typeof ed>} */ function Jc(/** @type {boolean} */ _) {
     let p = M(),
       m = 0;
     switch (u()) {
@@ -27405,102 +27405,102 @@ var na;
     }
     B();
     let g;
-    if (u() === 165 && H(Uc)) g = fr();
+    if (u() === 165 && H(Uc)) g = dr();
     else {
       let x = ge();
-      (Se(o), (g = dn(8, o ? Pa : Ku)), Se(x));
+      (Se(_), (g = mn(8, _ ? Pa : Ku)), Se(x));
     }
-    return D(Mn(g, m), p);
+    return D(Ln(g, m), p);
   }
   function Uc() {
-    return Pi() && B() === 22;
+    return Ni() && B() === 22;
   }
-  /** @returns {InstanceType<typeof ed>} */ function oi(/** @type {number} */ o, /** @type {boolean} */ p, m) {
-    /** @type {ed} */ let g = Rc(!1);
-    en();
-    /** @type {ed} */ let x = bn(m, g);
-    return Pe(D(x, o), p);
+  /** @returns {InstanceType<typeof ed>} */ function ci(/** @type {number} */ _, /** @type {boolean} */ p, m) {
+    /** @type {ed} */ let g = Jc(!1);
+    tn();
+    /** @type {ed} */ let x = vn(m, g);
+    return Pe(D(x, _), p);
   }
-  /** @returns {InstanceType<typeof ed>} */ function Ws(/** @type {number} */ o, /** @type {boolean} */ p, m) {
-    let g = Xe(),
-      x = Bn(m);
+  /** @returns {InstanceType<typeof ed>} */ function Ws(/** @type {number} */ _, /** @type {boolean} */ p, m) {
+    let g = $e(),
+      x = qn(m);
     j(100);
-    let P = ft(42),
+    let P = dt(42),
       Q = x & 2048 ? Ji() : as(),
-      _e = P ? 1 : 0,
+      oe = P ? 1 : 0,
       ee = x & 1024 ? 2 : 0,
-      te = mn();
+      te = hn();
     x & 32 && _t(!0);
-    let ce = Kn(_e | ee),
-      Ue = jn(59, !1),
-      Re = Bi(_e | ee, E.or_expected);
+    let ce = Zn(oe | ee),
+      Ue = Rn(59, !1),
+      Je = qi(oe | ee, k.or_expected);
     _t(g);
-    /** @type {ed} */ let Ne = y.createFunctionDeclaration(m, P, Q, te, ce, Ue, Re);
-    return Pe(D(Ne, o), p);
+    /** @type {ed} */ let Ne = y.createFunctionDeclaration(m, P, Q, te, ce, Ue, Je);
+    return Pe(D(Ne, _), p);
   }
   /** @returns {boolean | undefined} */ function Zu() {
     if (u() === 137) return j(137);
     if (u() === 11 && H(B) === 21)
       return ue(() => {
-        let o = Qn();
-        return o.text === "constructor" ? o : void 0;
+        let _ = Kn();
+        return _.text === "constructor" ? _ : void 0;
       });
   }
-  /** @returns {InstanceType<typeof ed>} */ function Bc(/** @type {number} */ o, /** @type {boolean} */ p, m) {
+  /** @returns {InstanceType<typeof ed>} */ function Bc(/** @type {number} */ _, /** @type {boolean} */ p, m) {
     return ue(() => {
       if (Zu()) {
-        let g = mn(),
-          x = Kn(0),
-          P = jn(59, !1),
-          Q = Bi(0, E.or_expected),
-          _e = y.createConstructorDeclaration(m, x, Q);
-        return ((_e.typeParameters = g), (_e.type = P), Pe(D(_e, o), p));
+        let g = hn(),
+          x = Zn(0),
+          P = Rn(59, !1),
+          Q = qi(0, k.or_expected),
+          oe = y.createConstructorDeclaration(m, x, Q);
+        return ((oe.typeParameters = g), (oe.type = P), Pe(D(oe, _), p));
       }
     });
   }
-  /** @returns {InstanceType<typeof ed>} */ function qc(/** @type {number} */ o, /** @type {boolean} */ p, m, /** @type {ed | Sh | wh | kh | undefined} */ g, /** @type {ed | Sh | wh | kh} */ x, P, Q, _e) {
+  /** @returns {InstanceType<typeof ed>} */ function qc(/** @type {number} */ _, /** @type {boolean} */ p, m, /** @type {ed | wh | Eh | kh | undefined} */ g, /** @type {ed | wh | Eh | kh} */ x, P, Q, oe) {
     let ee = g ? 1 : 0,
-      te = nn(m, ml) ? 2 : 0,
-      ce = mn(),
-      Ue = Kn(ee | te),
-      Re = jn(59, !1),
-      Ne = Bi(ee | te, _e),
-      Xt = y.createMethodDeclaration(m, g, x, P, ce, Ue, Re, Ne);
-    return ((Xt.exclamationToken = Q), Pe(D(Xt, o), p));
+      te = rn(m, ml) ? 2 : 0,
+      ce = hn(),
+      Ue = Zn(ee | te),
+      Je = Rn(59, !1),
+      Ne = qi(ee | te, oe),
+      Kt = y.createMethodDeclaration(m, g, x, P, ce, Ue, Je, Ne);
+    return ((Kt.exclamationToken = Q), Pe(D(Kt, _), p));
   }
-  /** @returns {InstanceType<typeof ed>} */ function Na(/** @type {number} */ o, /** @type {boolean} */ p, m, /** @type {ed | Sh | wh | kh | undefined} */ g, /** @type {ed | Sh | wh | kh | undefined} */ x) {
-    let P = !x && !t.hasPrecedingLineBreak() ? ft(54) : void 0,
-      Q = wr(),
-      _e = Pt(90112, Er);
-    Hl(g, Q, _e);
-    /** @type {ed} */ let ee = y.createPropertyDeclaration(m, g, x || P, Q, _e);
-    return Pe(D(ee, o), p);
+  /** @returns {InstanceType<typeof ed>} */ function Na(/** @type {number} */ _, /** @type {boolean} */ p, m, /** @type {ed | wh | Eh | kh | undefined} */ g, /** @type {ed | wh | Eh | kh | undefined} */ x) {
+    let P = !x && !t.hasPrecedingLineBreak() ? dt(54) : void 0,
+      Q = Er(),
+      oe = Nt(90112, Ar);
+    Hl(g, Q, oe);
+    /** @type {ed} */ let ee = y.createPropertyDeclaration(m, g, x || P, Q, oe);
+    return Pe(D(ee, _), p);
   }
-  /** @returns {InstanceType<typeof ed>} */ function Gs(/** @type {number} */ o, /** @type {boolean} */ p, m) {
-    let g = ft(42),
-      x = Fr(),
-      P = ft(58);
-    return g || u() === 21 || u() === 30 ? qc(o, p, m, g, x, P, void 0, E.or_expected) : Na(o, p, m, x, P);
+  /** @returns {InstanceType<typeof ed>} */ function Gs(/** @type {number} */ _, /** @type {boolean} */ p, m) {
+    let g = dt(42),
+      x = zr(),
+      P = dt(58);
+    return g || u() === 21 || u() === 30 ? qc(_, p, m, g, x, P, void 0, k.or_expected) : Na(_, p, m, x, P);
   }
-  /** @returns {InstanceType<typeof ed>} */ function ci(/** @type {number} */ o, /** @type {boolean} */ p, m, g, x) {
-    let P = Fr(),
-      Q = mn(),
-      _e = Kn(0),
-      ee = jn(59, !1),
-      te = Bi(x),
-      ce = g === 178 ? y.createGetAccessorDeclaration(m, P, _e, ee, te) : y.createSetAccessorDeclaration(m, P, _e, te);
-    return ((ce.typeParameters = Q), S_(ce) && (ce.type = ee), Pe(D(ce, o), p));
+  /** @returns {InstanceType<typeof ed>} */ function li(/** @type {number} */ _, /** @type {boolean} */ p, m, g, x) {
+    let P = zr(),
+      Q = hn(),
+      oe = Zn(0),
+      ee = Rn(59, !1),
+      te = qi(x),
+      ce = g === 178 ? y.createGetAccessorDeclaration(m, P, oe, ee, te) : y.createSetAccessorDeclaration(m, P, oe, te);
+    return ((ce.typeParameters = Q), wo(ce) && (ce.type = ee), Pe(D(ce, _), p));
   }
   /** @returns {boolean} */ function Fc() {
-    /** @type {number | undefined} */ let o;
+    /** @type {number | undefined} */ let _;
     if (u() === 60) return !0;
-    for (; $r(u());) {
-      if (((o = u()), e2(o))) return !0;
+    for (; Qr(u());) {
+      if (((_ = u()), t2(_))) return !0;
       B();
     }
-    if (u() === 42 || (Sr() && ((o = u()), B()), u() === 23)) return !0;
-    if (o !== void 0) {
-      if (!yi(o) || o === 153 || o === 139) return !0;
+    if (u() === 42 || (wr() && ((_ = u()), B()), u() === 23)) return !0;
+    if (_ !== void 0) {
+      if (!gi(_) || _ === 153 || _ === 139) return !0;
       switch (u()) {
         case 21:
         case 30:
@@ -27510,219 +27510,219 @@ var na;
         case 58:
           return !0;
         default:
-          return lr();
+          return ur();
       }
     }
     return !1;
   }
-  function ep(/** @type {number} */ o, /** @type {boolean} */ p, m) {
-    $n(126);
+  function ep(/** @type {number} */ _, /** @type {boolean} */ p, m) {
+    Qn(126);
     let g = tp(),
-      x = Pe(D(y.createClassStaticBlockDeclaration(g), o), p);
+      x = Pe(D(y.createClassStaticBlockDeclaration(g), _), p);
     return ((x.modifiers = m), x);
   }
   /** @returns {ed} */ function tp() {
-    let o = Ee(),
-      p = Xe();
-    ($e(!1), _t(!0));
-    let m = Yr(!1);
-    return ($e(o), _t(p), m);
+    let _ = ke(),
+      p = $e();
+    (Qe(!1), _t(!0));
+    let m = Hr(!1);
+    return (Qe(_), _t(p), m);
   }
-  /** @returns {ed | wh} */ function zc() {
-    if (Xe() && u() === 135) {
-      let o = M(),
-        p = vt(E.Expression_expected);
+  /** @returns {ed | Eh} */ function zc() {
+    if ($e() && u() === 135) {
+      let _ = M(),
+        p = xt(k.Expression_expected);
       B();
-      let m = on(o, p, !0);
-      return Js(o, m);
+      let m = cn(_, p, !0);
+      return Rs(_, m);
     }
-    return Li();
+    return ji();
   }
   /** @returns {InstanceType<typeof ed> | undefined} */ function Vc() {
-    let o = M();
-    if (!Je(60)) return;
-    let p = Ei(zc);
-    return D(y.createDecorator(p), o);
+    let _ = M();
+    if (!Re(60)) return;
+    let p = Ai(zc);
+    return D(y.createDecorator(p), _);
   }
-  /** @returns {InstanceType<typeof Sh> | undefined} */ function Ys(/** @type {boolean} */ o, /** @type {boolean | undefined} */ p, /** @type {boolean | undefined} */ m) {
+  /** @returns {InstanceType<typeof wh> | undefined} */ function Ys(/** @type {boolean} */ _, /** @type {boolean | undefined} */ p, /** @type {boolean | undefined} */ m) {
     let g = M(),
       x = u();
     if (u() === 87 && p) {
       if (!ue(ss)) return;
     } else {
       if (m && u() === 126 && H(Oa)) return;
-      if (o && u() === 126) return;
-      if (!J_()) return;
+      if (_ && u() === 126) return;
+      if (!Jo()) return;
     }
     return D(be(x), g);
   }
-  function Jn(/** @type {boolean} */ o, /** @type {boolean | undefined} */ p, /** @type {boolean | undefined} */ m) {
+  function Jn(/** @type {boolean} */ _, /** @type {boolean | undefined} */ p, /** @type {boolean | undefined} */ m) {
     let g = M();
-    /** @type {(ed | Sh)[] | undefined} */ let x;
+    /** @type {(ed | wh)[] | undefined} */ let x;
     /** @type {ed | undefined} */ let P;
-    /** @type {Sh | undefined} */ let Q;
-    let _e = !1,
+    /** @type {wh | undefined} */ let Q;
+    let oe = !1,
       ee = !1,
       te = !1;
-    if (o && u() === 60) for (; (P = Vc());) x = An(x, P);
-    for (; (Q = Ys(_e, p, m));) (Q.kind === 126 && (_e = !0), (x = An(x, Q)), (ee = !0));
-    if (ee && o && u() === 60) for (; (P = Vc());) ((x = An(x, P)), (te = !0));
-    if (te) for (; (Q = Ys(_e, p, m));) (Q.kind === 126 && (_e = !0), (x = An(x, Q)));
-    return x && Dt(x, g);
+    if (_ && u() === 60) for (; (P = Vc());) x = Cn(x, P);
+    for (; (Q = Ys(oe, p, m));) (Q.kind === 126 && (oe = !0), (x = Cn(x, Q)), (ee = !0));
+    if (ee && _ && u() === 60) for (; (P = Vc());) ((x = Cn(x, P)), (te = !0));
+    if (te) for (; (Q = Ys(oe, p, m));) (Q.kind === 126 && (oe = !0), (x = Cn(x, Q)));
+    return x && Pt(x, g);
   }
   function Wc() {
-    let o;
+    let _;
     if (u() === 134) {
       let p = M();
       B();
       let m = D(be(134), p);
-      o = Dt([m], p);
+      _ = Pt([m], p);
     }
-    return o;
+    return _;
   }
   /** @returns {InstanceType<typeof ed>} */ function Gc() {
-    let o = M(),
+    let _ = M(),
       p = qe();
-    if (u() === 27) return (B(), Pe(D(y.createSemicolonClassElement(), o), p));
+    if (u() === 27) return (B(), Pe(D(y.createSemicolonClassElement(), _), p));
     let m = Jn(!0, !0, !0);
-    if (u() === 126 && H(Oa)) return ep(o, p, m);
-    if (ni(139)) return ci(o, p, m, 178, 0);
-    if (ni(153)) return ci(o, p, m, 179, 0);
+    if (u() === 126 && H(Oa)) return ep(_, p, m);
+    if (ri(139)) return li(_, p, m, 178, 0);
+    if (ri(153)) return li(_, p, m, 179, 0);
     if (u() === 137 || u() === 11) {
-      /** @type {ed} */ let g = Bc(o, p, m);
+      /** @type {ed} */ let g = Bc(_, p, m);
       if (g) return g;
     }
-    if (Wr()) return xs(o, p, m);
+    if (Gr()) return xs(_, p, m);
     if (kt(u()) || u() === 11 || u() === 9 || u() === 10 || u() === 42 || u() === 23)
-      if (nn(m, Ic)) {
+      if (rn(m, Ic)) {
         for (let x of m) x.flags |= 33554432;
-        return St(33554432, /** @returns {ed} */ () => Gs(o, p, m));
-      } else return Gs(o, p, m);
+        return wt(33554432, /** @returns {ed} */ () => Gs(_, p, m));
+      } else return Gs(_, p, m);
     if (m) {
-      let g = Yt(80, !0, E.Declaration_expected);
-      return Na(o, p, m, g, void 0);
+      let g = $t(80, !0, k.Declaration_expected);
+      return Na(_, p, m, g, void 0);
     }
     return q.fail("Should not have attempted to parse class member declaration.");
   }
   function np() {
-    let o = M(),
+    let _ = M(),
       p = qe(),
       m = Jn(!0);
-    if (u() === 86) return Xs(o, p, m, 232);
-    let g = Yt(283, !0, E.Expression_expected);
-    return (Yp(g, o), (g.modifiers = m), g);
+    if (u() === 86) return Xs(_, p, m, 232);
+    let g = $t(283, !0, k.Expression_expected);
+    return (Yp(g, _), (g.modifiers = m), g);
   }
   /** @returns {ed} */ function rp() {
     return Xs(M(), qe(), void 0, 232);
   }
-  /** @returns {ed} */ function Hs(/** @type {number} */ o, p, m) {
-    return Xs(o, p, m, 264);
+  /** @returns {ed} */ function Hs(/** @type {number} */ _, p, m) {
+    return Xs(_, p, m, 264);
   }
-  /** @returns {InstanceType<typeof ed>} */ function Xs(/** @type {number} */ o, /** @type {boolean} */ p, m, /** @type {number} */ g) {
-    let x = Xe();
+  /** @returns {InstanceType<typeof ed>} */ function Xs(/** @type {number} */ _, /** @type {boolean} */ p, m, /** @type {number} */ g) {
+    let x = $e();
     j(86);
     let P = ip(),
-      Q = mn();
-    nn(m, ev) && _t(!0);
-    let _e = Hc(),
+      Q = hn();
+    rn(m, tv) && _t(!0);
+    let oe = Hc(),
       ee;
-    (j(19) ? ((ee = Xc()), j(20)) : (ee = fr()), _t(x));
-    /** @type {ed} */ let te = g === 264 ? y.createClassDeclaration(m, P, Q, _e, ee) : y.createClassExpression(m, P, Q, _e, ee);
-    return Pe(D(te, o), p);
+    (j(19) ? ((ee = Xc()), j(20)) : (ee = dr()), _t(x));
+    /** @type {ed} */ let te = g === 264 ? y.createClassDeclaration(m, P, Q, oe, ee) : y.createClassExpression(m, P, Q, oe, ee);
+    return Pe(D(te, _), p);
   }
-  /** @returns {InstanceType<typeof wh> | undefined} */ function ip() {
-    return Ve() && !Yc() ? ur(Ve()) : void 0;
+  /** @returns {InstanceType<typeof Eh> | undefined} */ function ip() {
+    return Ve() && !Yc() ? pr(Ve()) : void 0;
   }
   /** @returns {boolean} */ function Yc() {
     return u() === 119 && H(nu);
   }
   function Hc() {
-    if ($s()) return Tn(22, ap);
+    if ($s()) return Sn(22, ap);
   }
   /** @returns {InstanceType<typeof ed>} */ function ap() {
-    let o = M(),
+    let _ = M(),
       p = u();
     (q.assert(p === 96 || p === 119), B());
-    let m = dn(7, sp);
-    return D(y.createHeritageClause(p, m), o);
+    let m = mn(7, sp);
+    return D(y.createHeritageClause(p, m), _);
   }
   /** @returns {InstanceType<typeof ed>} */ function sp() {
-    let o = M(),
-      p = Li();
+    let _ = M(),
+      p = ji();
     if (p.kind === 234) return p;
     let m = Ia();
-    return D(y.createExpressionWithTypeArguments(p, m), o);
+    return D(y.createExpressionWithTypeArguments(p, m), _);
   }
   function Ia() {
-    return u() === 30 ? zr(20, ot, 30, 32) : void 0;
+    return u() === 30 ? Vr(20, ct, 30, 32) : void 0;
   }
   /** @returns {boolean} */ function $s() {
     return u() === 96 || u() === 119;
   }
   function Xc() {
-    return Tn(5, Gc);
+    return Sn(5, Gc);
   }
-  /** @returns {InstanceType<typeof ed>} */ function _p(/** @type {number} */ o, /** @type {boolean} */ p, m) {
+  /** @returns {InstanceType<typeof ed>} */ function op(/** @type {number} */ _, /** @type {boolean} */ p, m) {
     j(120);
-    let g = vt(),
-      x = mn(),
+    let g = xt(),
+      x = hn(),
       P = Hc(),
-      Q = bo(),
-      _e = y.createInterfaceDeclaration(m, g, x, P, Q);
-    return Pe(D(_e, o), p);
+      Q = b_(),
+      oe = y.createInterfaceDeclaration(m, g, x, P, Q);
+    return Pe(D(oe, _), p);
   }
-  function op(/** @type {number} */ o, /** @type {boolean} */ p, m) {
-    (j(156), t.hasPrecedingLineBreak() && De(E.Line_break_not_permitted_here));
-    let g = vt(),
-      x = mn();
+  function _p(/** @type {number} */ _, /** @type {boolean} */ p, m) {
+    (j(156), t.hasPrecedingLineBreak() && De(k.Line_break_not_permitted_here));
+    let g = xt(),
+      x = hn();
     j(64);
-    let P = (u() === 141 && ue(ko)) || ot();
-    en();
+    let P = (u() === 141 && ue(E_)) || ct();
+    tn();
     /** @type {ed} */ let Q = y.createTypeAliasDeclaration(m, g, x, P);
-    return Pe(D(Q, o), p);
+    return Pe(D(Q, _), p);
   }
   /** @returns {InstanceType<typeof ed>} */ function Qs() {
-    let o = M(),
+    let _ = M(),
       p = qe(),
-      m = Fr(),
-      g = ut(Er);
-    return Pe(D(y.createEnumMember(m, g), o), p);
+      m = zr(),
+      g = pt(Ar);
+    return Pe(D(y.createEnumMember(m, g), _), p);
   }
-  /** @returns {InstanceType<typeof ed>} */ function cp(/** @type {number} */ o, /** @type {boolean} */ p, m) {
+  /** @returns {InstanceType<typeof ed>} */ function cp(/** @type {number} */ _, /** @type {boolean} */ p, m) {
     j(94);
-    let g = vt(),
+    let g = xt(),
       x;
-    j(19) ? ((x = we(() => dn(6, Qs))), j(20)) : (x = fr());
+    j(19) ? ((x = we(() => mn(6, Qs))), j(20)) : (x = dr());
     /** @type {ed} */ let P = y.createEnumDeclaration(m, g, x);
-    return Pe(D(P, o), p);
+    return Pe(D(P, _), p);
   }
   /** @returns {InstanceType<typeof ed>} */ function Ks() {
-    let o = M(),
+    let _ = M(),
       p;
-    return (j(19) ? ((p = Tn(1, Ht)), j(20)) : (p = fr()), D(y.createModuleBlock(p), o));
+    return (j(19) ? ((p = Sn(1, Qt)), j(20)) : (p = dr()), D(y.createModuleBlock(p), _));
   }
-  /** @returns {InstanceType<typeof ed>} */ function $c(/** @type {number} */ o, /** @type {boolean} */ p, m, /** @type {number} */ g) {
+  /** @returns {InstanceType<typeof ed>} */ function $c(/** @type {number} */ _, /** @type {boolean} */ p, m, /** @type {number} */ g) {
     let x = g & 32,
-      P = g & 8 ? Bt() : vt(),
-      Q = Je(25) ? $c(M(), !1, void 0, 8 | x) : Ks(),
-      _e = y.createModuleDeclaration(m, P, Q, g);
-    return Pe(D(_e, o), p);
+      P = g & 8 ? qt() : xt(),
+      Q = Re(25) ? $c(M(), !1, void 0, 8 | x) : Ks(),
+      oe = y.createModuleDeclaration(m, P, Q, g);
+    return Pe(D(oe, _), p);
   }
-  /** @returns {InstanceType<typeof ed>} */ function Qc(/** @type {number} */ o, /** @type {boolean} */ p, m) {
+  /** @returns {InstanceType<typeof ed>} */ function Qc(/** @type {number} */ _, /** @type {boolean} */ p, m) {
     let g = 0,
       x;
-    u() === 162 ? ((x = vt()), (g |= 2048)) : ((x = Qn()), (x.text = qr(x.text)));
+    u() === 162 ? ((x = xt()), (g |= 2048)) : ((x = Kn()), (x.text = Fr(x.text)));
     /** @type {ed | undefined} */ let P;
-    u() === 19 ? (P = Ks()) : en();
+    u() === 19 ? (P = Ks()) : tn();
     /** @type {ed} */ let Q = y.createModuleDeclaration(m, x, P, g);
-    return Pe(D(Q, o), p);
+    return Pe(D(Q, _), p);
   }
-  /** @returns {InstanceType<typeof ed>} */ function lp(/** @type {number} */ o, p, m) {
+  /** @returns {InstanceType<typeof ed>} */ function lp(/** @type {number} */ _, p, m) {
     let g = 0;
-    if (u() === 162) return Qc(o, p, m);
-    if (Je(145)) g |= 32;
-    else if ((j(144), u() === 11)) return Qc(o, p, m);
-    return $c(o, p, m, g);
+    if (u() === 162) return Qc(_, p, m);
+    if (Re(145)) g |= 32;
+    else if ((j(144), u() === 11)) return Qc(_, p, m);
+    return $c(_, p, m, g);
   }
   /** @returns {boolean} */ function up() {
     return u() === 149 && H(Kc);
@@ -27736,271 +27736,271 @@ var na;
   function pp() {
     return B() === 44;
   }
-  function fp(o, p, m) {
+  function fp(_, p, m) {
     (j(130), j(145));
-    let g = vt();
-    en();
+    let g = xt();
+    tn();
     let x = y.createNamespaceExportDeclaration(g);
-    return ((x.modifiers = m), Pe(D(x, o), p));
+    return ((x.modifiers = m), Pe(D(x, _), p));
   }
-  /** @returns {InstanceType<typeof ed>} */ function qi(/** @type {number} */ o, /** @type {boolean} */ p, m) {
+  /** @returns {InstanceType<typeof ed>} */ function Fi(/** @type {number} */ _, /** @type {boolean} */ p, m) {
     j(102);
     let g = t.getTokenFullStart(),
       x;
-    Te() && (x = vt());
+    Te() && (x = xt());
     /** @type {number | undefined} */ let P;
     if (
-      (x?.escapedText === "type" && (u() !== 161 || (Te() && H(Lc))) && (Te() || Hr())
-        ? ((P = 156), (x = Te() ? vt() : void 0))
+      (x?.escapedText === "type" && (u() !== 161 || (Te() && H(Lc))) && (Te() || Xr())
+        ? ((P = 156), (x = Te() ? xt() : void 0))
         : x?.escapedText === "defer" &&
           (u() === 161 ? !H(Mc) : u() !== 28 && u() !== 64) &&
-          ((P = 166), (x = Te() ? vt() : void 0)),
+          ((P = 166), (x = Te() ? xt() : void 0)),
       x && !mp() && P !== 166)
     )
-      return hp(o, p, m, x, P === 156);
+      return hp(_, p, m, x, P === 156);
     let Q = Zc(x, g, P, void 0),
-      _e = zi(),
+      oe = Vi(),
       ee = el();
-    en();
-    /** @type {ed} */ let te = y.createImportDeclaration(m, Q, _e, ee);
-    return Pe(D(te, o), p);
+    tn();
+    /** @type {ed} */ let te = y.createImportDeclaration(m, Q, oe, ee);
+    return Pe(D(te, _), p);
   }
-  /** @returns {InstanceType<typeof ed> | undefined} */ function Zc(/** @type {ed | Sh | wh | kh | undefined} */ o, /** @type {number} */ p, /** @type {number | undefined} */ m, g = !1) {
+  /** @returns {InstanceType<typeof ed> | undefined} */ function Zc(/** @type {ed | wh | Eh | kh | undefined} */ _, /** @type {number} */ p, /** @type {number | undefined} */ m, g = !1) {
     /** @type {ed | undefined} */ let x;
-    return ((o || u() === 42 || u() === 19) && ((x = yp(o, p, m, g)), j(161)), x);
+    return ((_ || u() === 42 || u() === 19) && ((x = yp(_, p, m, g)), j(161)), x);
   }
   function el() {
-    let o = u();
-    if (o === 118 || (o === 132 && !t.hasPrecedingLineBreak())) return Zs(o);
+    let _ = u();
+    if (_ === 118 || (_ === 132 && !t.hasPrecedingLineBreak())) return Zs(_);
   }
   function dp() {
-    let o = M(),
-      p = kt(u()) ? Bt() : ii(11);
+    let _ = M(),
+      p = kt(u()) ? qt() : ai(11);
     j(59);
-    let m = Vt(!0);
-    return D(y.createImportAttribute(p, m), o);
+    let m = Wt(!0);
+    return D(y.createImportAttribute(p, m), _);
   }
-  function Zs(/** @type {number} */ o, p) {
+  function Zs(/** @type {number} */ _, p) {
     let m = M();
-    p || j(o);
+    p || j(_);
     let g = t.getTokenStart();
     if (j(19)) {
       let x = t.hasPrecedingLineBreak(),
-        P = dn(24, dp, !0);
+        P = mn(24, dp, !0);
       if (!j(20)) {
-        let Q = za(st);
+        let Q = za(ot);
         Q &&
-          Q.code === E._0_expected.code &&
-          pl(Q, ja(Jt, Ke, g, 1, E.The_parser_expected_to_find_a_1_to_match_the_0_token_here, "{", "}"));
+          Q.code === k._0_expected.code &&
+          pl(Q, ja(Jt, Ze, g, 1, k.The_parser_expected_to_find_a_1_to_match_the_0_token_here, "{", "}"));
       }
-      return D(y.createImportAttributes(P, x, o), m);
+      return D(y.createImportAttributes(P, x, _), m);
     } else {
-      let x = Dt([], M(), void 0, !1);
-      return D(y.createImportAttributes(x, !1, o), m);
+      let x = Pt([], M(), void 0, !1);
+      return D(y.createImportAttributes(x, !1, _), m);
     }
   }
-  /** @returns {boolean} */ function Hr() {
+  /** @returns {boolean} */ function Xr() {
     return u() === 42 || u() === 19;
   }
   /** @returns {boolean} */ function mp() {
     return u() === 28 || u() === 161;
   }
-  /** @returns {InstanceType<typeof ed>} */ function hp(/** @type {number} */ o, /** @type {boolean} */ p, m, /** @type {ed | Sh | wh | kh} */ g, /** @type {boolean} */ x) {
+  /** @returns {InstanceType<typeof ed>} */ function hp(/** @type {number} */ _, /** @type {boolean} */ p, m, /** @type {ed | wh | Eh | kh} */ g, /** @type {boolean} */ x) {
     j(64);
-    let P = Fi();
-    en();
+    let P = zi();
+    tn();
     /** @type {ed} */ let Q = y.createImportEqualsDeclaration(m, x, g, P);
-    return Pe(D(Q, o), p);
+    return Pe(D(Q, _), p);
   }
-  /** @returns {InstanceType<typeof ed>} */ function yp(/** @type {ed | Sh | wh | kh | undefined} */ o, /** @type {number} */ p, /** @type {number | undefined} */ m, /** @type {boolean} */ g) {
+  /** @returns {InstanceType<typeof ed>} */ function yp(/** @type {ed | wh | Eh | kh | undefined} */ _, /** @type {number} */ p, /** @type {number | undefined} */ m, /** @type {boolean} */ g) {
     /** @type {ed | undefined} */ let x;
     return (
-      (!o || Je(28)) &&
+      (!_ || Re(28)) &&
         (g && t.setSkipJsDocLeadingAsterisks(!0),
         u() === 42 ? (x = bp()) : (x = tl(276)),
         g && t.setSkipJsDocLeadingAsterisks(!1)),
-      D(y.createImportClause(m, o, x), p)
+      D(y.createImportClause(m, _, x), p)
     );
   }
-  /** @returns {ed | wh | Sh | kh} */ function Fi() {
-    return up() ? gp() : Vr(!1);
+  /** @returns {ed | Eh | wh | kh} */ function zi() {
+    return up() ? gp() : Wr(!1);
   }
   /** @returns {InstanceType<typeof ed>} */ function gp() {
-    let o = M();
+    let _ = M();
     (j(149), j(21));
-    let p = zi();
-    return (j(22), D(y.createExternalModuleReference(p), o));
+    let p = Vi();
+    return (j(22), D(y.createExternalModuleReference(p), _));
   }
-  /** @returns {InstanceType<typeof ed> | InstanceType<typeof wh> | InstanceType<typeof Sh>} */ function zi() {
+  /** @returns {InstanceType<typeof ed> | InstanceType<typeof Eh> | InstanceType<typeof wh>} */ function Vi() {
     if (u() === 11) {
-      let o = Qn();
-      return ((o.text = qr(o.text)), o);
-    } else return At();
+      let _ = Kn();
+      return ((_.text = Fr(_.text)), _);
+    } else return Ct();
   }
   /** @returns {InstanceType<typeof ed>} */ function bp() {
-    let o = M();
+    let _ = M();
     (j(42), j(130));
-    /** @type {wh} */ let p = vt();
-    return D(y.createNamespaceImport(p), o);
+    /** @type {Eh} */ let p = xt();
+    return D(y.createNamespaceImport(p), _);
   }
-  /** @returns {boolean} */ function e_() {
+  /** @returns {boolean} */ function eo() {
     return kt(u()) || u() === 11;
   }
-  function li(o) {
-    return u() === 11 ? Qn() : o();
+  function ui(_) {
+    return u() === 11 ? Kn() : _();
   }
-  /** @returns {InstanceType<typeof ed>} */ function tl(/** @type {number} */ o) {
+  /** @returns {InstanceType<typeof ed>} */ function tl(/** @type {number} */ _) {
     let p = M(),
-      m = o === 276 ? y.createNamedImports(zr(23, vp, 19, 20)) : y.createNamedExports(zr(23, ui, 19, 20));
+      m = _ === 276 ? y.createNamedImports(Vr(23, vp, 19, 20)) : y.createNamedExports(Vr(23, pi, 19, 20));
     return D(m, p);
   }
-  /** @returns {InstanceType<typeof ed>} */ function ui() {
-    let o = qe();
-    return Pe(nl(282), o);
+  /** @returns {InstanceType<typeof ed>} */ function pi() {
+    let _ = qe();
+    return Pe(nl(282), _);
   }
   /** @returns {ed} */ function vp() {
     return nl(277);
   }
-  /** @returns {InstanceType<typeof ed>} */ function nl(/** @type {number} */ o) {
+  /** @returns {InstanceType<typeof ed>} */ function nl(/** @type {number} */ _) {
     let p = M(),
-      m = yi(u()) && !Te(),
+      m = gi(u()) && !Te(),
       g = t.getTokenStart(),
       x = t.getTokenEnd(),
       P = !1,
       Q,
-      _e = !0,
-      ee = li(Bt);
+      oe = !0,
+      ee = ui(qt);
     if (ee.kind === 80 && ee.escapedText === "type")
       if (u() === 130) {
-        let Ue = Bt();
+        let Ue = qt();
         if (u() === 130) {
-          let Re = Bt();
-          e_() ? ((P = !0), (Q = Ue), (ee = li(ce)), (_e = !1)) : ((Q = ee), (ee = Re), (_e = !1));
-        } else e_() ? ((Q = ee), (_e = !1), (ee = li(ce))) : ((P = !0), (ee = Ue));
-      } else e_() && ((P = !0), (ee = li(ce)));
-    (_e && u() === 130 && ((Q = ee), j(130), (ee = li(ce))),
-      o === 277 &&
+          let Je = qt();
+          eo() ? ((P = !0), (Q = Ue), (ee = ui(ce)), (oe = !1)) : ((Q = ee), (ee = Je), (oe = !1));
+        } else eo() ? ((Q = ee), (oe = !1), (ee = ui(ce))) : ((P = !0), (ee = Ue));
+      } else eo() && ((P = !0), (ee = ui(ce)));
+    (oe && u() === 130 && ((Q = ee), j(130), (ee = ui(ce))),
+      _ === 277 &&
         (ee.kind !== 80
-          ? (at(Ir(Ke, ee.pos), ee.end, E.Identifier_expected), (ee = vi(Yt(80, !1), ee.pos, ee.pos)))
-          : m && at(g, x, E.Identifier_expected)));
-    /** @type {ed} */ let te = o === 277 ? y.createImportSpecifier(P, Q, ee) : y.createExportSpecifier(P, Q, ee);
+          ? (st(Or(Ze, ee.pos), ee.end, k.Identifier_expected), (ee = xi($t(80, !1), ee.pos, ee.pos)))
+          : m && st(g, x, k.Identifier_expected)));
+    /** @type {ed} */ let te = _ === 277 ? y.createImportSpecifier(P, Q, ee) : y.createExportSpecifier(P, Q, ee);
     return D(te, p);
-    /** @returns {wh} */ function ce() {
-      return ((m = yi(u()) && !Te()), (g = t.getTokenStart()), (x = t.getTokenEnd()), Bt());
+    /** @returns {Eh} */ function ce() {
+      return ((m = gi(u()) && !Te()), (g = t.getTokenStart()), (x = t.getTokenEnd()), qt());
     }
   }
-  function xp(/** @type {number} */ o) {
-    return D(y.createNamespaceExport(li(Bt)), o);
+  function xp(/** @type {number} */ _) {
+    return D(y.createNamespaceExport(ui(qt)), _);
   }
-  /** @returns {InstanceType<typeof ed>} */ function rl(/** @type {number} */ o, /** @type {boolean} */ p, m) {
-    let g = Xe();
+  /** @returns {InstanceType<typeof ed>} */ function rl(/** @type {number} */ _, /** @type {boolean} */ p, m) {
+    let g = $e();
     _t(!0);
     let x,
       P,
       Q,
-      _e = Je(156),
+      oe = Re(156),
       ee = M();
-    Je(42)
-      ? (Je(130) && (x = xp(ee)), j(161), (P = zi()))
-      : ((x = tl(280)), (u() === 161 || (u() === 11 && !t.hasPrecedingLineBreak())) && (j(161), (P = zi())));
+    Re(42)
+      ? (Re(130) && (x = xp(ee)), j(161), (P = Vi()))
+      : ((x = tl(280)), (u() === 161 || (u() === 11 && !t.hasPrecedingLineBreak())) && (j(161), (P = Vi())));
     let te = u();
-    (P && (te === 118 || te === 132) && !t.hasPrecedingLineBreak() && (Q = Zs(te)), en(), _t(g));
-    /** @type {ed} */ let ce = y.createExportDeclaration(m, _e, x, P, Q);
-    return Pe(D(ce, o), p);
+    (P && (te === 118 || te === 132) && !t.hasPrecedingLineBreak() && (Q = Zs(te)), tn(), _t(g));
+    /** @type {ed} */ let ce = y.createExportDeclaration(m, oe, x, P, Q);
+    return Pe(D(ce, _), p);
   }
-  /** @returns {InstanceType<typeof ed>} */ function il(/** @type {number} */ o, /** @type {boolean} */ p, m) {
-    let g = Xe();
+  /** @returns {InstanceType<typeof ed>} */ function il(/** @type {number} */ _, /** @type {boolean} */ p, m) {
+    let g = $e();
     _t(!0);
     /** @type {boolean | undefined} */ let x;
-    Je(64) ? (x = !0) : j(90);
-    let P = Vt(!0);
-    (en(), _t(g));
+    Re(64) ? (x = !0) : j(90);
+    let P = Wt(!0);
+    (tn(), _t(g));
     /** @type {ed} */ let Q = y.createExportAssignment(m, x, P);
-    return Pe(D(Q, o), p);
+    return Pe(D(Q, _), p);
   }
-  let t_;
-  ((o) => {
-    ((o[(o.SourceElements = 0)] = "SourceElements"),
-      (o[(o.BlockStatements = 1)] = "BlockStatements"),
-      (o[(o.SwitchClauses = 2)] = "SwitchClauses"),
-      (o[(o.SwitchClauseStatements = 3)] = "SwitchClauseStatements"),
-      (o[(o.TypeMembers = 4)] = "TypeMembers"),
-      (o[(o.ClassMembers = 5)] = "ClassMembers"),
-      (o[(o.EnumMembers = 6)] = "EnumMembers"),
-      (o[(o.HeritageClauseElement = 7)] = "HeritageClauseElement"),
-      (o[(o.VariableDeclarations = 8)] = "VariableDeclarations"),
-      (o[(o.ObjectBindingElements = 9)] = "ObjectBindingElements"),
-      (o[(o.ArrayBindingElements = 10)] = "ArrayBindingElements"),
-      (o[(o.ArgumentExpressions = 11)] = "ArgumentExpressions"),
-      (o[(o.ObjectLiteralMembers = 12)] = "ObjectLiteralMembers"),
-      (o[(o.JsxAttributes = 13)] = "JsxAttributes"),
-      (o[(o.JsxChildren = 14)] = "JsxChildren"),
-      (o[(o.ArrayLiteralMembers = 15)] = "ArrayLiteralMembers"),
-      (o[(o.Parameters = 16)] = "Parameters"),
-      (o[(o.JSDocParameters = 17)] = "JSDocParameters"),
-      (o[(o.RestProperties = 18)] = "RestProperties"),
-      (o[(o.TypeParameters = 19)] = "TypeParameters"),
-      (o[(o.TypeArguments = 20)] = "TypeArguments"),
-      (o[(o.TupleElementTypes = 21)] = "TupleElementTypes"),
-      (o[(o.HeritageClauses = 22)] = "HeritageClauses"),
-      (o[(o.ImportOrExportSpecifiers = 23)] = "ImportOrExportSpecifiers"),
-      (o[(o.ImportAttributes = 24)] = "ImportAttributes"),
-      (o[(o.JSDocComment = 25)] = "JSDocComment"),
-      (o[(o.Count = 26)] = "Count"));
-  })(t_ || (t_ = {}));
+  let to;
+  ((_) => {
+    ((_[(_.SourceElements = 0)] = "SourceElements"),
+      (_[(_.BlockStatements = 1)] = "BlockStatements"),
+      (_[(_.SwitchClauses = 2)] = "SwitchClauses"),
+      (_[(_.SwitchClauseStatements = 3)] = "SwitchClauseStatements"),
+      (_[(_.TypeMembers = 4)] = "TypeMembers"),
+      (_[(_.ClassMembers = 5)] = "ClassMembers"),
+      (_[(_.EnumMembers = 6)] = "EnumMembers"),
+      (_[(_.HeritageClauseElement = 7)] = "HeritageClauseElement"),
+      (_[(_.VariableDeclarations = 8)] = "VariableDeclarations"),
+      (_[(_.ObjectBindingElements = 9)] = "ObjectBindingElements"),
+      (_[(_.ArrayBindingElements = 10)] = "ArrayBindingElements"),
+      (_[(_.ArgumentExpressions = 11)] = "ArgumentExpressions"),
+      (_[(_.ObjectLiteralMembers = 12)] = "ObjectLiteralMembers"),
+      (_[(_.JsxAttributes = 13)] = "JsxAttributes"),
+      (_[(_.JsxChildren = 14)] = "JsxChildren"),
+      (_[(_.ArrayLiteralMembers = 15)] = "ArrayLiteralMembers"),
+      (_[(_.Parameters = 16)] = "Parameters"),
+      (_[(_.JSDocParameters = 17)] = "JSDocParameters"),
+      (_[(_.RestProperties = 18)] = "RestProperties"),
+      (_[(_.TypeParameters = 19)] = "TypeParameters"),
+      (_[(_.TypeArguments = 20)] = "TypeArguments"),
+      (_[(_.TupleElementTypes = 21)] = "TupleElementTypes"),
+      (_[(_.HeritageClauses = 22)] = "HeritageClauses"),
+      (_[(_.ImportOrExportSpecifiers = 23)] = "ImportOrExportSpecifiers"),
+      (_[(_.ImportAttributes = 24)] = "ImportAttributes"),
+      (_[(_.JSDocComment = 25)] = "JSDocComment"),
+      (_[(_.Count = 26)] = "Count"));
+  })(to || (to = {}));
   let al;
-  ((o) => {
-    ((o[(o.False = 0)] = "False"), (o[(o.True = 1)] = "True"), (o[(o.Unknown = 2)] = "Unknown"));
+  ((_) => {
+    ((_[(_.False = 0)] = "False"), (_[(_.True = 1)] = "True"), (_[(_.Unknown = 2)] = "Unknown"));
   })(al || (al = {}));
   let sl;
-  ((o) => {
+  ((_) => {
     function p(te, ce, Ue) {
-      (Wn("file.js", te, 99, void 0, 1, 0), t.setText(te, ce, Ue), (lt = t.scan()));
-      let Re = m(),
+      (Gn("file.js", te, 99, void 0, 1, 0), t.setText(te, ce, Ue), (ut = t.scan()));
+      let Je = m(),
         Ne = se("file.js", 99, 1, !1, [], be(1), 0, Ya),
-        Xt = Hi(st, Ne);
+        Kt = Xi(ot, Ne);
       return (
-        qt && (Ne.jsDocDiagnostics = Hi(qt, Ne)),
-        Gn(),
-        Re ? { jsDocTypeExpression: Re, diagnostics: Xt } : void 0
+        Ft && (Ne.jsDocDiagnostics = Xi(Ft, Ne)),
+        Yn(),
+        Je ? { jsDocTypeExpression: Je, diagnostics: Kt } : void 0
       );
     }
-    o.parseJSDocTypeExpressionForTests = p;
+    _.parseJSDocTypeExpressionForTests = p;
     function m(te) {
       let ce = M(),
-        Ue = (te ? Je : j)(19),
-        Re = St(16777216, ys);
-      (!te || Ue) && M_(20);
-      let Ne = y.createJSDocTypeExpression(Re);
+        Ue = (te ? Re : j)(19),
+        Je = wt(16777216, ys);
+      (!te || Ue) && Lo(20);
+      let Ne = y.createJSDocTypeExpression(Je);
       return (L(Ne), D(Ne, ce));
     }
-    o.parseJSDocTypeExpression = m;
+    _.parseJSDocTypeExpression = m;
     function g() {
       let te = M(),
-        ce = Je(19),
+        ce = Re(19),
         Ue = M(),
-        Re = Vr(!1);
-      for (; u() === 81;) (It(), ze(), (Re = D(y.createJSDocMemberName(Re, vt()), Ue)));
-      ce && M_(20);
-      let Ne = y.createJSDocNameReference(Re);
+        Je = Wr(!1);
+      for (; u() === 81;) (Ot(), ze(), (Je = D(y.createJSDocMemberName(Je, xt()), Ue)));
+      ce && Lo(20);
+      let Ne = y.createJSDocNameReference(Je);
       return (L(Ne), D(Ne, te));
     }
-    o.parseJSDocNameReference = g;
+    _.parseJSDocNameReference = g;
     function x(te, ce, Ue) {
-      Wn("", te, 99, void 0, 1, 0);
-      let Re = St(16777216, () => ee(ce, Ue)),
-        Xt = Hi(st, { languageVariant: 0, text: te });
-      return (Gn(), Re ? { jsDoc: Re, diagnostics: Xt } : void 0);
+      Gn("", te, 99, void 0, 1, 0);
+      let Je = wt(16777216, () => ee(ce, Ue)),
+        Kt = Xi(ot, { languageVariant: 0, text: te });
+      return (Yn(), Je ? { jsDoc: Je, diagnostics: Kt } : void 0);
     }
-    o.parseIsolatedJSDocComment = x;
+    _.parseIsolatedJSDocComment = x;
     function P(te, ce, Ue) {
-      let Re = lt,
-        Ne = st.length,
-        Xt = sn,
-        Ot = St(16777216, () => ee(ce, Ue));
-      return (Nf(Ot, te), it & 524288 && (qt || (qt = []), Dn(qt, st, Ne)), (lt = Re), (st.length = Ne), (sn = Xt), Ot);
+      let Je = ut,
+        Ne = ot.length,
+        Kt = on,
+        Mt = wt(16777216, () => ee(ce, Ue));
+      return (Nf(Mt, te), at & 524288 && (Ft || (Ft = []), Pn(Ft, ot, Ne)), (ut = Je), (ot.length = Ne), (on = Kt), Mt);
     }
-    o.parseJSDocComment = P;
+    _.parseJSDocComment = P;
     let Q;
     ((te) => {
       ((te[(te.BeginningOfLine = 0)] = "BeginningOfLine"),
@@ -28008,28 +28008,28 @@ var na;
         (te[(te.SavingComments = 2)] = "SavingComments"),
         (te[(te.SavingBackticks = 3)] = "SavingBackticks"));
     })(Q || (Q = {}));
-    let _e;
+    let oe;
     ((te) => {
       ((te[(te.Property = 1)] = "Property"),
         (te[(te.Parameter = 2)] = "Parameter"),
         (te[(te.CallbackParameter = 4)] = "CallbackParameter"));
-    })(_e || (_e = {}));
+    })(oe || (oe = {}));
     function ee(te = 0, ce) {
-      let Ue = Ke,
-        Re = ce === void 0 ? Ue.length : te + ce;
-      if (((ce = Re - te), q.assert(te >= 0), q.assert(te <= Re), q.assert(Re <= Ue.length), !qv(Ue, te))) return;
+      let Ue = Ze,
+        Je = ce === void 0 ? Ue.length : te + ce;
+      if (((ce = Je - te), q.assert(te >= 0), q.assert(te <= Je), q.assert(Je <= Ue.length), !Fv(Ue, te))) return;
       let Ne,
-        Xt,
-        Ot,
-        dr,
+        Kt,
+        Mt,
         mr,
-        Rn = [],
-        Xr = [],
-        Ie = bt;
-      bt |= 1 << 25;
-      let nt = t.scanRange(te + 3, ce - 5, Cr);
-      return ((bt = Ie), nt);
-      function Cr() {
+        hr,
+        Un = [],
+        $r = [],
+        Ie = vt;
+      vt |= 1 << 25;
+      let rt = t.scanRange(te + 3, ce - 5, Dr);
+      return ((vt = Ie), rt);
+      function Dr() {
         let N = 1,
           X,
           $ =
@@ -28042,17 +28042,17 @@ var na;
               1) +
             4;
         function ne(Be) {
-          (X || (X = $), Rn.push(Be), ($ += Be.length));
+          (X || (X = $), Un.push(Be), ($ += Be.length));
         }
-        for (ze(); Yi(5););
-        Yi(4) && ((N = 0), ($ = 0));
+        for (ze(); Hi(5););
+        Hi(4) && ((N = 0), ($ = 0));
         e: for (;;) {
           switch (u()) {
             case 60:
-              (Tp(Rn), mr || (mr = M()), We(r($)), (N = 0), (X = void 0));
+              (Tp(Un), hr || (hr = M()), We(r($)), (N = 0), (X = void 0));
               break;
             case 4:
-              (Rn.push(t.getTokenText()), (N = 0), ($ = 0));
+              (Un.push(t.getTokenText()), (N = 0), ($ = 0));
               break;
             case 42:
               let Be = t.getTokenText();
@@ -28060,8 +28060,8 @@ var na;
               break;
             case 5:
               q.assert(N !== 2, "whitespace shouldn't come from the scanner while saving top-level comment text");
-              let pt = t.getTokenText();
-              (X !== void 0 && $ + pt.length > X && Rn.push(pt.slice(X - $)), ($ += pt.length));
+              let ft = t.getTokenText();
+              (X !== void 0 && $ + ft.length > X && Un.push(ft.slice(X - $)), ($ += ft.length));
               break;
             case 1:
               break e;
@@ -28070,15 +28070,15 @@ var na;
               break;
             case 19:
               N = 2;
-              let hn = t.getTokenFullStart(),
-                cn = t.getTokenEnd() - 1,
-                tn = c(cn);
-              if (tn) {
-                (dr || Vi(Rn),
-                  Xr.push(D(y.createJSDocText(Rn.join("")), dr ?? te, hn)),
-                  Xr.push(tn),
-                  (Rn = []),
-                  (dr = t.getTokenEnd()));
+              let yn = t.getTokenFullStart(),
+                ln = t.getTokenEnd() - 1,
+                nn = c(ln);
+              if (nn) {
+                (mr || Wi(Un),
+                  $r.push(D(y.createJSDocText(Un.join("")), mr ?? te, yn)),
+                  $r.push(nn),
+                  (Un = []),
+                  (mr = t.getTokenEnd()));
                 break;
               }
             default:
@@ -28087,15 +28087,15 @@ var na;
           }
           N === 2 ? _n(!1) : ze();
         }
-        let re = Rn.join("").trimEnd();
-        (Xr.length && re.length && Xr.push(D(y.createJSDocText(re), dr ?? te, mr)),
-          Xr.length &&
+        let re = Un.join("").trimEnd();
+        ($r.length && re.length && $r.push(D(y.createJSDocText(re), mr ?? te, hr)),
+          $r.length &&
             Ne &&
-            q.assertIsDefined(mr, "having parsed tags implies that the end of the comment span should be set"));
-        let Oe = Ne && Dt(Ne, Xt, Ot);
-        return D(y.createJSDocComment(Xr.length ? Dt(Xr, te, mr) : re.length ? re : void 0, Oe), te, Re);
+            q.assertIsDefined(hr, "having parsed tags implies that the end of the comment span should be set"));
+        let Oe = Ne && Pt(Ne, Kt, Mt);
+        return D(y.createJSDocComment($r.length ? Pt($r, te, hr) : re.length ? re : void 0, Oe), te, Je);
       }
-      function Vi(N) {
+      function Wi(N) {
         for (
           ;
           N.length &&
@@ -28116,17 +28116,17 @@ var na;
           } else break;
         }
       }
-      function Zn() {
+      function er() {
         for (;;) {
           if ((ze(), u() === 1)) return !0;
           if (!(u() === 5 || u() === 4)) return !1;
         }
       }
-      function wn() {
-        if (!((u() === 5 || u() === 4) && H(Zn))) for (; u() === 5 || u() === 4;) ze();
+      function En() {
+        if (!((u() === 5 || u() === 4) && H(er))) for (; u() === 5 || u() === 4;) ze();
       }
-      function J() {
-        if ((u() === 5 || u() === 4) && H(Zn)) return "";
+      function R() {
+        if ((u() === 5 || u() === 4) && H(er)) return "";
         let N = t.hasPrecedingLineBreak(),
           X = !1,
           $ = "";
@@ -28138,44 +28138,44 @@ var na;
         q.assert(u() === 60);
         let X = t.getTokenStart();
         ze();
-        let $ = pi(void 0),
-          ne = J(),
+        let $ = fi(void 0),
+          ne = R(),
           re;
         switch ($.escapedText) {
           case "author":
-            re = ey(X, $, N, ne);
+            re = ty(X, $, N, ne);
             break;
           case "implements":
-            re = ny(X, $, N, ne);
+            re = ry(X, $, N, ne);
             break;
           case "augments":
           case "extends":
-            re = ry(X, $, N, ne);
+            re = iy(X, $, N, ne);
             break;
           case "class":
           case "constructor":
-            re = Gi(X, y.createJSDocClassTag, $, N, ne);
+            re = Yi(X, y.createJSDocClassTag, $, N, ne);
             break;
           case "public":
-            re = Gi(X, y.createJSDocPublicTag, $, N, ne);
+            re = Yi(X, y.createJSDocPublicTag, $, N, ne);
             break;
           case "private":
-            re = Gi(X, y.createJSDocPrivateTag, $, N, ne);
+            re = Yi(X, y.createJSDocPrivateTag, $, N, ne);
             break;
           case "protected":
-            re = Gi(X, y.createJSDocProtectedTag, $, N, ne);
+            re = Yi(X, y.createJSDocProtectedTag, $, N, ne);
             break;
           case "readonly":
-            re = Gi(X, y.createJSDocReadonlyTag, $, N, ne);
+            re = Yi(X, y.createJSDocReadonlyTag, $, N, ne);
             break;
           case "override":
-            re = Gi(X, y.createJSDocOverrideTag, $, N, ne);
+            re = Yi(X, y.createJSDocOverrideTag, $, N, ne);
             break;
           case "deprecated":
-            ((Yn = !0), (re = Gi(X, y.createJSDocDeprecatedTag, $, N, ne)));
+            ((Hn = !0), (re = Yi(X, y.createJSDocDeprecatedTag, $, N, ne)));
             break;
           case "this":
-            re = Sd(X, $, N, ne);
+            re = wd(X, $, N, ne);
             break;
           case "enum":
             re = _y(X, $, N, ne);
@@ -28183,38 +28183,38 @@ var na;
           case "arg":
           case "argument":
           case "param":
-            return Wi(X, $, 2, N);
+            return Gi(X, $, 2, N);
           case "return":
           case "returns":
-            re = Q0(X, $, N, ne);
+            re = K0(X, $, N, ne);
             break;
           case "template":
             re = kd(X, $, N, ne);
             break;
           case "type":
-            re = xd(X, $, N, ne);
+            re = Td(X, $, N, ne);
             break;
           case "typedef":
-            re = oy(X, $, N, ne);
+            re = cy(X, $, N, ne);
             break;
           case "callback":
-            re = ly(X, $, N, ne);
-            break;
-          case "overload":
             re = uy(X, $, N, ne);
             break;
+          case "overload":
+            re = py(X, $, N, ne);
+            break;
           case "satisfies":
-            re = iy(X, $, N, ne);
+            re = ay(X, $, N, ne);
             break;
           case "see":
-            re = K0(X, $, N, ne);
+            re = Z0(X, $, N, ne);
             break;
           case "exception":
           case "throws":
-            re = Z0(X, $, N, ne);
+            re = ey(X, $, N, ne);
             break;
           case "import":
-            re = ay(X, $, N, ne);
+            re = sy(X, $, N, ne);
             break;
           default:
             re = fe(X, $, N, ne);
@@ -28223,22 +28223,22 @@ var na;
         return re;
       }
       function i(N, X, $, ne) {
-        return (ne || ($ += X - N), _($, ne.slice($)));
+        return (ne || ($ += X - N), o($, ne.slice($)));
       }
-      function _(N, X) {
+      function o(N, X) {
         let $ = M(),
           ne = [],
           re = [],
           Oe,
           Be = 0,
-          pt;
-        function hn(er) {
-          (pt || (pt = N), ne.push(er), (N += er.length));
+          ft;
+        function yn(tr) {
+          (ft || (ft = N), ne.push(tr), (N += tr.length));
         }
-        X !== void 0 && (X !== "" && hn(X), (Be = 1));
-        let cn = u();
+        X !== void 0 && (X !== "" && yn(X), (Be = 1));
+        let ln = u();
         e: for (;;) {
-          switch (cn) {
+          switch (ln) {
             case 4:
               ((Be = 0), ne.push(t.getTokenText()), (N = 0));
               break;
@@ -28249,26 +28249,26 @@ var na;
               break e;
             case 5:
               q.assert(Be !== 2 && Be !== 3, "whitespace shouldn't come from the scanner while saving comment text");
-              let er = t.getTokenText();
-              (pt !== void 0 && N + er.length > pt && (ne.push(er.slice(pt - N)), (Be = 2)), (N += er.length));
+              let tr = t.getTokenText();
+              (ft !== void 0 && N + tr.length > ft && (ne.push(tr.slice(ft - N)), (Be = 2)), (N += tr.length));
               break;
             case 19:
               Be = 2;
-              let _l = t.getTokenFullStart(),
+              let ol = t.getTokenFullStart(),
                 Ma = t.getTokenEnd() - 1,
-                ol = c(Ma);
-              ol
-                ? (re.push(D(y.createJSDocText(ne.join("")), Oe ?? $, _l)),
-                  re.push(ol),
+                _l = c(Ma);
+              _l
+                ? (re.push(D(y.createJSDocText(ne.join("")), Oe ?? $, ol)),
+                  re.push(_l),
                   (ne = []),
                   (Oe = t.getTokenEnd()))
-                : hn(t.getTokenText());
+                : yn(t.getTokenText());
               break;
             case 62:
-              (Be === 3 ? (Be = 2) : (Be = 3), hn(t.getTokenText()));
+              (Be === 3 ? (Be = 2) : (Be = 3), yn(t.getTokenText()));
               break;
             case 82:
-              (Be !== 3 && (Be = 2), hn(t.getTokenValue()));
+              (Be !== 3 && (Be = 2), yn(t.getTokenValue()));
               break;
             case 42:
               if (Be === 0) {
@@ -28276,20 +28276,20 @@ var na;
                 break;
               }
             default:
-              (Be !== 3 && (Be = 2), hn(t.getTokenText()));
+              (Be !== 3 && (Be = 2), yn(t.getTokenText()));
               break;
           }
-          Be === 2 || Be === 3 ? (cn = _n(Be === 3)) : (cn = ze());
+          Be === 2 || Be === 3 ? (ln = _n(Be === 3)) : (ln = ze());
         }
-        Vi(ne);
-        let tn = ne.join("").trimEnd();
-        if (re.length) return (tn.length && re.push(D(y.createJSDocText(tn), Oe ?? $)), Dt(re, $, t.getTokenEnd()));
-        if (tn.length) return tn;
+        Wi(ne);
+        let nn = ne.join("").trimEnd();
+        if (re.length) return (nn.length && re.push(D(y.createJSDocText(nn), Oe ?? $)), Pt(re, $, t.getTokenEnd()));
+        if (nn.length) return nn;
       }
       function c(N) {
         let X = ue(T);
         if (!X) return;
-        (ze(), wn());
+        (ze(), En());
         let $ = d(),
           ne = [];
         for (; u() !== 20 && u() !== 4 && u() !== 1;) (ne.push(t.getTokenText()), ze());
@@ -28299,14 +28299,14 @@ var na;
       function d() {
         if (kt(u())) {
           let N = M(),
-            X = Bt();
-          for (; Je(25);) X = D(y.createQualifiedName(X, u() === 81 ? Yt(80, !1) : Bt()), N);
-          for (; u() === 81;) (It(), ze(), (X = D(y.createJSDocMemberName(X, vt()), N)));
+            X = qt();
+          for (; Re(25);) X = D(y.createQualifiedName(X, u() === 81 ? $t(80, !1) : qt()), N);
+          for (; u() === 81;) (Ot(), ze(), (X = D(y.createJSDocMemberName(X, xt()), N)));
           return X;
         }
       }
       function T() {
-        if ((J(), u() === 19 && ze() === 60 && kt(ze()))) {
+        if ((R(), u() === 19 && ze() === 60 && kt(ze()))) {
           let N = t.getTokenValue();
           if (F(N)) return N;
         }
@@ -28318,17 +28318,17 @@ var na;
         return D(y.createJSDocUnknownTag(X, i(N, M(), $, ne)), N);
       }
       function We(N) {
-        N && (Ne ? Ne.push(N) : ((Ne = [N]), (Xt = N.pos)), (Ot = N.end));
+        N && (Ne ? Ne.push(N) : ((Ne = [N]), (Kt = N.pos)), (Mt = N.end));
       }
-      function Mt() {
-        return (J(), u() === 19 ? m() : void 0);
+      function Lt() {
+        return (R(), u() === 19 ? m() : void 0);
       }
-      function hr() {
-        let N = Yi(23);
-        N && wn();
-        let X = Yi(62),
-          $ = yy();
-        return (X && $l(62), N && (wn(), ft(64) && At(), j(24)), { name: $, isBracketed: N });
+      function yr() {
+        let N = Hi(23);
+        N && En();
+        let X = Hi(62),
+          $ = gy();
+        return (X && $l(62), N && (En(), dt(64) && Ct(), j(24)), { name: $, isBracketed: N });
       }
       function kn(N) {
         switch (N.kind) {
@@ -28337,70 +28337,70 @@ var na;
           case 189:
             return kn(N.elementType);
           default:
-            return Jf(N) && et(N.typeName) && N.typeName.escapedText === "Object" && !N.typeArguments;
+            return Rf(N) && tt(N.typeName) && N.typeName.escapedText === "Object" && !N.typeArguments;
         }
       }
-      function Wi(N, X, $, ne) {
-        let re = Mt(),
+      function Gi(N, X, $, ne) {
+        let re = Lt(),
           Oe = !re;
-        J();
-        let { name: Be, isBracketed: pt } = hr(),
-          hn = J();
-        Oe && !H(T) && (re = Mt());
-        let cn = i(N, M(), ne, hn),
-          tn = $0(re, Be, $, ne);
-        tn && ((re = tn), (Oe = !0));
-        let er =
-          $ === 1 ? y.createJSDocPropertyTag(X, Be, pt, re, Oe, cn) : y.createJSDocParameterTag(X, Be, pt, re, Oe, cn);
-        return D(er, N);
+        R();
+        let { name: Be, isBracketed: ft } = yr(),
+          yn = R();
+        Oe && !H(T) && (re = Lt());
+        let ln = i(N, M(), ne, yn),
+          nn = Q0(re, Be, $, ne);
+        nn && ((re = nn), (Oe = !0));
+        let tr =
+          $ === 1 ? y.createJSDocPropertyTag(X, Be, ft, re, Oe, ln) : y.createJSDocParameterTag(X, Be, ft, re, Oe, ln);
+        return D(tr, N);
       }
-      function $0(N, X, $, ne) {
+      function Q0(N, X, $, ne) {
         if (N && kn(N.type)) {
           let re = M(),
             Oe,
             Be;
           for (; (Oe = ue(() => wp($, ne, X)));)
             Oe.kind === 342 || Oe.kind === 349
-              ? (Be = An(Be, Oe))
+              ? (Be = Cn(Be, Oe))
               : Oe.kind === 346 &&
-                un(Oe.tagName, E.A_JSDoc_template_tag_may_not_follow_a_typedef_callback_or_overload_tag);
+                pn(Oe.tagName, k.A_JSDoc_template_tag_may_not_follow_a_typedef_callback_or_overload_tag);
           if (Be) {
-            let pt = D(y.createJSDocTypeLiteral(Be, N.type.kind === 189), re);
-            return D(y.createJSDocTypeExpression(pt), re);
+            let ft = D(y.createJSDocTypeLiteral(Be, N.type.kind === 189), re);
+            return D(y.createJSDocTypeExpression(ft), re);
           }
         }
       }
-      function Q0(N, X, $, ne) {
-        nn(Ne, Cv) && at(X.pos, t.getTokenStart(), E._0_tag_already_specified, h_(X.escapedText));
-        let re = Mt();
+      function K0(N, X, $, ne) {
+        rn(Ne, Dv) && st(X.pos, t.getTokenStart(), k._0_tag_already_specified, yo(X.escapedText));
+        let re = Lt();
         return D(y.createJSDocReturnTag(X, re, i(N, M(), $, ne)), N);
       }
-      function xd(N, X, $, ne) {
-        nn(Ne, Qf) && at(X.pos, t.getTokenStart(), E._0_tag_already_specified, h_(X.escapedText));
+      function Td(N, X, $, ne) {
+        rn(Ne, Qf) && st(X.pos, t.getTokenStart(), k._0_tag_already_specified, yo(X.escapedText));
         let re = m(!0),
           Oe = $ !== void 0 && ne !== void 0 ? i(N, M(), $, ne) : void 0;
         return D(y.createJSDocTypeTag(X, re, Oe), N);
       }
-      function K0(N, X, $, ne) {
+      function Z0(N, X, $, ne) {
         let Oe = u() === 23 || H(() => ze() === 60 && kt(ze()) && F(t.getTokenValue())) ? void 0 : g(),
           Be = $ !== void 0 && ne !== void 0 ? i(N, M(), $, ne) : void 0;
         return D(y.createJSDocSeeTag(X, Oe, Be), N);
       }
-      function Z0(N, X, $, ne) {
-        let re = Mt(),
+      function ey(N, X, $, ne) {
+        let re = Lt(),
           Oe = i(N, M(), $, ne);
         return D(y.createJSDocThrowsTag(X, re, Oe), N);
       }
-      function ey(N, X, $, ne) {
+      function ty(N, X, $, ne) {
         let re = M(),
-          Oe = ty(),
+          Oe = ny(),
           Be = t.getTokenFullStart(),
-          pt = i(N, Be, $, ne);
-        pt || (Be = t.getTokenFullStart());
-        let hn = typeof pt != "string" ? Dt(ef([D(Oe, re, Be)], pt), re) : Oe.text + pt;
-        return D(y.createJSDocAuthorTag(X, hn), N);
+          ft = i(N, Be, $, ne);
+        ft || (Be = t.getTokenFullStart());
+        let yn = typeof ft != "string" ? Pt(ef([D(Oe, re, Be)], ft), re) : Oe.text + ft;
+        return D(y.createJSDocAuthorTag(X, yn), N);
       }
-      function ty() {
+      function ny() {
         let N = [],
           X = !1,
           $ = t.getToken();
@@ -28417,149 +28417,149 @@ var na;
         }
         return y.createJSDocText(N.join(""));
       }
-      function ny(N, X, $, ne) {
-        let re = Td();
+      function ry(N, X, $, ne) {
+        let re = Sd();
         return D(y.createJSDocImplementsTag(X, re, i(N, M(), $, ne)), N);
       }
-      function ry(N, X, $, ne) {
-        let re = Td();
+      function iy(N, X, $, ne) {
+        let re = Sd();
         return D(y.createJSDocAugmentsTag(X, re, i(N, M(), $, ne)), N);
       }
-      function iy(N, X, $, ne) {
+      function ay(N, X, $, ne) {
         let re = m(!1),
           Oe = $ !== void 0 && ne !== void 0 ? i(N, M(), $, ne) : void 0;
         return D(y.createJSDocSatisfiesTag(X, re, Oe), N);
       }
-      function ay(N, X, $, ne) {
+      function sy(N, X, $, ne) {
         let re = t.getTokenFullStart(),
           Oe;
-        Te() && (Oe = vt());
+        Te() && (Oe = xt());
         let Be = Zc(Oe, re, 156, !0),
-          pt = zi(),
-          hn = el(),
-          cn = $ !== void 0 && ne !== void 0 ? i(N, M(), $, ne) : void 0;
-        return D(y.createJSDocImportTag(X, Be, pt, hn, cn), N);
+          ft = Vi(),
+          yn = el(),
+          ln = $ !== void 0 && ne !== void 0 ? i(N, M(), $, ne) : void 0;
+        return D(y.createJSDocImportTag(X, Be, ft, yn, ln), N);
       }
-      function Td() {
-        let N = Je(19),
+      function Sd() {
+        let N = Re(19),
           X = M(),
-          $ = sy();
+          $ = oy();
         t.setSkipJsDocLeadingAsterisks(!0);
         let ne = Ia();
         t.setSkipJsDocLeadingAsterisks(!1);
         let re = y.createExpressionWithTypeArguments($, ne),
           Oe = D(re, X);
-        return (N && (wn(), j(20)), Oe);
+        return (N && (En(), j(20)), Oe);
       }
-      function sy() {
+      function oy() {
         let N = M(),
-          X = pi();
-        for (; Je(25);) {
-          let $ = pi();
+          X = fi();
+        for (; Re(25);) {
+          let $ = fi();
           X = D(ae(X, $), N);
         }
         return X;
       }
-      function Gi(N, X, $, ne, re) {
+      function Yi(N, X, $, ne, re) {
         return D(X($, i(N, M(), ne, re)), N);
       }
-      function Sd(N, X, $, ne) {
+      function wd(N, X, $, ne) {
         let re = m(!0);
-        return (wn(), D(y.createJSDocThisTag(X, re, i(N, M(), $, ne)), N));
+        return (En(), D(y.createJSDocThisTag(X, re, i(N, M(), $, ne)), N));
       }
       function _y(N, X, $, ne) {
         let re = m(!0);
-        return (wn(), D(y.createJSDocEnumTag(X, re, i(N, M(), $, ne)), N));
+        return (En(), D(y.createJSDocEnumTag(X, re, i(N, M(), $, ne)), N));
       }
-      function oy(N, X, $, ne) {
-        let re = Mt();
-        J();
+      function cy(N, X, $, ne) {
+        let re = Lt();
+        R();
         let Oe = Sp();
-        wn();
-        let Be = _($),
-          pt;
+        En();
+        let Be = o($),
+          ft;
         if (!re || kn(re.type)) {
-          let cn,
-            tn,
-            er,
-            _l = !1;
-          for (; (cn = ue(() => fy($))) && cn.kind !== 346;)
-            if (((_l = !0), cn.kind === 345))
-              if (tn) {
-                let Ma = De(E.A_JSDoc_typedef_comment_may_not_contain_multiple_type_tags);
-                Ma && pl(Ma, ja(Jt, Ke, 0, 0, E.The_tag_was_first_specified_here));
+          let ln,
+            nn,
+            tr,
+            ol = !1;
+          for (; (ln = ue(() => dy($))) && ln.kind !== 346;)
+            if (((ol = !0), ln.kind === 345))
+              if (nn) {
+                let Ma = De(k.A_JSDoc_typedef_comment_may_not_contain_multiple_type_tags);
+                Ma && pl(Ma, ja(Jt, Ze, 0, 0, k.The_tag_was_first_specified_here));
                 break;
-              } else tn = cn;
-            else er = An(er, cn);
-          if (_l) {
+              } else nn = ln;
+            else tr = Cn(tr, ln);
+          if (ol) {
             let Ma = re && re.type.kind === 189,
-              ol = y.createJSDocTypeLiteral(er, Ma);
-            ((re = tn && tn.typeExpression && !kn(tn.typeExpression.type) ? tn.typeExpression : D(ol, N)),
-              (pt = re.end));
+              _l = y.createJSDocTypeLiteral(tr, Ma);
+            ((re = nn && nn.typeExpression && !kn(nn.typeExpression.type) ? nn.typeExpression : D(_l, N)),
+              (ft = re.end));
           }
         }
-        ((pt = pt || Be !== void 0 ? M() : (Oe ?? re ?? X).end), Be || (Be = i(N, pt, $, ne)));
-        let hn = y.createJSDocTypedefTag(X, re, Oe, Be);
-        return D(hn, N, pt);
+        ((ft = ft || Be !== void 0 ? M() : (Oe ?? re ?? X).end), Be || (Be = i(N, ft, $, ne)));
+        let yn = y.createJSDocTypedefTag(X, re, Oe, Be);
+        return D(yn, N, ft);
       }
       function Sp(N) {
         let X = t.getTokenStart();
         if (!kt(u())) return;
-        let $ = pi();
-        if (Je(25)) {
+        let $ = fi();
+        if (Re(25)) {
           let ne = Sp(!0),
             re = y.createModuleDeclaration(void 0, $, ne, N ? 8 : void 0);
           return D(re, X);
         }
         return (N && ($.flags |= 4096), $);
       }
-      function cy(N) {
+      function ly(N) {
         let X = M(),
           $,
           ne;
         for (; ($ = ue(() => wp(4, N)));) {
           if ($.kind === 346) {
-            un($.tagName, E.A_JSDoc_template_tag_may_not_follow_a_typedef_callback_or_overload_tag);
+            pn($.tagName, k.A_JSDoc_template_tag_may_not_follow_a_typedef_callback_or_overload_tag);
             break;
           }
-          ne = An(ne, $);
+          ne = Cn(ne, $);
         }
-        return Dt(ne || [], X);
+        return Pt(ne || [], X);
       }
-      function wd(N, X) {
-        let $ = cy(X),
+      function Ed(N, X) {
+        let $ = ly(X),
           ne = ue(() => {
-            if (Yi(60)) {
+            if (Hi(60)) {
               let re = r(X);
               if (re && re.kind === 343) return re;
             }
           });
         return D(y.createJSDocSignature(void 0, $, ne), N);
       }
-      function ly(N, X, $, ne) {
-        let re = Sp();
-        wn();
-        let Oe = _($),
-          Be = wd(N, $);
-        Oe || (Oe = i(N, M(), $, ne));
-        let pt = Oe !== void 0 ? M() : Be.end;
-        return D(y.createJSDocCallbackTag(X, Be, re, Oe), N, pt);
-      }
       function uy(N, X, $, ne) {
-        wn();
-        let re = _($),
-          Oe = wd(N, $);
+        let re = Sp();
+        En();
+        let Oe = o($),
+          Be = Ed(N, $);
+        Oe || (Oe = i(N, M(), $, ne));
+        let ft = Oe !== void 0 ? M() : Be.end;
+        return D(y.createJSDocCallbackTag(X, Be, re, Oe), N, ft);
+      }
+      function py(N, X, $, ne) {
+        En();
+        let re = o($),
+          Oe = Ed(N, $);
         re || (re = i(N, M(), $, ne));
         let Be = re !== void 0 ? M() : Oe.end;
         return D(y.createJSDocOverloadTag(X, Oe, re), N, Be);
       }
-      function py(N, X) {
-        for (; !et(N) || !et(X);)
-          if (!et(N) && !et(X) && N.right.escapedText === X.right.escapedText) ((N = N.left), (X = X.left));
+      function fy(N, X) {
+        for (; !tt(N) || !tt(X);)
+          if (!tt(N) && !tt(X) && N.right.escapedText === X.right.escapedText) ((N = N.left), (X = X.left));
           else return !1;
         return N.escapedText === X.escapedText;
       }
-      function fy(N) {
+      function dy(N) {
         return wp(1, N);
       }
       function wp(N, X, $) {
@@ -28569,8 +28569,8 @@ var na;
           switch (ze()) {
             case 60:
               if (ne) {
-                let Oe = dy(N, X);
-                return Oe && (Oe.kind === 342 || Oe.kind === 349) && $ && (et(Oe.name) || !py($, Oe.name.left))
+                let Oe = my(N, X);
+                return Oe && (Oe.kind === 342 || Oe.kind === 349) && $ && (tt(Oe.name) || !fy($, Oe.name.left))
                   ? !1
                   : Oe;
               }
@@ -28589,16 +28589,16 @@ var na;
               return !1;
           }
       }
-      function dy(N, X) {
+      function my(N, X) {
         q.assert(u() === 60);
         let $ = t.getTokenFullStart();
         ze();
-        let ne = pi(),
-          re = J(),
+        let ne = fi(),
+          re = R(),
           Oe;
         switch (ne.escapedText) {
           case "type":
-            return N === 1 && xd($, ne);
+            return N === 1 && Td($, ne);
           case "prop":
           case "property":
             Oe = 1;
@@ -28611,80 +28611,80 @@ var na;
           case "template":
             return kd($, ne, X, re);
           case "this":
-            return Sd($, ne, X, re);
+            return wd($, ne, X, re);
           default:
             return !1;
         }
-        return N & Oe ? Wi($, ne, N, X) : !1;
-      }
-      function my() {
-        let N = M(),
-          X = Yi(23);
-        X && wn();
-        let $ = Jn(!1, !0),
-          ne = pi(E.Unexpected_token_A_type_parameter_name_was_expected_without_curly_braces),
-          re;
-        if ((X && (wn(), j(64), (re = St(16777216, ys)), j(24)), !ea(ne)))
-          return D(y.createTypeParameterDeclaration($, ne, void 0, re), N);
+        return N & Oe ? Gi($, ne, N, X) : !1;
       }
       function hy() {
         let N = M(),
+          X = Hi(23);
+        X && En();
+        let $ = Jn(!1, !0),
+          ne = fi(k.Unexpected_token_A_type_parameter_name_was_expected_without_curly_braces),
+          re;
+        if ((X && (En(), j(64), (re = wt(16777216, ys)), j(24)), !ta(ne)))
+          return D(y.createTypeParameterDeclaration($, ne, void 0, re), N);
+      }
+      function yy() {
+        let N = M(),
           X = [];
         do {
-          wn();
-          let $ = my();
-          ($ !== void 0 && X.push($), J());
-        } while (Yi(28));
-        return Dt(X, N);
+          En();
+          let $ = hy();
+          ($ !== void 0 && X.push($), R());
+        } while (Hi(28));
+        return Pt(X, N);
       }
       function kd(N, X, $, ne) {
         let re = u() === 19 ? m() : void 0,
-          Oe = hy();
+          Oe = yy();
         return D(y.createJSDocTemplateTag(X, re, Oe, i(N, M(), $, ne)), N);
       }
-      function Yi(N) {
+      function Hi(N) {
         return u() === N ? (ze(), !0) : !1;
       }
-      function yy() {
-        let N = pi();
-        for (Je(23) && j(24); Je(25);) {
-          let X = pi();
-          (Je(23) && j(24), (N = ru(N, X)));
+      function gy() {
+        let N = fi();
+        for (Re(23) && j(24); Re(25);) {
+          let X = fi();
+          (Re(23) && j(24), (N = ru(N, X)));
         }
         return N;
       }
-      function pi(N) {
-        if (!kt(u())) return Yt(80, !N, N || E.Identifier_expected);
-        vn++;
+      function fi(N) {
+        if (!kt(u())) return $t(80, !N, N || k.Identifier_expected);
+        xn++;
         let X = t.getTokenStart(),
           $ = t.getTokenEnd(),
           ne = u(),
-          re = qr(t.getTokenValue()),
+          re = Fr(t.getTokenValue()),
           Oe = D(pe(re, ne), X, $);
         return (ze(), Oe);
       }
     }
   })((sl = e.JSDocParser || (e.JSDocParser = {})));
-})(na || (na = {}));
-var Em = new WeakSet();
-function Qv(e) {
-  (Em.has(e) && q.fail("Source file has already been incrementally parsed"), Em.add(e));
-}
-var xh = new WeakSet();
+})(ra || (ra = {}));
+var Am = new WeakSet();
 function Kv(e) {
-  return xh.has(e);
+  (Am.has(e) && q.fail("Source file has already been incrementally parsed"), Am.add(e));
+}
+var Th = new WeakSet();
+function Zv(e) {
+  return Th.has(e);
 }
 function Kp(e) {
-  xh.add(e);
+  Th.add(e);
 }
 var Dl;
 ((e) => {
-  function t(A, R, pe, xe) {
-    if (((xe = xe || q.shouldAssert(2)), y(A, R, pe, xe), Dg(pe))) return A;
+  function t(A, J, pe, xe) {
+    if (((xe = xe || q.shouldAssert(2)), y(A, J, pe, xe), Pg(pe))) return A;
     if (A.statements.length === 0)
-      return na.parseSourceFile(
+      return ra.parseSourceFile(
         A.fileName,
-        R,
+        J,
         A.languageVersion,
         void 0,
         !0,
@@ -28692,19 +28692,19 @@ var Dl;
         A.setExternalModuleIndicator,
         A.jsDocParsingMode,
       );
-    (Qv(A), na.fixupParentReferences(A));
+    (Kv(A), ra.fixupParentReferences(A));
     let be = A.text,
       me = G(A),
       O = l(A, pe);
-    (y(A, R, O, xe),
+    (y(A, J, O, xe),
       q.assert(O.span.start <= pe.span.start),
-      q.assert(Dr(O.span) === Dr(pe.span)),
-      q.assert(Dr(r_(O)) === Dr(r_(pe))));
-    let ae = r_(O).length - O.span.length;
-    v(A, O.span.start, Dr(O.span), Dr(r_(O)), ae, be, R, xe);
-    let Le = na.parseSourceFile(
+      q.assert(Pr(O.span) === Pr(pe.span)),
+      q.assert(Pr(ro(O)) === Pr(ro(pe))));
+    let ae = ro(O).length - O.span.length;
+    b(A, O.span.start, Pr(O.span), Pr(ro(O)), ae, be, J, xe);
+    let Le = ra.parseSourceFile(
       A.fileName,
-      R,
+      J,
       A.languageVersion,
       me,
       !0,
@@ -28713,50 +28713,50 @@ var Dl;
       A.jsDocParsingMode,
     );
     return (
-      (Le.commentDirectives = a(A.commentDirectives, Le.commentDirectives, O.span.start, Dr(O.span), ae, be, R, xe)),
+      (Le.commentDirectives = a(A.commentDirectives, Le.commentDirectives, O.span.start, Pr(O.span), ae, be, J, xe)),
       (Le.impliedNodeFormat = A.impliedNodeFormat),
-      Iv(A, Le),
+      Ov(A, Le),
       Le
     );
   }
   e.updateSourceFile = t;
-  function a(A, R, pe, xe, be, me, O, ae) {
-    if (!A) return R;
+  function a(A, J, pe, xe, be, me, O, ae) {
+    if (!A) return J;
     let Le,
       V = !1;
     for (let Y of A) {
-      let { range: mt, type: ar } = Y;
-      if (mt.end < pe) Le = An(Le, Y);
-      else if (mt.pos > xe) {
-        oe();
-        let gn = { range: { pos: mt.pos + be, end: mt.end + be }, type: ar };
-        ((Le = An(Le, gn)), ae && q.assert(me.substring(mt.pos, mt.end) === O.substring(gn.range.pos, gn.range.end)));
+      let { range: ht, type: sr } = Y;
+      if (ht.end < pe) Le = Cn(Le, Y);
+      else if (ht.pos > xe) {
+        _e();
+        let bn = { range: { pos: ht.pos + be, end: ht.end + be }, type: sr };
+        ((Le = Cn(Le, bn)), ae && q.assert(me.substring(ht.pos, ht.end) === O.substring(bn.range.pos, bn.range.end)));
       }
     }
-    return (oe(), Le);
-    function oe() {
-      V || ((V = !0), Le ? R && Le.push(...R) : (Le = R));
+    return (_e(), Le);
+    function _e() {
+      V || ((V = !0), Le ? J && Le.push(...J) : (Le = J));
     }
   }
-  function s(A, R, pe, xe, be, me, O) {
+  function s(A, J, pe, xe, be, me, O) {
     pe ? Le(A) : ae(A);
     return;
     function ae(V) {
-      let oe = "";
+      let _e = "";
       if (
-        (O && f(V) && (oe = be.substring(V.pos, V.end)),
-        nm(V, R),
-        vi(V, V.pos + xe, V.end + xe),
-        O && f(V) && q.assert(oe === me.substring(V.pos, V.end)),
-        $t(V, ae, Le),
-        Zi(V))
+        (O && f(V) && (_e = be.substring(V.pos, V.end)),
+        rm(V, J),
+        xi(V, V.pos + xe, V.end + xe),
+        O && f(V) && q.assert(_e === me.substring(V.pos, V.end)),
+        Zt(V, ae, Le),
+        ea(V))
       )
         for (let Y of V.jsDoc) ae(Y);
-      b(V, O);
+      v(V, O);
     }
     function Le(V) {
-      vi(V, V.pos + xe, V.end + xe);
-      for (let oe of V) ae(oe);
+      xi(V, V.pos + xe, V.end + xe);
+      for (let _e of V) ae(_e);
     }
   }
   function f(A) {
@@ -28768,8 +28768,8 @@ var Dl;
     }
     return !1;
   }
-  function h(A, R, pe, xe, be) {
-    (q.assert(A.end >= R, "Adjusting an element that was entirely before the change range"),
+  function h(A, J, pe, xe, be) {
+    (q.assert(A.end >= J, "Adjusting an element that was entirely before the change range"),
       q.assert(A.pos <= pe, "Adjusting an element that was entirely after the change range"),
       q.assert(A.pos <= A.end));
     let me = Math.min(A.pos, xe),
@@ -28778,104 +28778,104 @@ var Dl;
       let ae = A.parent;
       (q.assertGreaterThanOrEqual(me, ae.pos), q.assertLessThanOrEqual(O, ae.end));
     }
-    vi(A, me, O);
+    xi(A, me, O);
   }
-  function b(A, R) {
-    if (R) {
+  function v(A, J) {
+    if (J) {
       let pe = A.pos,
         xe = (be) => {
           (q.assert(be.pos >= pe), (pe = be.end));
         };
-      if (Zi(A)) for (let be of A.jsDoc) xe(be);
-      ($t(A, xe), q.assert(pe <= A.end));
+      if (ea(A)) for (let be of A.jsDoc) xe(be);
+      (Zt(A, xe), q.assert(pe <= A.end));
     }
   }
-  function v(A, R, pe, xe, be, me, O, ae) {
+  function b(A, J, pe, xe, be, me, O, ae) {
     Le(A);
     return;
-    function Le(oe) {
-      if ((q.assert(oe.pos <= oe.end), oe.pos > pe)) {
-        s(oe, A, !1, be, me, O, ae);
+    function Le(_e) {
+      if ((q.assert(_e.pos <= _e.end), _e.pos > pe)) {
+        s(_e, A, !1, be, me, O, ae);
         return;
       }
-      let Y = oe.end;
-      if (Y >= R) {
-        if ((Kp(oe), nm(oe, A), h(oe, R, pe, xe, be), $t(oe, Le, V), Zi(oe))) for (let mt of oe.jsDoc) Le(mt);
-        b(oe, ae);
+      let Y = _e.end;
+      if (Y >= J) {
+        if ((Kp(_e), rm(_e, A), h(_e, J, pe, xe, be), Zt(_e, Le, V), ea(_e))) for (let ht of _e.jsDoc) Le(ht);
+        v(_e, ae);
         return;
       }
-      q.assert(Y < R);
+      q.assert(Y < J);
     }
-    function V(oe) {
-      if ((q.assert(oe.pos <= oe.end), oe.pos > pe)) {
-        s(oe, A, !0, be, me, O, ae);
+    function V(_e) {
+      if ((q.assert(_e.pos <= _e.end), _e.pos > pe)) {
+        s(_e, A, !0, be, me, O, ae);
         return;
       }
-      let Y = oe.end;
-      if (Y >= R) {
-        (Kp(oe), h(oe, R, pe, xe, be));
-        for (let mt of oe) Le(mt);
+      let Y = _e.end;
+      if (Y >= J) {
+        (Kp(_e), h(_e, J, pe, xe, be));
+        for (let ht of _e) Le(ht);
         return;
       }
-      q.assert(Y < R);
+      q.assert(Y < J);
     }
   }
-  function l(A, R) {
-    let xe = R.span.start;
+  function l(A, J) {
+    let xe = J.span.start;
     for (let O = 0; xe > 0 && O <= 1; O++) {
       let ae = W(A, xe);
       q.assert(ae.pos <= xe);
       let Le = ae.pos;
       xe = Math.max(0, Le - 1);
     }
-    let be = Cg(xe, Dr(R.span)),
-      me = R.newLength + (R.span.start - xe);
-    return r1(be, me);
+    let be = Dg(xe, Pr(J.span)),
+      me = J.newLength + (J.span.start - xe);
+    return i1(be, me);
   }
-  function W(A, R) {
+  function W(A, J) {
     let pe = A,
       xe;
-    if (($t(A, me), xe)) {
+    if ((Zt(A, me), xe)) {
       let O = be(xe);
       O.pos > pe.pos && (pe = O);
     }
     return pe;
     function be(O) {
       for (;;) {
-        let ae = fb(O);
+        let ae = db(O);
         if (ae) O = ae;
         else return O;
       }
     }
     function me(O) {
-      if (!ea(O))
-        if (O.pos <= R) {
-          if ((O.pos >= pe.pos && (pe = O), R < O.end)) return ($t(O, me), !0);
-          (q.assert(O.end <= R), (xe = O));
-        } else return (q.assert(O.pos > R), !0);
+      if (!ta(O))
+        if (O.pos <= J) {
+          if ((O.pos >= pe.pos && (pe = O), J < O.end)) return (Zt(O, me), !0);
+          (q.assert(O.end <= J), (xe = O));
+        } else return (q.assert(O.pos > J), !0);
     }
   }
-  function y(A, R, pe, xe) {
+  function y(A, J, pe, xe) {
     let be = A.text;
-    if (pe && (q.assert(be.length - pe.span.length + pe.newLength === R.length), xe || q.shouldAssert(3))) {
+    if (pe && (q.assert(be.length - pe.span.length + pe.newLength === J.length), xe || q.shouldAssert(3))) {
       let me = be.substr(0, pe.span.start),
-        O = R.substr(0, pe.span.start);
+        O = J.substr(0, pe.span.start);
       q.assert(me === O);
-      let ae = be.substring(Dr(pe.span), be.length),
-        Le = R.substring(Dr(r_(pe)), R.length);
+      let ae = be.substring(Pr(pe.span), be.length),
+        Le = J.substring(Pr(ro(pe)), J.length);
       q.assert(ae === Le);
     }
   }
   function G(A) {
-    let R = A.statements,
+    let J = A.statements,
       pe = 0;
-    q.assert(pe < R.length);
-    let xe = R[pe],
+    q.assert(pe < J.length);
+    let xe = J[pe],
       be = -1;
     return {
       currentNode(O) {
         return (
-          O !== be && (xe && xe.end === O && pe < R.length - 1 && (pe++, (xe = R[pe])), (!xe || xe.pos !== O) && me(O)),
+          O !== be && (xe && xe.end === O && pe < J.length - 1 && (pe++, (xe = J[pe])), (!xe || xe.pos !== O) && me(O)),
           (be = O),
           q.assert(!xe || xe.pos === O),
           xe
@@ -28883,18 +28883,18 @@ var Dl;
       },
     };
     function me(O) {
-      ((R = void 0), (pe = -1), (xe = void 0), $t(A, ae, Le));
+      ((J = void 0), (pe = -1), (xe = void 0), Zt(A, ae, Le));
       return;
       function ae(V) {
-        return O >= V.pos && O < V.end ? ($t(V, ae, Le), !0) : !1;
+        return O >= V.pos && O < V.end ? (Zt(V, ae, Le), !0) : !1;
       }
       function Le(V) {
         if (O >= V.pos && O < V.end)
-          for (let oe = 0; oe < V.length; oe++) {
-            let Y = V[oe];
+          for (let _e = 0; _e < V.length; _e++) {
+            let Y = V[_e];
             if (Y) {
-              if (Y.pos === O) return ((R = V), (pe = oe), (xe = Y), !0);
-              if (Y.pos < O && O < Y.end) return ($t(Y, ae, Le), !0);
+              if (Y.pos === O) return ((J = V), (pe = _e), (xe = Y), !0);
+              if (Y.pos < O && O < Y.end) return (Zt(Y, ae, Le), !0);
             }
           }
         return !1;
@@ -28902,33 +28902,33 @@ var Dl;
     }
   }
   e.createSyntaxCursor = G;
-  let k;
+  let E;
   ((A) => {
     A[(A.Value = -1)] = "Value";
-  })(k || (k = {}));
+  })(E || (E = {}));
 })(Dl || (Dl = {}));
-/** @returns {boolean} */ function Zv(/** @type {string} */ e) {
-  return e6(e) !== void 0;
+/** @returns {boolean} */ function e6(/** @type {string} */ e) {
+  return t6(e) !== void 0;
 }
-/** @returns {string | undefined} */ function e6(/** @type {string} */ e) {
-  let t = Fm(e, Mb, !1);
+/** @returns {string | undefined} */ function t6(/** @type {string} */ e) {
+  let t = zm(e, Lb, !1);
   if (t) return t;
-  if (Ky(e, ".ts")) {
-    let a = qm(e),
+  if (Zy(e, ".ts")) {
+    let a = Fm(e),
       s = a.lastIndexOf(".d.");
     if (s >= 0) return a.substring(s);
   }
 }
-function t6(e, /** @type {number} */ t, /** @type {number} */ a, s) {
+function n6(e, /** @type {number} */ t, /** @type {number} */ a, s) {
   if (e) {
     if (e === "import") return 99;
     if (e === "require") return 1;
-    s(t, a - t, E.resolution_mode_should_be_either_require_or_import);
+    s(t, a - t, k.resolution_mode_should_be_either_require_or_import);
   }
 }
-function n6(/** @type {InstanceType<typeof d6>} */ e, /** @type {string} */ t) {
+function r6(/** @type {InstanceType<typeof m6>} */ e, /** @type {string} */ t) {
   let a = [];
-  for (let s of Fp(t, 0) || Tt) {
+  for (let s of Fp(t, 0) || St) {
     let f = t.substring(s.pos, s.end);
     _6(a, s, f);
   }
@@ -28942,7 +28942,7 @@ function n6(/** @type {InstanceType<typeof d6>} */ e, /** @type {string} */ t) {
     e.pragmas.set(s.name, s.args);
   }
 }
-function r6(/** @type {d6} */ e, t) {
+function i6(/** @type {m6} */ e, t) {
   ((e.checkJsDirective = void 0),
     (e.referencedFiles = []),
     (e.typeReferenceDirectives = []),
@@ -28953,45 +28953,45 @@ function r6(/** @type {d6} */ e, t) {
         case "reference": {
           let f = e.referencedFiles,
             h = e.typeReferenceDirectives,
-            b = e.libReferenceDirectives;
-          qn(Ep(a), (v) => {
-            let { types: l, lib: W, path: y, ["resolution-mode"]: G, preserve: k } = v.arguments,
-              A = k === "true" ? !0 : void 0;
-            if (v.arguments["no-default-lib"] !== "true")
+            v = e.libReferenceDirectives;
+          Fn(kp(a), (b) => {
+            let { types: l, lib: W, path: y, ["resolution-mode"]: G, preserve: E } = b.arguments,
+              A = E === "true" ? !0 : void 0;
+            if (b.arguments["no-default-lib"] !== "true")
               if (l) {
-                let R = t6(G, l.pos, l.end, t);
+                let J = n6(G, l.pos, l.end, t);
                 h.push({
                   pos: l.pos,
                   end: l.end,
                   fileName: l.value,
-                  ...(R ? { resolutionMode: R } : {}),
+                  ...(J ? { resolutionMode: J } : {}),
                   ...(A ? { preserve: A } : {}),
                 });
               } else
                 W
-                  ? b.push({ pos: W.pos, end: W.end, fileName: W.value, ...(A ? { preserve: A } : {}) })
+                  ? v.push({ pos: W.pos, end: W.end, fileName: W.value, ...(A ? { preserve: A } : {}) })
                   : y
                     ? f.push({ pos: y.pos, end: y.end, fileName: y.value, ...(A ? { preserve: A } : {}) })
-                    : t(v.range.pos, v.range.end - v.range.pos, E.Invalid_reference_directive_syntax);
+                    : t(b.range.pos, b.range.end - b.range.pos, k.Invalid_reference_directive_syntax);
           });
           break;
         }
         case "amd-dependency": {
-          e.amdDependencies = Jp(Ep(a), (f) => ({ name: f.arguments.name, path: f.arguments.path }));
+          e.amdDependencies = Rp(kp(a), (f) => ({ name: f.arguments.name, path: f.arguments.path }));
           break;
         }
         case "amd-module": {
           if (a instanceof Array)
             for (let f of a)
               (e.moduleName &&
-                t(f.range.pos, f.range.end - f.range.pos, E.An_AMD_module_cannot_have_multiple_name_assignments),
+                t(f.range.pos, f.range.end - f.range.pos, k.An_AMD_module_cannot_have_multiple_name_assignments),
                 (e.moduleName = f.arguments.name));
           else e.moduleName = a.arguments.name;
           break;
         }
         case "ts-nocheck":
         case "ts-check": {
-          qn(Ep(a), (f) => {
+          Fn(kp(a), (f) => {
             (!e.checkJsDirective || f.range.pos > e.checkJsDirective.pos) &&
               (e.checkJsDirective = { enabled: s === "ts-check", end: f.range.end, pos: f.range.pos });
           });
@@ -29008,54 +29008,54 @@ function r6(/** @type {d6} */ e, t) {
     }));
 }
 var jp = new Map();
-/** @returns {RegExp} */ function i6(/** @type {string} */ e) {
+/** @returns {RegExp} */ function a6(/** @type {string} */ e) {
   if (jp.has(e)) return jp.get(e);
   let t = new RegExp(`(\\s${e}\\s*=\\s*)(?:(?:'([^']*)')|(?:"([^"]*)"))`, "im");
   return (jp.set(e, t), t);
 }
-var a6 = /^\/\/\/\s*<(\S+)\s.*?\/>/m,
-  s6 = /^\/\/\/?\s*@([^\s:]+)((?:[^\S\r\n]|:).*)?$/m;
+var s6 = /^\/\/\/\s*<(\S+)\s.*?\/>/m,
+  o6 = /^\/\/\/?\s*@([^\s:]+)((?:[^\S\r\n]|:).*)?$/m;
 function _6(e, t, /** @type {string} */ a) {
-  let s = t.kind === 2 && a6.exec(a);
+  let s = t.kind === 2 && s6.exec(a);
   if (s) {
     let h = s[1].toLowerCase(),
-      b = Bm[h];
-    if (!b || !(b.kind & 1)) return;
-    if (b.args) {
-      let v = {};
-      for (let l of b.args) {
-        let y = i6(l.name).exec(a);
+      v = qm[h];
+    if (!v || !(v.kind & 1)) return;
+    if (v.args) {
+      let b = {};
+      for (let l of v.args) {
+        let y = a6(l.name).exec(a);
         if (!y && !l.optional) return;
         if (y) {
           let G = y[2] || y[3];
           if (l.captureSpan) {
-            let k = t.pos + y.index + y[1].length + 1;
-            v[l.name] = { value: G, pos: k, end: k + G.length };
-          } else v[l.name] = G;
+            let E = t.pos + y.index + y[1].length + 1;
+            b[l.name] = { value: G, pos: E, end: E + G.length };
+          } else b[l.name] = G;
         }
       }
-      e.push({ name: h, args: { arguments: v, range: t } });
+      e.push({ name: h, args: { arguments: b, range: t } });
     } else e.push({ name: h, args: { arguments: {}, range: t } });
     return;
   }
-  let f = t.kind === 2 && s6.exec(a);
-  if (f) return Am(e, t, 2, f);
+  let f = t.kind === 2 && o6.exec(a);
+  if (f) return Cm(e, t, 2, f);
   if (t.kind === 3) {
     let h = /@(\S+)(\s+(?:\S.*)?)?$/gm,
-      b;
-    for (; (b = h.exec(a));) Am(e, t, 4, b);
+      v;
+    for (; (v = h.exec(a));) Cm(e, t, 4, v);
   }
 }
-function Am(e, t, /** @type {number} */ a, s) {
+function Cm(e, t, /** @type {number} */ a, s) {
   if (!s) return;
   let f = s[1].toLowerCase(),
-    h = Bm[f];
+    h = qm[f];
   if (!h || !(h.kind & a)) return;
-  let b = s[2],
-    v = o6(h, b);
-  v !== "fail" && e.push({ name: f, args: { arguments: v, range: t } });
+  let v = s[2],
+    b = c6(h, v);
+  b !== "fail" && e.push({ name: f, args: { arguments: b, range: t } });
 }
-function o6(e, /** @type {string} */ t) {
+function c6(e, /** @type {string} */ t) {
   if (!t) return {};
   if (!e.args) return {};
   let a = t.trim().split(/\s+/),
@@ -29068,7 +29068,7 @@ function o6(e, /** @type {string} */ t) {
   }
   return s;
 }
-/** @returns {boolean} */ function mi(/** @type {ed | Sh | wh | kh} */ e, /** @type {ed | Sh | wh | kh} */ t) {
+/** @returns {boolean} */ function hi(/** @type {ed | wh | Eh | kh} */ e, /** @type {ed | wh | Eh | kh} */ t) {
   return e.kind !== t.kind
     ? !1
     : e.kind === 80
@@ -29077,54 +29077,54 @@ function o6(e, /** @type {string} */ t) {
         ? !0
         : e.kind === 296
           ? e.namespace.escapedText === t.namespace.escapedText && e.name.escapedText === t.name.escapedText
-          : e.name.escapedText === t.name.escapedText && mi(e.expression, t.expression);
+          : e.name.escapedText === t.name.escapedText && hi(e.expression, t.expression);
 }
-var p_ = ff(w_.Latest, !0);
-/** @returns {ed | wh | Sh | kh} */ function Th(/** @type {number} */ e, /** @type {number} */ t, /** @type {number} */ a, /** @type {d6 | ed | wh | Sh | kh} */ s) {
-  /** @type {ed | Sh | wh | kh} */ let f = xf(e) ? new ed(e, t, a) : e === 80 ? new wh(80, t, a) : e === 81 ? new kh(81, t, a) : new Sh(e, t, a);
+var po = ff(Eo.Latest, !0);
+/** @returns {ed | Eh | wh | kh} */ function Sh(/** @type {number} */ e, /** @type {number} */ t, /** @type {number} */ a, /** @type {m6 | ed | Eh | wh | kh} */ s) {
+  /** @type {ed | wh | Eh | kh} */ let f = xf(e) ? new ed(e, t, a) : e === 80 ? new Eh(80, t, a) : e === 81 ? new kh(81, t, a) : new wh(e, t, a);
   return ((f.parent = s), (f.flags = s.flags & 101441536), f);
 }
 /**
  * the parent that the parser gives each node, and the properties that it gives nodes of some kinds, which are
  * other nodes
  * @property {ed} parent
- * @sideProperty {ed | wh | Sh | kh} [name]
- * @sideProperty {ed | wh | Sh | kh} [expression]
- * @sideProperty {ed | wh | Sh | kh} [questionDotToken]
- * @sideProperty {ed | wh | Sh | kh} [initializer]
- * @sideProperty {ed | wh | Sh | kh} [type]
- * @sideProperty {ed | wh | Sh | kh} [questionToken]
- * @sideProperty {ed | wh | Sh | kh} [exclamationToken]
- * @sideProperty {ed | wh | Sh | kh} [left]
- * @sideProperty {ed | wh | Sh | kh} [right]
- * @sideProperty {ed | wh | Sh | kh} [body]
- * @sideProperty {ed | wh | Sh | kh} [declarationList]
- * @sideProperty {ed | wh | Sh | kh} [operatorToken]
- * @sideProperty {ed | wh | Sh | kh} [dotDotDotToken]
- * @sideProperty {ed | wh | Sh | kh} [equalsGreaterThanToken]
- * @sideProperty {ed | wh | Sh | kh} [typeName]
- * @sideProperty {ed | wh | Sh | kh} [asteriskToken]
- * @sideProperty {ed | wh | Sh | kh} [importClause]
- * @sideProperty {ed | wh | Sh | kh} [propertyName]
- * @sideProperty {ed | wh | Sh | kh} [literal]
- * @sideProperty {ed | wh | Sh | kh} [moduleSpecifier]
- * @sideProperty {ed | wh | Sh | kh} [namedBindings]
- * @sideProperty {ed | wh | Sh | kh} [label]
- * @sideProperty {ed | wh | Sh | kh} [statement]
- * @sideProperty {ed | wh | Sh | kh} [thenStatement]
- * @sideProperty {ed | wh | Sh | kh} [elseStatement]
- * @sideProperty {ed | wh | Sh | kh} [condition]
- * @sideProperty {ed | wh | Sh | kh} [whenTrue]
- * @sideProperty {ed | wh | Sh | kh} [whenFalse]
- * @sideProperty {ed | wh | Sh | kh} [operand]
- * @sideProperty {ed | wh | Sh | kh} [argumentExpression]
- * @sideProperty {ed | wh | Sh | kh} [tagName]
- * @sideProperty {ed | wh | Sh | kh} [constraint]
- * @sideProperty {ed | wh | Sh | kh} [elementType]
- * @sideProperty {ed | wh | Sh | kh} [exprName]
- * @sideProperty {ed | wh | Sh | kh} [objectType]
- * @sideProperty {ed | wh | Sh | kh} [indexType]
- * @sideProperty {ed | wh | Sh | kh} [endOfFileToken]
+ * @sideProperty {ed | Eh | wh | kh} [name]
+ * @sideProperty {ed | Eh | wh | kh} [expression]
+ * @sideProperty {ed | Eh | wh | kh} [questionDotToken]
+ * @sideProperty {ed | Eh | wh | kh} [initializer]
+ * @sideProperty {ed | Eh | wh | kh} [type]
+ * @sideProperty {ed | Eh | wh | kh} [questionToken]
+ * @sideProperty {ed | Eh | wh | kh} [exclamationToken]
+ * @sideProperty {ed | Eh | wh | kh} [left]
+ * @sideProperty {ed | Eh | wh | kh} [right]
+ * @sideProperty {ed | Eh | wh | kh} [body]
+ * @sideProperty {ed | Eh | wh | kh} [declarationList]
+ * @sideProperty {ed | Eh | wh | kh} [operatorToken]
+ * @sideProperty {ed | Eh | wh | kh} [dotDotDotToken]
+ * @sideProperty {ed | Eh | wh | kh} [equalsGreaterThanToken]
+ * @sideProperty {ed | Eh | wh | kh} [typeName]
+ * @sideProperty {ed | Eh | wh | kh} [asteriskToken]
+ * @sideProperty {ed | Eh | wh | kh} [importClause]
+ * @sideProperty {ed | Eh | wh | kh} [propertyName]
+ * @sideProperty {ed | Eh | wh | kh} [literal]
+ * @sideProperty {ed | Eh | wh | kh} [moduleSpecifier]
+ * @sideProperty {ed | Eh | wh | kh} [namedBindings]
+ * @sideProperty {ed | Eh | wh | kh} [label]
+ * @sideProperty {ed | Eh | wh | kh} [statement]
+ * @sideProperty {ed | Eh | wh | kh} [thenStatement]
+ * @sideProperty {ed | Eh | wh | kh} [elseStatement]
+ * @sideProperty {ed | Eh | wh | kh} [condition]
+ * @sideProperty {ed | Eh | wh | kh} [whenTrue]
+ * @sideProperty {ed | Eh | wh | kh} [whenFalse]
+ * @sideProperty {ed | Eh | wh | kh} [operand]
+ * @sideProperty {ed | Eh | wh | kh} [argumentExpression]
+ * @sideProperty {ed | Eh | wh | kh} [tagName]
+ * @sideProperty {ed | Eh | wh | kh} [constraint]
+ * @sideProperty {ed | Eh | wh | kh} [elementType]
+ * @sideProperty {ed | Eh | wh | kh} [exprName]
+ * @sideProperty {ed | Eh | wh | kh} [objectType]
+ * @sideProperty {ed | Eh | wh | kh} [indexType]
+ * @sideProperty {ed | Eh | wh | kh} [endOfFileToken]
  */
 var ed = class {
   constructor(/** @type {number} */ e, /** @type {number} */ t, /** @type {number} */ a) {
@@ -29140,13 +29140,13 @@ var ed = class {
       (this.emitNode = void 0));
   }
   assertHasRealPosition(/** @type {string | undefined} */ e) {
-    q.assert(!v_(this.pos) && !v_(this.end), e || "Node must have a real position for this operation");
+    q.assert(!xo(this.pos) && !xo(this.end), e || "Node must have a real position for this operation");
   }
-  /** @returns {InstanceType<typeof d6>} */ getSourceFile() {
-    return bi(this);
+  /** @returns {InstanceType<typeof m6>} */ getSourceFile() {
+    return vi(this);
   }
-  /** @returns {number} */ getStart(/** @type {d6 | undefined} */ e, t) {
-    return (this.assertHasRealPosition(), kl(this, e, t));
+  /** @returns {number} */ getStart(/** @type {m6 | undefined} */ e, t) {
+    return (this.assertHasRealPosition(), El(this, e, t));
   }
   /** @returns {number} */ getFullStart() {
     return (this.assertHasRealPosition(), this.pos);
@@ -29154,7 +29154,7 @@ var ed = class {
   /** @returns {number} */ getEnd() {
     return (this.assertHasRealPosition(), this.end);
   }
-  /** @returns {number} */ getWidth(/** @type {d6} */ e) {
+  /** @returns {number} */ getWidth(/** @type {m6} */ e) {
     return (this.assertHasRealPosition(), this.getEnd() - this.getStart(e));
   }
   getFullWidth() {
@@ -29163,10 +29163,10 @@ var ed = class {
   getLeadingTriviaWidth(e) {
     return (this.assertHasRealPosition(), this.getStart(e) - this.pos);
   }
-  getFullText(/** @type {d6 | undefined} */ e) {
+  getFullText(/** @type {m6 | undefined} */ e) {
     return (this.assertHasRealPosition(), (e || this.getSourceFile()).text.substring(this.pos, this.end));
   }
-  /** @returns {string} */ getText(/** @type {d6 | undefined} */ e) {
+  /** @returns {string} */ getText(/** @type {m6 | undefined} */ e) {
     return (
       this.assertHasRealPosition(),
       e || (e = this.getSourceFile()),
@@ -29179,19 +29179,19 @@ var ed = class {
   getChildAt(e, t) {
     return this.getChildren(t)[e];
   }
-  /** @returns {any[]} */ getChildren(e = bi(this)) {
+  /** @returns {any[]} */ getChildren(e = vi(this)) {
     return (
       this.assertHasRealPosition(
         "Node without a real position cannot be scanned and thus has no token nodes - use forEachChild and collect the result if that's fine",
       ),
-      dh(this, e) ?? Nv(this, e, c6(this, e))
+      mh(this, e) ?? Iv(this, e, l6(this, e))
     );
   }
   getFirstToken(e) {
     this.assertHasRealPosition();
     let t = this.getChildren(e);
     if (!t.length) return;
-    let a = Dm(t, /** @returns {boolean} */ (/** @type {ed | Sh | wh | kh} */ s) => s.kind < 310 || s.kind > 352);
+    let a = Pm(t, /** @returns {boolean} */ (/** @type {ed | wh | Eh | kh} */ s) => s.kind < 310 || s.kind > 352);
     return a.kind < 167 ? a : a.getFirstToken(e);
   }
   getLastToken(e) {
@@ -29201,48 +29201,48 @@ var ed = class {
     if (a) return a.kind < 167 ? a : a.getLastToken(e);
   }
   forEachChild(/** @type {TsNodeVisitor} */ e, /** @type {TsNodesVisitor | undefined} */ t) {
-    return $t(this, e, t);
+    return Zt(this, e, t);
   }
 };
-function c6(/** @type {InstanceType<typeof d6> | InstanceType<typeof ed>} */ e, /** @type {InstanceType<typeof d6>} */ t) {
+function l6(/** @type {InstanceType<typeof m6> | InstanceType<typeof ed>} */ e, /** @type {InstanceType<typeof m6>} */ t) {
   let a = [];
-  if (m2(e))
+  if (h2(e))
     return (
-      e.forEachChild((/** @type {ed | Sh | wh | kh} */ b) => {
-        a.push(b);
+      e.forEachChild((/** @type {ed | wh | Eh | kh} */ v) => {
+        a.push(v);
       }),
       a
     );
-  p_.setText((t || e.getSourceFile()).text);
+  po.setText((t || e.getSourceFile()).text);
   let s = /** @type {number} */ (e.pos),
-    f = /** @type {TsNodeVisitor} */ ((/** @type {ed | Sh | wh | kh | undefined} */ b) => {
-      (f_(a, s, b.pos, e), a.push(b), (s = b.end));
+    f = /** @type {TsNodeVisitor} */ ((/** @type {ed | wh | Eh | kh | undefined} */ v) => {
+      (fo(a, s, v.pos, e), a.push(v), (s = v.end));
     }),
-    h = /** @type {TsNodesVisitor} */ ((/** @type {(ed | Sh | wh | kh)[]} */ b) => {
-      (f_(a, s, b.pos, e), a.push(l6(b, e)), (s = b.end));
+    h = /** @type {TsNodesVisitor} */ ((/** @type {(ed | wh | Eh | kh)[]} */ v) => {
+      (fo(a, s, v.pos, e), a.push(u6(v, e)), (s = v.end));
     });
-  return (qn(e.jsDoc, f), (s = e.pos), e.forEachChild(f, h), f_(a, s, e.end, e), p_.setText(void 0), a);
+  return (Fn(e.jsDoc, f), (s = e.pos), e.forEachChild(f, h), fo(a, s, e.end, e), po.setText(void 0), a);
 }
-function f_(/** @type {any[]} */ e, /** @type {number} */ t, /** @type {number} */ a, /** @type {ed | d6} */ s) {
-  for (p_.resetTokenState(t); t < a;) {
-    let f = p_.scan(),
-      h = p_.getTokenEnd();
+function fo(/** @type {any[]} */ e, /** @type {number} */ t, /** @type {number} */ a, /** @type {ed | m6} */ s) {
+  for (po.resetTokenState(t); t < a;) {
+    let f = po.scan(),
+      h = po.getTokenEnd();
     if (h <= a) {
       if (f === 80) {
-        if (Bb(s)) continue;
+        if (qb(s)) continue;
         q.fail(`Did not expect ${q.formatSyntaxKind(s.kind)} to have an Identifier in its trivia`);
       }
-      e.push(Th(f, t, h, s));
+      e.push(Sh(f, t, h, s));
     }
     if (((t = h), f === 1)) break;
   }
 }
-function l6(e, /** @type {ed | d6} */ t) {
-  let a = Th(353, e.pos, e.end, t),
+function u6(e, /** @type {ed | m6} */ t) {
+  let a = Sh(353, e.pos, e.end, t),
     s = [],
     f = e.pos;
-  for (let h of e) (f_(s, f, h.pos, t), s.push(h), (f = h.end));
-  return (f_(s, f, e.end, t), (a._children = s), a);
+  for (let h of e) (fo(s, f, h.pos, t), s.push(h), (f = h.end));
+  return (fo(s, f, e.end, t), (a._children = s), a);
 }
 /**
  * @property {ed} parent
@@ -29258,11 +29258,11 @@ var td = class {
         (this.parent = void 0),
         (this.emitNode = void 0));
     }
-    /** @returns {InstanceType<typeof d6>} */ getSourceFile() {
-      return bi(this);
+    /** @returns {InstanceType<typeof m6>} */ getSourceFile() {
+      return vi(this);
     }
-    /** @returns {number} */ getStart(/** @type {InstanceType<typeof d6>} */ e, t) {
-      return kl(this, e, t);
+    /** @returns {number} */ getStart(/** @type {InstanceType<typeof m6>} */ e, t) {
+      return El(this, e, t);
     }
     /** @returns {number} */ getFullStart() {
       return this.pos;
@@ -29270,7 +29270,7 @@ var td = class {
     /** @returns {number} */ getEnd() {
       return this.end;
     }
-    /** @returns {number} */ getWidth(/** @type {InstanceType<typeof d6>} */ e) {
+    /** @returns {number} */ getWidth(/** @type {InstanceType<typeof m6>} */ e) {
       return this.getEnd() - this.getStart(e);
     }
     getFullWidth() {
@@ -29279,10 +29279,10 @@ var td = class {
     getLeadingTriviaWidth(e) {
       return this.getStart(e) - this.pos;
     }
-    getFullText(/** @type {d6 | undefined} */ e) {
+    getFullText(/** @type {m6 | undefined} */ e) {
       return (e || this.getSourceFile()).text.substring(this.pos, this.end);
     }
-    /** @returns {string} */ getText(/** @type {d6 | undefined} */ e) {
+    /** @returns {string} */ getText(/** @type {m6 | undefined} */ e) {
       return (e || (e = this.getSourceFile()), e.text.substring(this.getStart(e), this.getEnd()));
     }
     getChildCount() {
@@ -29292,13 +29292,13 @@ var td = class {
       return this.getChildren()[e];
     }
     /** @returns {any[]} */ getChildren() {
-      return (this.kind === 1 && this.jsDoc) || Tt;
+      return (this.kind === 1 && this.jsDoc) || St;
     }
     getFirstToken() {}
     getLastToken() {}
     forEachChild() {}
   },
-  u6 = class {
+  p6 = class {
     constructor(e, t) {
       ((this.flags = e),
         (this.escapedName = t),
@@ -29333,16 +29333,16 @@ var td = class {
     getDocumentationComment(e) {
       if (!this.documentationComment)
         if (
-          ((this.documentationComment = Tt),
+          ((this.documentationComment = St),
           !this.declarations &&
-            Fd(this) &&
+            zd(this) &&
             this.links.target &&
-            Fd(this.links.target) &&
+            zd(this.links.target) &&
             this.links.target.links.tupleLabelDeclaration)
         ) {
           let t = this.links.target.links.tupleLabelDeclaration;
-          this.documentationComment = u_([t], e);
-        } else this.documentationComment = u_(this.declarations, e);
+          this.documentationComment = uo([t], e);
+        } else this.documentationComment = uo(this.declarations, e);
       return this.documentationComment;
     }
     getContextualDocumentationComment(e, t) {
@@ -29350,58 +29350,58 @@ var td = class {
         if (
           ul(e) &&
           (this.contextualGetAccessorDocumentationComment ||
-            ((this.contextualGetAccessorDocumentationComment = Tt),
-            (this.contextualGetAccessorDocumentationComment = u_(Qr(this.declarations, ul), t))),
-          s_(this.contextualGetAccessorDocumentationComment))
+            ((this.contextualGetAccessorDocumentationComment = St),
+            (this.contextualGetAccessorDocumentationComment = uo(Kr(this.declarations, ul), t))),
+          so(this.contextualGetAccessorDocumentationComment))
         )
           return this.contextualGetAccessorDocumentationComment;
         if (
           ll(e) &&
           (this.contextualSetAccessorDocumentationComment ||
-            ((this.contextualSetAccessorDocumentationComment = Tt),
-            (this.contextualSetAccessorDocumentationComment = u_(Qr(this.declarations, ll), t))),
-          s_(this.contextualSetAccessorDocumentationComment))
+            ((this.contextualSetAccessorDocumentationComment = St),
+            (this.contextualSetAccessorDocumentationComment = uo(Kr(this.declarations, ll), t))),
+          so(this.contextualSetAccessorDocumentationComment))
         )
           return this.contextualSetAccessorDocumentationComment;
       }
       return this.getDocumentationComment(t);
     }
     getJsDocTags(e) {
-      return (this.tags === void 0 && ((this.tags = Tt), (this.tags = vl(this.declarations, e))), this.tags);
+      return (this.tags === void 0 && ((this.tags = St), (this.tags = vl(this.declarations, e))), this.tags);
     }
     getContextualJsDocTags(e, t) {
       if (e) {
         if (
           ul(e) &&
           (this.contextualGetAccessorTags ||
-            ((this.contextualGetAccessorTags = Tt),
-            (this.contextualGetAccessorTags = vl(Qr(this.declarations, ul), t))),
-          s_(this.contextualGetAccessorTags))
+            ((this.contextualGetAccessorTags = St),
+            (this.contextualGetAccessorTags = vl(Kr(this.declarations, ul), t))),
+          so(this.contextualGetAccessorTags))
         )
           return this.contextualGetAccessorTags;
         if (
           ll(e) &&
           (this.contextualSetAccessorTags ||
-            ((this.contextualSetAccessorTags = Tt),
-            (this.contextualSetAccessorTags = vl(Qr(this.declarations, ll), t))),
-          s_(this.contextualSetAccessorTags))
+            ((this.contextualSetAccessorTags = St),
+            (this.contextualSetAccessorTags = vl(Kr(this.declarations, ll), t))),
+          so(this.contextualSetAccessorTags))
         )
           return this.contextualSetAccessorTags;
       }
       return this.getJsDocTags(t);
     }
   },
-  Sh = class extends td {
-    constructor(/** @type {int} */ e, /** @type {number} */ t, /** @type {number} */ a) {
-      super(e, t, a);
-    }
-  },
   wh = class extends td {
     constructor(/** @type {int} */ e, /** @type {number} */ t, /** @type {number} */ a) {
       super(e, t, a);
     }
+  },
+  Eh = class extends td {
+    constructor(/** @type {int} */ e, /** @type {number} */ t, /** @type {number} */ a) {
+      super(e, t, a);
+    }
     /** @returns {string} */ get text() {
-      return Pn(this);
+      return Nn(this);
     }
   },
   kh = class extends td {
@@ -29409,10 +29409,10 @@ var td = class {
       super(e, t, a);
     }
     /** @returns {string} */ get text() {
-      return Pn(this);
+      return Nn(this);
     }
   },
-  p6 = class {
+  f6 = class {
     constructor(e, t) {
       ((this.flags = t), (this.checker = e));
     }
@@ -29495,7 +29495,7 @@ var td = class {
       if (Ip(this) & 4) return this.checker.getTypeArguments(this);
     }
   },
-  f6 = class {
+  d6 = class {
     constructor(e, t) {
       ((this.flags = t), (this.checker = e));
     }
@@ -29513,37 +29513,37 @@ var td = class {
     }
     getTypeParameterAtPosition(e) {
       let t = this.checker.getParameterType(this, e);
-      if (t.isIndexType() && Ub(t.type)) {
+      if (t.isIndexType() && Bb(t.type)) {
         let a = t.type.getConstraint();
         if (a) return this.checker.getIndexType(a);
       }
       return t;
     }
     getDocumentationComment() {
-      return this.documentationComment || (this.documentationComment = u_(Up(this.declaration), this.checker));
+      return this.documentationComment || (this.documentationComment = uo(Up(this.declaration), this.checker));
     }
     getJsDocTags() {
       return this.jsDocTags || (this.jsDocTags = vl(Up(this.declaration), this.checker));
     }
   };
-function Eh(e) {
-  return c1(e).some((t) => t.tagName.text === "inheritDoc" || t.tagName.text === "inheritdoc");
+function Ah(e) {
+  return l1(e).some((t) => t.tagName.text === "inheritDoc" || t.tagName.text === "inheritdoc");
 }
 function vl(e, t) {
-  if (!e) return Tt;
+  if (!e) return St;
   let a = ts_JsDoc_exports.getJsDocTagsFromDeclarations(e, t);
-  if (t && (a.length === 0 || e.some(Eh))) {
+  if (t && (a.length === 0 || e.some(Ah))) {
     let s = new Set();
     for (let f of e) {
-      let h = Ah(t, f, (b) => {
-        var v;
-        if (!s.has(b))
+      let h = Ch(t, f, (v) => {
+        var b;
+        if (!s.has(v))
           return (
-            s.add(b),
+            s.add(v),
             f.kind === 178 || f.kind === 179
-              ? b.getContextualJsDocTags(f, t)
-              : ((v = b.declarations) == null ? void 0 : v.length) === 1
-                ? b.getJsDocTags(t)
+              ? v.getContextualJsDocTags(f, t)
+              : ((b = v.declarations) == null ? void 0 : b.length) === 1
+                ? v.getJsDocTags(t)
                 : void 0
           );
       });
@@ -29552,17 +29552,17 @@ function vl(e, t) {
   }
   return a;
 }
-function u_(e, t) {
-  if (!e) return Tt;
+function uo(e, t) {
+  if (!e) return St;
   let a = ts_JsDoc_exports.getJsDocCommentsFromDeclarations(e, t);
-  if (t && (a.length === 0 || e.some(Eh))) {
+  if (t && (a.length === 0 || e.some(Ah))) {
     let s = new Set();
     for (let f of e) {
-      let h = Ah(t, f, (b) => {
-        if (!s.has(b))
+      let h = Ch(t, f, (v) => {
+        if (!s.has(v))
           return (
-            s.add(b),
-            f.kind === 178 || f.kind === 179 ? b.getContextualDocumentationComment(f, t) : b.getDocumentationComment(t)
+            s.add(v),
+            f.kind === 178 || f.kind === 179 ? v.getContextualDocumentationComment(f, t) : v.getDocumentationComment(t)
           );
       });
       h && (a = a.length === 0 ? h.slice() : h.concat(lineBreakPart(), a));
@@ -29570,14 +29570,14 @@ function u_(e, t) {
   }
   return a;
 }
-function Ah(e, t, a) {
+function Ch(e, t, a) {
   var s;
   let f = ((s = t.parent) == null ? void 0 : s.kind) === 177 ? t.parent.parent : t.parent;
   if (!f) return;
-  let h = nb(t);
-  return xy(Y2(f), (b) => {
-    let v = e.getTypeAtLocation(b),
-      l = h && v.symbol ? e.getTypeOfSymbol(v.symbol) : v,
+  let h = rb(t);
+  return Ty(H2(f), (v) => {
+    let b = e.getTypeAtLocation(v),
+      l = h && b.symbol ? e.getTypeOfSymbol(b.symbol) : b,
       W = e.getPropertyOfType(l, t.symbol.name);
     return W ? a(W) : void 0;
   });
@@ -29586,21 +29586,21 @@ function Ah(e, t, a) {
  * @property {string} [text]
  * @property {number[]} [lineMap]
  */
-var d6 = class extends ed {
+var m6 = class extends ed {
     constructor(/** @type {int} */ e, /** @type {number} */ t, /** @type {number} */ a) {
       super(e, t, a);
     }
     update(e, t) {
-      return $v(this, e, t);
+      return Qv(this, e, t);
     }
     /** @returns {TsLineAndCharacter} */ getLineAndCharacterOfPosition(/** @type {number} */ e) {
-      return $m(this, e);
+      return Qm(this, e);
     }
     getLineStarts() {
       return qp(this);
     }
     getPositionOfLineAndCharacter(e, t, a) {
-      return gg(qp(this), e, t, this.text, a);
+      return bg(qp(this), e, t, this.text, a);
     }
     getLineEndOfPosition(e) {
       let { line: t } = this.getLineAndCharacterOfPosition(e),
@@ -29621,19 +29621,19 @@ var d6 = class extends ed {
       );
     }
     computeNamedDeclarations() {
-      let e = Ly();
+      let e = jy();
       return (this.forEachChild(f), e);
       function t(h) {
-        let b = s(h);
-        b && e.add(b, h);
+        let v = s(h);
+        v && e.add(v, h);
       }
       function a(h) {
-        let b = e.get(h);
-        return (b || e.set(h, (b = [])), b);
+        let v = e.get(h);
+        return (v || e.set(h, (v = [])), v);
       }
       function s(h) {
-        let b = yf(h);
-        return b && (Of(b) && yr(b.expression) ? b.expression.name.text : p1(b) ? getNameFromPropertyName(b) : void 0);
+        let v = yf(h);
+        return v && (Of(v) && gr(v.expression) ? v.expression.name.text : f1(v) ? getNameFromPropertyName(v) : void 0);
       }
       function f(h) {
         switch (h.kind) {
@@ -29641,16 +29641,16 @@ var d6 = class extends ed {
           case 219:
           case 175:
           case 174:
-            let b = h,
-              v = s(b);
-            if (v) {
-              let y = a(v),
+            let v = h,
+              b = s(v);
+            if (b) {
+              let y = a(b),
                 G = za(y);
-              G && b.parent === G.parent && b.symbol === G.symbol
-                ? b.body && !G.body && (y[y.length - 1] = b)
-                : y.push(b);
+              G && v.parent === G.parent && v.symbol === G.symbol
+                ? v.body && !G.body && (y[y.length - 1] = v)
+                : y.push(v);
             }
-            $t(h, f);
+            Zt(h, f);
             break;
           case 264:
           case 232:
@@ -29666,15 +29666,15 @@ var d6 = class extends ed {
           case 178:
           case 179:
           case 188:
-            (t(h), $t(h, f));
+            (t(h), Zt(h, f));
             break;
           case 170:
-            if (!E_(h, 31)) break;
+            if (!Ao(h, 31)) break;
           case 261:
           case 209: {
             let y = h;
-            if (s2(y.name)) {
-              $t(y.name, f);
+            if (o2(y.name)) {
+              Zt(y.name, f);
               break;
             }
             y.initializer && f(y.initializer);
@@ -29686,44 +29686,44 @@ var d6 = class extends ed {
             break;
           case 279:
             let l = h;
-            l.exportClause && (ah(l.exportClause) ? qn(l.exportClause.elements, f) : f(l.exportClause.name));
+            l.exportClause && (sh(l.exportClause) ? Fn(l.exportClause.elements, f) : f(l.exportClause.name));
             break;
           case 273:
             let W = h.importClause;
             W &&
               (W.name && t(W.name),
-              W.namedBindings && (W.namedBindings.kind === 275 ? t(W.namedBindings) : qn(W.namedBindings.elements, f)));
+              W.namedBindings && (W.namedBindings.kind === 275 ? t(W.namedBindings) : Fn(W.namedBindings.elements, f)));
             break;
           case 227:
-            kf(h) !== 0 && t(h);
+            Ef(h) !== 0 && t(h);
           default:
-            $t(h, f);
+            Zt(h, f);
         }
       }
     }
   },
-  m6 = class {
+  h6 = class {
     constructor(e, t, a) {
       ((this.fileName = e), (this.text = t), (this.skipTrivia = a || ((s) => s)));
     }
     /** @returns {TsLineAndCharacter} */ getLineAndCharacterOfPosition(/** @type {number} */ e) {
-      return $m(this, e);
+      return Qm(this, e);
     }
   };
-function h6() {
+function y6() {
   return {
     getNodeConstructor: () => ed,
-    getTokenConstructor: () => Sh,
-    getIdentifierConstructor: () => wh,
+    getTokenConstructor: () => wh,
+    getIdentifierConstructor: () => Eh,
     getPrivateIdentifierConstructor: () => kh,
-    getSourceFileConstructor: () => d6,
-    getSymbolConstructor: () => u6,
-    getTypeConstructor: () => p6,
-    getSignatureConstructor: () => f6,
-    getSourceMapSourceConstructor: () => m6,
+    getSourceFileConstructor: () => m6,
+    getSymbolConstructor: () => p6,
+    getTypeConstructor: () => f6,
+    getSignatureConstructor: () => d6,
+    getSourceMapSourceConstructor: () => h6,
   };
 }
-var y6 = [
+var g6 = [
     "getSemanticDiagnostics",
     "getSuggestionDiagnostics",
     "getCompilerOptionsDiagnostics",
@@ -29744,8 +29744,8 @@ var y6 = [
     "getSupportedCodeFixes",
     "getPasteEdits",
   ],
-  tx = [
-    ...y6,
+  nT = [
+    ...g6,
     "getCompletionsAtPosition",
     "getCompletionEntryDetails",
     "getCompletionEntrySymbol",
@@ -29764,37 +29764,37 @@ var y6 = [
     "getApplicableRefactors",
     "preparePasteEditsForFile",
   ];
-Tb(h6());
+Sb(y6());
 var es =
   (/** @type {string} */ e, t) =>
   (/** @type {number} */ a, s, ...f) =>
     a | 1 && s == null ? void 0 : (t.call(s) ?? s[e]).apply(s, f);
-var g6 =
+var b6 =
     String.prototype.replaceAll ??
     function (e, t) {
       return e.global ? this.replace(e, t) : this.split(e).join(t);
     },
-  b6 = es("replaceAll", function () {
-    if (typeof this == "string") return g6;
+  v6 = es("replaceAll", function () {
+    if (typeof this == "string") return b6;
   }),
-  gr = b6;
+  br = v6;
 var ts = new Proxy({}, { get: /** @returns {boolean} */ () => !0 });
-var Ch = ts["4.8"];
-function rr(/** @type {d6 | ed | wh | Sh | kh} */ e, t = !1) {
+var Dh = ts["4.8"];
+function ir(/** @type {m6 | ed | Eh | wh | kh} */ e, t = !1) {
   if (e != null) {
-    if (Ch) {
-      if (t || Rl(e)) {
-        let a = s1(e);
+    if (Dh) {
+      if (t || Jl(e)) {
+        let a = o1(e);
         return a ? [...a] : void 0;
       }
       return;
     }
-    return e.modifiers?.filter((/** @type {ed | Sh} */ a) => !Qa(a));
+    return e.modifiers?.filter((/** @type {ed | wh} */ a) => !Qa(a));
   }
 }
-function wi(/** @type {d6 | ed | wh | Sh | kh} */ e, t = !1) {
+function Ei(/** @type {m6 | ed | Eh | wh | kh} */ e, t = !1) {
   if (e != null) {
-    if (Ch) {
+    if (Dh) {
       if (t || Zf(e)) {
         let a = gf(e);
         return a ? [...a] : void 0;
@@ -29804,16 +29804,16 @@ function wi(/** @type {d6 | ed | wh | Sh | kh} */ e, t = !1) {
     return e.decorators?.filter(Qa);
   }
 }
-var Dh = {};
+var Ph = {};
 var Ul = new Proxy({}, { get: /** @returns {string} */ (e, t) => t });
-var Ph = Ul,
-  Nh = Ul;
-var C = Ph,
-  Lt = Nh;
-var T6 = ts["5.0"],
+var Nh = Ul,
+  Ih = Ul;
+var C = Nh,
+  jt = Ih;
+var S6 = ts["5.0"],
   he = Ae,
-  S6 = new Set([he.AmpersandAmpersandToken, he.BarBarToken, he.QuestionQuestionToken]),
-  w6 = new Set([
+  w6 = new Set([he.AmpersandAmpersandToken, he.BarBarToken, he.QuestionQuestionToken]),
+  E6 = new Set([
     Ae.AmpersandAmpersandEqualsToken,
     Ae.AmpersandEqualsToken,
     Ae.AsteriskAsteriskEqualsToken,
@@ -29857,52 +29857,52 @@ var T6 = ts["5.0"],
     he.PlusToken,
     he.SlashToken,
   ]);
-/** @returns {boolean} */ function E6(/** @type {InstanceType<typeof Sh>} */ e) {
+/** @returns {boolean} */ function A6(/** @type {InstanceType<typeof wh>} */ e) {
+  return E6.has(e.kind);
+}
+/** @returns {boolean} */ function C6(/** @type {InstanceType<typeof wh>} */ e) {
   return w6.has(e.kind);
 }
-/** @returns {boolean} */ function A6(/** @type {InstanceType<typeof Sh>} */ e) {
-  return S6.has(e.kind);
-}
-/** @returns {boolean} */ function C6(/** @type {InstanceType<typeof Sh>} */ e) {
+/** @returns {boolean} */ function D6(/** @type {InstanceType<typeof wh>} */ e) {
   return k6.has(e.kind);
 }
-/** @returns {string} */ function Fn(/** @type {number} */ e) {
-  return rt(e);
+/** @returns {string} */ function zn(/** @type {number} */ e) {
+  return it(e);
 }
-/** @returns {boolean} */ function Ih(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function Oh(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind !== he.SemicolonClassElement;
 }
-/** @returns {boolean} */ function Fe(/** @type {number} */ e, /** @type {ed | Sh | wh | kh} */ t) {
-  return rr(t)?.some(/** @returns {boolean} */ (/** @type {ed | Sh | wh | kh} */ s) => s.kind === e) === !0;
+/** @returns {boolean} */ function Fe(/** @type {number} */ e, /** @type {ed | wh | Eh | kh} */ t) {
+  return ir(t)?.some(/** @returns {boolean} */ (/** @type {ed | wh | Eh | kh} */ s) => s.kind === e) === !0;
 }
-/** @returns {InstanceType<typeof Sh> | null} */ function Oh(/** @type {InstanceType<typeof ed>} */ e) {
-  let t = rr(e);
+/** @returns {InstanceType<typeof wh> | null} */ function Mh(/** @type {InstanceType<typeof ed>} */ e) {
+  let t = ir(e);
   return t == null ? null : (t[t.length - 1] ?? null);
 }
-/** @returns {boolean} */ function Mh(/** @type {InstanceType<typeof Sh>} */ e) {
+/** @returns {boolean} */ function Lh(/** @type {InstanceType<typeof wh>} */ e) {
   return e.kind === he.CommaToken;
 }
-/** @returns {boolean} */ function D6(/** @type {InstanceType<typeof d6> | InstanceType<typeof ed> | InstanceType<typeof Sh> | InstanceType<typeof wh>} */ e) {
+/** @returns {boolean} */ function P6(/** @type {InstanceType<typeof m6> | InstanceType<typeof ed> | InstanceType<typeof wh> | InstanceType<typeof Eh>} */ e) {
   return e.kind === he.SingleLineCommentTrivia || e.kind === he.MultiLineCommentTrivia;
 }
-/** @returns {boolean} */ function P6(/** @type {InstanceType<typeof d6> | InstanceType<typeof ed> | InstanceType<typeof Sh> | InstanceType<typeof wh>} */ e) {
+/** @returns {boolean} */ function N6(/** @type {InstanceType<typeof m6> | InstanceType<typeof ed> | InstanceType<typeof wh> | InstanceType<typeof Eh>} */ e) {
   return e.kind === he.JSDocComment;
 }
-function Lh(/** @type {InstanceType<typeof Sh>} */ e) {
-  if (E6(e)) return { type: C.AssignmentExpression, operator: Fn(e.kind) };
-  if (A6(e)) return { type: C.LogicalExpression, operator: Fn(e.kind) };
-  if (C6(e)) return { type: C.BinaryExpression, operator: Fn(e.kind) };
-  throw new Error(`Unexpected binary operator ${rt(e.kind)}`);
+function jh(/** @type {InstanceType<typeof wh>} */ e) {
+  if (A6(e)) return { type: C.AssignmentExpression, operator: zn(e.kind) };
+  if (C6(e)) return { type: C.LogicalExpression, operator: zn(e.kind) };
+  if (D6(e)) return { type: C.BinaryExpression, operator: zn(e.kind) };
+  throw new Error(`Unexpected binary operator ${it(e.kind)}`);
 }
-/** @returns {TsPosition} */ function C_(/** @type {number} */ e, /** @type {InstanceType<typeof d6>} */ t) {
+/** @returns {TsPosition} */ function Do(/** @type {number} */ e, /** @type {InstanceType<typeof m6>} */ t) {
   let a = t.getLineAndCharacterOfPosition(e);
   return { column: a.character, line: a.line + 1 };
 }
-/** @returns {TsLocation} */ function jr(/** @type {any[]} */ e, /** @type {InstanceType<typeof d6>} */ t) {
-  let [a, s] = e.map((/** @type {number} */ f) => C_(f, t));
+/** @returns {TsLocation} */ function Rr(/** @type {any[]} */ e, /** @type {InstanceType<typeof m6>} */ t) {
+  let [a, s] = e.map((/** @type {number} */ f) => Do(f, t));
   return { end: s, start: a };
 }
-/** @returns {boolean} */ function jh(/** @type {d6 | ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function Rh(/** @type {m6 | ed | Eh | wh | kh} */ e) {
   if (e.kind === Ae.Block)
     switch (e.parent.kind) {
       case Ae.Constructor:
@@ -29918,28 +29918,28 @@ function Lh(/** @type {InstanceType<typeof Sh>} */ e) {
     }
   return !0;
 }
-function _a(/** @type {InstanceType<typeof ed> | InstanceType<typeof wh> | InstanceType<typeof Sh>} */ e, /** @type {InstanceType<typeof d6>} */ t) {
+function _a(/** @type {InstanceType<typeof ed> | InstanceType<typeof Eh> | InstanceType<typeof wh>} */ e, /** @type {InstanceType<typeof m6>} */ t) {
   return [e.getStart(t), e.getEnd()];
 }
-/** @returns {boolean} */ function N6(/** @type {InstanceType<typeof d6> | InstanceType<typeof ed> | InstanceType<typeof Sh> | InstanceType<typeof wh>} */ e) {
+/** @returns {boolean} */ function I6(/** @type {InstanceType<typeof m6> | InstanceType<typeof ed> | InstanceType<typeof wh> | InstanceType<typeof Eh>} */ e) {
   return e.kind >= he.FirstToken && e.kind <= he.LastToken;
 }
 /** @returns {boolean} */ function Jh(/** @type {InstanceType<typeof ed> | InstanceType<typeof td>} */ e) {
   return e.kind >= he.JsxElement && e.kind <= he.JsxAttribute;
 }
-/** @returns {string} */ function oa(/** @type {InstanceType<typeof ed>} */ e) {
-  return e.flags & rn.Let
+/** @returns {string} */ function ca(/** @type {InstanceType<typeof ed>} */ e) {
+  return e.flags & an.Let
     ? "let"
-    : (e.flags & rn.AwaitUsing) === rn.AwaitUsing
+    : (e.flags & an.AwaitUsing) === an.AwaitUsing
       ? "await using"
-      : e.flags & rn.Const
+      : e.flags & an.Const
         ? "const"
-        : e.flags & rn.Using
+        : e.flags & an.Using
           ? "using"
           : "var";
 }
 /** @returns {string | undefined} */ function ki(/** @type {InstanceType<typeof ed>} */ e) {
-  let t = rr(e);
+  let t = ir(e);
   if (t != null)
     for (let a of t)
       switch (a.kind) {
@@ -29953,66 +29953,66 @@ function _a(/** @type {InstanceType<typeof ed> | InstanceType<typeof wh> | Insta
           break;
       }
 }
-/** @returns {InstanceType<typeof Sh>} */ function ir(/** @type {InstanceType<typeof ed> | InstanceType<typeof td>} */ e, /** @type {InstanceType<typeof d6> | InstanceType<typeof ed>} */ t, /** @type {InstanceType<typeof d6>} */ a) {
+/** @returns {InstanceType<typeof wh>} */ function ar(/** @type {InstanceType<typeof ed> | InstanceType<typeof td>} */ e, /** @type {InstanceType<typeof m6> | InstanceType<typeof ed>} */ t, /** @type {InstanceType<typeof m6>} */ a) {
   return s(t);
   function s(/** @type {InstanceType<typeof ed> | InstanceType<typeof td>} */ f) {
-    return l1(f) && f.pos === e.end
+    return u1(f) && f.pos === e.end
       ? f
-      : R6(f.getChildren(a), (/** @type {InstanceType<typeof ed> | InstanceType<typeof td>} */ h) =>
+      : U6(f.getChildren(a), (/** @type {InstanceType<typeof ed> | InstanceType<typeof td>} */ h) =>
           ((h.pos <= e.pos && h.end > e.end) || h.pos === e.end) && J6(h, a) ? s(h) : void 0,
         );
   }
 }
-/** @returns {InstanceType<typeof ed> | undefined} */ function I6(/** @type {InstanceType<typeof wh>} */ e, t) {
+/** @returns {InstanceType<typeof ed> | undefined} */ function O6(/** @type {InstanceType<typeof Eh>} */ e, t) {
   let a = e;
   for (; a;) {
     if (t(a)) return a;
     a = a.parent;
   }
 }
-/** @returns {boolean} */ function O6(/** @type {InstanceType<typeof wh>} */ e) {
-  return !!I6(e, Jh);
+/** @returns {boolean} */ function M6(/** @type {InstanceType<typeof Eh>} */ e) {
+  return !!O6(e, Jh);
 }
-/** @returns {string} */ function _d(/** @type {string} */ e) {
-  return gr(0, e, /&(?:#\d+|#x[\da-fA-F]+|[0-9a-zA-Z]+);/g, /** @returns {string} */ (/** @type {string} */ t) => {
+/** @returns {string} */ function od(/** @type {string} */ e) {
+  return br(0, e, /&(?:#\d+|#x[\da-fA-F]+|[0-9a-zA-Z]+);/g, /** @returns {string} */ (/** @type {string} */ t) => {
     let a = t.slice(1, -1);
     if (a[0] === "#") {
       let s = a[1] === "x" ? parseInt(a.slice(2), 16) : parseInt(a.slice(1), 10);
       return s > 1114111 ? t : String.fromCodePoint(s);
     }
-    return Dh[a] || t;
+    return Ph[a] || t;
   });
 }
-/** @returns {boolean} */ function ca(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function la(/** @type {ed | Eh | wh | kh} */ e) {
   return e.kind === he.ComputedPropertyName;
 }
-/** @returns {boolean} */ function od(/** @type {InstanceType<typeof ed>} */ e) {
+/** @returns {boolean} */ function _d(/** @type {InstanceType<typeof ed>} */ e) {
   return !!e.questionToken;
 }
 /** @returns {boolean} */ function cd(e) {
   return e.type === C.ChainExpression;
 }
-/** @returns {boolean} */ function Rh(/** @type {InstanceType<typeof ed>} */ e, t) {
+/** @returns {boolean} */ function Uh(/** @type {InstanceType<typeof ed>} */ e, t) {
   return cd(t) && e.expression.kind !== Ae.ParenthesizedExpression;
 }
-function M6(e) {
-  if (e.kind === he.NullKeyword) return Lt.Null;
+function L6(e) {
+  if (e.kind === he.NullKeyword) return jt.Null;
   if (e.kind >= he.FirstKeyword && e.kind <= he.LastFutureReservedWord)
-    return e.kind === he.FalseKeyword || e.kind === he.TrueKeyword ? Lt.Boolean : Lt.Keyword;
-  if (e.kind >= he.FirstPunctuation && e.kind <= he.LastPunctuation) return Lt.Punctuator;
-  if (e.kind >= he.NoSubstitutionTemplateLiteral && e.kind <= he.TemplateTail) return Lt.Template;
+    return e.kind === he.FalseKeyword || e.kind === he.TrueKeyword ? jt.Boolean : jt.Keyword;
+  if (e.kind >= he.FirstPunctuation && e.kind <= he.LastPunctuation) return jt.Punctuator;
+  if (e.kind >= he.NoSubstitutionTemplateLiteral && e.kind <= he.TemplateTail) return jt.Template;
   switch (e.kind) {
     case he.NumericLiteral:
     case he.BigIntLiteral:
-      return Lt.Numeric;
+      return jt.Numeric;
     case he.PrivateIdentifier:
-      return Lt.PrivateIdentifier;
+      return jt.PrivateIdentifier;
     case he.JsxText:
-      return Lt.JSXText;
+      return jt.JSXText;
     case he.StringLiteral:
-      return e.parent.kind === he.JsxAttribute || e.parent.kind === he.JsxElement ? Lt.JSXText : Lt.String;
+      return e.parent.kind === he.JsxAttribute || e.parent.kind === he.JsxElement ? jt.JSXText : jt.String;
     case he.RegularExpressionLiteral:
-      return Lt.RegularExpression;
+      return jt.RegularExpression;
     case he.Identifier:
     case he.ConstructorKeyword:
     case he.GetKeyword:
@@ -30020,49 +30020,49 @@ function M6(e) {
     default:
   }
   if (e.kind === he.Identifier) {
-    if (Jh(e.parent)) return Lt.JSXIdentifier;
-    if (e.parent.kind === he.PropertyAccessExpression && O6(e)) return Lt.JSXIdentifier;
+    if (Jh(e.parent)) return jt.JSXIdentifier;
+    if (e.parent.kind === he.PropertyAccessExpression && M6(e)) return jt.JSXIdentifier;
   }
-  return Lt.Identifier;
+  return jt.Identifier;
 }
-function L6(/** @type {InstanceType<typeof Sh> | InstanceType<typeof wh> | InstanceType<typeof ed>} */ e, /** @type {InstanceType<typeof d6>} */ t) {
+function j6(/** @type {InstanceType<typeof wh> | InstanceType<typeof Eh> | InstanceType<typeof ed>} */ e, /** @type {InstanceType<typeof m6>} */ t) {
   let a = e.kind === he.JsxText ? e.getFullStart() : e.getStart(t),
     s = e.getEnd(),
     f = t.text.slice(a, s),
-    h = M6(e),
-    b = [a, s],
-    v = jr(b, t);
-  return h === Lt.RegularExpression
+    h = L6(e),
+    v = [a, s],
+    b = Rr(v, t);
+  return h === jt.RegularExpression
     ? {
         type: h,
-        loc: v,
-        range: b,
+        loc: b,
+        range: v,
         regex: { flags: f.slice(f.lastIndexOf("/") + 1), pattern: f.slice(1, f.lastIndexOf("/")) },
         value: f,
       }
-    : h === Lt.PrivateIdentifier
-      ? { type: h, loc: v, range: b, value: f.slice(1) }
-      : { type: h, loc: v, range: b, value: f };
+    : h === jt.PrivateIdentifier
+      ? { type: h, loc: b, range: v, value: f.slice(1) }
+      : { type: h, loc: b, range: v, value: f };
 }
-function Uh(/** @type {InstanceType<typeof d6>} */ e) {
+function Bh(/** @type {InstanceType<typeof m6>} */ e) {
   let t = [];
   function a(/** @type {InstanceType<typeof ed> | InstanceType<typeof td>} */ s) {
-    if (D6(s) || P6(s)) return;
+    if (P6(s) || N6(s)) return;
     let { kind: f } = s;
-    if (N6(s) && f !== he.EndOfFileToken) {
-      let h = L6(s, e);
-      (f === he.LessThanToken && j6(t, h, e), t.push(h));
+    if (I6(s) && f !== he.EndOfFileToken) {
+      let h = j6(s, e);
+      (f === he.LessThanToken && R6(t, h, e), t.push(h));
     } else s.getChildren(e).forEach(a);
   }
   return (a(e), t);
 }
-function j6(e, t, a) {
+function R6(e, t, a) {
   if (e.length === 0) return;
   let s = t.range[0],
     f = e[e.length - 1].range[1];
   if (s > f && a.text[s - 1] === "<") {
     let h = [s - 1, s];
-    e.push({ type: Lt.Punctuator, loc: jr(h, a), range: h, value: "<" });
+    e.push({ type: jt.Punctuator, loc: Rr(h, a), range: h, value: "<" });
   }
 }
 var sd = class extends Error {
@@ -30082,7 +30082,7 @@ var sd = class extends Error {
     return this.location.start.column;
   }
 };
-/** @returns {id} */ function le(e, /** @type {string} */ t, /** @type {d6 | undefined} */ a) {
+/** @returns {id} */ function le(e, /** @type {string} */ t, /** @type {m6 | undefined} */ a) {
   let s, f;
   if (
     (Array.isArray(e)
@@ -30093,40 +30093,40 @@ var sd = class extends Error {
     !a)
   )
     throw new Error("`sourceFile` is required.");
-  let [h, b] = [s, f].map((v) => {
-    let { character: l, line: W } = a.getLineAndCharacterOfPosition(v);
-    return { column: l, line: W + 1, offset: v };
+  let [h, v] = [s, f].map((b) => {
+    let { character: l, line: W } = a.getLineAndCharacterOfPosition(b);
+    return { column: l, line: W + 1, offset: b };
   });
-  return new sd(t, a.fileName, { end: b, start: h });
+  return new sd(t, a.fileName, { end: v, start: h });
 }
-/** @returns {boolean} */ function J6(/** @type {ed | Sh | wh | kh} */ e, /** @type {d6} */ t) {
+/** @returns {boolean} */ function J6(/** @type {ed | wh | Eh | kh} */ e, /** @type {m6} */ t) {
   return e.kind === he.EndOfFileToken ? !!e.jsDoc : e.getWidth(t) !== 0;
 }
-/** @returns {InstanceType<typeof Sh>} */ function R6(/** @type {any[] | undefined} */ e, /** @type {(node: any, index: number) => any} */ t) {
+/** @returns {InstanceType<typeof wh>} */ function U6(/** @type {any[] | undefined} */ e, /** @type {(node: any, index: number) => any} */ t) {
   if (e !== void 0)
     for (let a = 0; a < e.length; a++) {
       let s = t(e[a], a);
       if (s !== void 0) return s;
     }
 }
-/** @returns {boolean} */ function U6(/** @type {InstanceType<typeof wh>} */ e) {
-  return (T6 ? hf(e) : e.originalKeywordKind) === he.ThisKeyword;
+/** @returns {boolean} */ function B6(/** @type {InstanceType<typeof Eh>} */ e) {
+  return (S6 ? hf(e) : e.originalKeywordKind) === he.ThisKeyword;
 }
 /** @returns {boolean} */ function ld(/** @type {InstanceType<typeof ed> | InstanceType<typeof td> | undefined} */ e) {
-  return !!e && e.kind === he.Identifier && U6(e);
+  return !!e && e.kind === he.Identifier && B6(e);
 }
-/** @returns {boolean} */ function Bh(/** @type {ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function qh(/** @type {ed | Eh | wh | kh} */ e) {
   if (!ld(e)) return !1;
-  for (; j1(e.parent) && e.parent.left === e;) e = e.parent;
+  for (; R1(e.parent) && e.parent.left === e;) e = e.parent;
   return e.parent.kind === he.TypeQuery;
 }
-/** @returns {boolean} */ function Bl(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function Bl(/** @type {ed | wh | Eh | kh} */ e) {
   switch (e.kind) {
     case he.Identifier:
       return !0;
     case he.PropertyAccessExpression:
     case he.ElementAccessExpression:
-      return !(e.flags & rn.OptionalChain);
+      return !(e.flags & an.OptionalChain);
     case he.ParenthesizedExpression:
     case he.TypeAssertionExpression:
     case he.AsExpression:
@@ -30138,48 +30138,48 @@ var sd = class extends Error {
       return !1;
   }
 }
-function qh(/** @type {ed | Sh | wh | kh} */ e) {
-  let t = rr(e),
+function Fh(/** @type {ed | wh | Eh | kh} */ e) {
+  let t = ir(e),
     a = e;
-  for (; (!t || t.length === 0) && Si(a.parent);) {
-    let s = rr(a.parent);
+  for (; (!t || t.length === 0) && wi(a.parent);) {
+    let s = ir(a.parent);
     (s?.length && (t = s), (a = a.parent));
   }
   return t;
 }
-function Fh(e) {
+function zh(e) {
   return e.getSourceFile().text.slice(e.pos, e.end).trimStart() || "(Missing)";
 }
-/** @returns {boolean} */ function B6(/** @type {ed | Sh | wh | kh} */ e) {
-  return yr(e) && et(e.name) && ql(e.expression);
+/** @returns {boolean} */ function q6(/** @type {ed | wh | Eh | kh} */ e) {
+  return gr(e) && tt(e.name) && ql(e.expression);
 }
-/** @returns {boolean} */ function ql(/** @type {ed | Sh | wh | kh} */ e) {
-  return e.kind === he.Identifier || B6(e);
+/** @returns {boolean} */ function ql(/** @type {ed | wh | Eh | kh} */ e) {
+  return e.kind === he.Identifier || q6(e);
 }
 var ve = Ae;
-/** @returns {boolean} */ function q6(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function F6(/** @type {ed | wh | Eh | kh} */ e) {
   return e == null ? !0 : e.pos === e.end && e.pos >= 0 && e.kind !== ve.EndOfFileToken;
 }
-/** @returns {boolean} */ function zh(/** @type {InstanceType<typeof ed>} */ e) {
-  return !q6(e);
-}
-function F6(e) {
-  return Fe(ve.AbstractKeyword, e);
+/** @returns {boolean} */ function Vh(/** @type {InstanceType<typeof ed>} */ e) {
+  return !F6(e);
 }
 function z6(e) {
-  if (e.parameters.length && !Jl(e)) {
+  return Fe(ve.AbstractKeyword, e);
+}
+function V6(e) {
+  if (e.parameters.length && !Rl(e)) {
     let t = e.parameters[0];
-    if (V6(t)) return t;
+    if (W6(t)) return t;
   }
   return null;
 }
-function V6(e) {
+function W6(e) {
   return ld(e.name);
 }
-function W6(/** @type {ed | Sh | wh | kh} */ e) {
+function G6(/** @type {ed | wh | Eh | kh} */ e) {
   return mf(e.parent, Sf);
 }
-/** @returns {boolean} */ function G6(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function Y6(/** @type {ed | wh | Eh | kh} */ e) {
   switch (e.kind) {
     case ve.ClassDeclaration:
       return !0;
@@ -30187,13 +30187,13 @@ function W6(/** @type {ed | Sh | wh | kh} */ e) {
       return !0;
     case ve.PropertyDeclaration: {
       let { parent: t } = e;
-      return !!(Xa(t) || (ia(t) && !F6(e)));
+      return !!(Xa(t) || (aa(t) && !z6(e)));
     }
     case ve.GetAccessor:
     case ve.SetAccessor:
     case ve.MethodDeclaration: {
       let { parent: t } = e;
-      return !!e.body && (Xa(t) || ia(t));
+      return !!e.body && (Xa(t) || aa(t));
     }
     case ve.Parameter: {
       let { parent: t } = e,
@@ -30203,7 +30203,7 @@ function W6(/** @type {ed | Sh | wh | kh} */ e) {
         "body" in t &&
         !!t.body &&
         (t.kind === ve.Constructor || t.kind === ve.MethodDeclaration || t.kind === ve.SetAccessor) &&
-        z6(t) !== e &&
+        V6(t) !== e &&
         !!a &&
         a.kind === ve.ClassDeclaration
       );
@@ -30211,23 +30211,23 @@ function W6(/** @type {ed | Sh | wh | kh} */ e) {
   }
   return !1;
 }
-/** @returns {boolean} */ function Y6(/** @type {d6 | ed | wh | Sh | kh} */ e) {
+/** @returns {boolean} */ function H6(/** @type {m6 | ed | Eh | wh | kh} */ e) {
   return !!("illegalDecorators" in e && e.illegalDecorators?.length);
 }
-function Wh(/** @type {d6 | ed | wh | Sh | kh} */ e) {
-  if (Y6(e)) throw le(e.illegalDecorators[0], "Decorators are not valid here.");
-  for (let a of wi(e, !0) ?? [])
-    if (!G6(e))
-      throw T_(e) && !zh(e.body)
+function Gh(/** @type {m6 | ed | Eh | wh | kh} */ e) {
+  if (H6(e)) throw le(e.illegalDecorators[0], "Decorators are not valid here.");
+  for (let a of Ei(e, !0) ?? [])
+    if (!Y6(e))
+      throw So(e) && !Vh(e.body)
         ? le(a, "A decorator can only decorate a method implementation, not an overload.")
         : le(a, "Decorators are not valid here.");
-  let t = rr(e, !0) ?? [];
+  let t = ir(e, !0) ?? [];
   for (let a of t) {
     if (a.kind !== ve.ReadonlyKeyword) {
       if (e.kind === ve.PropertySignature || e.kind === ve.MethodSignature)
-        throw le(a, `'${rt(a.kind)}' modifier cannot appear on a type member`);
-      if (e.kind === ve.IndexSignature && (a.kind !== ve.StaticKeyword || !ia(e.parent)))
-        throw le(a, `'${rt(a.kind)}' modifier cannot appear on an index signature`);
+        throw le(a, `'${it(a.kind)}' modifier cannot appear on a type member`);
+      if (e.kind === ve.IndexSignature && (a.kind !== ve.StaticKeyword || !aa(e.parent)))
+        throw le(a, `'${it(a.kind)}' modifier cannot appear on an index signature`);
     }
     if (
       a.kind !== ve.InKeyword &&
@@ -30235,12 +30235,12 @@ function Wh(/** @type {d6 | ed | wh | Sh | kh} */ e) {
       a.kind !== ve.ConstKeyword &&
       e.kind === ve.TypeParameter
     )
-      throw le(a, `'${rt(a.kind)}' modifier cannot appear on a type parameter`);
+      throw le(a, `'${it(a.kind)}' modifier cannot appear on a type parameter`);
     if (
       (a.kind === ve.InKeyword || a.kind === ve.OutKeyword) &&
-      (e.kind !== ve.TypeParameter || !(A_(e.parent) || ia(e.parent) || jl(e.parent)))
+      (e.kind !== ve.TypeParameter || !(Co(e.parent) || aa(e.parent) || jl(e.parent)))
     )
-      throw le(a, `'${rt(a.kind)}' modifier can only appear on a type parameter of a class, interface or type alias`);
+      throw le(a, `'${it(a.kind)}' modifier can only appear on a type parameter of a class, interface or type alias`);
     if (
       a.kind === ve.ReadonlyKeyword &&
       e.kind !== ve.PropertyDeclaration &&
@@ -30249,10 +30249,10 @@ function Wh(/** @type {d6 | ed | wh | Sh | kh} */ e) {
       e.kind !== ve.Parameter
     )
       throw le(a, "'readonly' modifier can only appear on a property declaration or index signature.");
-    if (a.kind === ve.DeclareKeyword && ia(e.parent) && !Ha(e))
-      throw le(a, `'${rt(a.kind)}' modifier cannot appear on class elements of this kind.`);
+    if (a.kind === ve.DeclareKeyword && aa(e.parent) && !Ha(e))
+      throw le(a, `'${it(a.kind)}' modifier cannot appear on class elements of this kind.`);
     if (a.kind === ve.DeclareKeyword && Za(e)) {
-      let s = oa(e.declarationList);
+      let s = ca(e.declarationList);
       if (s === "using" || s === "await using")
         throw le(a, `'declare' modifier cannot appear on a '${s}' declaration.`);
     }
@@ -30265,7 +30265,7 @@ function Wh(/** @type {d6 | ed | wh | Sh | kh} */ e) {
       e.kind !== ve.GetAccessor &&
       e.kind !== ve.SetAccessor
     )
-      throw le(a, `'${rt(a.kind)}' modifier can only appear on a class, method, or property declaration.`);
+      throw le(a, `'${it(a.kind)}' modifier can only appear on a class, method, or property declaration.`);
     if (a.kind === ve.ExportKeyword && t.slice(0, t.indexOf(a)).some((s) => s.kind === ve.AbstractKeyword))
       throw le(a, "'export' modifier must precede 'abstract' modifier.");
     if (
@@ -30275,7 +30275,7 @@ function Wh(/** @type {d6 | ed | wh | Sh | kh} */ e) {
         a.kind === ve.PrivateKeyword) &&
       (e.parent.kind === ve.ModuleBlock || e.parent.kind === ve.SourceFile)
     )
-      throw le(a, `'${rt(a.kind)}' modifier cannot appear on a module or namespace element.`);
+      throw le(a, `'${it(a.kind)}' modifier cannot appear on a module or namespace element.`);
     if (a.kind === ve.AccessorKeyword && e.kind !== ve.PropertyDeclaration)
       throw le(a, "'accessor' modifier can only appear on a property declaration.");
     if (
@@ -30293,7 +30293,7 @@ function Wh(/** @type {d6 | ed | wh | Sh | kh} */ e) {
         a.kind === ve.DeclareKeyword ||
         a.kind === ve.AsyncKeyword)
     )
-      throw le(a, `'${rt(a.kind)}' modifier cannot appear on a parameter.`);
+      throw le(a, `'${it(a.kind)}' modifier cannot appear on a parameter.`);
     if (a.kind === ve.PublicKeyword || a.kind === ve.ProtectedKeyword || a.kind === ve.PrivateKeyword) {
       for (let s of t)
         if (s !== a && (s.kind === ve.PublicKeyword || s.kind === ve.ProtectedKeyword || s.kind === ve.PrivateKeyword))
@@ -30307,27 +30307,27 @@ function Wh(/** @type {d6 | ed | wh | Sh | kh} */ e) {
         a.kind === ve.ReadonlyKeyword ||
         a.kind === ve.OverrideKeyword)
     ) {
-      let s = W6(e);
-      if (!(s?.kind === ve.Constructor && zh(s.body)))
+      let s = G6(e);
+      if (!(s?.kind === ve.Constructor && Vh(s.body)))
         throw le(a, "A parameter property is only allowed in a constructor implementation.");
       let f = e;
       if (f.dotDotDotToken) throw le(a, "A parameter property cannot be a rest parameter.");
       if (f.name.kind === ve.ArrayBindingPattern || f.name.kind === ve.ObjectBindingPattern)
         throw le(a, "A parameter property may not be declared using a binding pattern.");
     }
-    Vh(e, a);
+    Wh(e, a);
   }
   if (e.parent?.kind === ve.ObjectLiteralExpression)
-    for (let a of e.modifiers ?? []) Qa(a) || t.includes(a) || Vh(e, a);
+    for (let a of e.modifiers ?? []) Qa(a) || t.includes(a) || Wh(e, a);
 }
-function Vh(/** @type {ed | Sh | wh | kh} */ e, /** @type {ed | Sh | wh | kh} */ t) {
+function Wh(/** @type {ed | wh | Eh | kh} */ e, /** @type {ed | wh | Eh | kh} */ t) {
   if ((t.kind !== ve.AsyncKeyword || e.kind !== ve.MethodDeclaration) && e.parent.kind === ve.ObjectLiteralExpression)
-    throw le(t, `'${rt(t.kind)}' modifier cannot be used here.`);
+    throw le(t, `'${it(t.kind)}' modifier cannot be used here.`);
 }
-var X6 = ts["5.9"];
-/** @returns {string | null} */ function P_(/** @type {ed | Sh | wh | kh | undefined} */ e) {
+var $6 = ts["5.9"];
+/** @returns {string | null} */ function No(/** @type {ed | wh | Eh | kh | undefined} */ e) {
   return e
-    ? X6
+    ? $6
       ? e.phaseModifier === Ae.TypeKeyword
         ? "type"
         : e.phaseModifier === Ae.DeferKeyword
@@ -30339,8 +30339,8 @@ var X6 = ts["5.9"];
     : null;
 }
 var ye = Ae;
-function Hh(/** @type {d6 | ed | wh | Sh | kh} */ e, /** @type {d6 | ed | undefined} */ t, /** @type {boolean} */ a) {
-  Wh(e);
+function Xh(/** @type {m6 | ed | Eh | wh | kh} */ e, /** @type {m6 | ed | undefined} */ t, /** @type {boolean} */ a) {
+  Gh(e);
   let s = e;
   switch (s.kind) {
     case ye.SwitchStatement:
@@ -30357,12 +30357,12 @@ function Hh(/** @type {d6 | ed | wh | Sh | kh} */ e, /** @type {d6 | ed | undefi
     case ye.FunctionDeclaration: {
       let f = Fe(ye.DeclareKeyword, s),
         h = Fe(ye.AsyncKeyword, s),
-        b = !!s.asteriskToken;
+        v = !!s.asteriskToken;
       if (f) {
         if (s.body) throw le(s, "An implementation cannot be declared in ambient contexts.");
         if (h) throw le(s, "'async' modifier cannot be used in an ambient context.");
-        if (b) throw le(s, "Generators are not allowed in an ambient context.");
-      } else if (!s.body && b) throw le(s, "A function signature cannot be declared as a generator.");
+        if (v) throw le(s, "Generators are not allowed in an ambient context.");
+      } else if (!s.body && v) throw le(s, "A function signature cannot be declared as a generator.");
       break;
     }
     case ye.VariableDeclaration: {
@@ -30375,21 +30375,21 @@ function Hh(/** @type {d6 | ed | wh | Sh | kh} */ e, /** @type {d6 | ed | undefi
       }
       if (s.parent.kind === ye.VariableDeclarationList) {
         let h = s.parent,
-          b = oa(h);
-        if (b === "using" || b === "await using") {
+          v = ca(h);
+        if (v === "using" || v === "await using") {
           if (h.parent.kind === ye.ForInStatement)
-            throw le(h, `The left-hand side of a 'for...in' statement cannot be a '${b}' declaration.`);
+            throw le(h, `The left-hand side of a 'for...in' statement cannot be a '${v}' declaration.`);
           if (h.parent.kind === ye.ForStatement || h.parent.kind === ye.VariableStatement) {
-            if (!s.initializer) throw le(s, `'${b}' declarations must be initialized.`);
-            if (s.name.kind !== ye.Identifier) throw le(s.name, `'${b}' declarations may not have binding patterns.`);
+            if (!s.initializer) throw le(s, `'${v}' declarations must be initialized.`);
+            if (s.name.kind !== ye.Identifier) throw le(s.name, `'${v}' declarations may not have binding patterns.`);
           }
         }
         if (h.parent.kind === ye.VariableStatement) {
-          let v = h.parent,
-            l = Fe(ye.DeclareKeyword, v);
-          if ((l || ["await using", "const", "using"].includes(b)) && f)
+          let b = h.parent,
+            l = Fe(ye.DeclareKeyword, b);
+          if ((l || ["await using", "const", "using"].includes(v)) && f)
             throw le(s, "A definite assignment assertion '!' is not permitted in this context.");
-          if (l && s.initializer && (["let", "var"].includes(b) || s.type))
+          if (l && s.initializer && (["let", "var"].includes(v) || s.type))
             throw le(s, "Initializers are not permitted in ambient contexts.");
         }
       }
@@ -30407,9 +30407,9 @@ function Hh(/** @type {d6 | ed | wh | Sh | kh} */ e, /** @type {d6 | ed | undefi
       break;
     }
     case ye.ShorthandPropertyAssignment: {
-      let { exclamationToken: f, modifiers: h, questionToken: b } = s;
+      let { exclamationToken: f, modifiers: h, questionToken: v } = s;
       if (h) throw le(h[0], "A shorthand property assignment cannot have modifiers.");
-      if (b) throw le(b, "A shorthand property assignment cannot have a question token.");
+      if (v) throw le(v, "A shorthand property assignment cannot have a question token.");
       if (f) throw le(f, "A shorthand property assignment cannot have an exclamation token.");
       break;
     }
@@ -30427,7 +30427,7 @@ function Hh(/** @type {d6 | ed | wh | Sh | kh} */ e, /** @type {d6 | ed | undefi
       break;
     }
     case ye.TaggedTemplateExpression:
-      if (s.tag.flags & rn.OptionalChain)
+      if (s.tag.flags & an.OptionalChain)
         throw le(s, "Tagged template expressions are not permitted in an optional chain.");
       break;
     case ye.BinaryExpression:
@@ -30466,25 +30466,25 @@ function Hh(/** @type {d6 | ed | wh | Sh | kh} */ e, /** @type {d6 | ed | undefi
       break;
     case ye.PrefixUnaryExpression:
     case ye.PostfixUnaryExpression: {
-      let f = Fn(s.operator);
+      let f = zn(s.operator);
       if ((f === "++" || f === "--") && !Bl(s.operand))
         throw le(s.operand, "Invalid left-hand side expression in unary operation");
       break;
     }
     case ye.ImportDeclaration: {
       let { importClause: f } = s,
-        h = P_(f);
+        h = No(f);
       if (h === "type" && f?.name && f.namedBindings)
         throw le(f, "A type-only import can specify a default import or named bindings, but not both.");
-      let b = f?.namedBindings?.kind === ye.NamedImports,
-        v = !!f?.name;
-      if (h === "defer" && b) throw le(f, "Named imports are not allowed in a deferred import.");
-      if (h === "defer" && v) throw le(f, "Default imports are not allowed in a deferred import.");
-      Yh(s, !1);
+      let v = f?.namedBindings?.kind === ye.NamedImports,
+        b = !!f?.name;
+      if (h === "defer" && v) throw le(f, "Named imports are not allowed in a deferred import.");
+      if (h === "defer" && b) throw le(f, "Default imports are not allowed in a deferred import.");
+      Hh(s, !1);
       break;
     }
     case ye.ExportDeclaration:
-      Yh(s, s.exportClause?.kind === ye.NamedExports);
+      Hh(s, s.exportClause?.kind === ye.NamedExports);
       break;
     case ye.ExportSpecifier: {
       let f = s.propertyName ?? s.name;
@@ -30506,21 +30506,21 @@ function Hh(/** @type {d6 | ed | wh | Sh | kh} */ e, /** @type {d6 | ed | undefi
     case ye.ClassExpression: {
       let f = s.heritageClauses ?? [],
         h = !1,
-        b = !1;
-      for (let v of f) {
-        let { token: l, types: W } = v;
-        if (W.length === 0) throw le(v, `'${rt(l)}' list cannot be empty.`);
+        v = !1;
+      for (let b of f) {
+        let { token: l, types: W } = b;
+        if (W.length === 0) throw le(b, `'${it(l)}' list cannot be empty.`);
         if (l === ye.ExtendsKeyword) {
-          if (h) throw le(v, "'extends' clause already seen.");
-          if (b) throw le(v, "'extends' clause must precede 'implements' clause.");
+          if (h) throw le(b, "'extends' clause already seen.");
+          if (v) throw le(b, "'extends' clause must precede 'implements' clause.");
           if (W.length > 1) throw le(W[1], "Classes can only extend a single class.");
           h = !0;
         } else {
-          if (b) throw le(v, "'implements' clause already seen.");
-          for (let y of v.types)
+          if (v) throw le(b, "'implements' clause already seen.");
+          for (let y of b.types)
             if (!ql(y.expression) || bf(y.expression))
               throw le(y, "A class can only implement an identifier/qualified-name with optional type arguments.");
-          b = !0;
+          v = !0;
         }
       }
       break;
@@ -30528,14 +30528,14 @@ function Hh(/** @type {d6 | ed | wh | Sh | kh} */ e, /** @type {d6 | ed | undefi
     case ye.InterfaceDeclaration: {
       let f = s.heritageClauses ?? [],
         h = !1;
-      for (let b of f) {
-        let { token: v, types: l } = b;
-        if (v === ye.ImplementsKeyword) throw le(b, "Interface declaration cannot have 'implements' clause.");
-        if (v !== ye.ExtendsKeyword) throw le(b, "Unexpected token.");
-        if (l.length === 0) throw le(b, `'${rt(v)}' list cannot be empty.`);
-        if (h) throw le(b, "'extends' clause already seen.");
+      for (let v of f) {
+        let { token: b, types: l } = v;
+        if (b === ye.ImplementsKeyword) throw le(v, "Interface declaration cannot have 'implements' clause.");
+        if (b !== ye.ExtendsKeyword) throw le(v, "Unexpected token.");
+        if (l.length === 0) throw le(v, `'${it(b)}' list cannot be empty.`);
+        if (h) throw le(v, "'extends' clause already seen.");
         h = !0;
-        for (let W of b.types)
+        for (let W of v.types)
           if (!ql(W.expression) || bf(W.expression))
             throw le(
               W,
@@ -30553,12 +30553,12 @@ function Hh(/** @type {d6 | ed | wh | Sh | kh} */ e, /** @type {d6 | ed | undefi
           s.name,
           s.kind === ye.GetAccessor || s.kind === ye.SetAccessor
             ? "An abstract accessor cannot have an implementation."
-            : `Method '${Fh(s.name)}' cannot have an implementation because it is marked abstract.`,
+            : `Method '${zh(s.name)}' cannot have an implementation because it is marked abstract.`,
         );
       break;
     }
     case ye.MetaProperty: {
-      let f = Fn(s.keywordToken),
+      let f = zn(s.keywordToken),
         h = s.name.text;
       if (f === "import") {
         if (h === "defer" && s.parent.kind !== ye.CallExpression)
@@ -30580,29 +30580,29 @@ function Hh(/** @type {d6 | ed | wh | Sh | kh} */ e, /** @type {d6 | ed | undefi
         throw le(s, "An import alias cannot use 'import type'");
       break;
     case ye.ModuleDeclaration: {
-      if (s.flags & rn.GlobalAugmentation) {
+      if (s.flags & an.GlobalAugmentation) {
         let { body: f } = s;
         if (f == null || f.kind === ye.ModuleDeclaration) throw le(s.body ?? s, "Expected a valid module body");
         let { name: h } = s;
         if (h.kind !== Ae.Identifier) throw le(h, "global module augmentation must have an Identifier id");
         return;
       }
-      if (Lr(s.name)) return;
+      if (jr(s.name)) return;
       if (s.body == null) throw le(s, "Expected a module body");
       if (s.name.kind !== Ae.Identifier) throw le(s.name, "`namespace`s must have an Identifier id");
       break;
     }
     case ye.ForInStatement:
     case ye.ForOfStatement: {
-      $6(s);
+      Q6(s);
       break;
     }
   }
 }
-function $6(/** @type {ed | Sh | wh | kh} */ e) {
+function Q6(/** @type {ed | wh | Eh | kh} */ e) {
   let { initializer: t, kind: a } = e,
     s = a === ye.ForInStatement ? "for...in" : "for...of";
-  if (rh(t)) {
+  if (ih(t)) {
     if (t.declarations.length !== 1)
       throw le(t, `Only a single variable declaration is allowed in a '${s}' statement.`);
     let f = t.declarations[0];
@@ -30611,7 +30611,7 @@ function $6(/** @type {ed | Sh | wh | kh} */ e) {
   } else if (!Bl(t) && t.kind !== ye.ObjectLiteralExpression && t.kind !== ye.ArrayLiteralExpression)
     throw le(t, `The left-hand side of a '${s}' statement must be a variable or a property access.`);
 }
-function Yh(/** @type {ed | Sh | wh | kh} */ e, /** @type {boolean} */ t) {
+function Hh(/** @type {ed | wh | Eh | kh} */ e, /** @type {boolean} */ t) {
   if (!t && e.moduleSpecifier == null) throw le(e, "Module specifier must be a string literal.");
   if (e.moduleSpecifier && e.moduleSpecifier.kind !== ye.StringLiteral)
     throw le(e.moduleSpecifier, "Module specifier must be a string literal.");
@@ -30622,15 +30622,15 @@ var w = Ae;
 }
 var Fl = class {
   /** @type {boolean} */ allowPattern = !1;
-  /** @type {d6} */ ast;
+  /** @type {m6} */ ast;
   esTreeNodeToTSNodeMap = new WeakMap();
   /** @type {{ allowInvalidAST?: boolean, errorOnUnknownASTType?: boolean, shouldPreserveNodeMaps?: boolean, suppressDeprecatedPropertyWarnings?: boolean }} */ options;
   tsNodeToESTreeNodeMap = new WeakMap();
-  constructor(/** @type {d6} */ t, a) {
+  constructor(/** @type {m6} */ t, a) {
     ((this.ast = t), (this.options = { ...a }));
   }
-  #i(/** @type {d6 | ed | wh | Sh | kh} */ t, /** @type {d6 | ed | wh | Sh | kh | undefined} */ a) {
-    this.options.allowInvalidAST || Hh(t, a, this.allowPattern);
+  #i(/** @type {m6 | ed | Eh | wh | kh} */ t, /** @type {m6 | ed | Eh | wh | kh | undefined} */ a) {
+    this.options.allowInvalidAST || Xh(t, a, this.allowPattern);
   }
   #r(t) {
     if (/\\[xu]/.test(t)) {
@@ -30659,8 +30659,8 @@ var Fl = class {
                 (h = !0)),
               t[s]
             ),
-        set(b) {
-          Object.defineProperty(t, a, { enumerable: !0, value: b, writable: !0 });
+        set(v) {
+          Object.defineProperty(t, a, { enumerable: !0, value: v, writable: !0 });
         },
       }),
       t
@@ -30675,37 +30675,37 @@ var Fl = class {
           ? () => f
           : () => {
               if (!h) {
-                let b = `The '${a}' property is deprecated on ${t.type} nodes.`;
-                (s && (b += ` Use ${s} instead.`),
-                  (b += " See https://tseslint.com/key-property-deprecated."),
-                  (void 0)(b, "DeprecationWarning"),
+                let v = `The '${a}' property is deprecated on ${t.type} nodes.`;
+                (s && (v += ` Use ${s} instead.`),
+                  (v += " See https://tseslint.com/key-property-deprecated."),
+                  (void 0)(v, "DeprecationWarning"),
                   (h = !0));
               }
               return f;
             },
-        set(b) {
-          Object.defineProperty(t, a, { enumerable: !0, value: b, writable: !0 });
+        set(v) {
+          Object.defineProperty(t, a, { enumerable: !0, value: v, writable: !0 });
         },
       }),
       t
     );
   }
-  convertBindingNameWithTypeAnnotation(/** @type {ed | Sh | wh | kh} */ t, /** @type {ed | Sh | wh | kh | undefined} */ a, /** @type {ed | Sh | wh | kh | undefined} */ s) {
+  convertBindingNameWithTypeAnnotation(/** @type {ed | wh | Eh | kh} */ t, /** @type {ed | wh | Eh | kh | undefined} */ a, /** @type {ed | wh | Eh | kh | undefined} */ s) {
     let f = this.convertPattern(t);
     return (
       a && ((f.typeAnnotation = this.convertTypeAnnotation(a, s)), this.fixParentLocation(f, f.typeAnnotation.range)),
       f
     );
   }
-  convertBodyExpressions(t, /** @type {d6 | ed} */ a) {
-    let s = jh(a);
+  convertBodyExpressions(t, /** @type {m6 | ed} */ a) {
+    let s = Rh(a);
     return t
-      .map((/** @type {ed | Sh | wh | kh} */ f) => {
+      .map((/** @type {ed | wh | Eh | kh} */ f) => {
         let h = this.convertChild(f);
         if (s) {
-          if (h?.expression && Ll(f) && Lr(f.expression)) {
-            let b = h.expression.raw;
-            return ((h.directive = b.slice(1, -1)), h);
+          if (h?.expression && Ll(f) && jr(f.expression)) {
+            let v = h.expression.raw;
+            return ((h.directive = v.slice(1, -1)), h);
           }
           s = !1;
         }
@@ -30713,86 +30713,86 @@ var Fl = class {
       })
       .filter((f) => f);
   }
-  convertChainExpression(t, /** @type {ed | Sh | wh | kh} */ a) {
+  convertChainExpression(t, /** @type {ed | wh | Eh | kh} */ a) {
     let { child: s, isOptional: f } =
         t.type === C.MemberExpression
           ? { child: t.object, isOptional: t.optional }
           : t.type === C.CallExpression
             ? { child: t.callee, isOptional: t.optional }
             : { child: t.expression, isOptional: !1 },
-      h = Rh(a, s);
+      h = Uh(a, s);
     if (!h && !f) return t;
     if (h && cd(s)) {
-      let b = s.expression;
+      let v = s.expression;
       t.type === C.MemberExpression
-        ? (t.object = b)
+        ? (t.object = v)
         : t.type === C.CallExpression
-          ? (t.callee = b)
-          : (t.expression = b);
+          ? (t.callee = v)
+          : (t.expression = v);
     }
     return this.createNode(a, { type: C.ChainExpression, expression: t });
   }
-  convertChild(/** @type {ed | wh | Sh | kh | undefined} */ t, /** @type {ed | Sh | wh | kh | undefined} */ a) {
+  convertChild(/** @type {ed | Eh | wh | kh | undefined} */ t, /** @type {ed | wh | Eh | kh | undefined} */ a) {
     return this.converter(t, a, !1);
   }
-  convertChildren(/** @type {any[]} */ t, /** @type {ed | Sh | wh | kh | undefined} */ a) {
-    return t.map((/** @type {ed | Sh | wh | kh} */ s) => this.converter(s, a, !1));
+  convertChildren(/** @type {any[]} */ t, /** @type {ed | wh | Eh | kh | undefined} */ a) {
+    return t.map((/** @type {ed | wh | Eh | kh} */ s) => this.converter(s, a, !1));
   }
-  convertPattern(/** @type {ed | Sh | wh | kh} */ t, a) {
+  convertPattern(/** @type {ed | wh | Eh | kh} */ t, a) {
     return this.converter(t, a, !0);
   }
-  convertTypeAnnotation(/** @type {ed | Sh | wh | kh} */ t, /** @type {ed | Sh | wh | kh | undefined} */ a) {
+  convertTypeAnnotation(/** @type {ed | wh | Eh | kh} */ t, /** @type {ed | wh | Eh | kh | undefined} */ a) {
     let s = a?.kind === w.FunctionType || a?.kind === w.ConstructorType ? 2 : 1,
       h = [t.getFullStart() - s, t.end],
-      b = jr(h, this.ast);
-    return { type: C.TSTypeAnnotation, loc: b, range: h, typeAnnotation: this.convertChild(t) };
+      v = Rr(h, this.ast);
+    return { type: C.TSTypeAnnotation, loc: v, range: h, typeAnnotation: this.convertChild(t) };
   }
-  convertTypeArguments(/** @type {ed | Sh | wh | kh} */ t) {
+  convertTypeArguments(/** @type {ed | wh | Eh | kh} */ t) {
     let { typeArguments: a } = t;
     if (!a) return;
-    let s = ir(a, this.ast, this.ast),
+    let s = ar(a, this.ast, this.ast),
       f = [a.pos - 1, s.end];
     return (
       a.length === 0 && this.#e(f, "Type argument list cannot be empty."),
       this.createNode(t, { type: C.TSTypeParameterInstantiation, range: f, params: this.convertChildren(a) })
     );
   }
-  convertTypeParameters(/** @type {ed | Sh | wh | kh} */ t) {
+  convertTypeParameters(/** @type {ed | wh | Eh | kh} */ t) {
     let { typeParameters: a } = t;
     if (!a) return;
-    let s = ir(a, this.ast, this.ast),
+    let s = ar(a, this.ast, this.ast),
       f = [a.pos - 1, s.end];
     return (
       a.length === 0 && this.#e(f, "Type parameter list cannot be empty."),
-      { type: C.TSTypeParameterDeclaration, loc: jr(f, this.ast), range: f, params: this.convertChildren(a) }
+      { type: C.TSTypeParameterDeclaration, loc: Rr(f, this.ast), range: f, params: this.convertChildren(a) }
     );
   }
   convertParameters(t) {
     return t?.length
       ? t.map((/** @type {ed} */ a) => {
           let s = this.convertChild(a);
-          return ((s.decorators = this.convertChildren(wi(a) ?? [])), s);
+          return ((s.decorators = this.convertChildren(Ei(a) ?? [])), s);
         })
       : [];
   }
-  converter(/** @type {d6 | ed | wh | Sh | kh | undefined} */ t, /** @type {ed | Sh | wh | kh | undefined} */ a, /** @type {boolean | undefined} */ s) {
+  converter(/** @type {m6 | ed | Eh | wh | kh | undefined} */ t, /** @type {ed | wh | Eh | kh | undefined} */ a, /** @type {boolean | undefined} */ s) {
     if (!t) return null;
     let f = this.allowPattern;
     s != null && (this.allowPattern = s);
     let h = a ?? t.parent;
     this.#i(t, h);
-    let b = this.convertNode(t, h);
-    return (this.registerTSNodeInNodeMap(t, b), (this.allowPattern = f), b);
+    let v = this.convertNode(t, h);
+    return (this.registerTSNodeInNodeMap(t, v), (this.allowPattern = f), v);
   }
   convertImportAttributes(/** @type {ed} */ t) {
     let a = t.attributes ?? t.assertClause;
     return this.convertChildren(a?.elements ?? []);
   }
-  convertJSXIdentifier(/** @type {ed | Sh | wh | kh} */ t) {
+  convertJSXIdentifier(/** @type {ed | wh | Eh | kh} */ t) {
     let a = this.createNode(t, { type: C.JSXIdentifier, name: t.getText() });
     return (this.registerTSNodeInNodeMap(t, a), a);
   }
-  convertJSXNamespaceOrIdentifier(/** @type {ed | Sh | wh | kh} */ t) {
+  convertJSXNamespaceOrIdentifier(/** @type {ed | wh | Eh | kh} */ t) {
     if (t.kind === Ae.JsxNamespacedName) {
       let f = this.createNode(t, {
         type: C.JSXNamespacedName,
@@ -30815,7 +30815,7 @@ var Fl = class {
     }
     return this.convertJSXIdentifier(t);
   }
-  convertJSXTagName(/** @type {ed | Sh | wh | kh} */ t, /** @type {ed | Sh | wh | kh} */ a) {
+  convertJSXTagName(/** @type {ed | wh | Eh | kh} */ t, /** @type {ed | wh | Eh | kh} */ a) {
     let s;
     switch (t.kind) {
       case w.PropertyAccessExpression:
@@ -30837,7 +30837,7 @@ var Fl = class {
     return this.createNode(t, {
       type: C.TSMethodSignature,
       accessibility: ki(t),
-      computed: ca(t.name),
+      computed: la(t.name),
       key: this.convertChild(t.name),
       kind: (/** @returns {string | undefined} */ () => {
         switch (t.kind) {
@@ -30849,7 +30849,7 @@ var Fl = class {
             return "method";
         }
       })(),
-      optional: od(t),
+      optional: _d(t),
       params: this.convertParameters(t.parameters),
       readonly: Fe(w.ReadonlyKeyword, t),
       returnType: t.type && this.convertTypeAnnotation(t.type, t),
@@ -30858,10 +30858,10 @@ var Fl = class {
     });
   }
   fixParentLocation(t, a) {
-    (a[0] < t.range[0] && ((t.range[0] = a[0]), (t.loc.start = C_(t.range[0], this.ast))),
-      a[1] > t.range[1] && ((t.range[1] = a[1]), (t.loc.end = C_(t.range[1], this.ast))));
+    (a[0] < t.range[0] && ((t.range[0] = a[0]), (t.loc.start = Do(t.range[0], this.ast))),
+      a[1] > t.range[1] && ((t.range[1] = a[1]), (t.loc.end = Do(t.range[1], this.ast))));
   }
-  convertNode(/** @type {d6 | ed | wh | Sh | kh} */ t, /** @type {d6 | ed | undefined} */ a) {
+  convertNode(/** @type {m6 | ed | Eh | wh | kh} */ t, /** @type {m6 | ed | undefined} */ a) {
     switch (t.kind) {
       case w.SourceFile:
         return this.createNode(t, {
@@ -30875,7 +30875,7 @@ var Fl = class {
       case w.Block:
         return this.createNode(t, { type: C.BlockStatement, body: this.convertBodyExpressions(t.statements, t) });
       case w.Identifier:
-        return Bh(t)
+        return qh(t)
           ? this.createNode(t, { type: C.ThisExpression })
           : this.createNode(t, {
               type: C.Identifier,
@@ -30980,7 +30980,7 @@ var Fl = class {
         let s = Fe(w.DeclareKeyword, t),
           f = Fe(w.AsyncKeyword, t),
           h = !!t.asteriskToken,
-          b = this.createNode(t, {
+          v = this.createNode(t, {
             type: t.body ? C.FunctionDeclaration : C.TSDeclareFunction,
             async: f,
             body: this.convertChild(t.body) || void 0,
@@ -30992,7 +30992,7 @@ var Fl = class {
             returnType: t.type && this.convertTypeAnnotation(t.type, t),
             typeParameters: this.convertTypeParameters(t),
           });
-        return this.fixExports(t, b);
+        return this.fixExports(t, v);
       }
       case w.VariableDeclaration: {
         let s = !!t.exclamationToken,
@@ -31006,7 +31006,7 @@ var Fl = class {
             type: C.VariableDeclaration,
             declarations: this.convertChildren(s),
             declare: Fe(w.DeclareKeyword, t),
-            kind: oa(t.declarationList),
+            kind: ca(t.declarationList),
           });
         return this.fixExports(t, f);
       }
@@ -31015,7 +31015,7 @@ var Fl = class {
           type: C.VariableDeclaration,
           declarations: this.convertChildren(t.declarations),
           declare: !1,
-          kind: oa(t),
+          kind: ca(t),
         });
       case w.ExpressionStatement:
         return this.createNode(t, {
@@ -31030,7 +31030,7 @@ var Fl = class {
           ? this.createNode(t, {
               type: C.ArrayPattern,
               decorators: [],
-              elements: t.elements.map((/** @type {ed | Sh | wh | kh} */ s) => this.convertPattern(s)),
+              elements: t.elements.map((/** @type {ed | wh | Eh | kh} */ s) => this.convertPattern(s)),
               optional: !1,
               typeAnnotation: void 0,
             })
@@ -31048,7 +31048,7 @@ var Fl = class {
       case w.PropertyAssignment:
         return this.createNode(t, {
           type: C.Property,
-          computed: ca(t.name),
+          computed: la(t.name),
           key: this.convertChild(t.name),
           kind: "init",
           method: !1,
@@ -31096,17 +31096,17 @@ var Fl = class {
             : s
               ? C.TSAbstractPropertyDefinition
               : C.PropertyDefinition,
-          b = this.convertChild(t.name);
+          v = this.convertChild(t.name);
         return this.createNode(t, {
           type: h,
           accessibility: ki(t),
-          computed: ca(t.name),
+          computed: la(t.name),
           declare: Fe(w.DeclareKeyword, t),
-          decorators: this.convertChildren(wi(t) ?? []),
+          decorators: this.convertChildren(Ei(t) ?? []),
           definite: !!t.exclamationToken,
-          key: b,
+          key: v,
           optional:
-            (b.type === C.Literal ||
+            (v.type === C.Literal ||
               t.name.kind === w.Identifier ||
               t.name.kind === w.ComputedPropertyName ||
               t.name.kind === w.PrivateIdentifier) &&
@@ -31142,7 +31142,7 @@ var Fl = class {
           ((s.params = this.convertChildren(t.parameters)),
             (f = this.createNode(t, {
               type: C.Property,
-              computed: ca(t.name),
+              computed: la(t.name),
               key: this.convertChild(t.name),
               kind: "init",
               method: t.kind === w.MethodDeclaration,
@@ -31153,12 +31153,12 @@ var Fl = class {
         else {
           let h = Fe(w.AbstractKeyword, t);
           s.params = this.convertParameters(t.parameters);
-          let b = h ? C.TSAbstractMethodDefinition : C.MethodDefinition;
+          let v = h ? C.TSAbstractMethodDefinition : C.MethodDefinition;
           f = this.createNode(t, {
-            type: b,
+            type: v,
             accessibility: ki(t),
-            computed: ca(t.name),
-            decorators: this.convertChildren(wi(t) ?? []),
+            computed: la(t.name),
+            decorators: this.convertChildren(Ei(t) ?? []),
             key: this.convertChild(t.name),
             kind: "method",
             optional: !!t.questionToken,
@@ -31181,8 +31181,8 @@ var Fl = class {
         );
       }
       case w.Constructor: {
-        let s = Oh(t),
-          f = (s && ir(s, t, this.ast)) ?? t.getFirstToken(),
+        let s = Mh(t),
+          f = (s && ar(s, t, this.ast)) ?? t.getFirstToken(),
           h = this.createNode(t, {
             type: t.body ? C.FunctionExpression : C.TSEmptyBodyFunctionExpression,
             range: [t.parameters.pos - 1, t.end],
@@ -31197,7 +31197,7 @@ var Fl = class {
             typeParameters: this.convertTypeParameters(t),
           });
         h.typeParameters && this.fixParentLocation(h, h.typeParameters.range);
-        let b =
+        let v =
             f.kind === w.StringLiteral
               ? this.createNode(f, { type: C.Literal, raw: f.getText(), value: "constructor" })
               : this.createNode(t, {
@@ -31208,17 +31208,17 @@ var Fl = class {
                   optional: !1,
                   typeAnnotation: void 0,
                 }),
-          v = Fe(w.StaticKeyword, t);
+          b = Fe(w.StaticKeyword, t);
         return this.createNode(t, {
           type: Fe(w.AbstractKeyword, t) ? C.TSAbstractMethodDefinition : C.MethodDefinition,
           accessibility: ki(t),
           computed: !1,
           decorators: [],
-          key: b,
-          kind: v ? "method" : "constructor",
+          key: v,
+          kind: b ? "method" : "constructor",
           optional: !1,
           override: !1,
-          static: v,
+          static: b,
           value: h,
         });
       }
@@ -31413,16 +31413,16 @@ var Fl = class {
                   right: this.convertChild(t.initializer),
                   typeAnnotation: void 0,
                 })),
-                rr(t) && ((f.range[0] = s.range[0]), (f.loc = jr(f.range, this.ast))))
+                ir(t) && ((f.range[0] = s.range[0]), (f.loc = Rr(f.range, this.ast))))
               : (s = f = this.convertChild(t.name, a)),
           t.type &&
             ((s.typeAnnotation = this.convertTypeAnnotation(t.type, t)),
             this.fixParentLocation(s, s.typeAnnotation.range)),
           t.questionToken &&
             (t.questionToken.end > s.range[1] &&
-              ((s.range[1] = t.questionToken.end), (s.loc.end = C_(s.range[1], this.ast))),
+              ((s.range[1] = t.questionToken.end), (s.loc.end = Do(s.range[1], this.ast))),
             (s.optional = !0)),
-          rr(t)
+          ir(t)
             ? this.createNode(t, {
                 type: C.TSParameterProperty,
                 accessibility: ki(t),
@@ -31438,18 +31438,18 @@ var Fl = class {
       case w.ClassDeclaration:
       case w.ClassExpression: {
         let s = t.kind === w.ClassDeclaration ? C.ClassDeclaration : C.ClassExpression,
-          f = t.heritageClauses?.find(/** @returns {boolean} */ (/** @type {ed} */ v) => v.token === w.ExtendsKeyword),
-          h = t.heritageClauses?.find(/** @returns {boolean} */ (/** @type {ed} */ v) => v.token === w.ImplementsKeyword),
-          b = this.createNode(t, {
+          f = t.heritageClauses?.find(/** @returns {boolean} */ (/** @type {ed} */ b) => b.token === w.ExtendsKeyword),
+          h = t.heritageClauses?.find(/** @returns {boolean} */ (/** @type {ed} */ b) => b.token === w.ImplementsKeyword),
+          v = this.createNode(t, {
             type: s,
             abstract: Fe(w.AbstractKeyword, t),
             body: this.createNode(t, {
               type: C.ClassBody,
               range: [t.members.pos - 1, t.end],
-              body: this.convertChildren(t.members.filter(Ih)),
+              body: this.convertChildren(t.members.filter(Oh)),
             }),
             declare: Fe(w.DeclareKeyword, t),
-            decorators: this.convertChildren(wi(t) ?? []),
+            decorators: this.convertChildren(Ei(t) ?? []),
             id: this.convertChild(t.name),
             implements: this.convertChildren(h?.types ?? []),
             superClass: f?.types[0] ? this.convertChild(f.types[0].expression) : null,
@@ -31457,8 +31457,8 @@ var Fl = class {
             typeParameters: this.convertTypeParameters(t),
           });
         return (
-          f?.types[0]?.typeArguments && (b.superTypeArguments = this.convertTypeArguments(f.types[0])),
-          this.fixExports(t, b)
+          f?.types[0]?.typeArguments && (v.superTypeArguments = this.convertTypeArguments(f.types[0])),
+          this.fixExports(t, v)
         );
       }
       case w.ModuleBlock:
@@ -31471,7 +31471,7 @@ var Fl = class {
               type: C.ImportDeclaration,
               attributes: this.convertImportAttributes(t),
               importKind: "value",
-              phase: P_(t.importClause) === "defer" ? "defer" : null,
+              phase: No(t.importClause) === "defer" ? "defer" : null,
               source: this.convertChild(t.moduleSpecifier),
               specifiers: [],
             },
@@ -31482,7 +31482,7 @@ var Fl = class {
         );
         if (
           t.importClause &&
-          (P_(t.importClause) === "type" && (s.importKind = "type"),
+          (No(t.importClause) === "type" && (s.importKind = "type"),
           t.importClause.name && s.specifiers.push(this.convertChild(t.importClause)),
           t.importClause.namedBindings)
         )
@@ -31561,7 +31561,7 @@ var Fl = class {
             });
       case w.PrefixUnaryExpression:
       case w.PostfixUnaryExpression: {
-        let s = Fn(t.operator);
+        let s = zn(t.operator);
         if (s === "++" || s === "--")
           return this.createNode(t, {
             type: C.UpdateExpression,
@@ -31604,11 +31604,11 @@ var Fl = class {
       case w.TypeOperator:
         return this.createNode(t, {
           type: C.TSTypeOperator,
-          operator: Fn(t.operator),
+          operator: zn(t.operator),
           typeAnnotation: this.convertChild(t.type),
         });
       case w.BinaryExpression: {
-        if (Mh(t.operatorToken)) {
+        if (Lh(t.operatorToken)) {
           let f = this.createNode(t, { type: C.SequenceExpression, expressions: [] }),
             h = this.convertChild(t.left);
           return (
@@ -31619,7 +31619,7 @@ var Fl = class {
             f
           );
         }
-        let s = Lh(t.operatorToken);
+        let s = jh(t.operatorToken);
         return this.allowPattern && s.type === C.AssignmentExpression
           ? this.createNode(t, {
               type: C.AssignmentPattern,
@@ -31638,33 +31638,33 @@ var Fl = class {
       case w.PropertyAccessExpression: {
         let s = this.convertChild(t.expression),
           f = this.convertChild(t.name),
-          b = this.createNode(t, {
+          v = this.createNode(t, {
             type: C.MemberExpression,
             computed: !1,
             object: s,
             optional: t.questionDotToken != null,
             property: f,
           });
-        return this.convertChainExpression(b, t);
+        return this.convertChainExpression(v, t);
       }
       case w.ElementAccessExpression: {
         let s = this.convertChild(t.expression),
           f = this.convertChild(t.argumentExpression),
-          b = this.createNode(t, {
+          v = this.createNode(t, {
             type: C.MemberExpression,
             computed: !0,
             object: s,
             optional: t.questionDotToken != null,
             property: f,
           });
-        return this.convertChainExpression(b, t);
+        return this.convertChainExpression(v, t);
       }
       case w.CallExpression: {
         let s = (() => {
           if (t.expression.kind === w.ImportKeyword) return { phase: null };
           if (t.expression.kind === w.MetaProperty) {
             let l = t.expression;
-            if (Fn(l.keywordToken) === "import" && l.name.text === "defer") return { phase: "defer" };
+            if (zn(l.keywordToken) === "import" && l.name.text === "defer") return { phase: "defer" };
           }
         })();
         if (s != null)
@@ -31684,15 +31684,15 @@ var Fl = class {
           );
         let f = this.convertChild(t.expression),
           h = this.convertChildren(t.arguments),
-          b = this.convertTypeArguments(t),
-          v = this.createNode(t, {
+          v = this.convertTypeArguments(t),
+          b = this.createNode(t, {
             type: C.CallExpression,
             arguments: h,
             callee: f,
             optional: t.questionDotToken != null,
-            typeArguments: b,
+            typeArguments: v,
           });
-        return this.convertChainExpression(v, t);
+        return this.convertChainExpression(b, t);
       }
       case w.NewExpression: {
         let s = this.convertTypeArguments(t);
@@ -31716,7 +31716,7 @@ var Fl = class {
           meta: this.createNode(t.getFirstToken(), {
             type: C.Identifier,
             decorators: [],
-            name: Fn(t.keywordToken),
+            name: zn(t.keywordToken),
             optional: !1,
             typeAnnotation: void 0,
           }),
@@ -31728,16 +31728,16 @@ var Fl = class {
         return this.createNode(t, {
           type: C.Literal,
           raw: t.getText(),
-          value: a.kind === w.JsxAttribute ? _d(t.text) : t.text,
+          value: a.kind === w.JsxAttribute ? od(t.text) : t.text,
         });
       case w.NumericLiteral:
         return this.createNode(t, { type: C.Literal, raw: t.getText(), value: Number(t.text) });
       case w.BigIntLiteral: {
         let s = _a(t, this.ast),
           f = this.ast.text.slice(s[0], s[1]),
-          h = gr(0, f.slice(0, -1), "_", ""),
-          b = typeof BigInt < "u" ? BigInt(h) : null;
-        return this.createNode(t, { type: C.Literal, range: s, bigint: b == null ? h : String(b), raw: f, value: b });
+          h = br(0, f.slice(0, -1), "_", ""),
+          v = typeof BigInt < "u" ? BigInt(h) : null;
+        return this.createNode(t, { type: C.Literal, range: s, bigint: v == null ? h : String(v), raw: f, value: v });
       }
       case w.RegularExpressionLiteral: {
         let s = t.text.slice(1, t.text.lastIndexOf("/")),
@@ -31818,7 +31818,7 @@ var Fl = class {
         let s = t.getFullStart(),
           f = t.getEnd(),
           h = this.ast.text.slice(s, f);
-        return this.createNode(t, { type: C.JSXText, range: [s, f], raw: h, value: _d(h) });
+        return this.createNode(t, { type: C.JSXText, range: [s, f], raw: h, value: od(h) });
       }
       case w.JsxSpreadAttribute:
         return this.createNode(t, { type: C.JSXSpreadAttribute, argument: this.convertChild(t.expression) });
@@ -31896,9 +31896,9 @@ var Fl = class {
               constraint: this.convertChild(t.typeParameter.constraint),
               key: this.convertChild(t.typeParameter.name),
               nameType: this.convertChild(t.nameType) ?? null,
-              optional: t.questionToken ? t.questionToken.kind === w.QuestionToken || Fn(t.questionToken.kind) : !1,
+              optional: t.questionToken ? t.questionToken.kind === w.QuestionToken || zn(t.questionToken.kind) : !1,
               readonly: t.readonlyToken
-                ? t.readonlyToken.kind === w.ReadonlyKeyword || Fn(t.readonlyToken.kind)
+                ? t.readonlyToken.kind === w.ReadonlyKeyword || zn(t.readonlyToken.kind)
                 : void 0,
               typeAnnotation: t.type && this.convertChild(t.type),
             },
@@ -31925,9 +31925,9 @@ var Fl = class {
         return this.createNode(t, {
           type: C.TSPropertySignature,
           accessibility: ki(t),
-          computed: ca(t.name),
+          computed: la(t.name),
           key: this.convertChild(t.name),
-          optional: od(t),
+          optional: _d(t),
           readonly: Fe(w.ReadonlyKeyword, t),
           static: Fe(w.StaticKeyword, t),
           typeAnnotation: t.type && this.convertTypeAnnotation(t.type, t),
@@ -31982,7 +31982,7 @@ var Fl = class {
       case w.InterfaceDeclaration: {
         let s =
             t.heritageClauses?.flatMap((/** @type {ed} */ h) =>
-              h.token === w.ExtendsKeyword ? h.types.map((/** @type {ed} */ b) => this.convertChild(b, t)) : [],
+              h.token === w.ExtendsKeyword ? h.types.map((/** @type {ed} */ v) => this.convertChild(v, t)) : [],
             ) ?? [],
           f = this.createNode(t, {
             type: C.TSInterfaceDeclaration,
@@ -32016,7 +32016,7 @@ var Fl = class {
       case w.ImportType: {
         let s = _a(t, this.ast);
         if (t.isTypeOf) {
-          /** @type {Sh} */ let l = ir(t.getFirstToken(), t, this.ast);
+          /** @type {wh} */ let l = ar(t.getFirstToken(), t, this.ast);
           s[0] = l.getStart(this.ast);
         }
         let f = null;
@@ -32036,24 +32036,24 @@ var Fl = class {
                 }),
               ),
             }),
-            W = ir(t.argument, t, this.ast),
-            y = ir(W, t, this.ast),
-            G = ir(t.attributes, t, this.ast),
-            k = G.kind === Ae.CommaToken ? ir(G, t, this.ast) : G,
-            A = ir(y, t, this.ast),
-            R = _a(A, this.ast),
+            W = ar(t.argument, t, this.ast),
+            y = ar(W, t, this.ast),
+            G = ar(t.attributes, t, this.ast),
+            E = G.kind === Ae.CommaToken ? ar(G, t, this.ast) : G,
+            A = ar(y, t, this.ast),
+            J = _a(A, this.ast),
             pe = A.kind === Ae.AssertKeyword ? "assert" : "with";
           f = this.createNode(t, {
             type: C.ObjectExpression,
-            range: [y.getStart(this.ast), k.end],
+            range: [y.getStart(this.ast), E.end],
             properties: [
               this.createNode(t, {
                 type: C.Property,
-                range: [R[0], t.attributes.end],
+                range: [J[0], t.attributes.end],
                 computed: !1,
                 key: this.createNode(t, {
                   type: C.Identifier,
-                  range: R,
+                  range: J,
                   decorators: [],
                   name: pe,
                   optional: !1,
@@ -32069,8 +32069,8 @@ var Fl = class {
           });
         }
         let h = this.convertChild(t.argument),
-          b = h.literal,
-          v = this.createNode(
+          v = h.literal,
+          b = this.createNode(
             t,
             this.#n(
               {
@@ -32078,7 +32078,7 @@ var Fl = class {
                 range: s,
                 options: f,
                 qualifier: this.convertChild(t.qualifier),
-                source: b,
+                source: v,
                 typeArguments: this.convertTypeArguments(t) ?? null,
               },
               "argument",
@@ -32086,7 +32086,7 @@ var Fl = class {
               h,
             ),
           );
-        return t.isTypeOf ? this.createNode(t, { type: C.TSTypeQuery, exprName: v, typeArguments: void 0 }) : v;
+        return t.isTypeOf ? this.createNode(t, { type: C.TSTypeQuery, exprName: b, typeArguments: void 0 }) : b;
       }
       case w.EnumDeclaration: {
         let s = this.convertChildren(t.members),
@@ -32128,7 +32128,7 @@ var Fl = class {
           f = this.createNode(t, {
             type: C.TSModuleDeclaration,
             ...(() => {
-              if (t.flags & rn.GlobalAugmentation)
+              if (t.flags & an.GlobalAugmentation)
                 return {
                   body: this.convertChild(t.body),
                   declare: !1,
@@ -32136,11 +32136,11 @@ var Fl = class {
                   id: this.convertChild(t.name),
                   kind: "global",
                 };
-              if (Lr(t.name)) {
-                let b = this.convertChild(t.body);
+              if (jr(t.name)) {
+                let v = this.convertChild(t.body);
                 return {
                   kind: "module",
-                  ...(b != null ? { body: b } : {}),
+                  ...(v != null ? { body: v } : {}),
                   declare: !1,
                   global: !1,
                   id: this.convertChild(t.name),
@@ -32154,29 +32154,29 @@ var Fl = class {
                 optional: !1,
                 typeAnnotation: void 0,
               });
-              for (; t.body && Si(t.body) && t.body.name;) {
+              for (; t.body && wi(t.body) && t.body.name;) {
                 ((t = t.body), s || (s = Fe(w.DeclareKeyword, t)));
-                let b = t.name,
-                  v = this.createNode(b, {
+                let v = t.name,
+                  b = this.createNode(v, {
                     type: C.Identifier,
-                    range: [b.getStart(this.ast), b.getEnd()],
+                    range: [v.getStart(this.ast), v.getEnd()],
                     decorators: [],
-                    name: b.text,
+                    name: v.text,
                     optional: !1,
                     typeAnnotation: void 0,
                   });
-                h = this.createNode(b, { type: C.TSQualifiedName, range: [h.range[0], v.range[1]], left: h, right: v });
+                h = this.createNode(v, { type: C.TSQualifiedName, range: [h.range[0], b.range[1]], left: h, right: b });
               }
               return {
                 body: this.convertChild(t.body),
                 declare: !1,
                 global: !1,
                 id: h,
-                kind: t.flags & rn.Namespace ? "namespace" : "module",
+                kind: t.flags & an.Namespace ? "namespace" : "module",
               };
             })(),
           });
-        return ((f.declare = s), t.flags & rn.GlobalAugmentation && (f.global = !0), this.fixExports(t, f));
+        return ((f.declare = s), t.flags & an.GlobalAugmentation && (f.global = !0), this.fixExports(t, f));
       }
       case w.ParenthesizedType:
         return this.convertChild(t.type);
@@ -32267,11 +32267,11 @@ var Fl = class {
         return this.deeplyCopy(t);
     }
   }
-  createNode(/** @type {wh | Sh | ed | d6 | kh} */ t, a) {
+  createNode(/** @type {Eh | wh | ed | m6 | kh} */ t, a) {
     let s = a;
     return (
       s.range ?? (s.range = _a(t, this.ast)),
-      s.loc ?? (s.loc = jr(s.range, this.ast)),
+      s.loc ?? (s.loc = Rr(s.range, this.ast)),
       s && this.options.shouldPreserveNodeMaps && this.esTreeNodeToTSNodeMap.set(s, t),
       s
     );
@@ -32285,12 +32285,12 @@ var Fl = class {
     if (this.options.errorOnUnknownASTType && !C[a]) throw new Error(`Unknown AST_NODE_TYPE: "${a}"`);
     let s = this.createNode(t, { type: a });
     ("type" in t &&
-      (s.typeAnnotation = t.type && "kind" in t.type && f1(t.type) ? this.convertTypeAnnotation(t.type, t) : null),
+      (s.typeAnnotation = t.type && "kind" in t.type && d1(t.type) ? this.convertTypeAnnotation(t.type, t) : null),
       "typeArguments" in t &&
         (s.typeArguments = t.typeArguments && "pos" in t.typeArguments ? this.convertTypeArguments(t) : null),
       "typeParameters" in t &&
         (s.typeParameters = t.typeParameters && "pos" in t.typeParameters ? this.convertTypeParameters(t) : null));
-    let f = wi(t);
+    let f = Ei(t);
     f?.length && (s.decorators = this.convertChildren(f));
     let h = new Set([
       "_children",
@@ -32316,26 +32316,26 @@ var Fl = class {
     ]);
     return (
       Object.entries(t)
-        .filter(([b]) => !h.has(b))
-        .forEach(([b, v]) => {
-          Array.isArray(v)
-            ? (s[b] = this.convertChildren(v))
-            : v && typeof v == "object" && v.kind
-              ? (s[b] = this.convertChild(v))
-              : (s[b] = v);
+        .filter(([v]) => !h.has(v))
+        .forEach(([v, b]) => {
+          Array.isArray(b)
+            ? (s[v] = this.convertChildren(b))
+            : b && typeof b == "object" && b.kind
+              ? (s[v] = this.convertChild(b))
+              : (s[v] = b);
         }),
       s
     );
   }
-  fixExports(/** @type {ed | Sh | wh | kh} */ t, a) {
-    let f = Si(t) && !Lr(t.name) ? qh(t) : rr(t);
+  fixExports(/** @type {ed | wh | Eh | kh} */ t, a) {
+    let f = wi(t) && !jr(t.name) ? Fh(t) : ir(t);
     if (f?.[0].kind === w.ExportKeyword) {
       this.registerTSNodeInNodeMap(t, a);
       let h = f[0],
-        b = f[1],
-        v = b?.kind === w.DefaultKeyword,
-        l = v ? ir(b, this.ast, this.ast) : ir(h, this.ast, this.ast);
-      if (((a.range[0] = l.getStart(this.ast)), (a.loc = jr(a.range, this.ast)), v))
+        v = f[1],
+        b = v?.kind === w.DefaultKeyword,
+        l = b ? ar(v, this.ast, this.ast) : ar(h, this.ast, this.ast);
+      if (((a.range[0] = l.getStart(this.ast)), (a.loc = Rr(a.range, this.ast)), b))
         return this.createNode(t, {
           type: C.ExportDefaultDeclaration,
           range: [h.getStart(this.ast), a.range[1]],
@@ -32367,15 +32367,15 @@ var Fl = class {
   getASTMaps() {
     return { esTreeNodeToTSNodeMap: this.esTreeNodeToTSNodeMap, tsNodeToESTreeNodeMap: this.tsNodeToESTreeNodeMap };
   }
-  registerTSNodeInNodeMap(/** @type {wh | Sh | ed | d6 | kh} */ t, a) {
+  registerTSNodeInNodeMap(/** @type {Eh | wh | ed | m6 | kh} */ t, a) {
     a &&
       this.options.shouldPreserveNodeMaps &&
       !this.tsNodeToESTreeNodeMap.has(t) &&
       this.tsNodeToESTreeNodeMap.set(t, a);
   }
 };
-function* K6(/** @type {d6 | ed | Sh | wh | kh} */ e, /** @type {d6} */ t = e.getSourceFile()) {
-  /** @type {(d6 | ed | Sh | wh | kh)[]} */ let a = [];
+function* Z6(/** @type {m6 | ed | wh | Eh | kh} */ e, /** @type {m6} */ t = e.getSourceFile()) {
+  /** @type {(m6 | ed | wh | Eh | kh)[]} */ let a = [];
   for (;;) {
     if (Tf(e.kind)) yield e;
     else {
@@ -32390,21 +32390,21 @@ function* K6(/** @type {d6 | ed | Sh | wh | kh} */ e, /** @type {d6} */ t = e.ge
     e = a.pop();
   }
 }
-function* Qh(/** @type {d6} */ e, /** @type {d6} */ t = e.getSourceFile()) {
+function* Kh(/** @type {m6} */ e, /** @type {m6} */ t = e.getSourceFile()) {
   let a = t.text,
     s = t.languageVariant !== Pl.JSX;
-  for (let f of K6(e, t))
+  for (let f of Z6(e, t))
     f.pos !== f.end &&
       (f.kind !== Ae.JsxText &&
-        (yield* $h((h) => {
-          e1(a, f.pos === 0 ? (pf(a) ?? "").length : f.pos, h);
+        (yield* Qh((h) => {
+          t1(a, f.pos === 0 ? (pf(a) ?? "").length : f.pos, h);
         }, a)),
-      (s || Z6(f)) &&
-        (yield* $h((h) => {
-          t1(a, f.end, h);
+      (s || e4(f)) &&
+        (yield* Qh((h) => {
+          n1(a, f.end, h);
         }, a)));
 }
-/** @returns {boolean} */ function Z6(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function e4(/** @type {ed | wh | Eh | kh} */ e) {
   switch (e.kind) {
     case Ae.CloseBraceToken:
       return e.parent.kind !== Ae.JsxExpression || !pd(e.parent.parent);
@@ -32423,46 +32423,46 @@ function* Qh(/** @type {d6} */ e, /** @type {d6} */ t = e.getSourceFile()) {
   }
   return !0;
 }
-function $h(/** @type {(cb: CommentRangeCallback) => void} */ e, /** @type {string} */ t) {
+function Qh(/** @type {(cb: CommentRangeCallback) => void} */ e, /** @type {string} */ t) {
   let a = [];
   return (
     e((/** @type {number} */ s, /** @type {number} */ f, /** @type {number} */ h) => {
-      let b = t.slice(s, f),
-        v = b.slice(2, h === Ae.SingleLineCommentTrivia ? void 0 : -2);
-      a.push({ end: f, kind: h, pos: s, text: b, value: v });
+      let v = t.slice(s, f),
+        b = v.slice(2, h === Ae.SingleLineCommentTrivia ? void 0 : -2);
+      a.push({ end: f, kind: h, pos: s, text: v, value: b });
     }),
     a
   );
 }
-/** @returns {boolean} */ function pd(/** @type {ed | Sh | wh | kh} */ e) {
+/** @returns {boolean} */ function pd(/** @type {ed | wh | Eh | kh} */ e) {
   return e.kind === Ae.JsxElement || e.kind === Ae.JsxFragment;
 }
-var [DT, PT] = Cm.split(".").map(/** @returns {number} */ (e) => Number.parseInt(e, 10));
-var NT =
-  an.Intrinsic ??
-  an.Any |
-    an.Unknown |
-    an.String |
-    an.Number |
-    an.BigInt |
-    an.Boolean |
-    an.BooleanLiteral |
-    an.ESSymbol |
-    an.Void |
-    an.Undefined |
-    an.Null |
-    an.Never |
-    an.NonPrimitive;
-function Kh(/** @type {d6} */ e) {
-  return Array.from(Qh(e), ({ end: t, kind: a, pos: s, value: f }) => {
-    let h = a === Ae.SingleLineCommentTrivia ? Lt.Line : Lt.Block,
-      b = [s, t],
-      v = jr(b, e);
-    return { type: h, loc: v, range: b, value: f };
+var [P3, N3] = Dm.split(".").map(/** @returns {number} */ (e) => Number.parseInt(e, 10));
+var I3 =
+  sn.Intrinsic ??
+  sn.Any |
+    sn.Unknown |
+    sn.String |
+    sn.Number |
+    sn.BigInt |
+    sn.Boolean |
+    sn.BooleanLiteral |
+    sn.ESSymbol |
+    sn.Void |
+    sn.Undefined |
+    sn.Null |
+    sn.Never |
+    sn.NonPrimitive;
+function Zh(/** @type {m6} */ e) {
+  return Array.from(Kh(e), ({ end: t, kind: a, pos: s, value: f }) => {
+    let h = a === Ae.SingleLineCommentTrivia ? jt.Line : jt.Block,
+      v = [s, t],
+      b = Rr(v, e);
+    return { type: h, loc: b, range: v, value: f };
   });
 }
-var Zh = () => {};
-function e0(/** @type {InstanceType<typeof d6>} */ e, t, /** @type {boolean} */ a) {
+var e0 = () => {};
+function t0(/** @type {InstanceType<typeof m6>} */ e, t, /** @type {boolean} */ a) {
   let { parseDiagnostics: s } = e;
   if (s.length) throw ud(s[0]);
   let f = new Fl(e, {
@@ -32474,13 +32474,13 @@ function e0(/** @type {InstanceType<typeof d6>} */ e, t, /** @type {boolean} */ 
     h = f.convertProgram();
   return (
     (!t.range || !t.loc) &&
-      Zh(h, {
-        enter: (v) => {
-          (t.range || delete v.range, t.loc || delete v.loc);
+      e0(h, {
+        enter: (b) => {
+          (t.range || delete b.range, t.loc || delete b.loc);
         },
       }),
-    t.tokens && (h.tokens = Uh(e)),
-    t.comment && (h.comments = Kh(e)),
+    t.tokens && (h.tokens = Bh(e)),
+    t.comment && (h.comments = Zh(e)),
     { astMaps: f.getASTMaps(), estree: h }
   );
 }
@@ -32489,87 +32489,87 @@ function e0(/** @type {InstanceType<typeof d6>} */ e, t, /** @type {boolean} */ 
   let t = e;
   return t.kind === Ae.SourceFile && typeof t.getFullText == "function";
 }
-var s4 = function (e) {
+var o4 = function (e) {
   return e && e.__esModule ? e : { default: e };
 };
-var _4 = s4({ extname: /** @returns {string} */ (/** @type {string} */ e) => "." + e.split(".").pop() });
-/** @returns {number} */ function n0(/** @type {string} */ e, /** @type {boolean} */ t) {
+var _4 = o4({ extname: /** @returns {string} */ (/** @type {string} */ e) => "." + e.split(".").pop() });
+/** @returns {number} */ function r0(/** @type {string} */ e, /** @type {boolean} */ t) {
   switch (_4.default.extname(e).toLowerCase()) {
-    case Nn.Cjs:
-    case Nn.Js:
-    case Nn.Mjs:
-      return Mr.JS;
-    case Nn.Cts:
-    case Nn.Mts:
-    case Nn.Ts:
-      return Mr.TS;
-    case Nn.Json:
-      return Mr.JSON;
-    case Nn.Jsx:
-      return Mr.JSX;
-    case Nn.Tsx:
-      return Mr.TSX;
+    case In.Cjs:
+    case In.Js:
+    case In.Mjs:
+      return Lr.JS;
+    case In.Cts:
+    case In.Mts:
+    case In.Ts:
+      return Lr.TS;
+    case In.Json:
+      return Lr.JSON;
+    case In.Jsx:
+      return Lr.JSX;
+    case In.Tsx:
+      return Lr.TSX;
     default:
-      return t ? Mr.TSX : Mr.TS;
+      return t ? Lr.TSX : Lr.TS;
   }
 }
-var c4 = { default: La },
-  l4 = (0, c4.default)("typescript-eslint:typescript-estree:create-program:createSourceFile");
-function r0(e) {
+var l4 = { default: La },
+  u4 = (0, l4.default)("typescript-eslint:typescript-estree:create-program:createSourceFile");
+function i0(e) {
   return (
-    l4("Getting AST without type information in %s mode for: %s", e.jsx ? "TSX" : "TS", e.filePath),
+    u4("Getting AST without type information in %s mode for: %s", e.jsx ? "TSX" : "TS", e.filePath),
     zl(e.code)
       ? e.code
-      : bh(
+      : vh(
           e.filePath,
           e.codeFullText,
           {
             jsDocParsingMode: e.jsDocParsingMode,
-            languageVersion: w_.Latest,
+            languageVersion: Eo.Latest,
             setExternalModuleIndicator: e.setExternalModuleIndicator,
           },
           !0,
-          n0(e.filePath, e.jsx),
+          r0(e.filePath, e.jsx),
         )
   );
 }
-var i0 = /** @returns {string} */ (/** @type {string} */ e) => e;
-var a0 = () => {};
-var s0 = class {};
+var a0 = /** @returns {string} */ (/** @type {string} */ e) => e;
+var s0 = () => {};
+var o0 = class {};
 var _0 = /** @returns {boolean} */ () => !1;
-var o0 = () => {};
-var T4 = function (e) {
+var c0 = () => {};
+var S4 = function (e) {
   return e && e.__esModule ? e : { default: e };
 };
-var S4 = {},
+var w4 = {},
   dd = { default: La },
-  w4 = T4({ extname: /** @returns {string} */ (/** @type {string} */ e) => "." + e.split(".").pop() }),
+  E4 = S4({ extname: /** @returns {string} */ (/** @type {string} */ e) => "." + e.split(".").pop() }),
   k4 = (0, dd.default)("typescript-eslint:typescript-estree:parseSettings:createParseSettings"),
-  c0,
+  l0,
   fd = null,
-  N_ = {
+  Io = {
     ParseAll: $a?.ParseAll,
     ParseForTypeErrors: $a?.ParseForTypeErrors,
     ParseForTypeInfo: $a?.ParseForTypeInfo,
     ParseNone: $a?.ParseNone,
   };
-function l0(/** @type {string} */ e, t = {}) {
-  let a = E4(e),
+function u0(/** @type {string} */ e, t = {}) {
+  let a = A4(e),
     s = _0(t),
     f = void 0,
     h = typeof t.loggerFn == "function",
-    b = i0(typeof t.filePath == "string" && t.filePath !== "<input>" ? t.filePath : A4(t.jsx), f),
-    v = w4.default.extname(b).toLowerCase(),
+    v = a0(typeof t.filePath == "string" && t.filePath !== "<input>" ? t.filePath : C4(t.jsx), f),
+    b = E4.default.extname(v).toLowerCase(),
     l = (/** @returns {number} */ () => {
       switch (t.jsDocParsingMode) {
         case "all":
-          return N_.ParseAll;
+          return Io.ParseAll;
         case "none":
-          return N_.ParseNone;
+          return Io.ParseNone;
         case "type-info":
-          return N_.ParseForTypeInfo;
+          return Io.ParseForTypeInfo;
         default:
-          return N_.ParseAll;
+          return Io.ParseAll;
       }
     })(),
     W = {
@@ -32592,7 +32592,7 @@ function l0(/** @type {string} */ e, t = {}) {
         Array.isArray(t.extraFileExtensions) && t.extraFileExtensions.every((y) => typeof y == "string")
           ? t.extraFileExtensions
           : [],
-      filePath: b,
+      filePath: v,
       jsDocParsingMode: l,
       jsx: t.jsx === !0,
       log: typeof t.loggerFn == "function" ? t.loggerFn : t.loggerFn === !1 ? () => {} : console.log,
@@ -32602,18 +32602,18 @@ function l0(/** @type {string} */ e, t = {}) {
       projectService:
         t.projectService ||
         (t.project && t.projectService !== !1 && (void 0).env.TYPESCRIPT_ESLINT_PROJECT_SERVICE === "true")
-          ? C4(t.projectService, { jsDocParsingMode: l, tsconfigRootDir: f })
+          ? D4(t.projectService, { jsDocParsingMode: l, tsconfigRootDir: f })
           : void 0,
       setExternalModuleIndicator:
-        t.sourceType === "module" || (t.sourceType == null && v === Nn.Mjs) || (t.sourceType == null && v === Nn.Mts)
-          ? (/** @type {d6} */ y) => {
+        t.sourceType === "module" || (t.sourceType == null && b === In.Mjs) || (t.sourceType == null && b === In.Mts)
+          ? (/** @type {m6} */ y) => {
               y.externalModuleIndicator = !0;
             }
           : void 0,
       singleRun: s,
       suppressDeprecatedPropertyWarnings: t.suppressDeprecatedPropertyWarnings ?? !0,
       tokens: t.tokens === !0 ? [] : null,
-      tsconfigMatchCache: c0 ?? (c0 = new s0(s ? "Infinity" : (t.cacheLifetime?.glob ?? void 0))),
+      tsconfigMatchCache: l0 ?? (l0 = new o0(s ? "Infinity" : (t.cacheLifetime?.glob ?? void 0))),
       tsconfigRootDir: f,
     };
   if (
@@ -32644,41 +32644,41 @@ function l0(/** @type {string} */ e, t = {}) {
       W.projects.size === 0 &&
       W.programs == null &&
       W.projectService == null &&
-      (W.jsDocParsingMode = N_.ParseNone),
-    o0(W, t.onUnsupportedTypeScriptVersion ?? "warn", h),
+      (W.jsDocParsingMode = Io.ParseNone),
+    c0(W, t.onUnsupportedTypeScriptVersion ?? "warn", h),
     W
   );
 }
-/** @returns {string} */ function E4(/** @type {string} */ e) {
+/** @returns {string} */ function A4(/** @type {string} */ e) {
   return zl(e) ? e.getFullText(e) : typeof e == "string" ? e : String(e);
 }
-/** @returns {string} */ function A4(/** @type {boolean} */ e) {
+/** @returns {string} */ function C4(/** @type {boolean} */ e) {
   return e ? "estree.tsx" : "estree.ts";
 }
-function C4(e, t) {
+function D4(e, t) {
   let a = typeof e == "object" ? e : {};
-  return (a0(a.allowDefaultProject), fd ?? (fd = (0, S4.createProjectService)({ options: a, ...t })), fd);
+  return (s0(a.allowDefaultProject), fd ?? (fd = (0, w4.createProjectService)({ options: a, ...t })), fd);
 }
-var I4 = { default: La },
-  HT = (0, I4.default)("typescript-eslint:typescript-estree:parser");
-function u0(/** @type {string} */ e, t) {
-  let { ast: a } = O4(e, t, !1);
+var O4 = { default: La },
+  X3 = (0, O4.default)("typescript-eslint:typescript-estree:parser");
+function p0(/** @type {string} */ e, t) {
+  let { ast: a } = M4(e, t, !1);
   return a;
 }
-function O4(/** @type {string} */ e, t, /** @type {boolean} */ a) {
-  let s = l0(e, t);
+function M4(/** @type {string} */ e, t, /** @type {boolean} */ a) {
+  let s = u0(e, t);
   if (t?.errorOnTypeScriptSyntacticAndSemanticIssues)
     throw new Error('"errorOnTypeScriptSyntacticAndSemanticIssues" is only supported for parseAndGenerateServices()');
-  let f = r0(s),
-    { astMaps: h, estree: b } = e0(f, s, a);
-  return { ast: b, esTreeNodeToTSNodeMap: h.esTreeNodeToTSNodeMap, tsNodeToESTreeNodeMap: h.tsNodeToESTreeNodeMap };
+  let f = i0(s),
+    { astMaps: h, estree: v } = t0(f, s, a);
+  return { ast: v, esTreeNodeToTSNodeMap: h.esTreeNodeToTSNodeMap, tsNodeToESTreeNodeMap: h.tsNodeToESTreeNodeMap };
 }
-function M4(/** @type {string} */ e, t) {
+function L4(/** @type {string} */ e, t) {
   let a = new SyntaxError(e + " (" + t.loc.start.line + ":" + t.loc.start.column + ")");
   return Object.assign(a, t);
 }
-var p0 = M4;
-function f0(e) {
+var f0 = L4;
+function d0(e) {
   let t = [];
   for (let a of e)
     try {
@@ -32688,7 +32688,7 @@ function f0(e) {
     }
   throw Object.assign(new Error("All combinations failed"), { errors: t });
 }
-var L4 =
+var j4 =
     Array.prototype.findLast ??
     function (e) {
       for (let t = this.length - 1; t >= 0; t--) {
@@ -32696,45 +32696,45 @@ var L4 =
         if (e(a, t, this)) return a;
       }
     },
-  j4 = es("findLast", function () {
-    if (Array.isArray(this)) return L4;
+  R4 = es("findLast", function () {
+    if (Array.isArray(this)) return j4;
   }),
-  d0 = j4;
+  m0 = R4;
 var Gl = Symbol.for("comments");
 function J4(/** @type {number} */ e) {
   return this[e < 0 ? this.length + e : e];
 }
-var R4 = es("at", function () {
+var U4 = es("at", function () {
     if (Array.isArray(this) || typeof this == "string") return J4;
   }),
-  m0 = R4;
-function la(e) {
+  h0 = U4;
+function Ge(e) {
   let t = new Set(e);
   return /** @returns {boolean} */ (a) => t.has(a?.type);
 }
-/** @returns {number} */ function ns(e) {
-  return e.range?.[1] ?? e.end;
-}
-/** @returns {number} */ function Qt(e) {
-  let t = e.range?.[0] ?? e.start,
-    a = (e.declaration?.decorators ?? e.decorators)?.[0];
-  return a ? Math.min(Qt(a), t) : t;
-}
-var U4 = 5,
-  B4 = 8,
-  q4 = 8,
-  h0 = (/** @type {number} */ e) => /** @returns {number} */ (t) => (t.label ? Kt(t.label) : Qt(t) + e),
-  F4 = /** @returns {number} */ (e) => e.__contentEnd ?? ns(e),
-  y0 = [
-    "ExpressionStatement",
-    "Directive",
-    "ImportDeclaration",
+var sS = Ge(["TSAsExpression", "TSSatisfiesExpression", "AsExpression", "AsConstExpression", "SatisfiesExpression"]),
+  oS = Ge(["SatisfiesExpression", "TSSatisfiesExpression"]),
+  _S = Ge(["TSUnionType", "UnionTypeAnnotation"]),
+  cS = Ge(["TSIntersectionType", "IntersectionTypeAnnotation"]),
+  lS = Ge(["TupleTypeAnnotation", "TSTupleType"]),
+  uS = Ge(["TSConditionalType", "ConditionalTypeAnnotation"]),
+  pS = Ge(["TSTemplateLiteralType", "TemplateLiteralTypeAnnotation"]),
+  fS = Ge(["TSImportType", "ImportType"]),
+  dS = Ge(["TSExternalModuleReference", "ExternalModuleReference"]),
+  mS = Ge(["TSTypeAliasDeclaration", "TypeAlias"]),
+  hS = Ge(["ReturnStatement", "ThrowStatement"]),
+  yS = Ge(["ReturnStatement", "ThrowStatement", "YieldExpression", "UnaryExpression"]),
+  gS = Ge([
     "ExportDefaultDeclaration",
+    "DeclareExportDeclaration",
     "ExportNamedDeclaration",
     "ExportAllDeclaration",
-    "ReturnStatement",
-    "ThrowStatement",
-    "DoWhileStatement",
+    "DeclareExportAllDeclaration",
+  ]),
+  bS = Ge(["TSExportAssignment", "ExportAssignment"]),
+  vS = Ge(["AbstractMethodDefinition", "TSAbstractMethodDefinition"]),
+  xS = Ge(["AbstractPropertyDefinition", "TSAbstractPropertyDefinition"]),
+  md = [
     "ClassProperty",
     "PropertyDefinition",
     "ClassPrivateProperty",
@@ -32744,29 +32744,87 @@ var U4 = 5,
     "TSAbstractPropertyDefinition",
     "TSAbstractAccessorProperty",
   ],
-  z4 = new Map([
-    ["BreakStatement", h0(U4)],
-    ["ContinueStatement", h0(B4)],
-    ["DebuggerStatement", /** @returns {number} */ (e) => Qt(e) + q4],
-    ["VariableDeclaration", /** @returns {number} */ (e) => Kt(m0(0, e.declarations, -1))],
-    ...y0.map((e) => [e, F4]),
+  TS = Ge(md),
+  SS = Ge(["TSParameterProperty", "ParameterProperty"]),
+  wS = Ge(["TSNonNullExpression", "NonNullExpression"]);
+var ES = Ge(["ArrayExpression"]),
+  kS = Ge(["ObjectExpression"]),
+  AS = Ge([
+    "Literal",
+    "BooleanLiteral",
+    "BigIntLiteral",
+    "DirectiveLiteral",
+    "NullLiteral",
+    "NumericLiteral",
+    "RegExpLiteral",
+    "StringLiteral",
   ]),
-  md = la(y0);
-/** @returns {number} */ function Kt(e) {
+  CS = Ge(["ObjectTypeAnnotation", "TSTypeLiteral", "TSMappedType"]),
+  DS = Ge(["FunctionExpression", "ArrowFunctionExpression"]),
+  PS = Ge(["JSXElement", "JSXFragment"]),
+  NS = Ge(["BinaryExpression", "LogicalExpression", "NGPipeExpression"]),
+  IS = Ge(["CallExpression", "OptionalCallExpression"]),
+  OS = Ge(["MemberExpression", "OptionalMemberExpression"]),
+  MS = Ge(["CallExpression", "OptionalCallExpression", "NewExpression"]),
+  LS = Ge(["CallExpression", "OptionalCallExpression", "NewExpression", "ImportExpression"]),
+  jS = Ge(["ChainExpression", "TSNonNullExpression", "NonNullExpression"]),
+  RS = Ge(["TSArrayType", "ArrayTypeAnnotation"]),
+  JS = Ge(["TSTypeParameterInstantiation", "TypeParameterInstantiation"]),
+  US = Ge(["TSTypeAnnotation", "TypeAnnotation"]),
+  BS = Ge(["TSModuleDeclaration", "DeclareModule", "DeclareNamespace"]),
+  qS = Ge(["TSConstructorType", "ConstructorTypeAnnotation"]),
+  FS = Ge(["ClassDeclaration", "ClassExpression"]),
+  zS = Ge(["ImportNamespaceSpecifier", "ExportNamespaceSpecifier"]),
+  VS = Ge(["TSEnumDeclaration", "EnumDeclaration", "DeclareEnum"]),
+  WS = Ge(["TSEnumBody", "EnumBody"]);
+/** @returns {number} */ function ns(e) {
+  return e.range?.[1] ?? e.end;
+}
+/** @returns {number} */ function Yt(e) {
+  let t = e.range?.[0] ?? e.start,
+    a = (e.declaration?.decorators ?? e.decorators)?.[0];
+  return a ? Math.min(Yt(a), t) : t;
+}
+var B4 = 5,
+  q4 = 8,
+  F4 = 8,
+  y0 = (/** @type {number} */ e) => /** @returns {number} */ (t) => (t.label ? Ht(t.label) : Yt(t) + e),
+  z4 = /** @returns {number} */ (e) => e.__contentEnd ?? ns(e),
+  g0 = [
+    "ExpressionStatement",
+    "Directive",
+    "ImportDeclaration",
+    "ExportDefaultDeclaration",
+    "ExportNamedDeclaration",
+    "ExportAllDeclaration",
+    "ReturnStatement",
+    "ThrowStatement",
+    "DoWhileStatement",
+    ...md,
+  ],
+  V4 = new Map([
+    ["BreakStatement", y0(B4)],
+    ["ContinueStatement", y0(q4)],
+    ["DebuggerStatement", /** @returns {number} */ (e) => Yt(e) + F4],
+    ["VariableDeclaration", /** @returns {number} */ (e) => Ht(h0(0, e.declarations, -1))],
+    ...g0.map((e) => [e, z4]),
+  ]),
+  hd = Ge(g0);
+/** @returns {number} */ function Ht(e) {
   let { type: t } = e;
   return t === "IfStatement"
-    ? Kt(e.alternate ?? e.consequent)
+    ? Ht(e.alternate ?? e.consequent)
     : t === "ForInStatement" ||
         t === "ForOfStatement" ||
         t === "ForStatement" ||
         t === "LabeledStatement" ||
         t === "WithStatement" ||
         t === "WhileStatement"
-      ? Kt(e.body)
-      : (z4.get(t)?.(e) ?? ns(e));
+      ? Ht(e.body)
+      : (V4.get(t)?.(e) ?? ns(e));
 }
-var rs = la(["Block", "CommentBlock", "MultiLine"]),
-  g0 = la([
+var rs = Ge(["Block", "CommentBlock", "MultiLine"]),
+  b0 = Ge([
     "Line",
     "CommentLine",
     "SingleLine",
@@ -32783,31 +32841,31 @@ function is(e, t, a) {
   }
   return e.get(t);
 }
-var V4 = new WeakMap();
-function b0(e) {
-  return is(V4, e, (t) => rs(t) && t.value[0] === "*" && /@(?:type|satisfies)\b/.test(t.value));
+var W4 = new WeakMap();
+function v0(e) {
+  return is(W4, e, (t) => rs(t) && t.value[0] === "*" && /@(?:type|satisfies)\b/.test(t.value));
 }
-/** @returns {string} */ function W4(/** @type {string} */ e) {
-  return gr(0, e, /[^\n]/g, " ");
+/** @returns {string} */ function G4(/** @type {string} */ e) {
+  return br(0, e, /[^\n]/g, " ");
 }
-var v0 = W4;
-/** @returns {string} */ function G4(/** @type {string} */ e, t) {
+var x0 = G4;
+/** @returns {string} */ function Y4(/** @type {string} */ e, t) {
   if (t.length === 0) return e;
   let a = "",
     s = 0;
   for (let f of t) {
-    let h = Qt(f),
-      b = Kt(f);
-    ((a += e.slice(s, h) + v0(e.slice(h, b))), (s = b));
+    let h = Yt(f),
+      v = Ht(f);
+    ((a += e.slice(s, h) + x0(e.slice(h, v))), (s = v));
   }
   return a + e.slice(s);
 }
-var Y4 = new WeakMap();
-/** @returns {string} */ function x0(e) {
+var H4 = new WeakMap();
+/** @returns {string} */ function T0(e) {
   let t = e[Gl];
-  return is(Y4, t, /** @returns {string} */ (a) => G4(e.originalText, a));
+  return is(H4, t, /** @returns {string} */ (a) => Y4(e.originalText, a));
 }
-function H4(e) {
+function X4(e) {
   if (!rs(e)) return [];
   if (
     !e.value.includes(`
@@ -32822,52 +32880,52 @@ function H4(e) {
   }
   return t;
 }
-var T0 = new WeakMap();
-function X4(e) {
-  return is(T0, e, H4);
-}
-function S0(e) {
-  T0.delete(e);
-}
-function hd(e) {
-  return X4(e).length > 0;
+var S0 = new WeakMap();
+function $4(e) {
+  return is(S0, e, X4);
 }
 function w0(e) {
+  S0.delete(e);
+}
+function yd(e) {
+  return $4(e).length > 0;
+}
+function E0(e) {
   if (e.length < 2) return;
   let t;
   for (let a = e.length - 1; a >= 0; a--) {
     let s = e[a];
     if (
       (t &&
-        Kt(s) === Qt(t) &&
-        hd(s) &&
-        hd(t) &&
-        (e.splice(a + 1, 1), (s.value += "*//*" + t.value), (s.range = [Qt(s), Kt(t)]), S0(s)),
-      !g0(s) && !rs(s))
+        Ht(s) === Yt(t) &&
+        yd(s) &&
+        yd(t) &&
+        (e.splice(a + 1, 1), (s.value += "*//*" + t.value), (s.range = [Yt(s), Ht(t)]), w0(s)),
+      !b0(s) && !rs(s))
     )
       throw new TypeError(`Unknown comment type: "${s.type}".`);
     t = s;
   }
 }
-/** @returns {boolean} */ function $4(e) {
+/** @returns {boolean} */ function Q4(e) {
   return e !== null && typeof e == "object";
 }
-var k0 = $4;
-var I_ = null;
-function O_(e) {
-  if (I_ !== null && typeof I_.property) {
-    let t = I_;
-    return ((I_ = O_.prototype = null), t);
+var k0 = Q4;
+var Oo = null;
+function Mo(e) {
+  if (Oo !== null && typeof Oo.property) {
+    let t = Oo;
+    return ((Oo = Mo.prototype = null), t);
   }
-  return ((I_ = O_.prototype = e ?? Object.create(null)), new O_());
+  return ((Oo = Mo.prototype = e ?? Object.create(null)), new Mo());
 }
-var Q4 = 10;
-for (let e = 0; e <= Q4; e++) O_();
-function yd(e) {
-  return O_(e);
+var K4 = 10;
+for (let e = 0; e <= K4; e++) Mo();
+function gd(e) {
+  return Mo(e);
 }
-function K4(e, t = "type") {
-  yd(e);
+function Z4(e, t = "type") {
+  gd(e);
   function a(s) {
     let f = s[t],
       h = e[f];
@@ -32876,7 +32934,7 @@ function K4(e, t = "type") {
   }
   return a;
 }
-var E0 = K4;
+var A0 = Z4;
 var I = [
     ["elements"],
     ["left", "right"],
@@ -32934,7 +32992,7 @@ var I = [
     ["properties", "rest"],
     ["node"],
   ],
-  A0 = {
+  C0 = {
     ArrayExpression: I[0],
     AssignmentExpression: I[1],
     BinaryExpression: I[1],
@@ -33289,8 +33347,8 @@ var I = [
     TSJSDocNonNullableType: I[28],
     EnumBigIntBody: I[36],
   };
-var Z4 = E0(A0),
-  C0 = Z4;
+var ex = A0(C0),
+  D0 = ex;
 function Yl(/** @type {any} */ e, /** @type {EstreeVisitor} */ t) {
   if (!k0(e)) return e;
   if (Array.isArray(e)) {
@@ -33302,12 +33360,12 @@ function Yl(/** @type {any} */ e, /** @type {EstreeVisitor} */ t) {
     if (s !== e) return Yl(s, t);
     e = s;
   }
-  let a = C0(e);
+  let a = D0(e);
   for (let s = 0; s < a.length; s++) e[a[s]] = Yl(e[a[s]], t);
   return (t.onLeave && (e = t.onLeave(e) || e), e);
 }
-var D0 = Yl;
-var ew = la([
+var P0 = Yl;
+var Ww = Ge([
   "RegExpLiteral",
   "BigIntLiteral",
   "NumericLiteral",
@@ -33320,89 +33378,78 @@ var ew = la([
   "NumberLiteralTypeAnnotation",
   "BigIntLiteralTypeAnnotation",
 ]);
-function e3(e, t) {
+function tx(e, t) {
   let { text: a, astType: s } = t,
     { comments: f } = e;
-  w0(f);
+  E0(f);
   let h = e.type === "File" ? e.program : e;
   (h.interpreter && (f.unshift(h.interpreter), delete h.interpreter),
     e.hashbang && ((s === "oxc-ts" || s === "yuku-js" || s === "yuku-ts") && f.unshift(e.hashbang), delete e.hashbang));
-  let b;
+  let v;
   return (
-    (e = D0(e, {
-      onEnter(v) {
-        t3(v, f, a);
-        let { type: l } = v;
+    (e = P0(e, {
+      onEnter(b) {
+        nx(b, f, a);
+        let { type: l } = b;
         switch (l) {
           case "ParenthesizedExpression": {
-            let { expression: W } = v,
-              y = Qt(v);
-            if (W.type === "TypeCastExpression") return ((W.range = [y, Kt(v)]), W);
+            let { expression: W } = b,
+              y = Yt(b);
+            if (W.type === "TypeCastExpression") return ((W.range = [y, Ht(b)]), W);
             let G = !1;
             if (s !== "oxc-ts") {
-              if (!b) {
-                b = [];
-                for (let A of f) b0(A) && b.push(Kt(A));
+              if (!v) {
+                v = [];
+                for (let A of f) v0(A) && v.push(Ht(A));
               }
-              let k = d0(0, b, (A) => A <= y);
-              G = k && a.slice(k, y).trim().length === 0;
+              let E = m0(0, v, (A) => A <= y);
+              G = E && a.slice(E, y).trim().length === 0;
             }
             return G ? void 0 : ((W.extra = { ...W.extra, parenthesized: !0 }), W);
           }
           case "TemplateLiteral":
-            if (v.expressions.length !== v.quasis.length - 1) throw new Error("Malformed template literal.");
+            if (b.expressions.length !== b.quasis.length - 1) throw new Error("Malformed template literal.");
             break;
           case "TemplateElement":
-            if (
-              s === "flow" ||
-              s === "hermes" ||
-              s === "espree" ||
-              s === "typescript" ||
-              s === "oxc-ts" ||
-              s === "yuku-ts"
-            ) {
-              let W = Qt(v) + 1,
-                y = Kt(v) - (v.tail ? 1 : 2);
-              v.range = [W, y];
+            if (s === "flow" || s === "espree" || s === "typescript" || s === "oxc-ts" || s === "yuku-ts") {
+              let W = Yt(b) + 1,
+                y = Ht(b) - (b.tail ? 1 : 2);
+              b.range = [W, y];
             }
             break;
           case "TSParenthesizedType":
-            return v.typeAnnotation;
+            return b.typeAnnotation;
           case "TSUnionType":
           case "TSIntersectionType":
-            if (v.types.length === 1) return v.types[0];
+            if (b.types.length === 1) return b.types[0];
             break;
           case "TupleTypeAnnotation":
-            v.types && !v.elementTypes && ((v.elementTypes = v.types), delete v.types);
-            break;
-          case "ImportDeclaration":
-            s === "hermes" && v.assertions && !v.attributes && ((v.attributes = v.assertions), delete v.assertions);
+            b.types && !b.elementTypes && ((b.elementTypes = b.types), delete b.types);
             break;
           case "TypeParameter":
-            s !== "flow" && v.bound?.type === "TypeAnnotation" && (v.bound = v.bound.typeAnnotation);
-            break;
-          case "EnumBooleanBody":
-          case "EnumNumberBody":
-          case "EnumBigIntBody":
-          case "EnumStringBody":
-          case "EnumSymbolBody":
-            s === "hermes" &&
-              ((v.explicitType || l === "EnumSymbolBody") && (v.explicitType = l.slice(4, -4).toLowerCase()),
-              (v.type = "EnumBody"));
+            s !== "flow" && b.bound?.type === "TypeAnnotation" && (b.bound = b.bound.typeAnnotation);
             break;
           case "GenericTypeAnnotation":
           case "ClassImplements":
           case "InterfaceExtends":
             s !== "flow" &&
-              v.typeParameters &&
-              !v.typeArguments &&
-              ((v.typeArguments = v.typeParameters), delete v.typeParameters);
+              b.typeParameters &&
+              !b.typeArguments &&
+              ((b.typeArguments = b.typeParameters), delete b.typeParameters);
+            break;
+          case "DeclareVariable":
+            s !== "flow" &&
+              !Array.isArray(b.declarations) &&
+              (b.kind ?? (b.kind = "var"),
+              (b.declarations = [{ type: "VariableDeclarator", id: b.id, range: [Yt(b.id), Ht(b.id)] }]),
+              delete b.id);
+            break;
         }
       },
-      onLeave(v) {
-        switch (v.type) {
+      onLeave(b) {
+        switch (b.type) {
           case "LogicalExpression":
-            if (P0(v)) return gd(v);
+            if (N0(b)) return bd(b);
             break;
         }
       },
@@ -33410,124 +33457,127 @@ function e3(e, t) {
     e
   );
 }
-/** @returns {boolean} */ function P0(e) {
+/** @returns {boolean} */ function N0(e) {
   return e.type === "LogicalExpression" && e.right.type === "LogicalExpression" && e.operator === e.right.operator;
 }
-function gd(e) {
-  return P0(e)
-    ? gd({
+function bd(e) {
+  return N0(e)
+    ? bd({
         type: "LogicalExpression",
         operator: e.operator,
-        left: gd({
+        left: bd({
           type: "LogicalExpression",
           operator: e.operator,
           left: e.left,
           right: e.right.left,
-          range: [Qt(e.left), Kt(e.right.left)],
+          range: [Yt(e.left), Ht(e.right.left)],
         }),
         right: e.right.right,
-        range: [Qt(e), Kt(e)],
+        range: [Yt(e), Ht(e)],
       })
     : e;
 }
-function t3(e, t, /** @type {string} */ a) {
-  if (!md(e)) return;
+function nx(e, t, /** @type {string} */ a) {
+  if (!hd(e)) return;
   let s = ns(e);
-  if (a[s - 1] !== ";") return;
-  let f = x0({ [Gl]: t, originalText: a });
+  if (a[s - 1] !== ";") {
+    e.__contentEnd = s;
+    return;
+  }
+  let f = T0({ [Gl]: t, originalText: a });
   s -= 1;
-  let h = f.slice(Qt(e), s),
-    b = h.trimEnd();
-  e.__contentEnd = s - (h.length - b.length);
+  let h = f.slice(Yt(e), s),
+    v = h.trimEnd();
+  e.__contentEnd = s - (h.length - v.length);
 }
-var N0 = e3;
-var n3 = Object.hasOwn ?? Function.prototype.call.bind(Object.prototype.hasOwnProperty),
-  bd = n3;
-var r3 = /\*\/$/,
-  i3 = /^\/\*\*?/,
-  a3 = /^\s*(\/\*\*?(.|\r?\n)*?\*\/)/,
-  s3 = /(^|\s+)\/\/([^\n\r]*)/g,
-  I0 = /^(\r?\n)+/,
-  _3 = /(?:^|\r?\n) *(@[^\n\r]*?) *\r?\n *(?![^\n\r@]*\/\/[^]*)([^\s@][^\n\r@]+?) *\r?\n/g,
-  O0 = /(?:^|\r?\n) *@(\S+) *([^\n\r]*)/g,
-  o3 = /(\r?\n|^) *\* ?/g,
-  c3 = [];
-function M0(e) {
-  let t = e.match(a3);
+var I0 = tx;
+var rx = Object.hasOwn ?? Function.prototype.call.bind(Object.prototype.hasOwnProperty),
+  vd = rx;
+var ix = /\*\/$/,
+  ax = /^\/\*\*?/,
+  sx = /^\s*(\/\*\*?(.|\r?\n)*?\*\/)/,
+  ox = /(^|\s+)\/\/([^\n\r]*)/g,
+  O0 = /^(\r?\n)+/,
+  _x = /(?:^|\r?\n) *(@[^\n\r]*?) *\r?\n *(?![^\n\r@]*\/\/[^]*)([^\s@][^\n\r@]+?) *\r?\n/g,
+  M0 = /(?:^|\r?\n) *@(\S+) *([^\n\r]*)/g,
+  cx = /(\r?\n|^) *\* ?/g,
+  lx = [];
+function L0(e) {
+  let t = e.match(sx);
   return t ? t[0].trimStart() : "";
 }
-function L0(e) {
-  e = gr(0, e.replace(i3, "").replace(r3, ""), o3, "$1");
+function j0(e) {
+  e = br(0, e.replace(ax, "").replace(ix, ""), cx, "$1");
   let a = "";
   for (; a !== e;)
     ((a = e),
-      (e = gr(
+      (e = br(
         0,
         e,
-        _3,
+        _x,
         `
 $1 $2
 `,
       )));
-  e = e.replace(I0, "").trimEnd();
+  e = e.replace(O0, "").trimEnd();
   let s = Object.create(null),
-    f = gr(0, e, O0, "").replace(I0, "").trimEnd(),
+    f = br(0, e, M0, "").replace(O0, "").trimEnd(),
     h;
-  for (; (h = O0.exec(e));) {
-    let b = gr(0, h[2], s3, "");
+  for (; (h = M0.exec(e));) {
+    let v = br(0, h[2], ox, "");
     if (typeof s[h[1]] == "string" || Array.isArray(s[h[1]])) {
-      let v = s[h[1]];
-      s[h[1]] = [...c3, ...(Array.isArray(v) ? v : [v]), b];
-    } else s[h[1]] = b;
+      let b = s[h[1]];
+      s[h[1]] = [...lx, ...(Array.isArray(b) ? b : [b]), v];
+    } else s[h[1]] = v;
   }
   return { comments: f, pragmas: s };
 }
-var j0 = ["noformat", "noprettier"],
+var R0 = ["noformat", "noprettier"],
   J0 = ["format", "prettier"];
-function l3(e) {
+function ux(e) {
   if (!e.startsWith("#!")) return "";
   let t = e.indexOf(`
 `);
   return t === -1 ? e : e.slice(0, t);
 }
-var R0 = l3;
-function U0(e) {
-  let t = R0(e);
+var U0 = ux;
+function B0(e) {
+  let t = U0(e);
   t && (e = e.slice(t.length + 1));
-  let a = M0(e),
-    { pragmas: s, comments: f } = L0(a);
+  let a = L0(e),
+    { pragmas: s, comments: f } = j0(a);
   return { shebang: t, text: e, pragmas: s, comments: f };
 }
-function B0(e) {
-  let { pragmas: t } = U0(e);
-  return J0.some((a) => bd(t, a));
-}
 function q0(e) {
-  let { pragmas: t } = U0(e);
-  return j0.some((a) => bd(t, a));
+  let { pragmas: t } = B0(e);
+  return J0.some((a) => vd(t, a));
 }
-function u3(e) {
+function F0(e) {
+  let { pragmas: t } = B0(e);
+  return R0.some((a) => vd(t, a));
+}
+function px(e) {
   return (
     (e = typeof e == "function" ? { parse: e } : e),
-    { astFormat: "estree", hasPragma: B0, hasIgnorePragma: q0, locStart: Qt, locEnd: Kt, ...e }
+    { astFormat: "estree", hasPragma: q0, hasIgnorePragma: F0, locStart: Yt, locEnd: Ht, ...e }
   );
 }
-var F0 = u3;
-var z0 = /^[^"'`]*<\/|^[^/]{2}.*\/>/m;
-/** @returns {string} */ function p3(/** @type {string} */ e) {
+var z0 = px;
+var V0 = /^[^"'`]*<\/|^[^/]{2}.*\/>/m;
+/** @returns {string} */ function fx(/** @type {string} */ e) {
   return e.charAt(0) === "#" && e.charAt(1) === "!" ? "//" + e.slice(2) : e;
 }
-var V0 = p3;
-var W0 = "module",
-  G0 = "commonjs",
-  Y0 = [W0, G0];
-/** @returns {string | undefined} */ function H0(/** @type {string} */ e) {
+var W0 = fx;
+var G0 = "module",
+  Y0 = "commonjs",
+  H0 = [G0, Y0];
+/** @returns {string | undefined} */ function X0(/** @type {string} */ e) {
   if (typeof e == "string") {
-    if (/\.(?:mjs|mts)$/i.test(e)) return W0;
-    if (/\.(?:cjs|cts)$/i.test(e)) return G0;
+    if (/\.(?:mjs|mts)$/i.test(e)) return G0;
+    if (/\.(?:cjs|cts)$/i.test(e)) return Y0;
   }
 }
-var f3 = {
+var dx = {
   loc: !0,
   range: !0,
   comment: !0,
@@ -33538,41 +33588,41 @@ var f3 = {
   suppressDeprecatedPropertyWarnings: !0,
   onUnsupportedTypeScriptVersion: "ignore",
 };
-function d3(e) {
+function mx(e) {
   let { message: t, location: a } = e;
   if (!a) return e;
   let { start: s, end: f } = a;
-  return p0(t, {
+  return f0(t, {
     loc: { start: { line: s.line, column: s.column + 1 }, end: { line: f.line, column: f.column + 1 } },
     cause: e,
   });
 }
-var m3 = /** @returns {boolean} */ (/** @type {string} */ e) => e && /\.(?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$/i.test(e);
-function h3(/** @type {string} */ e, /** @type {string} */ t) {
-  let a = [{ ...f3, filePath: t }],
-    s = H0(t);
+var hx = /** @returns {boolean} */ (/** @type {string} */ e) => e && /\.(?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$/i.test(e);
+function yx(/** @type {string} */ e, /** @type {string} */ t) {
+  let a = [{ ...dx, filePath: t }],
+    s = X0(t);
   if (
     (s
       ? (a = a.map((h) => ({ ...h, sourceType: s })))
-      : (a = Y0.flatMap((h) => a.map((b) => ({ ...b, sourceType: h })))),
-    m3(t))
+      : (a = H0.flatMap((h) => a.map((v) => ({ ...v, sourceType: h })))),
+    hx(t))
   )
     return a;
-  let f = z0.test(e);
-  return [f, !f].flatMap((h) => a.map((b) => ({ ...b, jsx: h })));
+  let f = V0.test(e);
+  return [f, !f].flatMap((h) => a.map((v) => ({ ...v, jsx: h })));
 }
-function y3(/** @type {string} */ e, t) {
+function gx(/** @type {string} */ e, t) {
   let a = t?.filepath;
   typeof a != "string" && (a = void 0);
-  let s = V0(e),
-    f = h3(e, a),
+  let s = W0(e),
+    f = yx(e, a),
     h;
   try {
-    h = f0(f.map((b) => () => u0(s, b)));
-  } catch ({ errors: [b] }) {
-    throw d3(b);
+    h = d0(f.map((v) => () => p0(s, v)));
+  } catch ({ errors: [v] }) {
+    throw mx(v);
   }
-  return N0(h, { text: e, astType: "typescript" });
+  return I0(h, { text: e, astType: "typescript" });
 }
-var g3 = F0(y3);
-export { X0 as default, vd as parsers };
+var bx = z0(gx);
+export { $0 as default, xd as parsers };

@@ -179,7 +179,6 @@ const graphqlSourceElements = new Set([
   }
   switch (opts.parser) {
     case "flow":
-    case "hermes":
     case "babel":
     case "babel-flow":
     case "babel-ts":

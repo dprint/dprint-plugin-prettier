@@ -271,7 +271,9 @@ A difference is one of these:
   values. At 3.10.1 these were a class that extends `Map` (graphql's `AccumulatorMap`), a negative number in a
   constant `case`, `array[i] ?? fallback` past the end of an array of numbers, a default of a constructor's parameter
   that `super(...)` is given, `JSON.stringify` of undefined in a template, and a call of a function that nothing
-  declares, which is a `ReferenceError`. Fix it in nts with a spec, as the nts repository describes.
+  declares, which is a `ReferenceError`. At 3.10.2 the minifier named parameters of the TypeScript parser `_`, which
+  C# took for the discards that nts writes as `_ = ...`, and the C# did not build. Fix it in nts with a spec, as the
+  nts repository describes.
 - The comparison itself: dprint gives a plugin a file without its BOM and always with a path, and its configuration is
   JSON, which has no `Infinity`. `tests/prettier_tests_worker.ts` gives Prettier the same.
 
@@ -350,6 +352,14 @@ Two files in `src` say what a run of the plugin did, and both go stale when the 
   Record it with a build of a probe that formats the files of every language with `formatWithCursor` (as the
   benchmark probe of nts's `docs/performance.md` does), compiled with `--site-stats` and run with `NTS_SITE_STATS`
   set to the file to write, and record it last, after every type is in.
+
+  The probe runs the plugin natively, so it needs `wasm/FlowParser.cs` and Flow's parser as a Windows library, which
+  `Directory.Build.targets` beside the probe adds. Make the library of the `flow_parser.c` that the build writes with
+  `zig cc -target x86_64-windows-gnu -shared -O2`, the include folders and defines of `buildFlowParser` in
+  `scripts/build.ts`, and `wasm/flow/flow_parser_glue.c`, since it changes with flow-parser. The keys of a module that
+  did not change still hold, so the recording only needs to replace those of the modules that did, which keeps the
+  places that were recorded with other corpora (Svelte, jsdoc). At 3.10.2 that was TypeScript's bundle and seven
+  files of `prettier/src`, and the recording gave back 4,074 of the other 4,115 keys as they were.
 
   The position is in the text that nts compiles, after it has rewritten the module, not in the file. For a small
   change to one module (prettier-plugin-svelte 4.1.1 to 4.2.0), the keys can be moved instead of recorded again: run

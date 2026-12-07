@@ -91,7 +91,7 @@ jobs:
           # update config schema to have version
           sed -i "s/dprint-plugin-prettier\/0.0.0/dprint-plugin-prettier\/$GITHUB_REF_NAME/" deployment/schema.json
           # create release notes
-          deno run -A ./scripts/generate_release_notes.ts 3.10.1 > ${{ github.workspace }}-CHANGELOG.txt
+          deno run -A ./scripts/generate_release_notes.ts 3.10.2 > ${{ github.workspace }}-CHANGELOG.txt
       - name: Release
         env:
           GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}'

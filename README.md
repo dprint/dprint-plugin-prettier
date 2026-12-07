@@ -4,7 +4,7 @@
 
 [Prettier](https://prettier.io/) as a dprint Wasm plugin.
 
-The plugin has Prettier 3.10.1, with the versions of the packages that Prettier 3.10.1 is released with.
+The plugin has Prettier 3.10.2, with the versions of the packages that Prettier 3.10.2 is released with.
 
 ## Install
 
@@ -55,7 +55,7 @@ Besides the languages that Prettier has built in, the plugin includes these Pret
 
 The source is in these folders:
 
-- `prettier` - Prettier 3.10.1's source with type annotations in JSDoc comments that make the compiled code fast. They are comments only, so the code is Prettier's as it is. `package.json` lists the packages that the source imports, at the versions that Prettier 3.10.1 has.
+- `prettier` - Prettier 3.10.2's source with type annotations in JSDoc comments that make the compiled code fast. They are comments only, so the code is Prettier's as it is. `package.json` lists the packages that the source imports, at the versions that Prettier 3.10.2 has.
 - `plugins` - the Prettier plugins that the plugin includes, with the packages that they import (`package.json`), which are compiled from `node_modules`.
 - `nts` - compiles TypeScript and JavaScript to C#, with the declarations that `src` is checked with (`lib.d.ts`). `deno task build` bundles it again first when nts is checked out beside this repository (`../nts`), and `COMMIT` says what it was bundled from.
 - `src` - the entry point that dprint calls (`main.ts`), Prettier's own plugins (`builtin-plugins.ts`) and those that it formats with (`plugins.ts`), with the libraries that are compiled along with Prettier (`vendor`, `shims`), what Prettier's `*.evaluate.js` files give (`generated`, made by `node scripts/generate.mjs`) and Prettier's TypeScript parser as npm has it (`prettier-plugins`).

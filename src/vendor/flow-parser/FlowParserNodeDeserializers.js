@@ -156,12 +156,14 @@ module.exports = [/** @this {FlowParserDeserializer} @returns {FlowNode} */ func
     declarations: this.deserializeNodeList()
   };
 }, /** @this {FlowParserDeserializer} @returns {FlowNode} */ function () {
-  return {
+  const node = {
     type: 'VariableDeclarator',
-    loc: this.addEmptyLoc(),
-    init: this.deserializeNode(),
-    id: this.deserializeNode()
+    loc: this.addEmptyLoc()
   };
+  node.init = this.deserializeNode();
+  node.id = this.deserializeNode();
+  if (this.deserializeBoolean()) node['definite'] = true;
+  return node;
 }, /** @this {FlowParserDeserializer} @returns {FlowNode} */ function () {
   const node = {
     type: 'ClassDeclaration',
@@ -747,21 +749,23 @@ module.exports = [/** @this {FlowParserDeserializer} @returns {FlowNode} */ func
     tsAccessibility: this.deserializeString()
   };
 }, /** @this {FlowParserDeserializer} @returns {FlowNode} */ function () {
-  return {
+  const node = {
     type: 'PropertyDefinition',
-    loc: this.addEmptyLoc(),
-    key: this.deserializeNode(),
-    value: this.deserializeNode(),
-    typeAnnotation: this.deserializeNode(),
-    computed: this.deserializeBoolean(),
-    static: this.deserializeBoolean(),
-    variance: this.deserializeNode(),
-    tsAccessibility: this.deserializeString(),
-    declare: this.deserializeBoolean(),
-    optional: this.deserializeBoolean(),
-    override: this.deserializeBoolean(),
-    decorators: this.deserializeNodeList()
+    loc: this.addEmptyLoc()
   };
+  node.key = this.deserializeNode();
+  node.value = this.deserializeNode();
+  node.typeAnnotation = this.deserializeNode();
+  node.computed = this.deserializeBoolean();
+  node.static = this.deserializeBoolean();
+  node.variance = this.deserializeNode();
+  node.tsAccessibility = this.deserializeString();
+  node.declare = this.deserializeBoolean();
+  node.optional = this.deserializeBoolean();
+  if (this.deserializeBoolean()) node['definite'] = true;
+  node.override = this.deserializeBoolean();
+  node.decorators = this.deserializeNodeList();
+  return node;
 }, /** @this {FlowParserDeserializer} @returns {FlowNode} */ function () {
   return {
     type: 'StaticBlock',
