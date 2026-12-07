@@ -17,6 +17,9 @@ static unsafe partial class Program
     // throws for bytes that aren't UTF-8 instead of replacing them, so a file that isn't UTF-8 is an error
     // rather than written back with its characters replaced
     private static readonly UTF8Encoding _pluginUtf8 = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
+    // replaces half of a surrogate pair, as Node does, for what the plugin says rather than formats: an error's
+    // code frame may cut a character outside of the first 65536 in two, and throwing there would trap the module
+    private static readonly UTF8Encoding _messageUtf8 = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
     private static byte* _sharedBytes;
     private static int _sharedBytesLength;
     private static string _filePath;
@@ -32,7 +35,7 @@ static unsafe partial class Program
     public static uint GetPluginInfo()
     {
         string version = typeof(Program).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion;
-        return SetSharedBytes(_pluginUtf8.GetBytes(
+        return SetSharedBytes(_messageUtf8.GetBytes(
             "{\"name\":\"dprint-plugin-prettier\",\"version\":\"" + version + "\",\"configKey\":\"prettier\","
             + "\"helpUrl\":\"https://dprint.dev/plugins/prettier\","
             + "\"configSchemaUrl\":\"https://plugins.dprint.dev/dprint/dprint-plugin-prettier/" + version + "/schema.json\","
@@ -44,7 +47,7 @@ static unsafe partial class Program
     {
         using var stream = typeof(Program).Assembly.GetManifestResourceStream("LICENSE");
         using var reader = new StreamReader(stream);
-        return SetSharedBytes(_pluginUtf8.GetBytes(reader.ReadToEnd()));
+        return SetSharedBytes(_messageUtf8.GetBytes(reader.ReadToEnd()));
     }
 
     [UnmanagedCallersOnly(EntryPoint = "register_config")]
@@ -111,7 +114,7 @@ static unsafe partial class Program
     {
         var text = _errorText ?? throw new InvalidOperationException("Expected to have error text.");
         _errorText = null;
-        return SetSharedBytes(_pluginUtf8.GetBytes(text));
+        return SetSharedBytes(_messageUtf8.GetBytes(text));
     }
 
     [UnmanagedCallersOnly(EntryPoint = "get_shared_bytes_ptr")]
@@ -171,7 +174,7 @@ static unsafe partial class Program
     private static uint SetSharedJson(Func<string> getJson)
     {
         EnsureStarted();
-        return SetSharedBytes(_pluginUtf8.GetBytes(getJson()));
+        return SetSharedBytes(_messageUtf8.GetBytes(getJson()));
     }
 
     private static uint SetSharedBytes(ReadOnlySpan<byte> bytes)

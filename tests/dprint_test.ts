@@ -284,6 +284,8 @@ Deno.test("fails as prettier does and formats the next file", async () => {
   formatter.setConfig({}, {});
   const cases: [string, string][] = [
     ["file.js", "const v ="],
+    // the code frame of the error cuts a character outside of the first 65536 in two
+    ["file.js", "const 𝘳𝘦𝘨𝘦𝘹 = /(?𝘴𝘪-𝘮:^𝘧𝘰𝘰.)/𝘨𝘮𝘶;"],
     ["file.ts", "let a: = 1"],
     ["file.tsx", "<div>"],
     ["file.json", "{\"a\":}"],
