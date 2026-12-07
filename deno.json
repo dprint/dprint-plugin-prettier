@@ -12,7 +12,7 @@
     "@dprint/formatter": "npm:@dprint/formatter@~0.6.0",
     "@std/assert": "jsr:@std/assert@1",
     "dax": "jsr:@david/dax@0.45",
-    "prettier": "npm:prettier@3.10.1",
+    "prettier": "npm:prettier@3.10.2",
     "prettier-plugin-jsdoc": "npm:prettier-plugin-jsdoc@1.8.1"
   }
 }

@@ -2,7 +2,7 @@
 import { conditions, job, workflow } from "@david/gagen";
 
 // the version of prettier whose typed source is in ./prettier
-const prettierVersion = "3.10.1";
+const prettierVersion = "3.10.2";
 const wasiSdkVersion = "29";
 const wasiSdkDir = `wasi-sdk-${wasiSdkVersion}.0-x86_64-linux`;
 const binaryenVersion = "version_133";
