@@ -88,8 +88,8 @@ jobs:
           path: .
       - name: Pre-release
         run: |-
-          # update config schema to have version
-          sed -i "s/dprint-plugin-prettier\/0.0.0/dprint-plugin-prettier\/$GITHUB_REF_NAME/" deployment/schema.json
+          # set the version of the config schema and add the overview of the plugin's page on dprint.dev
+          deno run -A --minimum-dependency-age=0 jsr:@dprint/automation@0.16.0/tasks/release-schema deployment/schema.json $GITHUB_REF_NAME --npm @dprint/prettier
           # create release notes
           deno run -A ./scripts/generate_release_notes.ts 3.10.2 > ${{ github.workspace }}-CHANGELOG.txt
       - name: Release

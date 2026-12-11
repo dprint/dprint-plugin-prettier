@@ -2,6 +2,49 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://plugins.dprint.dev/dprint/dprint-plugin-prettier/0.0.0/schema.json",
   "type": "object",
+  "x-plugin": {
+    "displayName": "prettier",
+    "description": "Prettier wrapper plugin (consider faster dedicated plugins for JS/TS, CSS, etc.).",
+    "keywords": [
+      "prettier",
+      "javascript",
+      "typescript",
+      "css",
+      "html",
+      "vue",
+      "yaml",
+      "graphql",
+      "markdown",
+      "mdx"
+    ],
+    "configKey": "prettier",
+    "fileExtensions": [
+      "js",
+      "jsx",
+      "mjs",
+      "cjs",
+      "ts",
+      "tsx",
+      "mts",
+      "cts",
+      "json",
+      "css",
+      "scss",
+      "less",
+      "html",
+      "vue",
+      "svelte",
+      "graphql",
+      "gql",
+      "md",
+      "mdx",
+      "yaml",
+      "yml"
+    ],
+    "configExcludes": [
+      "**/node_modules"
+    ]
+  },
   "x-playground": {
     "input": [
       "import {EventEmitter} from 'node:events'",
