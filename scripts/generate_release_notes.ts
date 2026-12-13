@@ -1,12 +1,14 @@
 #!/usr/bin/env -S deno run -A
 const prettierVersion = Deno.args[0];
 
+// the plugin is a Wasm module that uses WASI, which dprint supports from 0.61.0, and Wasm exception handling
+// (wasm/Plugin.csproj), which dprint supports from 0.64.0
 const text = `Prettier ${prettierVersion}
 ## Install
 
 Dependencies:
 
-- Install dprint's CLI >= 0.40.0
+- Install dprint's CLI >= 0.64.0
 - Create a config file via \`dprint init\`
 
 Then:

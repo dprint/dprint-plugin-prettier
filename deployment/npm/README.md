@@ -4,6 +4,8 @@ npm distribution of [dprint-plugin-prettier](https://github.com/dprint/dprint-pl
 
 ## Use with the dprint CLI
 
+Requires [dprint](https://dprint.dev/install/) 0.64.0 or later.
+
 Run `dprint add prettier` or add the package to the `"plugins"` array of a dprint configuration file:
 
 ```jsonc

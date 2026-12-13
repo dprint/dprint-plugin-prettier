@@ -8,7 +8,7 @@ The plugin has Prettier 3.10.2, with the versions of the packages that Prettier 
 
 ## Install
 
-1. Install [dprint](https://dprint.dev/install/)
+1. Install [dprint](https://dprint.dev/install/) 0.64.0 or later
 2. Run `dprint init` to create the config file.
 3. Run `dprint add prettier` to add this plugin.
 
