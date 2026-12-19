@@ -1,6 +1,10 @@
 // @nts-check
+import { shouldIgnoredExportDeclarationOmitSemicolon } from "../semicolon/should-omit-semicolon.js";
 import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
-import { classPropertyTypes } from "../utilities/node-types.js";
+import {
+  classPropertyTypes,
+  isExportDeclaration,
+} from "../utilities/node-types.js";
 import { locEndWithFullText } from "./end-with-full-text.js";
 import { locStart } from "./start.js";
 
@@ -43,6 +47,9 @@ const nodeTypesWithContentEnd = /** @type {const} */ ([
   // Properties
   ...classPropertyTypes,
 ]);
+const isNodeTypesWithContentEnd = createTypeCheckFunction(
+  nodeTypesWithContentEnd,
+);
 
 const overrides =
   // @ts-expect-error -- Unknown
@@ -55,7 +62,12 @@ const overrides =
     ...nodeTypesWithContentEnd.map((type) => [type, getContentEnd]),
   ]);
 
-const shouldAddContentEnd = createTypeCheckFunction(nodeTypesWithContentEnd);
+const shouldAddContentEnd = /** @returns {boolean} */ (/** @type {import("../types/estree.js").Node} */ node) =>
+  isNodeTypesWithContentEnd(node) &&
+  !(
+    isExportDeclaration(node) &&
+    shouldIgnoredExportDeclarationOmitSemicolon(node)
+  );
 
 /**
 @param {import("../types/estree.js").Node} node

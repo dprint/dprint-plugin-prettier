@@ -1,8 +1,8 @@
 {
   "name": "prettier-dependencies",
-  "version": "3.10.2",
+  "version": "3.10.3",
   "private": true,
-  "description": "The packages that prettier 3.10.2 imports, which the plugin is compiled from with the source in ./src.",
+  "description": "The packages that prettier 3.10.3 imports, which the plugin is compiled from with the source in ./src.",
   "type": "module",
   "imports": {
     "#universal": {

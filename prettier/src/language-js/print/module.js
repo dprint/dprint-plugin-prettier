@@ -13,8 +13,9 @@ import { printDanglingComments } from "../../main/comments/print.js";
 import isNonEmptyArray from "../../utilities/is-non-empty-array.js";
 import UnexpectedNodeError from "../../utilities/unexpected-node-error.js";
 import { locEnd, locStart } from "../location/index.js";
+import { shouldExportDeclarationOmitSemicolon } from "../semicolon/should-omit-semicolon.js";
 import { CommentCheckFlags, hasComment } from "../utilities/comments.js";
-import { createTypeCheckFunction } from "../utilities/create-type-check-function.js";
+import { isDefaultExport } from "../utilities/is-default-export.js";
 import { isShorthandSpecifier } from "../utilities/is-shorthand-specifier.js";
 import { needsHardlineAfterDanglingComment } from "../utilities/needs-hardline-after-dangling-comment.js";
 import {
@@ -51,16 +52,12 @@ function printImportDeclaration(/** @type {AstPath} */ path, /** @type {import("
   ];
 }
 
-const isDefaultExport = /** @returns {boolean} */ (/** @type {import("../types/estree.js").Node} */ node) =>
-  node.type === "ExportDefaultDeclaration" ||
-  (node.type === "DeclareExportDeclaration" && node.default);
-
 /*
 - `ExportDefaultDeclaration`
 - `ExportNamedDeclaration`
 - `ExportAllDeclaration`
-- `DeclareExportDeclaration`(flow)
-- `DeclareExportAllDeclaration`(flow)
+- `DeclareExportDeclaration` (flow)
+- `DeclareExportAllDeclaration` (flow)
 */
 /** @returns {any[]} */ function printExportDeclaration(/** @type {AstPath} */ path, /** @type {import("../print-options.js").JsPrintOptions} */ options, /** @type {import("../../../../prettier/src/language-js/print-options.js").JsPrint} */ print) {
   /** @type {{ node: import("../types/estree.js").Node }} */ const { node } = path;
@@ -107,34 +104,11 @@ const isDefaultExport = /** @returns {boolean} */ (/** @type {import("../types/e
     );
   }
 
-  parts.push(printSemicolonAfterExportDeclaration(node, options));
-
-  return parts;
-}
-
-const shouldOmitSemicolon = createTypeCheckFunction([
-  "ClassDeclaration",
-  "StructDeclaration",
-  "ComponentDeclaration",
-  "FunctionDeclaration",
-  "TSInterfaceDeclaration",
-  "DeclareClass",
-  "DeclareComponent",
-  "DeclareFunction",
-  "DeclareHook",
-  "HookDeclaration",
-  "TSDeclareFunction",
-  "EnumDeclaration",
-]);
-/** @returns {string} */ function printSemicolonAfterExportDeclaration(/** @type {import("../types/estree.js").Node} */ node, options) {
-  if (
-    !node.declaration ||
-    (isDefaultExport(node) && !shouldOmitSemicolon(node.declaration))
-  ) {
-    return printSemicolon(options);
+  if (options.semi && !shouldExportDeclarationOmitSemicolon(node)) {
+    parts.push(printSemicolon(options));
   }
 
-  return "";
+  return parts;
 }
 
 /** @returns {string} */ function printImportOrExportKind(/** @type {string | undefined | null} */ kind, spaceBeforeKind = true) {
