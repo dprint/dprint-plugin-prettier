@@ -36,6 +36,7 @@ const numberValues: Record<string, number[]> = {
   printWidth: [20, 40, 120, 100000],
   tabWidth: [1, 4, 8],
   jsdocSpaces: [2],
+  jsdocLinesBetweenDescriptionAndTags: [0, 2],
   jsdocPrintWidth: [40, 120],
 };
 

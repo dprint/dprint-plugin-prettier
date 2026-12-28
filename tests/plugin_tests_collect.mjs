@@ -125,6 +125,7 @@ async function collectJsDocCases(repoDir, failedTests) {
   // as in Jest, a test file's snapshots are counted by the name of the test, which more than one test can have
   let snapshotCounts;
   globalThis.__pluginTestsPrettier = {
+    version: prettier.version,
     format: (input, options) => {
       const plugins = (options.plugins ?? []).map(plugin =>
         plugin === "prettier-plugin-jsdoc"
@@ -153,9 +154,21 @@ async function collectJsDocCases(repoDir, failedTests) {
       describeNames.pop();
     }
   };
+  globalThis.describe.skip = () => {};
   globalThis.test = globalThis.it = (name, fn) => tests.push({ name: [...describeNames, name].join(" "), fn });
   globalThis.test.only = globalThis.test;
   globalThis.test.skip = () => {};
+  globalThis.test.each = rows => (name, fn) => {
+    for (const row of rows) {
+      const args = Array.isArray(row) ? row : [row];
+      let index = 0;
+      const title = name.replace(
+        /%[sdj%]/g,
+        match => match === "%%" ? "%" : match === "%j" ? JSON.stringify(args[index++]) : String(args[index++]),
+      );
+      tests.push({ name: [...describeNames, title].join(" "), fn: () => fn(...args) });
+    }
+  };
   globalThis.beforeEach =
     globalThis.afterEach =
     globalThis.beforeAll =
@@ -236,6 +249,9 @@ async function collectJsDocCases(repoDir, failedTests) {
       toMatch: expected =>
         check(typeof expected === "string" ? received.includes(expected) : expected.test(received), "toMatch"),
       toBeDefined: () => check(received !== undefined, "toBeDefined"),
+      toBeLessThanOrEqual: expected => check(received <= expected, "toBeLessThanOrEqual"),
+      toMatchInlineSnapshot: expected =>
+        check(serializeForSnapshot(received, false) === expected, "toMatchInlineSnapshot"),
       toMatchSnapshot: () => matchSnapshot(snapshotFile, "toMatchSnapshot", false),
       // jest-specific-snapshot writes with the old default of escaping quotes and backslashes
       toMatchSpecificSnapshot: file =>

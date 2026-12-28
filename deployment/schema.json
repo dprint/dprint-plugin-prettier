@@ -146,6 +146,7 @@
         "jsdocCommentLineStrategy",
         "jsdocSeparateReturnsFromParam",
         "jsdocSeparateTagGroups",
+        "jsdocLinesBetweenDescriptionAndTags",
         "jsdocCapitalizeDescription",
         "tsdoc",
         "jsdocPrintWidth",
@@ -722,6 +723,12 @@
       "description": "Whether to put a blank line between groups of tags. Only applies when `plugin.jsDoc` is `true`.",
       "type": "boolean",
       "default": false
+    },
+    "jsdocLinesBetweenDescriptionAndTags": {
+      "description": "The number of blank lines between the description and the tags. Only applies when `plugin.jsDoc` is `true`.",
+      "type": "integer",
+      "minimum": 0,
+      "default": 1
     },
     "jsdocCapitalizeDescription": {
       "description": "Whether to capitalize the first letter of descriptions. Only applies when `plugin.jsDoc` is `true`.",

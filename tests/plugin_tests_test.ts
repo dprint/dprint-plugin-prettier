@@ -13,10 +13,6 @@ const testsDir = rootDir.join("target/plugin-tests");
 // the plugins' tests that fail on Prettier from npm, as the packages in plugins/package-lock.json are newer than those
 // that the tests were written with (all pass with those of prettier-plugin-jsdoc's yarn.lock)
 const knownFailedTests = [
-  // Prettier 3.9 prints a `for` without an update as `;)`, not `; )`
-  "jsdoc files.test.ts: File: prism-core.js",
-  // with Prettier 3.9, the spaces that align a tag without a description stay at the end of its line
-  "jsdoc main.test.ts: Should align vertically param|property|returns|yields|throws if option set to true, and amount of spaces is different than default",
   // comment-parser 1.4.9 doesn't take a type right after a tag, as in `@type{...}`
   "jsdoc main.test.ts: Bad defined name",
 ];
@@ -31,7 +27,7 @@ const repos = [
   },
   {
     name: "prettier-plugin-jsdoc",
-    url: "https://github.com/hosseinmd/prettier-plugin-jsdoc",
+    url: "https://github.com/fardad-dev/prettier-plugin-jsdoc",
     // the commit that the version was published from, as the repository has no tag for it
     ref: await $`npm view prettier-plugin-jsdoc@${versionOf("prettier-plugin-jsdoc")} gitHead`.text(),
   },
@@ -68,7 +64,10 @@ Deno.test({
     } finally {
       pool.terminate();
     }
-    const differing = results.filter(result => !result.same);
+    // where prettier from npm runs out of stack and the plugin doesn't, which says nothing of the plugin:
+    // prettier only just runs out on the chain of 2,000 binary operators of js/binary-expression/long-chain
+    const prettierOverflowed = results.filter(result => !result.same && isPrettierOverflow(result));
+    const differing = results.filter(result => !result.same && !isPrettierOverflow(result));
     const diffsDir = testsDir.join("diffs");
     if (diffsDir.existsSync()) {
       diffsDir.removeSync({ recursive: true });
@@ -79,7 +78,14 @@ Deno.test({
       diffsDir.join(fileName + ".prettier").writeTextSync(result.expected);
       diffsDir.join(fileName + ".plugin").writeTextSync(result.actual);
     }
-    $.log(`${cases.length} cases, ${differing.length} differ`);
+    $.log(
+      `${cases.length} cases, ${differing.length} differ, ${prettierOverflowed.length} ran out of stack in prettier only`,
+    );
+    assert(
+      prettierOverflowed.length <= 4,
+      `Prettier from npm ran out of stack on more cases than the long chain of binary operators:\n`
+        + prettierOverflowed.map(result => `  ${result.name} [${result.parser}]`).join("\n"),
+    );
     assert(
       differing.length === 0,
       `${differing.length} of ${cases.length} cases differ (see ${diffsDir}):\n`
@@ -90,6 +96,11 @@ Deno.test({
 
 function versionOf(name: string) {
   return lock.packages[`node_modules/${name}`].version;
+}
+
+function isPrettierOverflow(result: PluginCaseResult) {
+  return result.expected === "error: RangeError: Maximum call stack size exceeded"
+    && !result.actual.startsWith("error: ");
 }
 
 /** Formats cases on as many workers as there are processors, each with its own plugin. */
