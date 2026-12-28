@@ -1,7 +1,7 @@
 // @nts-check
 import { parse, tokenizers } from "comment-parser";
 import { addStarsToTheBeginningOfTheLines, convertToModernType, formatType, detectEndOfLine, findPluginByParser, isDefaultTag, } from "./utils.js";
-import { DESCRIPTION, PARAM, RETURNS, EXAMPLE, IMPORT } from "./tags.js";
+import { DESCRIPTION, PARAM, RETURNS, EXAMPLE, IMPORT, SEE } from "./tags.js";
 import { TAGS_DESCRIPTION_NEEDED, TAGS_GROUP_HEAD, TAGS_GROUP_CONDITION, TAGS_NAMELESS, TAGS_ORDER, TAGS_SYNONYMS, TAGS_TYPELESS, TAGS_VERTICALLY_ALIGN_ABLE, } from "./roles.js";
 import { stringify } from "./stringify.js";
 import { SPACE_TAG_DATA } from "./tags.js";
@@ -21,8 +21,10 @@ export const getParser = (originalParse, /** @type {string | undefined} */ parse
         ast.comments = [];
     }
     await Promise.all(ast.comments.map(async (comment) => {
-        if (!isBlockComment(comment))
+        if (!isBlockComment(comment) ||
+            hasMergeConflictMarkers(comment.value)) {
             return;
+        }
         const paramsOrder = getParamsOrders(text, comment);
         const originalValue = comment.value;
         comment.value = comment.value.replace(/^([*]+)/g, "*");
@@ -39,7 +41,13 @@ export const getParser = (originalParse, /** @type {string | undefined} */ parse
                     }
                     return typeTokenizer("preserve")(spec);
                 },
-                nameTokenizer(),
+                (spec) => {
+                    if (spec.tag.toLowerCase() === SEE &&
+                        /^https?:\/\/\S*=/i.test(spec.source[0].tokens.description)) {
+                        return spec;
+                    }
+                    return nameTokenizer()(spec);
+                },
                 descriptionTokenizer("preserve"),
             ],
         })[0];
@@ -47,9 +55,10 @@ export const getParser = (originalParse, /** @type {string | undefined} */ parse
         if (!parsed) {
             return;
         }
+        mergeDecoratorsIntoExamples(parsed);
         normalizeTags(parsed);
         convertCommentDescToDescTag(parsed);
-        const commentContentPrintWidth = getIndentationWidth(comment, text, options);
+        const commentContentPrintWidth = getIndentationWidth(comment, text, options, ast);
         let maxTagTitleLength = 0;
         let maxTagTypeLength = 0;
         let maxTagNameLength = 0;
@@ -132,7 +141,9 @@ export const getParser = (originalParse, /** @type {string | undefined} */ parse
             const formattedTag = await stringify(tagData, tagIndex, filteredTags, { ...options, printWidth: commentContentPrintWidth }, maxTagTitleLength, maxTagTypeLength, maxTagNameLength);
             comment.value += formattedTag;
         }
-        comment.value = comment.value.trimEnd();
+        comment.value = comment.value
+            .trimEnd()
+            .replace(/\*\//g, "*\\/");
         if (comment.value) {
             comment.value = addStarsToTheBeginningOfTheLines(originalValue, comment.value, options);
         }
@@ -152,7 +163,6 @@ function sortTags(tags, paramsOrder, options) {
     let canGroupNextTags = false;
     let shouldSortAgain = false;
     const importDetailsBySource = {};
-    const importSourceByDescription = {};
     const tagGroups = tags.reduce((tagGroups, cur) => {
         if (tagGroups.length === 0 ||
             (TAGS_GROUP_HEAD.includes(cur.tag) && canGroupNextTags)) {
@@ -165,7 +175,9 @@ function sortTags(tags, paramsOrder, options) {
         if (options.jsdocFormatImports && cur.tag === IMPORT) {
             const importDetails = getImportDetails(cur);
             if (importDetails) {
-                if (options.jsdocMergeImports) {
+                if (options.jsdocMergeImports &&
+                    !importDetails.namespaceImport &&
+                    !importDetails.attributes) {
                     const existingImport = importDetailsBySource[importDetails.src];
                     if (existingImport) {
                         importDetailsBySource[importDetails.src].push(importDetails);
@@ -175,8 +187,6 @@ function sortTags(tags, paramsOrder, options) {
                 }
                 else {
                     writeImportDetailsToSpec(importDetails, options);
-                    importSourceByDescription[importDetails.spec.description] =
-                        importDetails.src;
                 }
             }
         }
@@ -194,7 +204,6 @@ function sortTags(tags, paramsOrder, options) {
                 return prev;
             }, { namedImports: [], defaultImport: undefined });
             writeImportDetailsToSpec({ src, defaultImport, namedImports, spec: firstImpSpec }, options);
-            importSourceByDescription[firstImpSpec.description] = src;
         });
     }
     tags = tagGroups.flatMap((tagGroup, index, array) => {
@@ -211,8 +220,8 @@ function sortTags(tags, paramsOrder, options) {
                 return 0;
             }
             if (options.jsdocFormatImports && a.tag === IMPORT && b.tag === IMPORT) {
-                const aSrc = importSourceByDescription[a.description] ?? a.description;
-                const bSrc = importSourceByDescription[b.description] ?? a.description;
+                const aSrc = getImportSource(a);
+                const bSrc = getImportSource(b);
                 const aVal = aSrc.startsWith(".") ? 1 : 0;
                 const bVal = bSrc.startsWith(".") ? 1 : 0;
                 if (aVal === bVal)
@@ -249,27 +258,192 @@ function sortTags(tags, paramsOrder, options) {
 /** @returns {boolean} */ function isBlockComment(comment) {
     return comment.type === "CommentBlock" || comment.type === "Block";
 }
-/** @returns {number} */ function getIndentationWidth(comment, /** @type {string} */ text, options) {
-    const line = text.split(/\r\n?|\n/g)[comment.loc.start.line - 1];
-    let spaces = 0;
-    let tabs = 0;
-    for (let i = comment.loc.start.column - 1; i >= 0; i--) {
-        const c = line[i];
-        if (c === " ") {
-            spaces++;
-        }
-        else if (c === "\t") {
-            tabs++;
-        }
-        else {
-            break;
+const MERGE_CONFLICT_START = /^<{7}(?:\s|$)/;
+const MERGE_CONFLICT_SEPARATOR = /^={7}$/;
+const MERGE_CONFLICT_END = /^>{7}(?:\s|$)/;
+/** @returns {boolean} */ function hasMergeConflictMarkers(/** @type {string} */ commentValue) {
+    const lines = commentValue.split(/\r\n?|\n/).map(/** @returns {string} */ (line) => line
+        .trimStart()
+        .replace(/^\*\s?/, "")
+        .trimEnd());
+    const startIndex = lines.findIndex(/** @returns {boolean} */ (line) => MERGE_CONFLICT_START.test(line));
+    if (startIndex === -1)
+        return false;
+    const separatorIndex = lines.findIndex(/** @returns {boolean} */ (line, index) => index > startIndex && MERGE_CONFLICT_SEPARATOR.test(line));
+    if (separatorIndex === -1)
+        return false;
+    return lines.some(/** @returns {boolean} */ (line, index) => index > separatorIndex && MERGE_CONFLICT_END.test(line));
+}
+const INDENTED_NODE_TYPES = new Set([
+    "BlockStatement",
+    "ClassBody",
+    "ObjectExpression",
+    "ArrayExpression",
+    "TSInterfaceBody",
+    "TSEnumBody",
+    "TSTypeLiteral",
+    "SwitchStatement",
+    "SwitchCase",
+]);
+const SELF_INDENTING_ARGUMENT_TYPES = new Set([
+    "FunctionExpression",
+    "ArrowFunctionExpression",
+    "ObjectExpression",
+    "ArrayExpression",
+    "ClassExpression",
+]);
+/** @returns {number} */ function getIndentationWidth(comment, /** @type {string} */ text, options, ast) {
+    let indentation;
+    if (ast) {
+        const commentStart = comment.start ?? comment.range?.[0];
+        if (commentStart !== undefined) {
+            indentation =
+                getAstIndentationLevel(ast, commentStart) * options.tabWidth;
         }
     }
-    return options.printWidth - (spaces + tabs * options.tabWidth) - " * ".length;
+    if (indentation === undefined) {
+        const line = text.split(/\r\n?|\n/g)[comment.loc.start.line - 1];
+        let spaces = 0;
+        let tabs = 0;
+        for (let i = comment.loc.start.column - 1; i >= 0; i--) {
+            const c = line[i];
+            if (c === " ") {
+                spaces++;
+            }
+            else if (c === "\t") {
+                tabs++;
+            }
+            else {
+                break;
+            }
+        }
+        indentation = spaces + tabs * options.tabWidth;
+    }
+    return options.printWidth - indentation - " * ".length;
+}
+/** @returns {boolean} */ function containsOffset(node, /** @type {number} */ offset) {
+    if (!node || typeof node !== "object")
+        return false;
+    const { start, end, range } = node;
+    const [nodeStart, nodeEnd] = typeof start === "number" && typeof end === "number"
+        ? [start, end]
+        : Array.isArray(range) && range.length >= 2
+            ? range
+            : [];
+    return (typeof nodeStart === "number" &&
+        typeof nodeEnd === "number" &&
+        nodeStart <= offset &&
+        offset <= nodeEnd);
+}
+/** @returns {number} */ function getAstIndentationLevel(ast, /** @type {number} */ offset) {
+    const steps = [];
+    let current = ast;
+    const skippedKeys = new Set([
+        "loc",
+        "range",
+        "comments",
+        "tokens",
+        "errors",
+        "parent",
+        "type",
+        "start",
+        "end",
+    ]);
+    while (current && typeof current === "object") {
+        if (Array.isArray(current)) {
+            current = current.find((item) => containsOffset(item, offset));
+            continue;
+        }
+        const node = current;
+        if (!containsOffset(node, offset))
+            break;
+        const step = { node };
+        steps.push(step);
+        let next;
+        let nextKey;
+        for (const [key, value] of Object.entries(node)) {
+            if (skippedKeys.has(key) || !value || typeof value !== "object") {
+                continue;
+            }
+            if (Array.isArray(value)) {
+                const child = value.find((item) => containsOffset(item, offset));
+                if (child) {
+                    next = child;
+                    nextKey = key;
+                    break;
+                }
+            }
+            else if (containsOffset(value, offset)) {
+                next = value;
+                nextKey = key;
+                break;
+            }
+        }
+        if (!next)
+            break;
+        step.childKey = nextKey;
+        step.childType = next.type;
+        current = next;
+    }
+    let level = 0;
+    for (const { node, childKey, childType } of steps) {
+        if (typeof node.type !== "string")
+            continue;
+        if (INDENTED_NODE_TYPES.has(node.type)) {
+            level++;
+        }
+        else if (node.type === "CallExpression" || node.type === "NewExpression") {
+            if (childKey === "arguments" &&
+                (!childType || !SELF_INDENTING_ARGUMENT_TYPES.has(childType))) {
+                level++;
+            }
+        }
+    }
+    return level;
 }
 const TAGS_ORDER_ENTRIES = Object.entries(TAGS_ORDER);
+function mergeDecoratorsIntoExamples(parsed) {
+    parsed.tags = parsed.tags.reduce((tags, tag) => {
+        const previous = tags[tags.length - 1];
+        if (previous && isExample(previous) && isDecorator(tag, previous)) {
+            const code = tag.source.map(({ tokens }) => [
+                tokens.delimiter ? tokens.postDelimiter.slice(1) : tokens.start,
+                tokens.tag,
+                tokens.postTag,
+                tokens.type,
+                tokens.postType,
+                tokens.name,
+                tokens.postName,
+                tokens.description,
+            ].join(""));
+            previous.description += `\n${code.join("\n")}`;
+        }
+        else {
+            tags.push(tag);
+        }
+        return tags;
+    }, []);
+}
+/** @returns {boolean} */ function isExample({ tag }) {
+    const lower = tag.toLowerCase();
+    return lower === EXAMPLE || lower === "examples";
+}
+/** @returns {boolean} */ function isDecorator({ tag, source }, example) {
+    const [name] = /^[\w$.]*/.exec(tag);
+    if (!name || name in TAGS_ORDER || name in TAGS_SYNONYMS)
+        return false;
+    if (tag[name.length] === "(")
+        return true;
+    const { tokens } = source[0];
+    const { tokens: exampleTokens } = example.source[0];
+    return tokens.delimiter && exampleTokens.delimiter
+        ? tokens.postDelimiter.length > exampleTokens.postDelimiter.length
+        : !tokens.delimiter &&
+            !exampleTokens.delimiter &&
+            tokens.start.length > exampleTokens.start.length;
+}
 function normalizeTags(parsed) {
-    parsed.tags = parsed.tags.map(({ tag, type, name, description, default: _default, ...rest }) => {
+    parsed.tags = parsed.tags.map(({ tag, type, name, description, default: _default, optional, source, ...rest }) => {
         tag = tag || "";
         type = type || "";
         name = name || "";
@@ -292,8 +466,12 @@ function normalizeTags(parsed) {
         type = type.trim();
         name = name.trim();
         if (name && TAGS_NAMELESS.includes(tag)) {
-            description = `${name} ${description}`;
+            const text = (optional && source.find(({ tokens }) => tokens.name)?.tokens.name) ||
+                name;
+            description = `${text} ${description}`;
             name = "";
+            optional = false;
+            _default = undefined;
         }
         if (type && TAGS_TYPELESS.includes(tag)) {
             description = `{${type}} ${description}`;
@@ -305,6 +483,8 @@ function normalizeTags(parsed) {
             name,
             description,
             default: _default,
+            optional,
+            source,
             ...rest,
         };
     });
@@ -337,12 +517,9 @@ function convertCommentDescToDescTag(parsed) {
 }
 function getParamsOrders(/** @type {string} */ text, comment) {
     try {
-        const lines = text.split("\n");
-        let commentEnd = 0;
-        for (let i = 0; i < comment.loc.end.line - 1; i++) {
-            commentEnd += lines[i].length + 1;
-        }
-        commentEnd += comment.loc.end.column;
+        const commentEnd = comment.end ?? comment.range?.[1];
+        if (commentEnd === undefined)
+            return undefined;
         const textAfterComment = text.slice(commentEnd);
         const functionMatch = textAfterComment.match(/^\s*function\s+\w*\s*\(([^)]*)\)/);
         if (functionMatch) {
@@ -395,7 +572,8 @@ function getParamsOrders(/** @type {string} */ text, comment) {
 function addDefaultValueToDescription(tag) {
     if (tag.optional && tag.default) {
         let { description } = tag;
-        description = description.replace(/(?:\s*Default\s+is\s+`.*?`\.?)+/g, "");
+        description = description.replace(/(?:\s*Default\s+is\s+`(?:[^`\n]|\n(?![ \t]*\n))*`\.?)+/g, "");
+        description = description.replace(/[ \t]+$/, "");
         if (description && !/[.\n]$/.test(description)) {
             description += ".";
         }
@@ -446,11 +624,13 @@ function assignOptionalAndDefaultToName({ name, optional, default: default_, tag
     };
 }
 function writeImportDetailsToSpec(importDetails, options) {
-    const { defaultImport, namedImports, src, spec } = importDetails;
+    const { defaultImport, namespaceImport, namedImports, src, attributes, spec, } = importDetails;
     namedImports.sort(/** @returns {number} */ (a, b) => (a.alias ?? a.name).localeCompare(b.alias ?? b.name));
     const importClauses = [];
     if (defaultImport)
         importClauses.push(defaultImport);
+    if (namespaceImport)
+        importClauses.push(`* as ${namespaceImport}`);
     if (namedImports.length > 0) {
         const makeMultiLine = options.jsdocNamedImportLineSplitting && namedImports.length > 1;
         const typeString = namedImports
@@ -468,19 +648,40 @@ function writeImportDetailsToSpec(importDetails, options) {
     }
     const quote = options.singleQuote ? "'" : '"';
     spec.description = `${importClauses.join(", ")} from ${quote}${src}${quote}`;
+    if (attributes)
+        spec.description += ` ${attributes}`;
+}
+/** @returns {string} */ function getImportSource({ description }) {
+    return description.match(/from\s*["']([^"'\n]+)["']/)?.[1] ?? description;
 }
 function getImportDetails(spec) {
-    const match = spec.description.match(/([^\s\\,\\{\\}]+)?(?:[^\\{\\}]*)\{?([^\\{\\}]*)?\}?(?:\s+from\s+)[\\'\\"](\S+)[\\'\\"]/s);
+    const match = spec.description.match(/^(.*?)\sfrom\s*["']([^"'\n]+)["']\s*(with\s*\{[^{}]*\})?\s*;?\s*$/s);
     if (!match)
         return null;
-    const defaultImport = match[1] || "";
-    const namedImportsClause = match[2] || "";
-    const src = match[3] || "";
-    const typeMatches = namedImportsClause.matchAll(/([^\s\\,\\{\\}]+)(?:\s+as\s+)?([^\s\\,\\{\\}]+)?/g);
+    const [, clause, src, attributes] = match;
+    const clauseMatch = clause.match(/^\s*(?:([^\s,{}*"']+)\s*(?:,\s*(?=[*{])|$))?(?:\*\s*as\s+([^\s,{}*"']+)|\{([^{}]*)\})?\s*$/);
+    if (!clauseMatch)
+        return null;
+    const [, defaultImport, namespaceImport, namedImportsClause = ""] = clauseMatch;
     const namedImports = [];
-    for (const typeMatch of typeMatches) {
-        namedImports.push({ name: typeMatch[1], alias: typeMatch[2] });
+    for (const namedImport of namedImportsClause.split(",")) {
+        if (!namedImport.trim())
+            continue;
+        const nameMatch = namedImport.match(/^\s*([^\s"']+)(?:\s+as\s+([^\s"']+))?\s*$/);
+        if (!nameMatch)
+            return null;
+        namedImports.push({ name: nameMatch[1], alias: nameMatch[2] });
     }
-    return { spec, src, namedImports, defaultImport };
+    if (!defaultImport && !namespaceImport && namedImports.length === 0) {
+        return null;
+    }
+    return {
+        spec,
+        src,
+        namedImports,
+        defaultImport,
+        namespaceImport,
+        attributes: attributes?.replace(/\s+/g, " "),
+    };
 }
 //# sourceMappingURL=parser.js.map

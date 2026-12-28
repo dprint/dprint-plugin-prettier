@@ -79,6 +79,10 @@ async function formatType(/** @type {string} */ type, options) {
     if (!str) {
         return str;
     }
+    const leadingNewLines = str.match(/^(?:\r?\n)+/)?.[0];
+    if (leadingNewLines) {
+        return leadingNewLines + capitalizer(str.slice(leadingNewLines.length));
+    }
     if (str.match(/^https?:\/\//i)) {
         return str;
     }
@@ -127,6 +131,7 @@ function findTokenIndex(tokens, token) {
 }
 async function formatCode(/** @type {string} */ result, /** @type {string} */ beginningSpace, options) {
     const { printWidth, jsdocKeepUnParseAbleExampleIndent } = options;
+    options = { ...options, filepath: undefined };
     if (result
         .split("\n")
         .slice(1)
@@ -160,28 +165,73 @@ async function formatCode(/** @type {string} */ result, /** @type {string} */ be
     }
     return result;
 }
-const findPluginByParser = (/** @type {string} */ parserName, options) => {
+const BUILTIN_PLUGIN_NAMES = new Set([
+    "acorn",
+    "angular",
+    "babel",
+    "estree",
+    "flow",
+    "glimmer",
+    "graphql",
+    "html",
+    "markdown",
+    "meriyah",
+    "postcss",
+    "typescript",
+    "yaml",
+]);
+const findPluginEntryByParser = (/** @type {string} */ parserName, options, originalParser, maxIndex, hook) => {
     const plugins = options.plugins ?? [];
-    const jsdocIndex = plugins.findIndex(/** @returns {boolean | undefined} */ (plugin) => {
+    const jsdocIndex = plugins.findIndex(/** @returns {boolean} */ (plugin) => {
         return (typeof plugin === "object" &&
             plugin !== null &&
             !(plugin instanceof URL) &&
-            plugin.name &&
-            plugin.name === "prettier-plugin-jsdoc");
+            (plugin.name === "prettier-plugin-jsdoc" ||
+                Boolean(plugin.parsers && "jsdoc-parser" in plugin.parsers)));
     });
-    const searchPlugins = jsdocIndex === -1 ? plugins : plugins.slice(0, jsdocIndex);
-    const tsPlugin = searchPlugins.find((plugin) => {
-        return (typeof plugin === "object" &&
-            plugin !== null &&
-            !(plugin instanceof URL) &&
-            plugin.name &&
-            plugin.name !== "prettier-plugin-jsdoc" &&
-            plugin.parsers &&
-            !("jsdoc-parser" in plugin.parsers) &&
-            plugin.parsers.hasOwnProperty(parserName));
-    });
-    return !tsPlugin ? undefined : tsPlugin.parsers?.[parserName];
+    const endIndex = maxIndex !== undefined
+        ? maxIndex
+        : jsdocIndex === -1
+            ? plugins.length
+            : jsdocIndex;
+    for (let i = endIndex - 1; i >= 0; i--) {
+        const plugin = plugins[i];
+        if (typeof plugin !== "object" ||
+            plugin === null ||
+            plugin instanceof URL) {
+            continue;
+        }
+        const pluginName = plugin.name;
+        if (pluginName === "prettier-plugin-jsdoc" ||
+            (typeof pluginName === "string" && BUILTIN_PLUGIN_NAMES.has(pluginName))) {
+            continue;
+        }
+        const parsers = plugin.parsers;
+        if (!parsers ||
+            "jsdoc-parser" in parsers ||
+            !Object.prototype.hasOwnProperty.call(parsers, parserName)) {
+            continue;
+        }
+        const parser = parsers[parserName];
+        if (typeof parser !== "object" ||
+            parser === null ||
+            (originalParser && parser === originalParser) ||
+            (!pluginName && Object.getPrototypeOf(parsers) === null)) {
+            continue;
+        }
+        if (hook === "preprocess" && typeof parser.preprocess !== "function") {
+            continue;
+        }
+        if (hook === "parse" && typeof parser.parse !== "function") {
+            continue;
+        }
+        return { parser: parser, index: i };
+    }
+    return undefined;
+};
+const findPluginByParser = (/** @type {string} */ parserName, options, originalParser) => {
+    return findPluginEntryByParser(parserName, options, originalParser)?.parser;
 };
 const isDefaultTag = /** @returns {boolean} */ (/** @type {string} */ tag) => TAGS_DEFAULT.includes(tag);
-export { convertToModernType, formatType, addStarsToTheBeginningOfTheLines, capitalizer, detectEndOfLine, findTokenIndex, formatCode, findPluginByParser, isDefaultTag, };
+export { convertToModernType, formatType, addStarsToTheBeginningOfTheLines, capitalizer, detectEndOfLine, findTokenIndex, formatCode, findPluginByParser, findPluginEntryByParser, isDefaultTag, };
 //# sourceMappingURL=utils.js.map

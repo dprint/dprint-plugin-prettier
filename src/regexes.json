@@ -447,5 +447,37 @@
   {
     "pattern": "^\\|",
     "flags": "g"
+  },
+  {
+    "pattern": "\\r\\n",
+    "flags": "g"
+  },
+  {
+    "pattern": "^\\*\\s?",
+    "flags": ""
+  },
+  {
+    "pattern": "\\r\\n?|\\n",
+    "flags": ""
+  },
+  {
+    "pattern": "^\\s*(\\w+)\\s*\\(([^)]*)\\)",
+    "flags": ""
+  },
+  {
+    "pattern": "^\\s*(\\S+)",
+    "flags": ""
+  },
+  {
+    "pattern": "^[\\s\\n]+",
+    "flags": "g"
+  },
+  {
+    "pattern": "^(?:\\r?\\n)+",
+    "flags": ""
+  },
+  {
+    "pattern": "^<{7}(?:\\s|$)",
+    "flags": ""
   }
 ]

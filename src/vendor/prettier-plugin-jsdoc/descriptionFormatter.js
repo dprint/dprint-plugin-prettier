@@ -5,6 +5,77 @@ import { capitalizer, formatCode } from "./utils.js";
 import { TAGS_PEV_FORMATE_DESCRIPTION } from "./roles.js";
 import { fromMarkdown } from "mdast-util-from-markdown";
 const TABLE = "2@^5!~#sdE!_TABLE";
+/** @returns {string} */ function maskPipesInInlineCode(/** @type {string} */ line, /** @type {string} */ placeholder) {
+    let result = "";
+    let index = 0;
+    while (index < line.length) {
+        if (line[index] === "\\" && index + 1 < line.length) {
+            result += line.slice(index, index + 2);
+            index += 2;
+            continue;
+        }
+        if (line[index] !== "`") {
+            result += line[index];
+            index += 1;
+            continue;
+        }
+        let ticks = 1;
+        while (line[index + ticks] === "`")
+            ticks += 1;
+        let searchFrom = index + ticks;
+        let closeIndex = -1;
+        while (searchFrom < line.length) {
+            if (line[searchFrom] !== "`") {
+                searchFrom += 1;
+                continue;
+            }
+            let closingTicks = 1;
+            while (line[searchFrom + closingTicks] === "`")
+                closingTicks += 1;
+            if (closingTicks === ticks) {
+                closeIndex = searchFrom;
+                break;
+            }
+            searchFrom += closingTicks;
+        }
+        if (closeIndex === -1) {
+            result += line.slice(index, index + ticks);
+            index += ticks;
+            continue;
+        }
+        const delimiter = "`".repeat(ticks);
+        const content = line.slice(index + ticks, closeIndex);
+        result += delimiter + content.replace(/\|/g, placeholder) + delimiter;
+        index = closeIndex + ticks;
+    }
+    return result;
+}
+/** @returns {string} */ function getPipePlaceholder(/** @type {string} */ text) {
+    for (let codePoint = 0xe000; codePoint <= 0xf8ff; codePoint += 1) {
+        const candidate = String.fromCodePoint(codePoint);
+        if (!text.includes(candidate))
+            return candidate;
+    }
+    return "\uE000";
+}
+const keepSource = function (token) {
+    const { line, column, offset } = token.end;
+    const text = this.stack.pop();
+    text.value += this.sliceSerialize(token);
+    text.position.end = { line, column, offset };
+};
+const keepEscapes = {
+    exit: {
+        characterEscapeValue() { },
+        characterEscape: keepSource,
+        characterReferenceValue() { },
+        characterReference: keepSource,
+        labelText(token) {
+            const reference = this.stack[this.stack.length - 2];
+            reference.label = this.sliceSerialize(token);
+        },
+    },
+};
 const parserSynonyms = (/** @type {string} */ lang) => {
     switch (lang) {
         case "js":
@@ -30,18 +101,25 @@ const parserSynonyms = (/** @type {string} */ lang) => {
             return ["babel"];
     }
 };
-/** @returns {string} */ function descriptionEndLine({ tag, isEndTag, }) {
-    if ([DESCRIPTION, EXAMPLE, TODO].includes(tag) && !isEndTag) {
-        return "\n";
+/** @returns {string} */ function descriptionEndLine({ tag, isEndTag, linesAfterDescription, }) {
+    if (isEndTag) {
+        return "";
     }
-    return "";
+    if (tag === DESCRIPTION) {
+        return "\n".repeat(linesAfterDescription);
+    }
+    return [EXAMPLE, TODO].includes(tag) ? "\n" : "";
+}
+/** @returns {string} */ function formatTitle(title) {
+    return title
+        ? ` "${title.replace(/\\.|"/gs, /** @returns {string} */ (part) => (part === '"' ? '\\"' : part))}"`
+        : "";
 }
 async function formatDescription(/** @type {string} */ tag, /** @type {string} */ text, options, formatOptions) {
     if (!text)
         return text;
     const { printWidth } = options;
     const { tagStringLength = 0, beginningSpace } = formatOptions;
-    const originalText = text;
     text = text.replace(/^(\d+)[-][\s|]+/g, "$1. ");
     text = text.replace(/\n+(\s*\d+)[-][\s]+/g, "\n$1. ");
     const fencedCodeBlocks = text.matchAll(/```\S*?\n[\s\S]+?```/gm);
@@ -67,7 +145,7 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
     text = `${tagStringLength ? `${"!".repeat(tagStringLength - 1)}?` : ""}${text.startsWith("```") ? "\n" : ""}${text}`;
     let tableIndex = 0;
     text = text.replace(new RegExp("\\n" + `[\u0020]{${beginningSpace.length}}`, "g"), "\n");
-    const rootAst = fromMarkdown(text);
+    const rootAst = fromMarkdown(text, { mdastExtensions: [keepEscapes] });
     async function stringifyASTWithoutChildren(mdAst, /** @type {string} */ intention, parent) {
         if (mdAst.type === "inlineCode") {
             return `\`${mdAst.value}\``;
@@ -117,10 +195,16 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
                 let result = tables?.[tableIndex] || "";
                 tableIndex++;
                 if (result) {
-                    result = (await format(result, {
+                    const placeholder = getPipePlaceholder(result);
+                    const masked = result
+                        .split("\n")
+                        .map((line) => maskPipesInInlineCode(line, placeholder))
+                        .join("\n");
+                    result = (await format(masked, {
                         ...options,
                         parser: "markdown",
                     })).trim();
+                    result = result.split(placeholder).join("|");
                 }
                 return `${result
                     ? `\n\n${intention}${result.split("\n").join(`\n${intention}`)}`
@@ -130,10 +214,7 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
         if (mdAst.type === "break") {
             return `\\\n`;
         }
-        return (mdAst.value ||
-            mdAst.title ||
-            mdAst.alt ||
-            "");
+        return mdAst.value || "";
     }
     async function stringyfy(mdAst, /** @type {string} */ intention, parent) {
         if (!Array.isArray(mdAst.children)) {
@@ -147,9 +228,15 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
                         const count = index + (mdAst.start ?? 1);
                         _listCount = `\n${intention}${count}. `;
                     }
-                    const _intention = intention + " ".repeat(_listCount.length - 1);
+                    const markerWidth = _listCount.length - 1 - intention.length;
+                    const _intention = intention + " ".repeat(markerWidth);
+                    const firstChild = ast.children[0];
+                    if (firstChild && firstChild.type === "paragraph") {
+                        firstChild.firstLineOffset = _intention.length;
+                    }
                     const result = (await stringyfy(ast, _intention, mdAst)).trim();
-                    return `${_listCount}${result}`;
+                    const separator = mdAst.spread && index > 0 ? "\n" : "";
+                    return `${separator}${_listCount}${result}`;
                 }
                 case "list": {
                     let end = "";
@@ -158,7 +245,12 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
                         index === mdAst.children.length - 1) {
                         end = "\n";
                     }
-                    return `\n${await stringyfy(ast, intention, mdAst)}${end}`;
+                    const start = mdAst.type === "listItem" &&
+                        !mdAst.spread &&
+                        mdAst.children[index - 1]?.type === "paragraph"
+                        ? ""
+                        : "\n";
+                    return `${start}${await stringyfy(ast, intention, mdAst)}${end}`;
                 }
                 case "paragraph": {
                     const paragraph = await stringyfy(ast, intention, parent);
@@ -193,26 +285,20 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
                         const applyGreedyWrapping = /** @returns {string} */ (/** @type {string} */ text) => {
                             const singleLine = text.replace(/\s+/g, " ");
                             const formatted = applyStandardFormatting(singleLine);
-                            return breakDescriptionToLines(formatted, printWidth, intention);
+                            return breakDescriptionToLines(formatted, printWidth, intention, ast.firstLineOffset || 0);
                         };
                         const isBalanceMode = options.jsdocLineWrappingStyle === "balance";
-                        const originalHasLineBreaks = originalText.includes("\n");
-                        const shouldTryBalanceMode = isBalanceMode && originalHasLineBreaks;
+                        const lines = _paragraph
+                            .split("\n")
+                            .map(/** @returns {string} */ (line) => line.trim())
+                            .filter(/** @returns {boolean} */ (line) => line.length > 0);
                         let result;
-                        if (shouldTryBalanceMode) {
-                            const originalLines = originalText
-                                .split("\n")
-                                .map(/** @returns {string} */ (line) => line.trim())
-                                .filter(/** @returns {boolean} */ (line) => line.length > 0);
-                            const effectiveMaxWidth = tag === DESCRIPTION && tagStringLength > 0
-                                ? printWidth - tagStringLength
-                                : printWidth - intention.length;
-                            const allLinesFit = originalLines.every(/** @returns {boolean} */ (line) => line.length <= effectiveMaxWidth);
-                            const hasMultipleLines = originalLines.length > 1;
-                            if (allLinesFit && hasMultipleLines) {
-                                const formattedLines = originalLines.map(/** @returns {string} */ (line, index) => {
+                        if (isBalanceMode && lines.length > 1) {
+                            const allLinesFit = lines.every(/** @returns {boolean} */ (line) => intention.length + line.length <= printWidth);
+                            if (allLinesFit) {
+                                const formattedLines = lines.map(/** @returns {string} */ (line, index) => {
                                     const isFirstLine = index === 0;
-                                    const isLastLine = index === originalLines.length - 1;
+                                    const isLastLine = index === lines.length - 1;
                                     let formatted = line;
                                     if (isFirstLine) {
                                         formatted = applyCapitalization(formatted);
@@ -252,17 +338,31 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
                 case "heading": {
                     return `\n\n${intention}${"#".repeat(ast.depth)} ${await stringyfy(ast, intention, mdAst)}`;
                 }
-                case "link":
-                case "image": {
-                    return `[${await stringyfy(ast, intention, mdAst)}](${ast.url})`;
+                case "thematicBreak": {
+                    const rule = text.slice(ast.position?.start.offset, ast.position?.end.offset);
+                    return `\n\n${intention}${rule}`;
+                }
+                case "link": {
+                    return `[${await stringyfy(ast, intention, mdAst)}](${ast.url}${formatTitle(ast.title)})`;
+                }
+                case "image":
+                case "imageReference": {
+                    return text.slice(ast.position?.start.offset, ast.position?.end.offset);
                 }
                 case "linkReference": {
                     return `[${await stringyfy(ast, intention, mdAst)}][${ast.label}]`;
                 }
                 case "definition": {
-                    return `\n\n[${ast.label}]: ${ast.url}`;
+                    return `\n\n[${ast.label}]: ${ast.url}${formatTitle(ast.title)}`;
                 }
                 case "blockquote": {
+                    if (isAlert(ast, text)) {
+                        return `\n\n${text
+                            .slice(ast.position?.start.offset, ast.position?.end.offset)
+                            .split("\n")
+                            .map((line) => `${intention}${line.trimStart()}`)
+                            .join("\n")}`;
+                    }
                     const paragraph = await stringyfy(ast, "", mdAst);
                     return `\n\n> ${paragraph
                         .trim()
@@ -277,16 +377,27 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
     result = result.replace(/^([!]+\?)/g, "");
     return result;
 }
-/** @returns {string} */ function breakDescriptionToLines(/** @type {string} */ desContent, /** @type {number} */ maxWidth, /** @type {string} */ beginningSpace) {
+/** @returns {boolean} */ function isAlert(quote, /** @type {string} */ text) {
+    const start = quote.position?.start.offset ?? 0;
+    const linePrefix = text.slice(text.lastIndexOf("\n", start - 1) + 1, start);
+    const [firstBlock] = quote.children;
+    const marker = firstBlock?.type === "paragraph" ? firstBlock.children[0] : undefined;
+    return (!linePrefix.includes(">") &&
+        marker?.type === "text" &&
+        /^\[![a-z]+\]/i.test(marker.value));
+}
+/** @returns {string} */ function breakDescriptionToLines(/** @type {string} */ desContent, /** @type {number} */ maxWidth, /** @type {string} */ beginningSpace, /** @type {number} */ firstLineOffset = 0) {
     let str = desContent.trim();
     if (!str) {
         return str;
     }
     let result = "";
-    while (str.length > maxWidth) {
-        let sliceIndex = str.lastIndexOf(" ", str.startsWith("\n") ? maxWidth + 1 : maxWidth);
-        if (sliceIndex <= beginningSpace.length)
-            sliceIndex = str.indexOf(" ", beginningSpace.length + 1);
+    let lineMaxWidth = maxWidth - firstLineOffset;
+    while (str.length > lineMaxWidth) {
+        let sliceIndex = str.lastIndexOf(" ", str.startsWith("\n") ? lineMaxWidth + 1 : lineMaxWidth);
+        const minSlice = result ? beginningSpace.length : 0;
+        if (sliceIndex <= minSlice)
+            sliceIndex = str.indexOf(" ", minSlice + 1);
         if (sliceIndex === -1)
             sliceIndex = str.length;
         result += str.substring(0, sliceIndex);
@@ -295,6 +406,7 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
             str = `${beginningSpace}${str}`;
             str = `\n${str}`;
         }
+        lineMaxWidth = maxWidth;
     }
     result += str;
     return `${beginningSpace}${result}`;

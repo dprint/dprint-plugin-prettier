@@ -3,7 +3,7 @@ import { getParser } from "./parser.js";
 import parserBabel from "prettier/plugins/babel";
 import parserFlow from "prettier/plugins/flow";
 import parserTypescript from "prettier/plugins/typescript";
-import { findPluginByParser } from "./utils.js";
+import { findPluginEntryByParser } from "./utils.js";
 const options = {
     jsdocSpaces: {
         name: "jsdocSpaces",
@@ -82,6 +82,13 @@ const options = {
         category: "jsdoc",
         default: false,
         description: "Add an space between tag groups",
+    },
+    jsdocLinesBetweenDescriptionAndTags: {
+        name: "jsdocLinesBetweenDescriptionAndTags",
+        type: "int",
+        category: "jsdoc",
+        default: 1,
+        description: "How many blank lines will be between the description and the tags",
     },
     jsdocCapitalizeDescription: {
         name: "jsdocCapitalizeDescription",
@@ -206,6 +213,7 @@ const defaultOptions = {
     jsdocCommentLineStrategy: options.jsdocCommentLineStrategy.default,
     jsdocSeparateReturnsFromParam: options.jsdocSeparateReturnsFromParam.default,
     jsdocSeparateTagGroups: options.jsdocSeparateTagGroups.default,
+    jsdocLinesBetweenDescriptionAndTags: options.jsdocLinesBetweenDescriptionAndTags.default,
     jsdocCapitalizeDescription: options.jsdocCapitalizeDescription.default,
     jsdocAddDefaultToDescription: options.jsdocAddDefaultToDescription.default,
     jsdocPreferCodeFences: options.jsdocPreferCodeFences.default,
@@ -228,6 +236,13 @@ function getMergedParser(originalParser, /** @type {string} */ parserName) {
     }
     return cached;
 }
+const oxcParser = {
+    ...parserBabel.parsers.babel,
+    astFormat: "estree-oxc",
+    parse() {
+        throw new Error('Add "@prettier/plugin-oxc" to the plugins, before "prettier-plugin-jsdoc"');
+    },
+};
 const parsers = {
     get babel() {
         return getMergedParser(parserBabel.parsers.babel, "babel");
@@ -244,21 +259,37 @@ const parsers = {
     get typescript() {
         return getMergedParser(parserTypescript.parsers.typescript, "typescript");
     },
+    get oxc() {
+        return getMergedParser(oxcParser, "oxc");
+    },
+    get "oxc-ts"() {
+        return getMergedParser(oxcParser, "oxc-ts");
+    },
     get "jsdoc-parser"() {
         return getMergedParser(parserBabel.parsers["babel-ts"], "babel-ts");
     },
 };
 function mergeParsers(originalParser, /** @type {string} */ parserName) {
-    const activePreprocesses = new WeakSet();
-    const activeParses = new WeakSet();
+    const activePreprocesses = new WeakMap();
+    const activeParses = new WeakMap();
     const innerParse = getParser(originalParser.parse, parserName);
     const jsDocParse = async (text, parsersOrOptions, maybeOptions) => {
         const options = (maybeOptions ??
             parsersOrOptions);
         if (activeParses.has(options)) {
-            return originalParser.parse(text, options);
+            const maxIndex = activeParses.get(options);
+            const match = findPluginEntryByParser(parserName, options, originalParser, maxIndex, "parse");
+            const parse = match?.parser.parse || originalParser.parse;
+            activeParses.set(options, match?.index ?? -1);
+            try {
+                return await parse(text, options);
+            }
+            finally {
+                activeParses.set(options, maxIndex);
+            }
         }
-        activeParses.add(options);
+        const match = findPluginEntryByParser(parserName, options, originalParser, undefined, "parse");
+        activeParses.set(options, match?.index ?? -1);
         try {
             return await innerParse(text, parsersOrOptions, maybeOptions);
         }
@@ -268,22 +299,23 @@ function mergeParsers(originalParser, /** @type {string} */ parserName) {
     };
     const jsDocPreprocess = (text, options) => {
         normalizeOptions(options);
-        if (activePreprocesses.has(options)) {
+        const maxIndex = activePreprocesses.get(options);
+        const match = findPluginEntryByParser(parserName, options, originalParser, maxIndex, "preprocess");
+        const preprocess = match?.parser.preprocess || originalParser.preprocess;
+        if (!preprocess) {
             return text;
         }
-        activePreprocesses.add(options);
+        activePreprocesses.set(options, match?.index ?? -1);
         try {
-            const tsPluginParser = findPluginByParser(parserName, options);
-            if (!tsPluginParser) {
-                return originalParser.preprocess
-                    ? originalParser.preprocess(text, options)
-                    : text;
-            }
-            const preprocess = tsPluginParser?.preprocess || originalParser.preprocess;
-            return preprocess ? preprocess(text, options) : text;
+            return preprocess(text, options);
         }
         finally {
-            activePreprocesses.delete(options);
+            if (maxIndex === undefined) {
+                activePreprocesses.delete(options);
+            }
+            else {
+                activePreprocesses.set(options, maxIndex);
+            }
         }
     };
     const parser = {
@@ -296,7 +328,7 @@ function mergeParsers(originalParser, /** @type {string} */ parserName) {
 const name = "prettier-plugin-jsdoc";
 export { name, options, parsers, defaultOptions };
 function normalizeOptions(options) {
-    if (options.jsdocTagsOrder) {
+    if (typeof options.jsdocTagsOrder === "string") {
         options.jsdocTagsOrder = JSON.parse(options.jsdocTagsOrder);
     }
     if (options.jsdocCommentLineStrategy) {

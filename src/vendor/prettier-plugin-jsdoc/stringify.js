@@ -8,7 +8,7 @@ const stringify = async ({ name, description, type, tag }, tagIndex, finalTagsAr
     if (tag === SPACE_TAG_DATA.tag) {
         return tagString;
     }
-    const { printWidth, jsdocSpaces, jsdocVerticalAlignment, jsdocDescriptionTag, tsdoc, useTabs, tabWidth, jsdocSeparateTagGroups, jsdocBracketSpacing, } = options;
+    const { printWidth, jsdocSpaces, jsdocVerticalAlignment, jsdocDescriptionTag, tsdoc, useTabs, tabWidth, jsdocSeparateTagGroups, jsdocLinesBetweenDescriptionAndTags, jsdocBracketSpacing, } = options;
     const gap = " ".repeat(jsdocSpaces);
     let tagTitleGapAdj = 0;
     let tagTypeGapAdj = 0;
@@ -103,13 +103,21 @@ const stringify = async ({ name, description, type, tag }, tagIndex, finalTagsAr
         if (jsdocSeparateTagGroups) {
             descriptionString = descriptionString.trimEnd();
         }
-        tagString += descriptionString.startsWith("\n")
-            ? descriptionString.replace(/^\n[\s]+\n/g, "\n")
-            : descriptionString.trimStart();
+        if (descriptionString.startsWith("\n")) {
+            tagString = tagString.trimEnd();
+            tagString += descriptionString.replace(/^\n[\s]+\n/g, "\n");
+        }
+        else {
+            tagString += descriptionString.trimStart();
+        }
+    }
+    else {
+        tagString = tagString.trimEnd();
     }
     tagString += descriptionEndLine({
         tag,
         isEndTag: tagIndex === finalTagsArray.length - 1,
+        linesAfterDescription: jsdocLinesBetweenDescriptionAndTags,
     });
     return tagString;
 };
