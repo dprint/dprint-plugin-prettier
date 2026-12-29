@@ -30,8 +30,8 @@ The version of Prettier is written in:
 - `plugins/package.json` (the `prettier` that the plugins' tests are given), after which `npm install` there updates
   its lockfile
 - `deno.json` (`npm:prettier@<version>`), the Prettier that the tests compare with
-- `.github/workflows/ci.ts` (`prettierVersion`), after which `deno run -A .github/workflows/ci.ts` regenerates
-  `ci.generated.yml`
+- `.github/workflows/publish.ts` (`prettierVersion`), after which `deno run -A gagen` regenerates
+  `publish.generated.yml`
 - `tests/repos_test.ts` (the ref of the `prettier` repo)
 - `README.md`
 

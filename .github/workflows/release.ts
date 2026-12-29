@@ -1,5 +1,5 @@
 #!/usr/bin/env -S deno run -A
-import { expr, workflow } from "@david/gagen";
+import { expr, workflow } from "gagen";
 
 const releaseKind = expr("github.event.inputs.releaseKind");
 const actor = expr("github.actor");
@@ -28,7 +28,7 @@ workflow({
       {
         name: "Clone repository",
         uses: "actions/checkout@v6",
-        // pushing the tag with this token is what triggers the CI workflow that publishes
+        // pushing the tag with this token is what triggers the publish workflow
         with: { token: "${{ secrets.GH_DPRINTBOT_PAT }}" },
       },
       { uses: "denoland/setup-deno@v2" },

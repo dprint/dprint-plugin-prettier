@@ -8,10 +8,10 @@
     "test:plugins": "deno test -A tests/plugin_tests_test.ts"
   },
   "imports": {
-    "@david/gagen": "jsr:@david/gagen@^0.5.0",
     "@dprint/formatter": "npm:@dprint/formatter@~0.6.0",
     "@std/assert": "jsr:@std/assert@1",
     "dax": "jsr:@david/dax@0.45",
+    "gagen": "npm:gagen@^0.10.0",
     "prettier": "npm:prettier@3.10.3",
     "prettier-plugin-jsdoc": "npm:prettier-plugin-jsdoc@1.10.0"
   }
