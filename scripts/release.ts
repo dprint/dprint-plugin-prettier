@@ -1,6 +1,6 @@
 /**
  * Bumps the version of the plugin in wasm/Plugin.csproj then commits, tags, and pushes it, which
- * causes the CI workflow to publish the release.
+ * causes the publish workflow to publish the release.
  */
 import $ from "dax";
 
