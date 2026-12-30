@@ -1,11 +1,13 @@
 // @nts-check
 import { parse, tokenizers } from "comment-parser";
+import { fromMarkdown } from "mdast-util-from-markdown";
 import { addStarsToTheBeginningOfTheLines, convertToModernType, formatType, detectEndOfLine, findPluginByParser, isDefaultTag, } from "./utils.js";
 import { DESCRIPTION, PARAM, RETURNS, EXAMPLE, IMPORT, SEE } from "./tags.js";
 import { TAGS_DESCRIPTION_NEEDED, TAGS_GROUP_HEAD, TAGS_GROUP_CONDITION, TAGS_NAMELESS, TAGS_ORDER, TAGS_SYNONYMS, TAGS_TYPELESS, TAGS_VERTICALLY_ALIGN_ABLE, } from "./roles.js";
 import { stringify } from "./stringify.js";
 import { SPACE_TAG_DATA } from "./tags.js";
 const { name: nameTokenizer, tag: tagTokenizer, type: typeTokenizer, description: descriptionTokenizer, } = tokenizers;
+/** @link https://prettier.io/docs/en/api.html#custom-parser-api} */
 export const getParser = (originalParse, /** @type {string | undefined} */ parserName) => async function jsdocParser(/** @type {string} */ text, parsersOrOptions, maybeOptions) {
     let options = (maybeOptions ?? parsersOrOptions);
     const prettierParse = findPluginByParser(parserName, options)?.parse || originalParse;
@@ -17,6 +19,7 @@ export const getParser = (originalParse, /** @type {string | undefined} */ parse
     };
     const eol = options.endOfLine === "auto" ? detectEndOfLine(text) : options.endOfLine;
     options = { ...options, endOfLine: "lf" };
+    // Ensure comments array exists (some plugins might not provide it)
     if (!ast.comments) {
         ast.comments = [];
     }
@@ -27,8 +30,16 @@ export const getParser = (originalParse, /** @type {string | undefined} */ parse
         }
         const paramsOrder = getParamsOrders(text, comment);
         const originalValue = comment.value;
+        /** Issue: https://github.com/hosseinmd/prettier-plugin-jsdoc/issues/18 */
         comment.value = comment.value.replace(/^([*]+)/g, "*");
+        // Create the full comment string with line ends normalized to \n
+        // This means that all following code can assume \n and should only use
+        // \n.
         const commentString = `/*${comment.value.replace(/\r\n?/g, "\n")}*/`;
+        /**
+         * Check if this comment block is a JSDoc. Based on:
+         * https://github.com/jsdoc/jsdoc/blob/master/packages/jsdoc/plugins/commentsOnly.js
+         */
         if (!/^\/\*\*[\s\S]+?\*\/$/.test(commentString))
             return;
         const parsed = parse(commentString, {
@@ -42,6 +53,7 @@ export const getParser = (originalParse, /** @type {string | undefined} */ parse
                     return typeTokenizer("preserve")(spec);
                 },
                 (spec) => {
+                    // A query string is part of the URL, not a parameter default.
                     if (spec.tag.toLowerCase() === SEE &&
                         /^https?:\/\/\S*=/i.test(spec.source[0].tokens.description)) {
                         return spec;
@@ -53,6 +65,7 @@ export const getParser = (originalParse, /** @type {string | undefined} */ parse
         })[0];
         comment.value = "";
         if (!parsed) {
+            // Error on commentParser
             return;
         }
         mergeDecoratorsIntoExamples(parsed);
@@ -63,8 +76,13 @@ export const getParser = (originalParse, /** @type {string | undefined} */ parse
         let maxTagTypeLength = 0;
         let maxTagNameLength = 0;
         let tags = parsed.tags
+            // Prepare tags data
             .map(({ type, optional, ...rest }) => {
             if (type) {
+                /**
+                 * Convert optional to standard
+                 * https://jsdoc.app/tags-type.html#:~:text=Optional%20parameter
+                 */
                 type = type.replace(/[=]$/, /** @returns {string} */ () => {
                     optional = true;
                     return "";
@@ -77,7 +95,11 @@ export const getParser = (originalParse, /** @type {string | undefined} */ parse
                 optional,
             };
         });
-        tags = sortTags(tags, paramsOrder, options);
+        // Group tags
+        tags = sortTags(tags, paramsOrder, {
+            ...options,
+            printWidth: commentContentPrintWidth,
+        });
         if (options.jsdocSeparateReturnsFromParam) {
             tags = tags.flatMap((tag, index) => {
                 if (tag.tag === RETURNS && tags[index - 1]?.tag === PARAM) {
@@ -137,12 +159,14 @@ export const getParser = (originalParse, /** @type {string | undefined} */ parse
             }
             return true;
         });
+        // Create final jsDoc string
         for (const [tagIndex, tagData] of filteredTags.entries()) {
             const formattedTag = await stringify(tagData, tagIndex, filteredTags, { ...options, printWidth: commentContentPrintWidth }, maxTagTitleLength, maxTagTypeLength, maxTagNameLength);
             comment.value += formattedTag;
         }
         comment.value = comment.value
             .trimEnd()
+            // A `*/` in the formatted text would end the comment early
             .replace(/\*\//g, "*\\/");
         if (comment.value) {
             comment.value = addStarsToTheBeginningOfTheLines(originalValue, comment.value, options);
@@ -175,12 +199,14 @@ function sortTags(tags, paramsOrder, options) {
         if (options.jsdocFormatImports && cur.tag === IMPORT) {
             const importDetails = getImportDetails(cur);
             if (importDetails) {
+                // a namespace or attributes only belong to their own tag
                 if (options.jsdocMergeImports &&
                     !importDetails.namespaceImport &&
                     !importDetails.attributes) {
                     const existingImport = importDetailsBySource[importDetails.src];
                     if (existingImport) {
                         importDetailsBySource[importDetails.src].push(importDetails);
+                        // do not add duplicate import tags to tagGroups
                         return tagGroups;
                     }
                     importDetailsBySource[importDetails.src] = [importDetails];
@@ -193,12 +219,15 @@ function sortTags(tags, paramsOrder, options) {
         tagGroups[tagGroups.length - 1].push(cur);
         return tagGroups;
     }, []);
+    // Merge the import details for a given src into a printable tag description
     if (options.jsdocFormatImports && options.jsdocMergeImports) {
         Object.keys(importDetailsBySource).forEach((src) => {
             const importDetails = importDetailsBySource[src];
+            // the first spec is the only one added to tagGroups
             const firstImpSpec = importDetails[0].spec;
             const { defaultImport, namedImports } = importDetails.reduce((prev, curr) => {
                 prev.namedImports.push(...curr.namedImports);
+                // NB: the last default import encountered will be the one used
                 if (curr.defaultImport)
                     prev.defaultImport = curr.defaultImport;
                 return prev;
@@ -207,6 +236,7 @@ function sortTags(tags, paramsOrder, options) {
         });
     }
     tags = tagGroups.flatMap((tagGroup, index, array) => {
+        // sort tags within groups
         tagGroup.sort(/** @returns {number} */ (a, b) => {
             if (paramsOrder &&
                 paramsOrder.length > 1 &&
@@ -215,10 +245,12 @@ function sortTags(tags, paramsOrder, options) {
                 const aIndex = paramsOrder.indexOf(a.name);
                 const bIndex = paramsOrder.indexOf(b.name);
                 if (aIndex > -1 && bIndex > -1) {
+                    //sort params
                     return aIndex - bIndex;
                 }
                 return 0;
             }
+            // sorts imports by source and places third party modes at the top
             if (options.jsdocFormatImports && a.tag === IMPORT && b.tag === IMPORT) {
                 const aSrc = getImportSource(a);
                 const bSrc = getImportSource(b);
@@ -230,6 +262,7 @@ function sortTags(tags, paramsOrder, options) {
             }
             return (getTagOrderWeight(a.tag, options) - getTagOrderWeight(b.tag, options));
         });
+        // add an empty line between groups
         if (array.length - 1 !== index) {
             tagGroup.push(SPACE_TAG_DATA);
         }
@@ -242,6 +275,9 @@ function sortTags(tags, paramsOrder, options) {
     });
     return shouldSortAgain ? sortTags(tags, paramsOrder, options) : tags;
 }
+/**
+ * Control order of tags by weights. Smaller value brings tag higher.
+ */
 /** @returns {number} */ function getTagOrderWeight(/** @type {string} */ tag, options) {
     if (tag === DESCRIPTION && !options.jsdocDescriptionTag) {
         return -1;
@@ -274,6 +310,12 @@ const MERGE_CONFLICT_END = /^>{7}(?:\s|$)/;
         return false;
     return lines.some(/** @returns {boolean} */ (line, index) => index > separatorIndex && MERGE_CONFLICT_END.test(line));
 }
+/**
+ * Comments are wrapped during parsing, before Prettier re-indents the code.
+ * Estimate the indentation of the printed comment from the AST so misindented
+ * input is wrapped for the column Prettier will actually use (and formatting
+ * is idempotent).
+ */
 const INDENTED_NODE_TYPES = new Set([
     "BlockStatement",
     "ClassBody",
@@ -285,6 +327,8 @@ const INDENTED_NODE_TYPES = new Set([
     "SwitchStatement",
     "SwitchCase",
 ]);
+// Prettier hugs these call arguments on the call's line, so the call itself
+// does not add an indentation level for content inside them.
 const SELF_INDENTING_ARGUMENT_TYPES = new Set([
     "FunctionExpression",
     "ArrowFunctionExpression",
@@ -402,21 +446,22 @@ const SELF_INDENTING_ARGUMENT_TYPES = new Set([
     return level;
 }
 const TAGS_ORDER_ENTRIES = Object.entries(TAGS_ORDER);
+/**
+ * This will adjust the casing of tag titles, resolve synonyms, fix
+ * incorrectly parsed tags, correct incorrectly assigned names and types, and
+ * trim spaces.
+ *
+ * @param parsed
+ */
+/**
+ * `comment-parser` starts a new tag at every line which begins with `@`. Add the
+ * decorators of an example back to the example they were cut from.
+ */
 function mergeDecoratorsIntoExamples(parsed) {
     parsed.tags = parsed.tags.reduce((tags, tag) => {
         const previous = tags[tags.length - 1];
         if (previous && isExample(previous) && isDecorator(tag, previous)) {
-            const code = tag.source.map(({ tokens }) => [
-                tokens.delimiter ? tokens.postDelimiter.slice(1) : tokens.start,
-                tokens.tag,
-                tokens.postTag,
-                tokens.type,
-                tokens.postType,
-                tokens.name,
-                tokens.postName,
-                tokens.description,
-            ].join(""));
-            previous.description += `\n${code.join("\n")}`;
+            previous.description += `\n${getSourceText(tag.source)}`;
         }
         else {
             tags.push(tag);
@@ -424,10 +469,30 @@ function mergeDecoratorsIntoExamples(parsed) {
         return tags;
     }, []);
 }
+/** The text of a tag as it is written, without the stars and the closing line. */
+/** @returns {string} */ function getSourceText(source) {
+    return source
+        .filter(({ tokens }) => tokens.tag || tokens.description || !tokens.end)
+        .map(/** @returns {string} */ ({ tokens }) => [
+        tokens.delimiter ? tokens.postDelimiter.slice(1) : tokens.start,
+        tokens.tag,
+        tokens.postTag,
+        tokens.type,
+        tokens.postType,
+        tokens.name,
+        tokens.postName,
+        tokens.description,
+    ].join(""))
+        .join("\n");
+}
 /** @returns {boolean} */ function isExample({ tag }) {
     const lower = tag.toLowerCase();
     return lower === EXAMPLE || lower === "examples";
 }
+/**
+ * A decorator is either called or indented deeper than the example tag. The
+ * names are case-sensitive, `@Param()` is a decorator and `@param` is a tag.
+ */
 /** @returns {boolean} */ function isDecorator({ tag, source }, example) {
     const [name] = /^[\w$.]*/.exec(tag);
     if (!name || name in TAGS_ORDER || name in TAGS_SYNONYMS)
@@ -449,6 +514,7 @@ function normalizeTags(parsed) {
         name = name || "";
         description = description || "";
         _default = _default?.trim();
+        /** When the space between tag and type is missing */
         const tagSticksToType = tag.indexOf("{");
         if (tagSticksToType !== -1 && tag[tag.length - 1] === "}") {
             type = tag.slice(tagSticksToType + 1, -1) + " " + type;
@@ -461,11 +527,13 @@ function normalizeTags(parsed) {
             tag = TAGS_ORDER_ENTRIES[tagIndex][0];
         }
         else if (lower in TAGS_SYNONYMS) {
+            // resolve synonyms
             tag = TAGS_SYNONYMS[lower];
         }
         type = type.trim();
         name = name.trim();
         if (name && TAGS_NAMELESS.includes(tag)) {
+            // A leading `[x]` is read as an optional name, but these tags have no name
             const text = (optional && source.find(({ tokens }) => tokens.name)?.tokens.name) ||
                 name;
             description = `${text} ${description}`;
@@ -489,6 +557,12 @@ function normalizeTags(parsed) {
         };
     });
 }
+/**
+ * This will merge the comment description and all `@description` tags into one
+ * `@description` tag.
+ *
+ * @param parsed
+ */
 function convertCommentDescToDescTag(parsed) {
     let description = parsed.description || "";
     parsed.description = "";
@@ -515,8 +589,14 @@ function convertCommentDescToDescTag(parsed) {
         });
     }
 }
+/**
+ * This is for find params of function name in code as strings of array. Since
+ * tokens are not available in newer Prettier versions, we'll parse the text
+ * directly.
+ */
 function getParamsOrders(/** @type {string} */ text, comment) {
     try {
+        // Not every parser adds `loc` to the comments
         const commentEnd = comment.end ?? comment.range?.[1];
         if (commentEnd === undefined)
             return undefined;
@@ -569,38 +649,66 @@ function getParamsOrders(/** @type {string} */ text, comment) {
         return undefined;
     }
 }
+/**
+ * If the given tag has a default value, then this will add a note to the
+ * description with that default value. This is done because TypeScript does
+ * not display the documented JSDoc default value (e.g. `@param [name="John"]`).
+ *
+ * If the description already contains such a note, it will be updated.
+ */
 function addDefaultValueToDescription(tag) {
     if (tag.optional && tag.default) {
         let { description } = tag;
-        description = description.replace(/(?:\s*Default\s+is\s+`(?:[^`\n]|\n(?![ \t]*\n))*`\.?)+/g, "");
+        // A long default may wrap onto several lines, but not past a blank line.
+        const oldNote = /(?:\s*Default\s+is\s+`(?:[^`\n]|\n(?![ \t]*\n))*`\.?)+/g;
+        // Untagged fences can become indented code (two spaces for the tag,
+        // four for the code). Only remove notes from the prose around examples.
+        let prefix = "";
+        let offset = 0;
+        if (/\n(?:[ \t]*(?:`{3,}|~{3,})| {6})/.test(description)) {
+            for (const block of fromMarkdown(description).children) {
+                if (block.type !== "code")
+                    continue;
+                const { start, end } = block.position;
+                prefix += description.slice(offset, start.offset).replace(oldNote, "");
+                prefix += description.slice(start.offset, end.offset);
+                offset = end.offset;
+            }
+        }
+        description = description.slice(offset).replace(oldNote, "");
+        // the space before `*/` is kept in the description; it must not count as
+        // "needs a `.`" below, or every format adds another one
         description = description.replace(/[ \t]+$/, "");
+        // add a `.` at the end of previous sentences
         if (description && !/[.\n]$/.test(description)) {
             description += ".";
         }
-        description += ` Default is \`${tag.default}\``;
+        const separator = prefix && !description.trim() ? "\n\n" : " ";
+        description += `${separator}Default is \`${tag.default}\``;
         return {
             ...tag,
-            description: description.trim(),
+            description: prefix ? prefix + description : description.trim(),
         };
     }
     else {
         return tag;
     }
 }
+/**
+ * This will combine the `name`, `optional`, and `default` properties into name
+ * setting the other two to `false` and `undefined` respectively.
+ */
 function assignOptionalAndDefaultToName({ name, optional, default: default_, tag, type, source, description, ...rest }) {
     if (isDefaultTag(tag)) {
-        const usefulSourceLine = source.find(/** @returns {boolean} */ (x) => x.source.includes(`@${tag}`))?.source || "";
-        const tagMatch = usefulSourceLine.match(/@default(Value)? (\[.*]|{.*}|\(.*\)|'.*'|".*"|`.*`| \w+)( ((?!\*\/).+))?/);
-        const tagValue = tagMatch?.[2] || "";
-        const tagDescription = tagMatch?.[4] || "";
-        if (tagMatch) {
-            type = tagValue;
-            name = "";
-            description = tagDescription;
-        }
+        const text = getSourceText(source).replace(/^\s*@\w+[ \t]*/, "");
+        // Only a value on one line is formatted, the rest stays as it is written
+        const match = text.match(/^(\[.*]|{.*}|(["'`])(?:\\.|(?!\2)[^\\\n])*\2(?![^]*\2))(\s[^]*)?$/);
+        type = match?.[1] ?? "";
+        description = match ? (match[3] ?? "").trimEnd() : text;
     }
     else if (optional) {
         if (name) {
+            // Figure out if tag type have default value
             if (default_) {
                 name = `[${name}=${default_}]`;
             }
@@ -623,46 +731,65 @@ function assignOptionalAndDefaultToName({ name, optional, default: default_, tag
         default: default_,
     };
 }
+/**
+ * Writes the import details given to the description field of the spec
+ */
 function writeImportDetailsToSpec(importDetails, options) {
     const { defaultImport, namespaceImport, namedImports, src, attributes, spec, } = importDetails;
+    // sort the import details
     namedImports.sort(/** @returns {number} */ (a, b) => (a.alias ?? a.name).localeCompare(b.alias ?? b.name));
-    const importClauses = [];
-    if (defaultImport)
-        importClauses.push(defaultImport);
-    if (namespaceImport)
-        importClauses.push(`* as ${namespaceImport}`);
-    if (namedImports.length > 0) {
-        const makeMultiLine = options.jsdocNamedImportLineSplitting && namedImports.length > 1;
-        const typeString = namedImports
-            .map(/** @returns {string} */ (t) => {
-            const val = t.alias ? `${t.name} as ${t.alias}` : `${t.name}`;
-            return makeMultiLine ? `  ${val}` : val;
-        })
-            .join(makeMultiLine ? ",\n" : ", ");
-        const namedImportClause = makeMultiLine
-            ? `{\n${typeString}\n}`
-            : options.jsdocNamedImportPadding
-                ? `{ ${typeString} }`
-                : `{${typeString}}`;
-        importClauses.push(namedImportClause);
+    const getDescription = /** @returns {string} */ (/** @type {boolean} */ makeMultiLine) => {
+        const importClauses = [];
+        if (defaultImport)
+            importClauses.push(defaultImport);
+        if (namespaceImport)
+            importClauses.push(`* as ${namespaceImport}`);
+        if (namedImports.length > 0) {
+            const typeString = namedImports
+                .map(/** @returns {string} */ (t) => {
+                const val = t.alias ? `${t.name} as ${t.alias}` : `${t.name}`;
+                return makeMultiLine ? `  ${val}` : val;
+            })
+                .join(makeMultiLine ? ",\n" : ", ");
+            const namedImportClause = makeMultiLine
+                ? `{\n${typeString}\n}`
+                : options.jsdocNamedImportPadding
+                    ? `{ ${typeString} }`
+                    : `{${typeString}}`;
+            importClauses.push(namedImportClause);
+        }
+        const quote = options.singleQuote ? "'" : '"';
+        const description = `${importClauses.join(", ")} from ${quote}${src}${quote}`;
+        return attributes ? `${description} ${attributes}` : description;
+    };
+    // write the merged import details to the spec description
+    spec.description = getDescription(false);
+    const tagLength = `@${IMPORT}`.length + options.jsdocSpaces + spec.description.length;
+    if (namedImports.length > 1 &&
+        (options.jsdocNamedImportLineSplitting || tagLength > options.printWidth)) {
+        spec.description = getDescription(true);
     }
-    const quote = options.singleQuote ? "'" : '"';
-    spec.description = `${importClauses.join(", ")} from ${quote}${src}${quote}`;
-    if (attributes)
-        spec.description += ` ${attributes}`;
 }
+/** The src of any import tag, also of the ones which are kept as written */
 /** @returns {string} */ function getImportSource({ description }) {
     return description.match(/from\s*["']([^"'\n]+)["']/)?.[1] ?? description;
 }
+/**
+ * Extracts the imports and the src associated with a given import tag. Returns
+ * null when a part of the tag isn't understood, so that it's kept as written.
+ */
 function getImportDetails(spec) {
+    // step 1: capture the import clause, src and attributes
     const match = spec.description.match(/^(.*?)\sfrom\s*["']([^"'\n]+)["']\s*(with\s*\{[^{}]*\})?\s*;?\s*$/s);
     if (!match)
         return null;
     const [, clause, src, attributes] = match;
+    // step 2: get the default import and the namespace or named imports
     const clauseMatch = clause.match(/^\s*(?:([^\s,{}*"']+)\s*(?:,\s*(?=[*{])|$))?(?:\*\s*as\s+([^\s,{}*"']+)|\{([^{}]*)\})?\s*$/);
     if (!clauseMatch)
         return null;
     const [, defaultImport, namespaceImport, namedImportsClause = ""] = clauseMatch;
+    // step 3: get all named imports from the named import section
     const namedImports = [];
     for (const namedImport of namedImportsClause.split(",")) {
         if (!namedImport.trim())

@@ -13,6 +13,6 @@
     "dax": "jsr:@david/dax@0.45",
     "gagen": "npm:gagen@^0.10.0",
     "prettier": "npm:prettier@3.10.3",
-    "prettier-plugin-jsdoc": "npm:prettier-plugin-jsdoc@1.10.0"
+    "prettier-plugin-jsdoc": "npm:prettier-plugin-jsdoc@1.11.1"
   }
 }

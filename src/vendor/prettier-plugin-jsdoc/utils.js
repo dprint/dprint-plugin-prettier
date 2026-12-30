@@ -5,11 +5,17 @@ import { TAGS_DEFAULT } from "./roles.js";
 /** @returns {string} */ function convertToModernType(/** @type {string} */ oldType) {
     return withoutStrings(oldType, /** @returns {string} */ (type) => {
         type = type.trim();
+        // JSDoc supports generics of the form `Foo.<Arg1, Arg2>`
         type = type.replace(/\.</g, "<");
+        // JSDoc supports `*` to match any type
         type = type.replace(/\*/g, " any ");
+        // JSDoc supports `?` (prefix or suffix) to make a type nullable
+        // This is only a limited approximation because the full solution requires
+        // a full TS parser.
         type = type
             .replace(/^\?\s*(\w+)$/, "$1 | null")
             .replace(/^(\w+)\s*\?$/, "$1 | null");
+        // convert `Array<Foo>` to `Foo[]`
         let changed = true;
         while (changed) {
             changed = false;
@@ -21,13 +27,31 @@ import { TAGS_DEFAULT } from "./roles.js";
         return type;
     });
 }
+/**
+ * Given a valid TS type expression, this will replace all string literals in
+ * the type with unique identifiers. The modified type expression will be passed
+ * to the given map function. The unique identifiers in the output if the map
+ * function will then be replaced with the original string literals.
+ *
+ * This allows the map function to do type transformations without worrying
+ * about string literals.
+ *
+ * @param type
+ * @param mapFn
+ */
 /** @returns {string} */ function withoutStrings(/** @type {string} */ type, mapFn) {
     const strings = [];
-    let modifiedType = type.replace(/(["'])(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1/g, /** @returns {string} */ (m) => {
+    let modifiedType = type.replace(
+    // copied from Prism's C-like language that is used to tokenize JS strings
+    // https://github.com/PrismJS/prism/blob/266cc7002e54dae674817ab06a02c2c15ed64a6f/components/prism-clike.js#L15
+    /(["'])(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1/g, /** @returns {string} */ (m) => {
         strings.push(m);
+        // the pattern of the unique identifiers
+        // let's hope that nobody uses an identifier like this in real code
         return `String$${strings.length - 1}$`;
     });
     if (modifiedType.includes("`")) {
+        // We are current unable to correct handle template literal types.
         return type;
     }
     modifiedType = mapFn(modifiedType);
@@ -37,6 +61,22 @@ async function formatType(/** @type {string} */ type, options) {
     try {
         const TYPE_START = "type name = ";
         let pretty = type;
+        // Rest parameter types start with "...". This is supported by TS and JSDoc
+        // but it's implemented in a weird way in TS. TS will only acknowledge the
+        // "..." if the function parameter is a rest parameter. In this case, TS
+        // will interpret `...T` as `T[]`. But we can't just convert "..." to arrays
+        // because of @callback types. In @callback types `...T` and `T[]` are not
+        // equivalent, so we have to support "..." as is.
+        //
+        // This formatting itself is rather simple. If `...T` is detected, it will
+        // be replaced with `T[]` and formatted. At the end, the outer array will
+        // be removed and "..." will be added again.
+        //
+        // As a consequence, union types will get an additional pair of parentheses
+        // (e.g. `...A|B` -> `...(A|B)`). This is technically unnecessary but it
+        // makes the operator precedence very clear.
+        //
+        // https://www.typescriptlang.org/docs/handbook/functions.html#rest-parameters
         let rest = false;
         if (pretty.startsWith("...")) {
             rest = true;
@@ -60,14 +100,15 @@ async function formatType(/** @type {string} */ type, options) {
         return pretty;
     }
     catch (error) {
+        // console.log("jsdoc-parser", error);
         return type;
     }
 }
 /** @returns {string} */ function addStarsToTheBeginningOfTheLines(/** @type {string} */ originalComment, /** @type {string} */ comment, options) {
-    if ((options.jsdocCommentLineStrategy === "singleLine" &&
-        numberOfAStringInString(comment.trim(), "\n") === 0) ||
-        (options.jsdocCommentLineStrategy === "keep" &&
-            numberOfAStringInString(originalComment, "\n") === 0)) {
+    if (numberOfAStringInString(comment.trim(), "\n") === 0 &&
+        (options.jsdocCommentLineStrategy === "singleLine" ||
+            (options.jsdocCommentLineStrategy === "keep" &&
+                numberOfAStringInString(originalComment, "\n") === 0))) {
         return `* ${comment.trim()} `;
     }
     return `*${comment.replace(/(\n(?!$))/g, "\n * ")}\n `;
@@ -75,6 +116,7 @@ async function formatType(/** @type {string} */ type, options) {
 /** @returns {number} */ function numberOfAStringInString(/** @type {string} */ string, /** @type {string} */ search) {
     return (string.match(new RegExp(search, "g")) || []).length;
 }
+// capitalize if needed
 /** @returns {string} */ function capitalizer(/** @type {string} */ str) {
     if (!str) {
         return str;
@@ -91,6 +133,15 @@ async function formatType(/** @type {string} */ type, options) {
     }
     return str[0].toUpperCase() + str.slice(1);
 }
+/**
+ * Detects the line ends of the given text.
+ *
+ * If multiple line ends are used, the most common one will be returned.
+ *
+ * If the given text is a single line, "lf" will be returned.
+ *
+ * @param text
+ */
 function detectEndOfLine(text) {
     const counter = {
         "\r": 0,
@@ -116,6 +167,14 @@ function detectEndOfLine(text) {
         return "cr";
     }
 }
+/**
+ * Returns the index of a token within the given token array.
+ *
+ * This method uses binary search using the token location.
+ *
+ * @param tokens
+ * @param token
+ */
 function findTokenIndex(tokens, token) {
     if (!Array.isArray(tokens) || tokens.length === 0) {
         return -1;
@@ -131,6 +190,7 @@ function findTokenIndex(tokens, token) {
 }
 async function formatCode(/** @type {string} */ result, /** @type {string} */ beginningSpace, options) {
     const { printWidth, jsdocKeepUnParseAbleExampleIndent } = options;
+    // The code isn't the file, `file.d.ts` would only allow declarations in it
     options = { ...options, filepath: undefined };
     if (result
         .split("\n")
@@ -141,6 +201,7 @@ async function formatCode(/** @type {string} */ result, /** @type {string} */ be
     try {
         let formattedExample = "";
         const examplePrintWith = printWidth - 4;
+        // If example is a json
         if (result.trim().startsWith("{")) {
             formattedExample = await format(result || "", {
                 ...options,
@@ -154,7 +215,7 @@ async function formatCode(/** @type {string} */ result, /** @type {string} */ be
                 printWidth: examplePrintWith,
             });
         }
-        result = formattedExample.replace(/(^|\n)/g, `\n${beginningSpace}`);
+        result = formattedExample.replace(/(^|\n)/g, `\n${beginningSpace}`); // Add spaces to start of lines
     }
     catch (err) {
         result = `\n${result
@@ -182,6 +243,10 @@ const BUILTIN_PLUGIN_NAMES = new Set([
 ]);
 const findPluginEntryByParser = (/** @type {string} */ parserName, options, originalParser, maxIndex, hook) => {
     const plugins = options.plugins ?? [];
+    // Only consider plugins that appear *before* prettier-plugin-jsdoc (or before
+    // maxIndex when unwinding a re-entrant plugin chain).
+    // Plugins that appear after us typically wrap our parser; delegating to them
+    // from our parse/preprocess hooks can create infinite recursion.
     const jsdocIndex = plugins.findIndex(/** @returns {boolean} */ (plugin) => {
         return (typeof plugin === "object" &&
             plugin !== null &&

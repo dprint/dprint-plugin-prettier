@@ -179,7 +179,11 @@ async function collectJsDocCases(repoDir, failedTests) {
   process.chdir(repoDir);
   try {
     const testsDir = path.join(repoDir, "tests");
-    for (const file of fs.readdirSync(testsDir).filter(file => file.endsWith(".test.ts")).sort()) {
+    // options.test.ts checks the built dist/types.d.ts declarations rather than formatting anything
+    for (
+      const file of fs.readdirSync(testsDir).filter(file => file.endsWith(".test.ts") && file !== "options.test.ts")
+        .sort()
+    ) {
       const source = fs.readFileSync(path.join(testsDir, file), "utf8");
       const js = ts.transpileModule(source, {
         compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
