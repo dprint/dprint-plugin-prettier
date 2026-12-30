@@ -147,7 +147,7 @@ const options = {
         type: "string",
         category: "jsdoc",
         default: undefined,
-        description: "How many spaces will be used to separate tag elements.",
+        description: "Weights of tags as a JSON string, tags with a lower weight come first",
     },
     jsdocMergeImports: {
         name: "jsdocMergeImports",
@@ -168,7 +168,7 @@ const options = {
         type: "boolean",
         category: "jsdoc",
         default: true,
-        description: "Split import tags with multiple named imports into multiple lines",
+        description: "Always split import tags with multiple named imports into multiple lines. If false, only tags longer than the print width are split",
     },
     jsdocFormatImports: {
         name: "jsdocFormatImports",
@@ -236,6 +236,10 @@ function getMergedParser(originalParser, /** @type {string} */ parserName) {
     }
     return cached;
 }
+/**
+ * Prettier doesn't include the Oxc parsers, `mergeParsers` finds them in the
+ * plugins of the user. All parsers of JS share the other functions.
+ */
 const oxcParser = {
     ...parserBabel.parsers.babel,
     astFormat: "estree-oxc",
@@ -244,6 +248,7 @@ const oxcParser = {
     },
 };
 const parsers = {
+    // JS - Babel
     get babel() {
         return getMergedParser(parserBabel.parsers.babel, "babel");
     },
@@ -253,12 +258,15 @@ const parsers = {
     get "babel-ts"() {
         return getMergedParser(parserBabel.parsers["babel-ts"], "babel-ts");
     },
+    // JS - Flow
     get flow() {
         return getMergedParser(parserFlow.parsers.flow, "flow");
     },
+    // JS - TypeScript
     get typescript() {
         return getMergedParser(parserTypescript.parsers.typescript, "typescript");
     },
+    // JS - Oxc, needs @prettier/plugin-oxc
     get oxc() {
         return getMergedParser(oxcParser, "oxc");
     },
@@ -266,10 +274,15 @@ const parsers = {
         return getMergedParser(oxcParser, "oxc-ts");
     },
     get "jsdoc-parser"() {
+        // Backward compatible, don't use this in new version since 1.0.0
         return getMergedParser(parserBabel.parsers["babel-ts"], "babel-ts");
     },
 };
 function mergeParsers(originalParser, /** @type {string} */ parserName) {
+    // Chaining plugins can re-resolve parsers and re-enter this parser during the
+    // same format call. Track the active plugin index per options object so
+    // recursive entries step to earlier plugins in the chain and finally fall
+    // back to Prettier's raw parser, while separate format calls run normally.
     const activePreprocesses = new WeakMap();
     const activeParses = new WeakMap();
     const innerParse = getParser(originalParser.parse, parserName);

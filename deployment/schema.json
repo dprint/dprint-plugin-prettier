@@ -785,7 +785,7 @@
       "default": false
     },
     "jsdocNamedImportLineSplitting": {
-      "description": "Whether to put each name of an `@import` of several names on its own line. Only applies when `plugin.jsDoc` is `true`.",
+      "description": "Whether to always put each name of an `@import` of several names on its own line, even when it fits within the print width. Only applies when `plugin.jsDoc` is `true`.",
       "type": "boolean",
       "default": true
     },

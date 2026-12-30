@@ -1,5 +1,9 @@
 import { ABSTRACT, ASYNC, AUGMENTS, AUTHOR, BORROWS, CALLBACK, CATEGORY, CLASS, CONSTANT, DEFAULT, DEFAULT_VALUE, DEPRECATED, DESCRIPTION, EXAMPLE, EXTENDS, EXTERNAL, FILE, FIRES, FLOW, FUNCTION, IGNORE, IMPORT, LICENSE, MEMBER, MEMBEROF, MODULE, NAMESPACE, OVERLOAD, OVERRIDE, PARAM, PRIVATE, PRIVATE_REMARKS, PROPERTY, PROVIDES_MODULE, REMARKS, RETURNS, SEE, SINCE, TEMPLATE, THIS, THROWS, TODO, TYPE, SATISFIES, TYPE_PARAM, TYPEDEF, VERSION, YIELDS, } from "./tags.js";
 const TAGS_SYNONYMS = {
+    // One TAG TYPE can have different titles called SYNONYMS.  We want
+    // to avoid different titles in the same tag so here is map with
+    // synonyms as keys and tag type as value that we want to have in
+    // final jsDoc.
     arg: PARAM,
     argument: PARAM,
     const: CONSTANT,
@@ -66,6 +70,7 @@ const TAGS_TYPELESS = [
     FILE,
 ];
 const TAGS_PEV_FORMATE_DESCRIPTION = [
+    /** @todo should be formate like jsdoc standard saw https://jsdoc.app/tags-borrows.html  */
     BORROWS,
     ...TAGS_DEFAULT,
     IMPORT,

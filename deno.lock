@@ -20,7 +20,7 @@
     "npm:@dprint/formatter@0.6.0": "0.6.0",
     "npm:@ts-morph/bootstrap@~0.26.1": "0.26.1",
     "npm:gagen@0.10": "0.10.0",
-    "npm:prettier-plugin-jsdoc@1.10.0": "1.10.0_prettier@3.10.3",
+    "npm:prettier-plugin-jsdoc@1.11.1": "1.11.1_prettier@3.10.3",
     "npm:prettier@3.10.3": "3.10.3"
   },
   "jsr": {
@@ -460,8 +460,8 @@
     "picomatch@2.3.2": {
       "integrity": "sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA=="
     },
-    "prettier-plugin-jsdoc@1.10.0_prettier@3.10.3": {
-      "integrity": "sha512-/ZVEKRnxZUcc2ifk6QLSCEMc6kgMRGLcSuuA3m4BRNyMdNX/axJ+nJfwLWqdGpux0y8IFJaflWSef7BuwtSb5A==",
+    "prettier-plugin-jsdoc@1.11.1_prettier@3.10.3": {
+      "integrity": "sha512-XShO0dLgwytOkUTcC8AJ0jJRN5alqAc4hoyboBdQgRXuLNWimh5EbsGKEQ15x9uYs4EG2+Wda+cN1gy+L/mN+A==",
       "dependencies": [
         "binary-searching",
         "comment-parser",
@@ -504,7 +504,7 @@
       "jsr:@std/assert@1",
       "npm:@dprint/formatter@0.6",
       "npm:gagen@0.10",
-      "npm:prettier-plugin-jsdoc@1.10.0",
+      "npm:prettier-plugin-jsdoc@1.11.1",
       "npm:prettier@3.10.3"
     ]
   }

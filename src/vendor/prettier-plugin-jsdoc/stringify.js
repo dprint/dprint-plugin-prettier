@@ -40,14 +40,14 @@ const stringify = async ({ name, description, type, tag }, tagIndex, finalTagsAr
             if (!isDefaultTag(tag)) {
                 return wrapType(type);
             }
+            // The space is to improve readability in non-monospace fonts
             if (type === "[]")
                 return "[ ]";
             if (type === "{}")
                 return jsdocBracketSpacing ? "{ }" : "{}";
-            const isAnObject = /** @returns {boolean} */ (/** @type {string} */ value) => /^{.*[A-z0-9_]+ ?:.*}$/.test(value);
-            const fixObjectCommas = /** @returns {string} */ (/** @type {string} */ objWithBrokenCommas) => objWithBrokenCommas.replace(/; ([A-z0-9_])/g, ", $1");
-            if (isAnObject(type)) {
-                return fixObjectCommas(type);
+            // The value is formatted as a type, which has `;` between its members
+            if (/^[[{][^]*:/.test(type)) {
+                return type.replace(/(["'`])(?:\\.|(?!\1)[^\\])*\1|;(?=\s)/g, /** @returns {string} */ (/** @type {string} */ match) => (match === ";" ? "," : match));
             }
             return type;
         };
@@ -56,6 +56,7 @@ const stringify = async ({ name, description, type, tag }, tagIndex, finalTagsAr
     }
     if (name)
         tagString += `${gap}${name}${" ".repeat(tagNameGapAdj)}`;
+    // Try to use prettier on @example tag description
     if (tag === EXAMPLE && !tsdoc) {
         const exampleCaption = description.match(/<caption>([\s\S]*?)<\/caption>/i);
         if (exampleCaption) {
@@ -69,24 +70,28 @@ const stringify = async ({ name, description, type, tag }, tagIndex, finalTagsAr
             .replace(/[\t]/g, "[\\t]")
             .replace(/[^S\r\n]/g, "[^S\\r\\n]")}\\n`), "")
             .trimEnd();
-    }
+    } // Add description (complicated because of text wrap)
     else if (description) {
         let descriptionString = "";
         if (useTagTitle)
             tagString += gap + " ".repeat(descGapAdj);
         if (TAGS_PEV_FORMATE_DESCRIPTION.includes(tag) ||
             TAGS_ORDER[tag] === undefined) {
+            // Avoid wrapping
             descriptionString = description;
         }
         else {
             const [, firstWord] = /^\s*(\S+)/.exec(description) || ["", ""];
+            // Wrap tag description
             const beginningSpace = tag === DESCRIPTION ||
                 ([EXAMPLE, REMARKS, PRIVATE_REMARKS].includes(tag) && tsdoc)
                 ? ""
-                : "  ";
+                : "  "; // google style guide space
             if ((tag !== DESCRIPTION &&
                 tagString.length + firstWord.length > printWidth) ||
+                // tsdoc tags
                 [REMARKS, PRIVATE_REMARKS].includes(tag)) {
+                // the tag is already longer than we are allowed to, so let's start at a new line
                 descriptionString =
                     `\n${beginningSpace}` +
                         (await formatDescription(tag, description, options, {
@@ -94,7 +99,9 @@ const stringify = async ({ name, description, type, tag }, tagIndex, finalTagsAr
                         }));
             }
             else {
+                // append the description to the tag
                 descriptionString = await formatDescription(tag, description, options, {
+                    // 1 is `\n` which added to tagString
                     tagStringLength: tagString.length - 1,
                     beginningSpace,
                 });
@@ -114,6 +121,7 @@ const stringify = async ({ name, description, type, tag }, tagIndex, finalTagsAr
     else {
         tagString = tagString.trimEnd();
     }
+    // Add empty line after some tags if there is something below
     tagString += descriptionEndLine({
         tag,
         isEndTag: tagIndex === finalTagsArray.length - 1,

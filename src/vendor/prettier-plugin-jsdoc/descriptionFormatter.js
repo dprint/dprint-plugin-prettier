@@ -5,6 +5,7 @@ import { capitalizer, formatCode } from "./utils.js";
 import { TAGS_PEV_FORMATE_DESCRIPTION } from "./roles.js";
 import { fromMarkdown } from "mdast-util-from-markdown";
 const TABLE = "2@^5!~#sdE!_TABLE";
+/** Protect inline-code pipes in table rows so Prettier does not treat them as column separators. */
 /** @returns {string} */ function maskPipesInInlineCode(/** @type {string} */ line, /** @type {string} */ placeholder) {
     let result = "";
     let index = 0;
@@ -58,12 +59,17 @@ const TABLE = "2@^5!~#sdE!_TABLE";
     }
     return "\uE000";
 }
+/** Add the source of an escape or a character reference to the text node. */
 const keepSource = function (token) {
     const { line, column, offset } = token.end;
     const text = this.stack.pop();
     text.value += this.sliceSerialize(token);
     text.position.end = { line, column, offset };
 };
+/**
+ * `\*` and `&lt;` are decoded by default. The text is printed as markdown
+ * again, so decoding them would change what the description means.
+ */
 const keepEscapes = {
     exit: {
         characterEscapeValue() { },
@@ -111,22 +117,38 @@ const parserSynonyms = (/** @type {string} */ lang) => {
     return [EXAMPLE, TODO].includes(tag) ? "\n" : "";
 }
 /** @returns {string} */ function formatTitle(title) {
+    // Quotes which are already escaped stay as they are
     return title
         ? ` "${title.replace(/\\.|"/gs, /** @returns {string} */ (part) => (part === '"' ? '\\"' : part))}"`
         : "";
 }
+/**
+ * Trim, make single line with capitalized text. Insert dot if flag for it is
+ * set to true and last character is a word character
+ *
+ * @private
+ */
 async function formatDescription(/** @type {string} */ tag, /** @type {string} */ text, options, formatOptions) {
     if (!text)
         return text;
     const { printWidth } = options;
     const { tagStringLength = 0, beginningSpace } = formatOptions;
-    text = text.replace(/^(\d+)[-][\s|]+/g, "$1. ");
+    /**
+     * change list with dash to dot for example:
+     * 1- a thing
+     *
+     * to
+     *
+     * 1. a thing
+     */
+    text = text.replace(/^(\d+)[-][\s|]+/g, "$1. "); // Start
     text = text.replace(/\n+(\s*\d+)[-][\s]+/g, "\n$1. ");
-    const fencedCodeBlocks = text.matchAll(/```\S*?\n[\s\S]+?```/gm);
+    const fencedCodeBlocks = text.matchAll(/(`{3,}|~{3,})[^`\n]*\n[\s\S]+?\1/gm);
     const indentedCodeBlocks = text.matchAll(/^\r?\n^(?:(?:(?:[ ]{4}|\t).*(?:\r?\n|$))+)/gm);
     const allCodeBlocks = [...fencedCodeBlocks, ...indentedCodeBlocks];
     const tables = [];
     text = text.replace(/((\n|^)\|[\s\S]*?)((\n[^|])|$)/g, /** @returns {string} */ (code, _1, _2, _3, _, offs) => {
+        // If this potential table is inside a code block, don't touch it
         for (const block of allCodeBlocks) {
             if (block.index !== undefined &&
                 block.index <= offs + 1 &&
@@ -154,6 +176,7 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
             let result = mdAst.value || "";
             let _intention = intention;
             if (result) {
+                // Remove two space from lines, maybe added previous format
                 if (mdAst.lang) {
                     const supportParsers = parserSynonyms(mdAst.lang.toLowerCase());
                     const parser = supportParsers?.includes(options.parser)
@@ -181,11 +204,13 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
             }
             const addFence = options.jsdocPreferCodeFences || !!mdAst.lang;
             result = addFence ? result : result.trimEnd();
-            return result
-                ? addFence
-                    ? `\n\n${_intention}\`\`\`${mdAst.lang || ""}${result}\`\`\``
-                    : `\n${result}`
-                : "";
+            if (!result)
+                return "";
+            if (!addFence)
+                return `\n${result}`;
+            const info = [mdAst.lang, mdAst.meta].filter(Boolean).join(" ");
+            const fence = getFence(result, info);
+            return `\n\n${_intention}${fence}${info}${result}${fence}`;
         }
         if (mdAst.value === TABLE) {
             if (parent) {
@@ -224,27 +249,39 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
             switch (ast.type) {
                 case "listItem": {
                     let _listCount = `\n${intention}- `;
+                    // .replace(/((?!(^))\n)/g, "\n" + _intention);
                     if (typeof mdAst.start === "number") {
                         const count = index + (mdAst.start ?? 1);
                         _listCount = `\n${intention}${count}. `;
                     }
+                    // `_listCount` already starts with `intention`, count only the marker
                     const markerWidth = _listCount.length - 1 - intention.length;
                     const _intention = intention + " ".repeat(markerWidth);
+                    // Reserve the full first-line prefix width (`_intention.length`)
+                    // because `breakDescriptionToLines` measures `str` without the
+                    // prefix on the first iteration (it prepends `beginningSpace` only
+                    // after the loop and on continuation lines).
                     const firstChild = ast.children[0];
                     if (firstChild && firstChild.type === "paragraph") {
                         firstChild.firstLineOffset = _intention.length;
                     }
                     const result = (await stringyfy(ast, _intention, mdAst)).trim();
+                    // Keep the blank lines between items of a loose list
                     const separator = mdAst.spread && index > 0 ? "\n" : "";
                     return `${separator}${_listCount}${result}`;
                 }
                 case "list": {
                     let end = "";
+                    /**
+                     * Add empty line after list if that is end of description
+                     * issue: {@link https://github.com/hosseinmd/prettier-plugin-jsdoc/issues/98}
+                     */
                     if (tag !== DESCRIPTION &&
                         mdAst.type === "root" &&
                         index === mdAst.children.length - 1) {
                         end = "\n";
                     }
+                    // In a tight list item, a list right after the text needs no blank line
                     const start = mdAst.type === "listItem" &&
                         !mdAst.spread &&
                         mdAst.children[index - 1]?.type === "paragraph"
@@ -258,35 +295,47 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
                         return paragraph;
                     }
                     return `\n\n${paragraph
+                        /**
+                         * Break by backslash\
+                         * issue: https://github.com/hosseinmd/prettier-plugin-jsdoc/issues/102
+                         */
                         .split("\\\n")
                         .map(/** @returns {string} */ (_paragraph) => {
                         const links = [];
+                        // Find jsdoc links and remove spaces
                         _paragraph = _paragraph.replace(/{@(link|linkcode|linkplain)[\s](([^{}])*)}/g, /** @returns {string} */ (_, tag, link) => {
                             links.push(link);
                             return `{@${tag}${"_".repeat(link.length)}}`;
                         });
+                        // In balance mode, check if we should preserve original line breaks
+                        // Helper: Apply capitalization to first character if needed
                         const applyCapitalization = /** @returns {string} */ (/** @type {string} */ text) => {
                             const shouldCapitalize = options.jsdocCapitalizeDescription &&
                                 !TAGS_PEV_FORMATE_DESCRIPTION.includes(tag);
                             return shouldCapitalize ? capitalizer(text) : text;
                         };
+                        // Helper: Add trailing dot if needed
                         const applyTrailingDot = /** @returns {string} */ (/** @type {string} */ text) => {
                             return options.jsdocDescriptionWithDot
                                 ? text.replace(/([\w\p{L}])$/u, "$1.")
                                 : text;
                         };
+                        // Helper: Format text with standard transformations
                         const applyStandardFormatting = /** @returns {string} */ (/** @type {string} */ text) => {
                             return applyTrailingDot(applyCapitalization(text));
                         };
+                        // Helper: Join lines with proper indentation
                         const joinWithIndentation = /** @returns {string} */ (lines) => {
                             const indentedLines = lines.map(/** @returns {string} */ (line) => `${intention}${line}`);
                             return indentedLines.join("\n");
                         };
+                        // Helper: Apply greedy wrapping
                         const applyGreedyWrapping = /** @returns {string} */ (/** @type {string} */ text) => {
                             const singleLine = text.replace(/\s+/g, " ");
                             const formatted = applyStandardFormatting(singleLine);
                             return breakDescriptionToLines(formatted, printWidth, intention, ast.firstLineOffset || 0);
                         };
+                        // Main logic: Determine wrapping strategy
                         const isBalanceMode = options.jsdocLineWrappingStyle === "balance";
                         const lines = _paragraph
                             .split("\n")
@@ -296,6 +345,7 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
                         if (isBalanceMode && lines.length > 1) {
                             const allLinesFit = lines.every(/** @returns {boolean} */ (line) => intention.length + line.length <= printWidth);
                             if (allLinesFit) {
+                                // Preserve original line breaks
                                 const formattedLines = lines.map(/** @returns {string} */ (line, index) => {
                                     const isFirstLine = index === 0;
                                     const isLastLine = index === lines.length - 1;
@@ -311,12 +361,15 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
                                 result = joinWithIndentation(formattedLines);
                             }
                             else {
+                                // Fall back to greedy wrapping
                                 result = applyGreedyWrapping(_paragraph);
                             }
                         }
                         else {
+                            // Default greedy wrapping mode
                             result = applyGreedyWrapping(_paragraph);
                         }
+                        // Replace links
                         result = result.replace(/{@(link|linkcode|linkplain)([_]+)}/g, /** @returns {string} */ (original, tag, underline) => {
                             const link = links[0];
                             if (link.length === underline.length) {
@@ -355,6 +408,21 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
                 case "definition": {
                     return `\n\n[${ast.label}]: ${ast.url}${formatTitle(ast.title)}`;
                 }
+                case "html": {
+                    // Tags in a line of text are wrapped with the text
+                    if (!["root", "listItem", "blockquote"].includes(mdAst.type)) {
+                        break;
+                    }
+                    const previous = mdAst.children[index - 1]?.position;
+                    const isNextLine = previous?.end.line === ast.position.start.line - 1;
+                    // Put back the lines which look like a table
+                    const html = ast.value
+                        .split(`\n\n${TABLE}\n\n`)
+                        .reduce((start, end) => start + tables[tableIndex++] + end);
+                    return `${isNextLine ? "\n" : "\n\n"}${intention}${html
+                        .split("\n")
+                        .join(`\n${intention}`)}`;
+                }
                 case "blockquote": {
                     if (isAlert(ast, text)) {
                         return `\n\n${text
@@ -377,6 +445,13 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
     result = result.replace(/^([!]+\?)/g, "");
     return result;
 }
+/** The fence has to be longer than the ones in the code. */
+/** @returns {string} */ function getFence(/** @type {string} */ code, /** @type {string} */ info) {
+    // The info after a fence of backticks can't contain backticks
+    const [char, fences] = info.includes("`") ? ["~", /~+/g] : ["`", /`+/g];
+    const lengths = code.match(fences)?.map(/** @returns {number} */ (fence) => fence.length) ?? [];
+    return char.repeat(Math.max(2, ...lengths) + 1);
+}
 /** @returns {boolean} */ function isAlert(quote, /** @type {string} */ text) {
     const start = quote.position?.start.offset ?? 0;
     const linePrefix = text.slice(text.lastIndexOf("\n", start - 1) + 1, start);
@@ -395,6 +470,10 @@ async function formatDescription(/** @type {string} */ tag, /** @type {string} *
     let lineMaxWidth = maxWidth - firstLineOffset;
     while (str.length > lineMaxWidth) {
         let sliceIndex = str.lastIndexOf(" ", str.startsWith("\n") ? lineMaxWidth + 1 : lineMaxWidth);
+        /**
+         * When a str is a long word lastIndexOf will gives 4 every time loop
+         * running unlimited time
+         */
         const minSlice = result ? beginningSpace.length : 0;
         if (sliceIndex <= minSlice)
             sliceIndex = str.indexOf(" ", minSlice + 1);
